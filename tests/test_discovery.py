@@ -56,11 +56,11 @@ class PeerReviewRuleTest(unittest.TestCase):
         rec = sources.openalex_to_record(oa_work("10.1/x", "T", listed=["norway-1"]))
         self.assertEqual(collect.peer_review(rec, None)[0], "dolayli")
         doaj = {"bibjson": {"editorial": {"review_process": ["Double anonymous peer review"]}}}
-        self.assertEqual(collect.peer_review(rec, doaj)[0], "dogrulandi")
+        self.assertEqual(collect.peer_review(rec, doaj)[0], "dolayli")   # v2: DOAJ dizin beyanıdır
 
 
 class DiscoverTest(unittest.TestCase):
-    def test_dedupe_cap_and_raw(self):
+    def test_dedupe_and_raw(self):
         responses = {
             "q1": {"meta": {"count": 2, "cost_usd": 0.001}, "results": [oa_work("10.1/a", "Alpha"), oa_work("10.1/b", "Beta")]},
             "q2": {"meta": {"count": 2, "cost_usd": 0.001}, "results": [oa_work("10.1/A", "Alpha"), oa_work(None, "Gamma")]},
@@ -83,7 +83,8 @@ class DiscoverTest(unittest.TestCase):
                 log = collect.discover(work, raw, "2026-11-15", "Europe/Istanbul", {"max_requests": 5})
                 cands = json.loads((work / "adaylar.json").read_text(encoding="utf-8"))
                 self.assertEqual(log["tekil_kayit"], 3)          # Alpha iki sorguda: birleşti
-                self.assertEqual(len(cands), 2)                  # max_aday sınırı
+                self.assertEqual(len(cands), 3)                  # v2: havuz kesilmez (max_aday uyarı verir)
+                self.assertTrue(any('max_aday' in u for u in log['uyarilar']))
                 self.assertEqual(len(cands[0]["found_via"]), 2)
                 self.assertEqual(len(list(raw.rglob("*.json"))), 2)
                 for p in raw.rglob("*.json"):

@@ -1,0 +1,218 @@
+# 15 günlük konu planı — TASLAK (makine tarafından okunur; Markdown görünümü: plan_15gun.md)
+# Kaynak: config/research_profile.toml (ilgi alanları, TR/EN, 2015–2026, hakemli dergi makalesi).
+# Kurallar:
+# - Tarih atanmadı: başlangıç tarihi verilene kadar `tarih` alanı yoktur.
+# - Hiçbir konu için literatür taranmadı: `literatur_durumu = "ön tarama bekliyor"`; kaynak bulunduğu iddia edilmez.
+# - Konu kimliği (`id`) sabittir; sıra değişse bile kimlik değişmez.
+# - Pilot konusu (koşu #1, SSBI → karar hızı/kalitesi/özerklik) bu plana alınmadı.
+
+[plan]
+surum = 1
+durum = "taslak"
+olusturma = "2026-11-15"
+baslangic_tarihi = ""           # kullanıcı verince doldurulacak; boşken takvim yok
+gun_sayisi = 15
+yil_araligi = [2015, 2026]
+diller = ["tr", "en"]
+haric_tutulan_konu = "2026-11-15_self-servis-is-zekasi-karar-verme"
+
+[ortak_olcutler]
+dahil = ["Hakemli dergi makalesi (birincil); hakem süreci belgeli konferans bildirisi (ikincil)",
+         "2015–2026 (temel kaynak ayrıca işaretlenir)", "Türkçe veya İngilizce tam metin ya da özet"]
+haric = ["Blog, basın bülteni, satıcı belgesi, ürün tanıtımı", "Hakemsiz ön baskı (yalnız bağlam, sayıya katılmaz)",
+         "Örgütsel/kullanıcı bağlamı olmayan salt algoritma veya mühendislik çalışmaları"]
+
+[[konu]]
+id = "K01-ba-yetenek-ceviklik"
+sira = 1
+alan = "İş zekâsı ve analitik"
+baslik = "İş analitiği yeteneğinin örgütsel çevikliğe etkisi"
+arastirma_sorusu = "Ampirik çalışmalara göre iş analitiği yeteneği örgütsel çevikliği hangi aracı mekanizmalar (ör. dinamik yetenekler, bilgi kalitesi) üzerinden etkiler?"
+anahtar_tr = ["iş analitiği yeteneği", "örgütsel çeviklik", "dinamik yetenekler"]
+anahtar_en = ["business analytics capability", "organizational agility", "dynamic capabilities"]
+dahil = ["Analitik yeteneği ile çeviklik ilişkisini ölçen nicel/nitel ampirik çalışmalar", "Bu ilişkiyi inceleyen sistematik derlemeler (ayrı etiketlenir)"]
+haric = ["Yalnız firma performansını ölçen ve çeviklik değişkeni olmayan çalışmalar", "Self-servis BI'ye özgü karar sonucu çalışmaları (pilot konusu)"]
+ybs_katkisi = "Analitik yatırımlarının hangi örgütsel yeteneklere dönüştüğünü açıklayan kuramsal çerçeveyi (kaynak temelli görüş, dinamik yetenekler) YBS yönetimi açısından derler."
+literatur_durumu = "ön tarama bekliyor"
+
+[[konu]]
+id = "K02-pano-tasarim-bilissel-yuk"
+sira = 2
+alan = "Power BI ve self-servis iş zekâsı; İnsan-bilgisayar etkileşimi"
+baslik = "Gösterge paneli tasarımının yorum doğruluğu ve bilişsel yüke etkisi"
+arastirma_sorusu = "Deneysel çalışmalara göre gösterge paneli görsel tasarım seçimleri (grafik türü, yoğunluk, renk) kullanıcıların yorum doğruluğunu ve algılanan bilişsel yükünü nasıl etkiler?"
+anahtar_tr = ["gösterge paneli tasarımı", "veri görselleştirme", "bilişsel yük"]
+anahtar_en = ["dashboard design", "information visualization", "cognitive load", "decision accuracy"]
+dahil = ["Kontrollü deney veya kullanılabilirlik testiyle tasarım değişkenlerini karşılaştıran çalışmalar", "İş/örgüt bağlamında pano kullanımı"]
+haric = ["Araca özgü özellik tanıtımları (ör. yalnız Power BI işlevleri)", "Ölçüm içermeyen tasarım önerileri"]
+ybs_katkisi = "Power BI gibi araçlarla geliştirilen raporların tasarımına kanıta dayalı ilkeler sağlar; İBE ile iş zekâsını birleştirir."
+literatur_durumu = "ön tarama bekliyor"
+
+[[konu]]
+id = "K03-vm-surec-modeli"
+sira = 3
+alan = "Veri madenciliği"
+baslik = "Veri madenciliği projelerinde süreç modellerinin kullanımı ve proje başarısı"
+arastirma_sorusu = "Örgütlerde veri madenciliği/veri bilimi projelerinde CRISP-DM ve benzeri süreç modelleri nasıl uyarlanmaktadır ve literatür bu uyarlamaları hangi başarı etmenleriyle ilişkilendirir?"
+anahtar_tr = ["veri madenciliği süreç modeli", "CRISP-DM", "proje başarısı"]
+anahtar_en = ["data mining process model", "CRISP-DM", "data science project success"]
+dahil = ["Süreç modeli kullanımını örgüt/proje düzeyinde inceleyen ampirik çalışmalar ve derlemeler"]
+haric = ["Yalnız tek bir algoritmanın doğruluk karşılaştırması", "Proje yönetimi boyutu olmayan teknik uygulamalar"]
+ybs_katkisi = "Veri madenciliğini yalnız teknik bir iş olarak değil, yönetilen bir bilgi sistemi projesi olarak ele alır; proje yönetimi ve YBS derslerine bağlanır."
+literatur_durumu = "ön tarama bekliyor"
+
+[[konu]]
+id = "K04-xai-guven"
+sira = 4
+alan = "Yapay zekâ uygulamaları; İnsan-bilgisayar etkileşimi"
+baslik = "Karar destek sistemlerinde açıklanabilirliğin kullanıcı güvenine etkisi"
+arastirma_sorusu = "Yapay zekâ tabanlı karar destek sistemlerinde açıklama biçimleri, kullanıcıların sisteme güvenini ve önerilere uyma davranışını nasıl etkiler?"
+anahtar_tr = ["açıklanabilir yapay zekâ", "kullanıcı güveni", "karar destek sistemi"]
+anahtar_en = ["explainable AI", "user trust", "decision support system", "reliance"]
+dahil = ["Açıklama varlığı/biçimi ile güven veya uyum davranışını ölçen kullanıcı çalışmaları"]
+haric = ["Yalnız açıklama algoritması geliştiren teknik çalışmalar", "Sohbet botu antropomorfizmi (K15)"]
+ybs_katkisi = "YZ destekli karar sistemlerinin örgütte benimsenmesinde güvenin rolünü kullanıcı düzeyinde açıklar."
+literatur_durumu = "ön tarama bekliyor"
+
+[[konu]]
+id = "K05-kobi-yz-benimseme-toe"
+sira = 5
+alan = "Yapay zekâ uygulamaları"
+baslik = "KOBİ'lerde yapay zekâ benimsemesinin belirleyicileri"
+arastirma_sorusu = "Teknoloji-Örgüt-Çevre (TOE) çerçevesini kullanan çalışmalara göre KOBİ'lerde yapay zekâ benimsemesini en tutarlı biçimde hangi etmenler açıklar?"
+anahtar_tr = ["yapay zekâ benimseme", "KOBİ", "TOE çerçevesi"]
+anahtar_en = ["artificial intelligence adoption", "SME", "technology-organization-environment framework"]
+dahil = ["KOBİ örnekleminde YZ benimseme etmenlerini ölçen ampirik çalışmalar"]
+haric = ["Büyük kurumlarla sınırlı çalışmalar (ayrı belirtilmedikçe)", "Bireysel kabul modelleri (K10/K11)"]
+ybs_katkisi = "Örgüt düzeyinde benimseme kuramlarını YZ bağlamında sınar; Türkiye KOBİ'leri için karşılaştırma zemini sağlar."
+literatur_durumu = "ön tarama bekliyor"
+
+[[konu]]
+id = "K06-llm-nitel-kodlama"
+sira = 6
+alan = "Sosyal bilimlerde yapay zekâ"
+baslik = "Büyük dil modellerinin nitel veri kodlamasında güvenilirliği"
+arastirma_sorusu = "Sosyal bilim araştırmalarında büyük dil modelleriyle yapılan nitel kodlama, insan kodlayıcılarla karşılaştırıldığında hangi güvenilirlik ve geçerlik bulgularını vermektedir?"
+anahtar_tr = ["büyük dil modelleri", "nitel analiz", "kodlayıcılar arası güvenirlik"]
+anahtar_en = ["large language models", "qualitative coding", "intercoder reliability", "content analysis"]
+dahil = ["LLM ile insan kodlamasını karşılaştıran yöntem çalışmaları (2022–2026 ağırlıklı)"]
+haric = ["Yalnız NLP model başarımı (sosyal bilim kodlama görevi olmadan)", "Görüş yazıları"]
+ybs_katkisi = "YBS ve sosyal bilim araştırmalarında YZ'nin yöntem aracı olarak kullanımının sınırlarını belirler."
+literatur_durumu = "ön tarama bekliyor"
+
+[[konu]]
+id = "K07-ise-alim-algoritmik-adalet"
+sira = 7
+alan = "Sosyal bilimlerde yapay zekâ"
+baslik = "İşe alımda yapay zekâ kararlarının algılanan adaleti"
+arastirma_sorusu = "Aday ve yöneticilerin algoritmik işe alım kararlarını algılanan adalet açısından nasıl değerlendirdiğini ve bunu hangi etmenlerin (şeffaflık, insan denetimi) değiştirdiğini ampirik çalışmalar nasıl raporluyor?"
+anahtar_tr = ["algoritmik işe alım", "algılanan adalet", "yapay zekâ etiği"]
+anahtar_en = ["algorithmic hiring", "perceived fairness", "AI in recruitment", "human oversight"]
+dahil = ["Algılanan adaleti ölçen deney, anket veya nitel çalışmalar"]
+haric = ["Yalnız önyargı ölçen teknik denetim çalışmaları", "Hukuki görüş yazıları"]
+ybs_katkisi = "İK bilgi sistemlerinde YZ kullanımının sosyal ve etik sonuçlarını kullanıcı algısı düzeyinde ele alır."
+literatur_durumu = "ön tarama bekliyor"
+
+[[konu]]
+id = "K08-kamu-dijital-donusum-hizmet"
+sira = 8
+alan = "Dijital dönüşüm"
+baslik = "Kamu kurumlarında dijital dönüşüm ve hizmet kalitesi"
+arastirma_sorusu = "E-devlet ve kamu dijital dönüşümü çalışmalarına göre dijital hizmetler vatandaşların algıladığı hizmet kalitesini ve memnuniyetini hangi koşullarda artırır?"
+anahtar_tr = ["kamu dijital dönüşümü", "e-devlet", "hizmet kalitesi", "vatandaş memnuniyeti"]
+anahtar_en = ["public sector digital transformation", "e-government", "service quality", "citizen satisfaction"]
+dahil = ["Vatandaş veya kurum düzeyinde hizmet kalitesi ölçen çalışmalar; Türkiye örnekleri ayrıca işaretlenir"]
+haric = ["Özel sektörle sınırlı dijital dönüşüm çalışmaları", "Yalnız teknik altyapı tanımı"]
+ybs_katkisi = "Kamu bilgi sistemlerinin değerini kullanıcı sonuçlarıyla ilişkilendirir; Türkiye e-Devlet bağlamına uyarlanabilir."
+literatur_durumu = "ön tarama bekliyor"
+
+[[konu]]
+id = "K09-dijital-donusum-direnc"
+sira = 9
+alan = "Dijital dönüşüm"
+baslik = "Dijital dönüşümde çalışan direncinin öncülleri"
+arastirma_sorusu = "Örgütsel dijital dönüşüm süreçlerinde çalışanların değişime direncini hangi bireysel ve örgütsel etmenler öngörür ve hangi yönetim uygulamaları bu direnci azaltır?"
+anahtar_tr = ["dijital dönüşüm", "değişime direnç", "değişim yönetimi"]
+anahtar_en = ["digital transformation", "resistance to change", "change management", "employee"]
+dahil = ["Çalışan direncini ölçen veya açıklayan ampirik çalışmalar"]
+haric = ["Kamu hizmet kalitesi odaklı çalışmalar (K08)", "Yalnız müşteri tarafı benimseme"]
+ybs_katkisi = "Bilgi sistemi projelerinde başarısızlığın insan boyutunu açıklar; uygulama yönetimi için kanıt sağlar."
+literatur_durumu = "ön tarama bekliyor"
+
+[[konu]]
+id = "K10-tkm-uretken-yz"
+sira = 10
+alan = "Teknoloji Kabul Modeli; Yapay zekâ uygulamaları"
+baslik = "Üretken yapay zekâ araçlarının kabulünde genişletilmiş TKM"
+arastirma_sorusu = "Üretken YZ araçlarının (ör. sohbet tabanlı asistanlar) bireysel kabulünü açıklamada TKM'ye eklenen değişkenler (güven, algılanan risk, kişisel yenilikçilik) hangi tutarlı etkileri göstermektedir?"
+anahtar_tr = ["Teknoloji Kabul Modeli", "üretken yapay zekâ", "kullanım niyeti"]
+anahtar_en = ["technology acceptance model", "generative AI", "ChatGPT adoption", "behavioral intention"]
+dahil = ["TKM veya genişletilmiş TKM ile üretken YZ kabulünü ölçen anket çalışmaları (2023–2026)"]
+haric = ["Kullanım sonrası süreklilik niyeti (K11)", "Örgüt düzeyi benimseme (K05)"]
+ybs_katkisi = "YBS'nin temel kuramlarından TKM'nin yeni teknoloji sınıfında açıklayıcılığını sınar."
+literatur_durumu = "ön tarama bekliyor"
+
+[[konu]]
+id = "K11-kullanim-sonrasi-sureklilik"
+sira = 11
+alan = "Teknoloji Kabul Modeli"
+baslik = "Kurumsal bilgi sistemlerinde kullanım sonrası süreklilik niyeti"
+arastirma_sorusu = "Kurumsal bilgi sistemlerinde (ör. ERP) kullanım sonrası süreklilik niyetini açıklamada TKM/UTAUT ile beklenti-onay modeli karşılaştırıldığında hangi farklar raporlanmaktadır?"
+anahtar_tr = ["kullanım sürekliliği", "beklenti-onay modeli", "kurumsal kaynak planlaması"]
+anahtar_en = ["IS continuance", "expectation-confirmation model", "UTAUT", "ERP post-adoption"]
+dahil = ["Zorunlu veya gönüllü kurumsal sistem kullanımında süreklilik/kullanım sonrası davranış çalışmaları"]
+haric = ["İlk kabul niyetiyle sınırlı çalışmalar (K10)", "Tüketici mobil uygulamaları"]
+ybs_katkisi = "Kabul kuramlarının kurumsal sistemlerin uzun dönem kullanımındaki sınırlarını gösterir."
+literatur_durumu = "ön tarama bekliyor"
+
+[[konu]]
+id = "K12-yesil-bilgi-sistemleri"
+sira = 12
+alan = "Sürdürülebilirlik ve bilgi sistemleri"
+baslik = "Yeşil bilgi sistemleri uygulamalarının çevresel performansa etkisi"
+arastirma_sorusu = "Yeşil bilgi sistemleri (Green IS) uygulamaları ile örgütlerin çevresel performansı arasındaki ilişkiyi ampirik çalışmalar hangi koşullarda desteklemektedir?"
+anahtar_tr = ["yeşil bilgi sistemleri", "çevresel performans", "sürdürülebilirlik"]
+anahtar_en = ["green information systems", "Green IS", "environmental performance", "sustainability"]
+dahil = ["Green IS uygulamasını ve çevresel sonuçları ölçen çalışmalar"]
+haric = ["Yalnız veri merkezi enerji verimliliği mühendisliği", "ESG raporlama verisi (K13)"]
+ybs_katkisi = "Bilgi sistemlerinin sürdürülebilirlik hedeflerine katkısını YBS literatürü içinde konumlandırır."
+literatur_durumu = "ön tarama bekliyor"
+
+[[konu]]
+id = "K13-esg-raporlama-analitik"
+sira = 13
+alan = "Sürdürülebilirlik ve bilgi sistemleri; İş zekâsı ve analitik"
+baslik = "Sürdürülebilirlik (ESG) raporlamasında veri analitiği ve veri kalitesi"
+arastirma_sorusu = "Sürdürülebilirlik/ESG raporlamasında iş zekâsı ve veri analitiği kullanımı raporlanan bilginin kalitesini ve güvenilirliğini nasıl etkilemektedir?"
+anahtar_tr = ["sürdürülebilirlik raporlaması", "ESG verisi", "veri kalitesi", "iş zekâsı"]
+anahtar_en = ["sustainability reporting", "ESG data", "data quality", "business intelligence"]
+dahil = ["Raporlama süreci veya veri kalitesi boyutu olan muhasebe/YBS çalışmaları"]
+haric = ["ESG puanının finansal getiriye etkisi gibi bilgi sistemi boyutu olmayan finans çalışmaları"]
+ybs_katkisi = "Sürdürülebilirlik bilgisinin üretiminde bilgi sistemlerinin ve veri yönetişiminin rolünü inceler."
+literatur_durumu = "ön tarama bekliyor"
+
+[[konu]]
+id = "K14-endustri50-insan-yz-isbirligi"
+sira = 14
+alan = "Endüstri 5.0 — yapay zekâ ve YBS perspektifi"
+baslik = "Endüstri 5.0'da insan-yapay zekâ işbirliğinin çalışan iyi oluşuna etkisi"
+arastirma_sorusu = "Endüstri 5.0'ın insan merkezlilik ilkesi bağlamında insan-YZ/robot işbirliği çalışanların iş yükü, özerklik ve iyi oluşunu nasıl etkilemektedir?"
+anahtar_tr = ["Endüstri 5.0", "insan merkezli üretim", "insan-yapay zekâ işbirliği", "çalışan iyi oluşu"]
+anahtar_en = ["Industry 5.0", "human-centric manufacturing", "human-AI collaboration", "worker well-being"]
+dahil = ["Çalışan sonuçlarını ölçen ampirik çalışmalar ve Endüstri 5.0 kavramsal derlemeleri (ayrı etiketlenir)"]
+haric = ["Yalnız robotik kontrol/mühendislik çalışmaları", "Endüstri 4.0 verimlilik çalışmaları (insan sonucu yoksa)"]
+ybs_katkisi = "Endüstri 5.0 tartışmasını sosyoteknik sistem ve YBS bakışıyla, insan sonuçları üzerinden ele alır."
+literatur_durumu = "ön tarama bekliyor"
+
+[[konu]]
+id = "K15-sohbet-botu-antropomorfizm"
+sira = 15
+alan = "İnsan-bilgisayar etkileşimi"
+baslik = "Sohbet botlarında antropomorfizmin kullanıcı deneyimi ve güvene etkisi"
+arastirma_sorusu = "Deneysel çalışmalara göre sohbet botlarının insansı tasarım ipuçları (ad, avatar, dil üslubu) kullanıcı memnuniyetini, güveni ve hizmet sonuçlarını nasıl etkiler?"
+anahtar_tr = ["sohbet botu", "antropomorfizm", "kullanıcı deneyimi", "güven"]
+anahtar_en = ["chatbot", "anthropomorphism", "user experience", "trust", "conversational agent"]
+dahil = ["Antropomorfik ipuçlarını deneysel olarak değiştiren kullanıcı çalışmaları"]
+haric = ["Karar destek sistemlerinde açıklanabilirlik (K04)", "Yalnız dil modeli başarımı"]
+ybs_katkisi = "Konuşma tabanlı arayüzlerin tasarım kararlarını kullanıcı sonuçlarıyla ilişkilendirir; İBE ile hizmet sistemlerini birleştirir."
+literatur_durumu = "ön tarama bekliyor"

@@ -209,6 +209,16 @@ def cmd_approve(s, args) -> int:
     return 0
 
 
+def next_report_dir(base: Path) -> Path:
+    """Yayın klasörü: ilk yayın base/, sonrakiler base/surum-N/. Var olan rapor hiçbir zaman üzerine yazılmaz."""
+    if not (base / "rapor.md").exists():
+        return base
+    n = 2
+    while (base / f"surum-{n}" / "rapor.md").exists() or (base / f"surum-{n}").exists():
+        n += 1
+    return base / f"surum-{n}"
+
+
 def cmd_publish(s, args) -> int:
     with db.session(s.paths.state_db) as c:
         run = _run_row(c, args.run_id)
@@ -221,8 +231,8 @@ def cmd_publish(s, args) -> int:
             print("Son denetim kararı 'gecti' değil; yayın yapılmaz.")
             return 1
         work = Path(run["work_dir"])
-        out = s.paths.reports / run["run_date"] / run["slug"]
-        out.mkdir(parents=True, exist_ok=True)
+        out = next_report_dir(s.paths.reports / run["run_date"] / run["slug"])
+        out.mkdir(parents=True, exist_ok=True)  # next_report_dir rapor.md içeren klasörü asla döndürmez
         shutil.copy2(work / "sentez.md", out / "rapor.md")
         shutil.copy2(work / "denetim.md", out / "denetim.md")
         for extra in ("kaynak_tablosu.md",):
@@ -230,6 +240,20 @@ def cmd_publish(s, args) -> int:
                 shutil.copy2(work / extra, out / extra)
         db.complete_stage(c, run["id"], Stage.PUBLISHED, str(out))
     print(f"Rapor yayımlandı: {out}")
+    return 0
+
+
+def cmd_reopen(s, args) -> int:
+    """İnsan onayı verilmeden önce eleme/tarama aşamasını yeniden açar. Onaylanmış koşu geri açılmaz."""
+    target = Stage(args.to)
+    with db.session(s.paths.state_db) as c:
+        run = _run_row(c, args.run_id)
+        try:
+            db.reopen_run(c, run["id"], target, args.reason)
+        except ValueError as exc:
+            print(exc)
+            return 1
+    print(f"Koşu #{args.run_id}: son tamamlanan aşama '{target}' olarak geri açıldı. Gerekçe kaydedildi.")
     return 0
 
 
@@ -264,13 +288,39 @@ def cmd_enrich(s, args) -> int:
     from .discovery import collect, render
     run, work = _work_of(s, args.run_id)
     sc = s.raw.get("search", {})
+    ids = {x.strip() for x in args.ids.split(",") if x.strip()} if args.ids else None
     cands = collect.enrich(work, s.paths.raw, run["run_date"], s.timezone, sc.get("polite_contact_email", ""),
-                           force=args.force)
+                           force=args.force, ids=ids)
     render.render_scan_log(work)
     render.render_candidates(work)
     with db.session(s.paths.state_db) as c:
         db.sync_candidates(c, run["id"], cands)
-    print(f"{len(cands)} aday doğrulandı/zenginleştirildi -> {work / 'adaylar.md'}")
+    print(f"{len(ids) if ids is not None else len(cands)} aday doğrulandı/zenginleştirildi -> {work / 'adaylar.md'}")
+    return 0
+
+
+def cmd_check_pages(s, args) -> int:
+    """Makale sayfası eşleşmesi, yasal OA tam metin ve dergi hakem politikası sayfası kontrolü (ağ erişimi)."""
+    from .discovery import pages
+    run, work = _work_of(s, args.run_id)
+    ids = {x.strip() for x in args.ids.split(",") if x.strip()}
+    sk = pages.check_pages(work, s.paths.raw, run["run_date"], s.timezone, ids, force=args.force,
+                           locations=args.konumlar)
+    st = sk["son_calisma"]
+    print(f"{st['aday']} aday · yeni istek {st['istek']} · önbellek {st['onbellek']} -> {work / 'sayfa_kontrol.json'}")
+    return 0
+
+
+def cmd_assess(s, args) -> int:
+    """Ağsız: kaynak türü, hakem kontrolü, erişim ve kural tabanlı karar önerisi -> degerlendirme.json."""
+    from collections import Counter
+    from .discovery import assess
+    run, work = _work_of(s, args.run_id)
+    if not (work / "uygunluk.json").exists():
+        print(f"Eksik: {work / 'uygunluk.json'} (eleyicinin uygunluk değerlendirmesi)")
+        return 1
+    d = assess.apply(work)
+    print("Öneri:", dict(Counter(v["oneri"] for v in d.values())), "->", work / "degerlendirme.json")
     return 0
 
 
@@ -293,6 +343,8 @@ def cmd_render(s, args) -> int:
             print(f"HATA: geçersiz karar veya gerekçesiz kayıt: {', '.join(bad)}")
             return 1
         render.render_screening(work)
+        if (work / "degerlendirme.json").exists():
+            render.render_review(work)
     with db.session(s.paths.state_db) as c:
         db.sync_candidates(c, run["id"], cands, eleme)
     print(f"Güncellendi: {work / 'adaylar.md'}")
@@ -354,6 +406,19 @@ def build_parser() -> argparse.ArgumentParser:
         sp.add_argument("run_id", type=int)
         if name in ("discover", "enrich"):
             sp.add_argument("--force", action="store_true", help="önbelleği yok say, tüm sorguları yeniden gönder")
+        if name == "enrich":
+            sp.add_argument("--ids", help="yalnız bu adaylar (virgülle: A05,A11); ağ çağrısını sınırlar")
+    cp = sub.add_parser("check-pages", help="makale/dergi sayfası: eşleşme, OA tam metin, hakem politikası (ağ erişimi)")
+    cp.add_argument("run_id", type=int)
+    cp.add_argument("--ids", required=True)
+    cp.add_argument("--force", action="store_true")
+    cp.add_argument("--konumlar", action="store_true", help="OpenAlex tekil kayıttan diğer yasal OA konumlarını da dene")
+    asp = sub.add_parser("assess", help="ağsız: kaynak türü, hakem, erişim ve kural tabanlı karar önerisi")
+    asp.add_argument("run_id", type=int)
+    ro = sub.add_parser("reopen", help="onaydan ÖNCE bir koşuyu önceki aşamaya geri aç (gerekçe zorunlu)")
+    ro.add_argument("run_id", type=int)
+    ro.add_argument("--to", required=True, choices=["planned", "searched"])
+    ro.add_argument("--reason", required=True)
     sub.add_parser("verify-raw", help="raw/ dosyalarının SHA-256 bütünlüğünü denetle")
     return p
 
@@ -361,7 +426,7 @@ def build_parser() -> argparse.ArgumentParser:
 COMMANDS = {
     "doctor": cmd_doctor, "init": cmd_init, "new-run": cmd_new_run, "status": cmd_status,
     "resume": cmd_resume, "advance": cmd_advance, "approve": cmd_approve, "publish": cmd_publish,
-    "discover": cmd_discover, "enrich": cmd_enrich, "render": cmd_render, "verify-raw": cmd_verify_raw,
+    "reopen": cmd_reopen, "assess": cmd_assess, "check-pages": cmd_check_pages, "discover": cmd_discover, "enrich": cmd_enrich, "render": cmd_render, "verify-raw": cmd_verify_raw,
 }
 
 

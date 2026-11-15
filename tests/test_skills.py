@@ -8,6 +8,7 @@ from ybs_asistan.cli import COMMANDS
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / ".claude" / "skills"
 EXPECTED = {"academic-search", "screen-papers", "resume-research"}
+THIRD_PARTY = {"frontend-design"}   # dış kaynaktan değiştirilmeden alındı; KAYNAK.md + LICENSE.txt zorunlu
 
 
 def frontmatter(text: str) -> dict:
@@ -26,10 +27,19 @@ def frontmatter(text: str) -> dict:
 
 class SkillFormatTest(unittest.TestCase):
     def test_expected_skills_only(self):
-        self.assertEqual({p.name for p in SKILLS.iterdir() if p.is_dir()}, EXPECTED)
+        self.assertEqual({p.name for p in SKILLS.iterdir() if p.is_dir()}, EXPECTED | THIRD_PARTY)
+
+    def test_third_party_provenance(self):
+        for name in THIRD_PARTY:
+            d = SKILLS / name
+            src = (d / "KAYNAK.md").read_text(encoding="utf-8")
+            self.assertRegex(src, r"[0-9a-f]{40}")                       # commit kimliği kayıtlı
+            self.assertIn("github.com/anthropics/skills", src)
+            self.assertTrue((d / "LICENSE.txt").exists())
+            self.assertIn("name: " + name, (d / "SKILL.md").read_text(encoding="utf-8"))
 
     def test_frontmatter_and_refs(self):
-        for d in SKILLS.iterdir():
+        for d in (SKILLS / n for n in EXPECTED):
             text = (d / "SKILL.md").read_text(encoding="utf-8")
             fm = frontmatter(text)
             self.assertEqual(fm.get("name"), d.name)

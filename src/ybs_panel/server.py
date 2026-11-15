@@ -1,20 +1,249 @@
-"""Salt okunur yerel panel (yalnız standart kütüphane).
+"""Yerel araştırma paneli (yalnız standart kütüphane).
 
-- reports/ altındaki tarihli klasörleri ve Markdown dosyalarını listeler/gösterir.
-- SQLite'ı mode=ro ile açar; hiçbir şey yazmaz, motoru import etmez.
-- Varsayılan olarak yalnız 127.0.0.1'e bağlanır. VPS'de bir ters vekil + kimlik doğrulama arkasında çalıştırın.
+Görünümler: ana ekran (/), konu planı ve dönemler (/plan), rapor arşivi (/arsiv), rapor okuyucu (/rapor/<kayıt>),
+dosya gezgini (/w/, /p/, /r/).
+
+Yazma: yalnız plans/donemler/ altındaki dönem dosyaları (konu ekleme, başlamamış konuyu düzenleme ve sıralama,
+taslak dönem oluşturma ve onaylama). Silme ve araştırma başlatma yoktur; kaydetme araştırma başlatmaz.
+
+Güvenlik:
+- Yalnız yerel arayüze bağlanır (127.0.0.1, ::1 veya localhost); port özel bağlanır (Windows'ta SO_EXCLUSIVEADDRUSE).
+- POST: Host başlığı yerel adres olmalı (DNS yeniden bağlama), Origin (yoksa Referer) aynı köken olmalı, form
+  süreç başına gizli anahtardan türetilen CSRF belirtecini taşımalı, gövde en fazla 64 KB olmalı.
+- Markdown ve tüm veriler kaçışlanır; CSP betik çalıştırmayı kapatır, formlar yalnız aynı kökene gönderilebilir.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
+import hmac
 import html
+import ipaddress
 import os
 import re
+import secrets
+import socket
 import sqlite3
+import sys
 import tomllib
+from datetime import date, datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, quote, unquote, urlparse
+
+from . import archive
+from .markdown import render_markdown
+from .planstore import PlanStore, StoreError
+
+try:
+    from zoneinfo import ZoneInfo
+    TZ = ZoneInfo("Europe/Istanbul")
+except Exception:  # tzdata yoksa UTC gösterilir
+    TZ = None
+
+PANEL_VERSION = "4"
+STARTED = datetime.now(timezone.utc)
+CSRF_SECRET = secrets.token_bytes(32)
+MAX_BODY = 64 * 1024
+
+STAGE_TR = {"planned": "Planlandı", "searched": "Tarandı", "screened": "Elendi", "approved": "Onaylandı",
+            "fetched": "Kaynaklar alındı", "extracted": "Metin çıkarıldı", "synthesized": "Sentezlendi",
+            "audited": "Denetlendi", "published": "Yayımlandı", "wiki_ingested": "Wiki'ye işlendi"}
+STAGE_ORDER = list(STAGE_TR)
+EVENT_TR = {"completed": "tamamlandı", "reopened": "geri açıldı", "failed": "başarısız",
+            "revision_requested": "düzeltme istendi", "waiting_human": "onay bekliyor", "started": "başladı"}
+STATUS_TR = {"waiting_human": "İnsan onayı bekliyor", "done": "Tamamlandı", "failed": "Başarısız",
+             "pending": "Beklemede", "running": "Tamamlanmadı (kayıtlı durum: running)"}
+TOPIC_STATE_TR = {"bekliyor": "Başlamadı", "basladi": "Başladı", "tamamlandi": "Tamamlandı"}
+PERIOD_STATE_TR = {"taslak": "Taslak", "onaylandi": "Onaylandı", "tamamlandi": "Tamamlandı"}
+TEXT_SUFFIXES = {".md", ".json", ".txt", ".toml"}
+FLASH = {"eklendi": "Konu eklendi. Kaydetme araştırma başlatmaz.",
+         "guncellendi": "Konu güncellendi; eski değerler konu geçmişine yazıldı.",
+         "tasindi": "Sıra güncellendi; konu kimlikleri değişmedi.",
+         "donem": "Taslak dönem oluşturuldu. Konuları elle ekleyin.",
+         "onay": "Dönem onaylandı. Günlük motor ve zamanlama bağlı olmadığı için araştırma başlamadı."}
+
+# Tasarım belirteçleri. Arayüz ve okuma metni sans-serif (Segoe UI Variable, sistem yedekleri). Bekleme durumları nötr;
+# kehribar yalnız uyarı, kırmızı yalnız hata için.
+CSS = """
+:root{
+--paper:#f5f6f3;--paper-top:#fafbf9;--surface:#fdfdfc;--side:#eef1ee;
+--ink:#14233a;--ink-2:#46556b;--line:#d6dce1;--line-2:#e6e9ec;--neutral-wash:#eceff2;
+--petrol:#0e5c60;--petrol-ink:#0a4a4d;--petrol-wash:#e2efee;--on-petrol:#ffffff;
+--amber:#7a4306;--amber-wash:#f8edd8;--danger:#a3261b;--danger-wash:#fbe9e7;--focus:#0e5c60;
+--ui:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Noto Sans",Roboto,"Helvetica Neue",Arial,sans-serif;
+--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Noto Sans",Roboto,sans-serif;
+--t-xs:.8125rem;--t-sm:.875rem;--t-md:1rem;--t-lg:1.1875rem;--t-xl:1.375rem;--t-2xl:1.625rem;
+--s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.5rem;--s6:2rem;--s7:3rem;
+--r-s:4px;--r-m:8px;--r-pill:999px;--shadow-1:0 1px 2px rgb(20 35 58 / .05),0 2px 8px rgb(20 35 58 / .04);
+--measure:68ch;--sidew:15.5rem;--tap:44px}
+@media (prefers-color-scheme:dark){:root{
+--paper:#0f1722;--paper-top:#121c29;--surface:#152132;--side:#111b28;
+--ink:#e6ebf2;--ink-2:#aab7c8;--line:#2a3a52;--line-2:#1f2c3f;--neutral-wash:#1c2a3c;
+--petrol:#6cc0bf;--petrol-ink:#90d4d2;--petrol-wash:#173438;--on-petrol:#0d1a24;
+--amber:#f0c06a;--amber-wash:#2f2819;--danger:#ff9e94;--danger-wash:#3a1d1b;--focus:#90d4d2;--shadow-1:none}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:5rem}@media (min-width:900px){[id]{scroll-margin-top:var(--s5)}}
+body{margin:0;color:var(--ink);font:400 var(--t-md)/1.55 var(--ui);
+background:linear-gradient(180deg,var(--paper-top) 0,var(--paper) 22rem) fixed,var(--paper)}
+a{color:var(--petrol-ink);text-underline-offset:.18em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:var(--r-s)}
+.skip{position:absolute;left:-999px;top:var(--s2);background:var(--surface);color:var(--ink);padding:var(--s2) var(--s4);
+border:1px solid var(--line);border-radius:var(--r-s);z-index:20}.skip:focus{left:var(--s2)}
+.shell{min-height:100vh}
+.topbar{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s4);background:var(--side);border-bottom:1px solid var(--line);
+position:sticky;top:0;z-index:10}
+.brand{color:var(--ink);text-decoration:none;font:650 var(--t-md)/1.25 var(--display);margin-right:auto;padding:var(--s2) 0;min-height:var(--tap)}
+.brand small{display:block;font:400 var(--t-xs)/1.35 var(--ui);color:var(--ink-2)}
+details.menu>summary{list-style:none;cursor:pointer;min-height:var(--tap);display:flex;align-items:center;gap:var(--s2);
+padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface);font-weight:600}
+details.menu>summary::after{content:"";width:.5em;height:.5em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+details.menu[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+details.menu .panel{position:absolute;left:0;right:0;top:100%;background:var(--side);border-bottom:1px solid var(--line);
+padding:var(--s2) var(--s4) var(--s4);box-shadow:0 8px 16px rgb(20 35 58 / .08)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;min-height:var(--tap);padding:0 var(--s3);border-radius:var(--r-m);color:var(--ink-2);text-decoration:none;
+border-left:3px solid transparent}
+.nav a:hover{background:var(--line-2);color:var(--ink)}
+.nav a[aria-current=page]{background:var(--petrol-wash);color:var(--petrol-ink);font-weight:600;border-left-color:var(--petrol)}
+.side{display:none}
+.profile{font-size:var(--t-xs);color:var(--ink-2);line-height:1.5}.profile strong{color:var(--ink);font-size:var(--t-sm)}
+.profile ul{margin:0 0 var(--s2);padding-left:1rem}
+@media (min-width:900px){.shell{display:grid;grid-template-columns:var(--sidew) minmax(0,1fr)}.topbar{display:none}
+.side{display:flex;flex-direction:column;gap:var(--s5);position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);
+border-right:1px solid var(--line);padding:var(--s5) var(--s4)}.side .brand{margin:0;padding:0 var(--s3)}.side .profile{margin-top:auto;padding:0 var(--s3)}}
+main{width:100%;max-width:72rem;padding:var(--s5) var(--s4) var(--s7)}
+@media (min-width:900px){main{padding:var(--s6) clamp(var(--s5),4vw,var(--s7)) var(--s7)}}
+.page-head{padding-bottom:var(--s4);margin-bottom:var(--s5);border-bottom:1px solid var(--line)}
+h1{font:650 clamp(1.4rem,2.2vw,var(--t-2xl))/1.2 var(--display);margin:0 0 var(--s2);letter-spacing:-.01em}
+.page-head p{margin:0 0 var(--s3);color:var(--ink-2);max-width:var(--measure);overflow-wrap:anywhere}
+.status{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0;padding:0;list-style:none}
+h2{font:650 var(--t-lg)/1.3 var(--display);margin:0 0 var(--s3)}
+h3{font:600 var(--t-md)/1.35 var(--ui);margin:var(--s4) 0 var(--s2)}
+p{margin:0 0 var(--s3)}.muted{color:var(--ink-2)}.small{font-size:var(--t-sm)}
+.empty{color:var(--ink-2);margin:0;padding:var(--s2) 0}
+.badge{display:inline-flex;align-items:center;gap:.4em;font:600 var(--t-xs)/1.2 var(--ui);padding:.35rem .65rem;border-radius:var(--r-pill);
+border:1px solid var(--line);background:var(--neutral-wash);color:var(--ink-2)}
+.badge::before{content:"";width:.5em;height:.5em;border-radius:50%;border:2px solid currentColor}
+.badge.warn{color:var(--amber);background:var(--amber-wash);border-color:transparent}.badge.warn::before{border-radius:1px;transform:rotate(45deg)}
+.badge.ok{color:var(--petrol-ink);background:var(--petrol-wash);border-color:transparent}.badge.ok::before{background:currentColor}
+.badge.err{color:var(--danger);background:var(--danger-wash);border-color:transparent}.badge.err::before{content:"!";border:0;width:auto;height:auto;font-weight:800}
+.note{border-left:3px solid var(--line);background:var(--neutral-wash);padding:var(--s3) var(--s4);border-radius:0 var(--r-m) var(--r-m) 0;
+margin:0 0 var(--s5);max-width:var(--measure)}.note p{margin:0}
+.note.warn{border-left-color:var(--amber);background:var(--amber-wash)}.note.warn strong{color:var(--amber)}
+.note.ok{border-left-color:var(--petrol);background:var(--petrol-wash)}
+.note.err{border-left-color:var(--danger);background:var(--danger-wash)}.note.err strong{color:var(--danger)}
+.note ul{margin:var(--s2) 0 0;padding-left:1.1rem}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3);align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);padding:0 var(--s4);border-radius:var(--r-m);
+font:600 var(--t-sm)/1.2 var(--ui);text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--petrol);color:var(--petrol-ink)}
+.btn.primary{background:var(--petrol);border-color:var(--petrol);color:var(--on-petrol)}.btn.primary:hover{background:var(--petrol-ink);color:var(--on-petrol)}
+.btn.icon{min-width:var(--tap);padding:0;font-size:1.05rem}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.link-more{display:inline-flex;align-items:center;min-height:var(--tap);font-weight:600;font-size:var(--t-sm)}
+.section{margin-bottom:var(--s6)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s2)}
+.section-head h2{margin:0}
+.lead-block{border-left:3px solid var(--petrol);padding:var(--s1) 0 var(--s1) var(--s4);max-width:var(--measure)}
+.cols{display:grid;gap:var(--s6)}@media (min-width:1000px){.cols{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}}
+.raised{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:var(--shadow-1);padding:var(--s4) var(--s5)}
+.raised h2{margin-bottom:var(--s1)}.raised .title{font-weight:600;margin:0 0 var(--s2);overflow-wrap:anywhere}
+.day{font:700 1.45rem/1 var(--display);color:var(--petrol);font-variant-numeric:tabular-nums;text-align:right}
+.day small{display:block;font:500 var(--t-xs)/1.4 var(--ui);color:var(--ink-2)}
+ul.next{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}ul.next li{border-bottom:1px solid var(--line-2)}
+ul.next a{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:var(--s3);align-items:start;padding:var(--s3) var(--s2);
+text-decoration:none;color:var(--ink);min-height:var(--tap);border-radius:var(--r-s)}ul.next a:hover{background:var(--petrol-wash)}
+ul.next .t{font-weight:600;line-height:1.35;overflow-wrap:anywhere}ul.next .a{display:block;font-weight:400;font-size:var(--t-sm);color:var(--ink-2)}
+ol.timeline{list-style:none;margin:0;padding:0}ol.timeline li{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:var(--s3);padding:var(--s2) 0;
+border-bottom:1px solid var(--line-2);font-size:var(--t-sm)}ol.timeline time{color:var(--ink-2);font-variant-numeric:tabular-nums}
+ol.timeline .n{display:block;color:var(--ink-2);overflow-wrap:anywhere}@media (max-width:520px){ol.timeline li{grid-template-columns:1fr;gap:0}}
+details.tech{margin-top:var(--s4);border-top:1px solid var(--line-2)}
+details.tech>summary,details.profile>summary,.toc summary{list-style:none;cursor:pointer;min-height:var(--tap);display:flex;align-items:center;gap:.5em;
+color:var(--ink-2);font-size:var(--t-sm);font-weight:600}
+details.tech>summary::-webkit-details-marker,details.profile>summary::-webkit-details-marker,.toc summary::-webkit-details-marker,
+details.topic>summary::-webkit-details-marker,details.menu>summary::-webkit-details-marker{display:none}
+details.tech>summary::before,details.profile>summary::before,.toc summary::before{content:"";width:.45em;height:.45em;border:solid currentColor;
+border-width:0 2px 2px 0;transform:rotate(-45deg)}
+details.tech[open]>summary::before,details.profile[open]>summary::before,.toc details[open]>summary::before{transform:rotate(45deg)}
+details.tech>summary:hover,details.profile>summary:hover{color:var(--ink)}.toc summary{color:var(--ink)}
+dl.facts{display:grid;grid-template-columns:minmax(9rem,max-content) minmax(0,1fr);gap:var(--s2) var(--s4);margin:0 0 var(--s3);font-size:var(--t-sm)}
+dl.facts dt{color:var(--ink-2)}dl.facts dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:520px){dl.facts{grid-template-columns:1fr;gap:0}dl.facts dd{margin-bottom:var(--s2)}}
+nav.periods{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s4)}
+nav.periods a{display:inline-flex;align-items:center;gap:.5em;min-height:var(--tap);padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-m);
+text-decoration:none;color:var(--ink);background:var(--surface);font-size:var(--t-sm);font-weight:600}
+nav.periods a[aria-current=page]{border-color:var(--petrol);background:var(--petrol-wash);color:var(--petrol-ink)}
+nav.periods a span{font-weight:400;color:var(--ink-2)}
+ol.topics{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:var(--shadow-1)}
+ol.topics>li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;border-top:1px solid var(--line-2)}
+ol.topics>li:first-child{border-top:0}
+details.topic>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3rem minmax(0,1fr);gap:var(--s1) var(--s3);
+align-items:start;padding:var(--s3) var(--s4);min-height:var(--tap)}
+details.topic>summary:hover{background:var(--line-2)}details.topic[open]>summary{background:var(--petrol-wash)}
+details.topic .title{font-weight:600;font-size:1.02rem;line-height:1.4;overflow-wrap:anywhere}
+details.topic .area{display:block;font-size:var(--t-sm);color:var(--ink-2)}
+details.topic .flags{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s2)}
+details.topic .chev{display:inline-flex;gap:.4em;align-items:center;font-size:var(--t-xs);color:var(--petrol-ink);font-weight:600;margin-top:var(--s1)}
+details.topic .chev::after{content:"";width:.45em;height:.45em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+details.topic[open] .chev::after{transform:rotate(-135deg) translateY(-2px)}
+details.topic .body{padding:var(--s4) var(--s4) var(--s5) calc(3rem + var(--s3) + var(--s4))}
+@media (max-width:640px){details.topic>summary{grid-template-columns:2.4rem minmax(0,1fr);padding:var(--s3)}details.topic .body{padding:var(--s4) var(--s3)}}
+.order{display:flex;flex-direction:column;gap:var(--s1);padding:var(--s2) var(--s2) var(--s2) 0}.order form{margin:0}
+.q{font-size:1.06rem;line-height:1.6;margin:0 0 var(--s4);max-width:var(--measure)}
+.scope{display:grid;gap:var(--s4)}@media (min-width:800px){.scope{grid-template-columns:1fr 1fr}}
+.scope h3{margin-top:0}.scope ul{margin:0;padding-left:1.1rem}.scope li{margin:.2rem 0;overflow-wrap:anywhere}
+form.stack{display:grid;gap:var(--s4);max-width:46rem}
+.field label{display:block;font-weight:600;margin-bottom:var(--s1)}
+.field .hint{display:block;font-size:var(--t-sm);color:var(--ink-2);margin-bottom:var(--s2)}
+.field input[type=text],.field textarea,.field select,.filters input,.filters select{width:100%;font:inherit;color:var(--ink);background:var(--surface);
+border:1px solid var(--line);border-radius:var(--r-m);padding:.6rem .75rem;min-height:var(--tap)}
+.field textarea{min-height:6.5rem;resize:vertical;line-height:1.5}
+.field input[aria-invalid=true],.field textarea[aria-invalid=true],.field select[aria-invalid=true]{border-color:var(--danger);border-width:2px}
+.field .error{display:block;color:var(--danger);font-weight:600;font-size:var(--t-sm);margin-top:var(--s1)}
+.check{display:flex;gap:var(--s2);align-items:flex-start;min-height:var(--tap)}.check input{width:1.25rem;height:1.25rem;margin-top:.15rem}
+.filters{display:grid;gap:var(--s3);grid-template-columns:1fr;align-items:end;margin:0 0 var(--s3);max-width:52rem}
+@media (min-width:640px){.filters{grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto auto}}
+.filters label{display:block;font-weight:600;font-size:var(--t-sm);margin-bottom:var(--s1)}
+ol.archive{list-style:none;margin:0;padding:0;display:grid;gap:var(--s4)}
+ol.archive>li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:var(--s4) var(--s5)}
+ol.archive h2{font-size:1.05rem;margin:0 0 var(--s1);overflow-wrap:anywhere}
+ol.archive .meta{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s2) 0}
+ul.versions{list-style:none;margin:var(--s3) 0 0;padding:0;border-top:1px solid var(--line-2)}
+ul.versions li{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:center;justify-content:space-between;padding:var(--s2) 0;border-bottom:1px solid var(--line-2)}
+ul.versions li>div:first-child{flex:1 1 18rem;min-width:0}
+ul.versions .v{font-weight:600}ul.versions .d{display:block;font-size:var(--t-sm);color:var(--ink-2);max-width:var(--measure);overflow-wrap:anywhere}
+.doc-status{display:grid;gap:var(--s2) var(--s5);grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));margin:0 0 var(--s4);
+padding:var(--s3) var(--s4);border-left:3px solid var(--amber);background:var(--amber-wash);border-radius:0 var(--r-m) var(--r-m) 0}
+.doc-status div{font-size:var(--t-sm)}.doc-status dt{font-weight:600;color:var(--amber)}.doc-status dd{margin:0}
+.reader{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1fr)}
+@media (min-width:1150px){.reader{grid-template-columns:minmax(0,1fr) 15rem}.toc{order:2}}
+.toc{font-size:var(--t-sm)}.toc details,.toc nav{border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface);padding:0 var(--s4)}
+.toc nav{padding:var(--s3) var(--s4)}.toc nav>strong{display:block;margin-bottom:var(--s1)}
+.toc ol{list-style:none;margin:0 0 var(--s3);padding:0}.toc li{margin:0}
+.toc li a{display:block;padding:.45rem 0;line-height:1.35;border-bottom:1px solid var(--line-2)}.toc li:last-child a{border-bottom:0}
+.toc .h3 a{padding-left:var(--s4)}.toc-wide{display:none}
+@media (min-width:1150px){.toc-narrow{display:none}.toc-wide{display:block;position:sticky;top:var(--s5)}}
+article.doc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:var(--shadow-1);
+padding:var(--s5) clamp(var(--s4),5vw,var(--s7)) var(--s7);font:1.0625rem/1.7 var(--ui);min-width:0}
+article.doc>*{max-width:var(--measure)}
+article.doc h1{font-size:var(--t-xl);margin:0 0 var(--s4)}
+article.doc h2{font-size:1.22rem;margin:var(--s6) 0 var(--s3);padding-top:var(--s2);border-top:1px solid var(--line-2)}
+article.doc h3{font-size:1.05rem;margin:var(--s5) 0 var(--s2)}
+article.doc p{margin:0 0 var(--s4)}article.doc ul,article.doc ol{padding-left:1.35rem;margin:0 0 var(--s4)}article.doc li{margin:.3rem 0}
+article.doc blockquote{margin:0 0 var(--s5);padding:var(--s3) var(--s4);border-left:3px solid var(--line);background:var(--neutral-wash);
+font-size:var(--t-sm);border-radius:0 var(--r-m) var(--r-m) 0}article.doc blockquote p{margin:0}
+article.doc .ref{padding-left:2em;text-indent:-2em;margin-bottom:var(--s3)}
+article.doc a{overflow-wrap:anywhere;word-break:break-word}
+code{font-size:.86em;background:var(--line-2);padding:.08rem .32rem;border-radius:var(--r-s);overflow-wrap:anywhere}
+.table-wrap{overflow-x:auto;margin:var(--s4) 0;border:1px solid var(--line-2);border-radius:var(--r-s);max-width:100%!important}
+table{border-collapse:collapse;width:100%;min-width:36rem;font:var(--t-sm)/1.45 var(--ui)}
+th,td{border-bottom:1px solid var(--line-2);padding:.5rem .65rem;text-align:left;vertical-align:top}th{color:var(--ink-2);font-weight:600;background:var(--paper)}
+pre{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);padding:var(--s4);border-radius:var(--r-m);overflow-x:auto;font-size:var(--t-sm)}
+ul.files{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m)}
+ul.files li+li{border-top:1px solid var(--line-2)}ul.files a{display:flex;align-items:center;min-height:var(--tap);padding:0 var(--s4);overflow-wrap:anywhere}
+footer{color:var(--ink-2);font-size:var(--t-xs);margin-top:var(--s7);padding-top:var(--s3);border-top:1px solid var(--line-2)}
+"""
 
 
 def _root() -> Path:
@@ -31,120 +260,650 @@ def _settings(root: Path) -> dict:
     return {}
 
 
-def _inline(text: str) -> str:
-    t = html.escape(text)
-    t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
-    t = re.sub(r"`(.+?)`", r"<code>\1</code>", t)
-    # yalnız http(s) bağlantıları; kaynak verisi güvenilmez kabul edilir (kaçışlı)
-    return re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r"<a href='\2' rel='noopener noreferrer'>\1</a>", t)
+def esc(x) -> str:
+    return html.escape("" if x is None else str(x), quote=True)
 
 
-def _md_table_html(md: str) -> str:
-    """Çok küçük Markdown görüntüleyici: başlık, liste, tablo. Her metin HTML-kaçışlıdır."""
-    out, table = [], []
-
-    def flush():
-        if table:
-            rows = [r for r in table if not re.fullmatch(r"\|?[\s:|-]+\|?", r)]
-            cells = [[c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", r.strip().strip("|"))]
-                     for r in rows]
-            head, *body = cells
-            out.append("<table><tr>" + "".join(f"<th>{_inline(c)}</th>" for c in head) + "</tr>"
-                       + "".join("<tr>" + "".join(f"<td>{_inline(c)}</td>" for c in r) + "</tr>" for r in body)
-                       + "</table>")
-            table.clear()
-    for line in md.splitlines():
-        if line.startswith("|"):
-            table.append(line)
-            continue
-        flush()
-        m = re.match(r"(#{1,4})\s+(.*)", line)
-        if m:
-            n = len(m.group(1)) + 1
-            out.append(f"<h{n}>{_inline(m.group(2))}</h{n}>")
-        elif line.startswith("- "):
-            out.append(f"<li>{_inline(line[2:])}</li>")
-        elif line.strip():
-            out.append(f"<p>{_inline(line)}</p>")
-    flush()
-    return "\n".join(out)
+def local_time(iso: str | datetime | None) -> str:
+    if not iso:
+        return "—"
+    try:
+        dt = iso if isinstance(iso, datetime) else datetime.fromisoformat(iso)
+        if TZ and dt.tzinfo:
+            dt = dt.astimezone(TZ)
+        return dt.strftime("%d.%m.%Y %H:%M")
+    except ValueError:
+        return esc(iso)
 
 
-def _page(title: str, body: str) -> bytes:
-    return (
-        "<!doctype html><html lang='tr'><meta charset='utf-8'>"
-        f"<title>{html.escape(title)}</title>"
-        "<style>body{font-family:system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;line-height:1.5}"
-        "pre{white-space:pre-wrap;background:#f6f6f6;padding:1rem;border-radius:6px}"
-        "table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.3rem .6rem;text-align:left}</style>"
-        f"<p><a href='/'>Panel</a></p><h1>{html.escape(title)}</h1>{body}</html>"
-    ).encode("utf-8")
+def csrf_token() -> str:
+    return hmac.new(CSRF_SECRET, b"ybs-panel-form", hashlib.sha256).hexdigest()
+
+
+def csrf_field() -> str:
+    return f"<input type='hidden' name='csrf' value='{csrf_token()}'>"
+
+
+class Store:
+    def __init__(self, reports: Path, work: Path, plans: Path, db: Path):
+        self.reports, self.work, self.plans, self.db = reports, work, plans, db
+        self.planstore = PlanStore(plans)
+
+    def query(self, sql: str, args=()) -> list[sqlite3.Row] | None:
+        if not self.db.exists():
+            return None
+        try:
+            con = sqlite3.connect(f"file:{self.db.as_posix()}?mode=ro", uri=True)
+            con.row_factory = sqlite3.Row
+            try:
+                return con.execute(sql, args).fetchall()
+            finally:
+                con.close()
+        except sqlite3.Error:
+            return None
+
+    def runs(self):
+        return self.query("SELECT r.*, t.title, t.slug FROM runs r JOIN topics t ON t.id=r.topic_id ORDER BY r.run_date DESC, r.id DESC")
+
+    def events(self, n: int = 5):
+        return self.query("SELECT s.run_id, s.stage, s.event, s.note, s.at FROM stage_log s ORDER BY s.id DESC LIMIT ?", (n,))
+
+    def profile_areas(self) -> list[str]:
+        f = self.plans.parent / "config" / "research_profile.toml"
+        try:
+            return tomllib.loads(f.read_text(encoding="utf-8")).get("ilgi_alanlari", {}).get("alanlar", []) if f.exists() else []
+        except tomllib.TOMLDecodeError:
+            return []
+
+    def archive(self) -> list[dict]:
+        return archive.entries(self.work, self.reports)
+
+
+NAV = (("/", "Ana ekran", "home"), ("/plan", "Konu planı", "plan"), ("/arsiv", "Rapor arşivi", "arsiv"),
+       ("/w/", "Çalışma dosyaları", "files"))
+
+
+def badge(text: str, kind: str = "") -> str:
+    return f"<span class='badge {kind}'>{esc(text)}</span>"
+
+
+def layout(title: str, body: str, active: str = "", desc: str = "", status: list[str] | None = None,
+           st: Store | None = None, flash: str | None = None) -> bytes:
+    nav = "".join(f"<a href='{h}'" + (" aria-current='page'" if k == active else "") + f">{esc(t)}</a>" for h, t, k in NAV)
+    areas = st.profile_areas() if st else []
+    prof = ("<details class='profile'><summary><strong>Araştırma profili</strong></summary><ul>"
+            + "".join(f"<li>{esc(a)}</li>" for a in areas) + "</ul></details>") if areas else ""
+    brand = "<a class='brand' href='/'>YBS Araştırma Paneli<small>Yerel çalışma alanı</small></a>"
+    head = (f"<header class='page-head'><h1>{esc(title)}</h1>" + (f"<p>{desc}</p>" if desc else "")
+            + (f"<ul class='status' aria-label='Durum'>{''.join(f'<li>{s}</li>' for s in status)}</ul>" if status else "")
+            + "</header>")
+    fl = f"<div class='note ok' role='status'><p>{esc(FLASH[flash])}</p></div>" if flash in FLASH else ""
+    return ("<!doctype html><html lang='tr'><head><meta charset='utf-8'>"
+            "<meta name='viewport' content='width=device-width,initial-scale=1'><meta name='color-scheme' content='light dark'>"
+            f"<title>{esc(title)} | YBS Araştırma Paneli</title><style>{CSS}</style></head><body>"
+            "<a class='skip' href='#icerik'>İçeriğe geç</a><div class='shell'>"
+            f"<div class='topbar'>{brand}<details class='menu'><summary>Menü</summary><div class='panel'>"
+            f"<nav class='nav' aria-label='Ana gezinme (mobil)'>{nav}</nav>{prof}</div></details></div>"
+            f"<aside class='side'>{brand}<nav class='nav' aria-label='Ana gezinme'>{nav}</nav>{prof}</aside>"
+            f"<main id='icerik' tabindex='-1'>{head}{fl}{body}"
+            f"<footer>Yerel panel. Yalnız konu planını kaydeder; araştırma başlatmaz, veri silmez. Panel sürümü {PANEL_VERSION}, "
+            f"sunucu başlangıcı {local_time(STARTED)}.</footer></main></div></body></html>").encode("utf-8")
+
+
+def _next_stage(stage: str | None) -> str | None:
+    if not stage:
+        return STAGE_ORDER[0]
+    i = STAGE_ORDER.index(stage) if stage in STAGE_ORDER else -1
+    return STAGE_ORDER[i + 1] if 0 <= i < len(STAGE_ORDER) - 1 else None
+
+
+def run_facts(r) -> str:
+    """Kayıtlı durum ile aktiflik ayrı: motor süreç veya yaşam sinyali kaydı tutmaz."""
+    nxt = _next_stage(r["stage"])
+    act = ("Doğrulanamıyor. Motor aktif işlem kaydı tutmaz; aşamalar komutla ilerler. <code>running</code> yalnız "
+           "'tamamlanmadı' demektir.") if r["status"] == "running" else "—"
+    return (f"<dl class='facts'><dt>Son kayıtlı aşama</dt><dd>{esc(STAGE_TR.get(r['stage'], r['stage'] or '—'))}</dd>"
+            f"<dt>Kayıtlı durum</dt><dd>{esc(STATUS_TR.get(r['status'], r['status']))}</dd><dt>Aktif işlem</dt><dd>{act}</dd>"
+            f"<dt>Sıradaki aşama</dt><dd>{esc(STAGE_TR.get(nxt, '—') if nxt else 'yok')}</dd>"
+            f"<dt>Son güncelleme</dt><dd>{local_time(r['updated_at'])}</dd></dl>")
+
+
+def _day_index(period: dict) -> int | None:
+    """Onaylı ve başlangıç tarihi olan dönemde bugünün sıra indeksi."""
+    if period.get("durum") != "onaylandi" or not period.get("baslangic_tarihi"):
+        return None
+    try:
+        d0 = date.fromisoformat(period["baslangic_tarihi"])
+    except ValueError:
+        return None
+    today = datetime.now(TZ).date() if TZ else date.today()
+    i = (today - d0).days
+    return i if 0 <= i < len(period["konular"]) else None
+
+
+def next_period_html(st: Store, compact: bool = False) -> str:
+    ns = st.planstore.next_period_status()
+    if ns["durum"] == "donem_yok":
+        return "<div class='note warn'><p><strong>Etkin dönem yok.</strong> Onaylı yeni dönem olmadan günlük akış durur.</p></div>"
+    nxt = ns["sonraki"]
+    state = (f"{esc(nxt['ad'])}: {PERIOD_STATE_TR[nxt['durum']].lower()}, {len(nxt['konular'])} konu." if nxt
+             else "Sonraki dönem henüz yok.")
+    need = (f"<div class='note warn'><p><strong>Yeni dönem gerekiyor.</strong> Mevcut dönemde {ns['kalan']} konu kaldı ve "
+            "onaylı bir sonraki dönem yok.</p></div>") if ns["gerekli"] else \
+        (f"<p class='small muted'>Mevcut dönemde {ns['kalan']} konu kaldı. Yeni dönem gereksinimi 3 konu kalınca gösterilir.</p>")
+    rules = ("<ul class='small'><li>Otomatik konu üretimi bağlı değil; konular elle eklenir.</li>"
+             "<li>Yeni dönem önce taslak olarak oluşturulur; onaylanmadan araştırma kuyruğuna alınmaz.</li>"
+             "<li>Onaylı sonraki dönem yoksa mevcut dönem bitince günlük akış durur. Günlük motor ve zamanlama henüz bağlı değil.</li></ul>")
+    return f"<p>{state}</p>{need}" + ("" if compact else rules)
+
+
+def _lst(xs) -> str:
+    return ("<ul>" + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ul>") if xs else "<p class='empty'>Belirtilmedi.</p>"
+
+
+def view_home(st: Store, flash: str | None = None) -> bytes:
+    ps = st.planstore
+    cur = ps.current()
+    runs, events, arch = st.runs(), st.events(), st.archive()
+    status = []
+    if cur:
+        status.append(badge(f"{cur['ad']}: {PERIOD_STATE_TR[cur['durum']].lower()}", "ok" if cur["durum"] == "onaylandi" else ""))
+        status.append(badge("Takvim başlamadı" if _day_index(cur) is None else "Takvim işliyor"))
+    if ps.next_period_status().get("gerekli"):
+        status.append(badge("Yeni dönem gerekiyor", "warn"))
+    if cur is None:
+        today = "<p class='empty'>Konu planı yok. Konu planı sayfasından dönem oluşturun.</p>"
+    else:
+        i = _day_index(cur)
+        if i is None:
+            today = ("<p><strong>Bugün için planlanmış araştırma yok.</strong> Takvim başlamadı: dönem onaylanıp başlangıç "
+                     "tarihi verilince günün konusu burada görünür.</p>")
+        else:
+            k = cur["konular"][i]
+            today = (f"<p class='small muted'>Gün {i + 1}</p><p><strong>{esc(k['baslik'])}</strong></p>"
+                     "<p class='small'>Bu konu için kayıtlı rapor yok.</p>")
+    last_run = runs[0] if runs else None
+    if runs is None:
+        work_html = "<p class='small muted'>Koşu kaydı okunamadı: veritabanı yok veya açılamadı.</p>"
+    elif not last_run:
+        work_html = "<p class='small muted'>Henüz kayıtlı koşu yok.</p>"
+    else:
+        work_html = (f"<p class='small'>Son kayıtlı koşu: Koşu {last_run['id']}, son kayıtlı aşama "
+                     f"<strong>{esc(STAGE_TR.get(last_run['stage'], '—'))}</strong> ({local_time(last_run['updated_at'])}).</p>")
+    ev_html = ""
+    if events:
+        ev_html = "<h3>Son kayıtlı aşamalar</h3><ol class='timeline'>" + "".join(
+            f"<li><time datetime='{esc(e['at'])}'>{local_time(e['at'])}</time><div>Koşu {e['run_id']}: "
+            f"{esc(STAGE_TR.get(e['stage'], e['stage']))} {esc(EVENT_TR.get(e['event'], e['event']))}"
+            + (f"<span class='n'>{esc((e['note'] or '')[:140])}</span>" if e["note"] else "") + "</div></li>" for e in events) + "</ol>"
+    tech = ("<details class='tech'><summary>Kayıt ayrıntıları</summary>"
+            + (f"<h3>Koşu {last_run['id']}: {esc(last_run['title'])}</h3>{run_facts(last_run)}" if last_run else "")
+            + ev_html + "</details>") if (last_run or events) else ""
+    today_html = (f"<section class='section' aria-labelledby='h-bugun'><div class='section-head'><h2 id='h-bugun'>Bugünün konusu</h2></div>"
+                  f"<div class='lead-block'>{today}{work_html}</div>{tech}</section>")
+    latest = next((g for g in arch if g.get("guncel")), None)
+    if latest:
+        v = latest["guncel"]
+        rep = (f"<section class='raised' aria-labelledby='h-rapor'><h2 id='h-rapor'>En son rapor</h2>"
+               f"<p class='title'>{esc(latest['baslik'])}</p><div class='status' style='margin-bottom:var(--s2)'>"
+               f"{badge(archive.KINDS.get(latest['tur'], latest['tur']))}{badge('Sürüm ' + v['surum'])}"
+               + (badge("Bağımsız yeniden denetim yok", "warn") if "yeniden denetlenmedi" in (latest.get("denetim_ozeti") or "") else "")
+               + "</div>" + (f"<p class='small muted'>{esc(latest['aciklama'])}</p>" if latest.get("aciklama") else "")
+               + f"<div class='actions'><a class='btn primary' href='/rapor/{quote(latest['anahtar'])}?surum={quote(v['surum'])}'>Raporu oku</a>"
+               "<a class='link-more' href='/arsiv'>Tüm raporlar</a></div></section>")
+    else:
+        rep = ("<section class='raised' aria-labelledby='h-rapor'><h2 id='h-rapor'>En son rapor</h2>"
+               "<p class='empty'>Henüz okunabilir rapor yok.</p></section>")
+    if cur and cur["konular"]:
+        upcoming = [(n, k) for n, k in enumerate(cur["konular"], 1) if k.get("durum") == "bekliyor"][:3]
+        rows = "".join(f"<li><a href='/plan?donem={cur['id']}#{esc(k['id'])}'><span class='day'><small>Gün</small>{n}</span>"
+                       f"<span class='t'>{esc(k['baslik'])}<span class='a'>{esc(k['alan'])}</span></span></a></li>" for n, k in upcoming)
+        up = (f"<section aria-labelledby='h-yak'><div class='section-head'><h2 id='h-yak'>Yaklaşan konular</h2>"
+              f"<a class='link-more' href='/plan?donem={cur['id']}'>{esc(cur['ad'])} planını aç</a></div>"
+              + (f"<ul class='next'>{rows}</ul>" if rows else "<p class='empty'>Başlamamış konu kalmadı.</p>")
+              + f"<h3>Sonraki dönem</h3>{next_period_html(st, compact=True)}</section>")
+    else:
+        up = "<section><h2>Yaklaşan konular</h2><p class='empty'>Planda konu yok.</p></section>"
+    body = today_html + f"<div class='cols section'>{up}{rep}</div>"
+    return layout("Ana ekran", body, "home", "Bugünün konusu, en son rapor ve yaklaşan konular. Bilgiler yalnız diskteki "
+                  "kayıtlardan okunur.", status, st, flash)
+
+
+def new_period_form(value: str = "", error: str = "") -> str:
+    err = f"<span class='error' id='ad-err'>{esc(error)}</span>" if error else ""
+    inv = " aria-invalid='true' aria-describedby='ad-err'" if error else ""
+    return ("<details class='tech'" + (" open" if error else "") + "><summary>Yeni taslak dönem oluştur</summary>"
+            f"<form class='stack' method='post' action='/donem/yeni'>{csrf_field()}"
+            "<p class='small'>Boş bir taslak dönem açar. Konular elle eklenir; otomatik konu üretimi bağlı değil.</p>"
+            f"<div class='field'><label for='ad'>Dönem adı</label><input type='text' id='ad' name='ad' maxlength='60' required "
+            f"value='{esc(value)}'{inv}>{err}</div><div><button class='btn' type='submit'>Taslak dönemi oluştur</button></div></form></details>")
+
+
+def view_plan(st: Store, pid: str | None, flash: str | None = None) -> bytes:
+    ps = st.planstore
+    periods = ps.periods()
+    desc = "Konu dönemleri. Gün sırası listedeki konumdur; konu kimliği sıradan ve tarihten bağımsızdır."
+    if not periods:
+        return layout("Konu planı", "<p class='empty'>Henüz dönem yok.</p>" + new_period_form(), "plan", desc, None, st, flash)
+    cur = ps.current()
+    period = next((d for d in periods if d["id"] == pid), None) or cur or periods[-1]
+    tabs = "".join(f"<a href='/plan?donem={d['id']}'" + (" aria-current='page'" if d["id"] == period["id"] else "")
+                   + f">{esc(d['ad'])}<span>{PERIOD_STATE_TR[d['durum']]}</span></a>" for d in periods)
+    ks = period["konular"]
+    editable = period["durum"] != "tamamlandi"
+    status = [badge(PERIOD_STATE_TR[period["durum"]], "ok" if period["durum"] == "onaylandi" else ""), badge(f"{len(ks)} konu"),
+              badge("Tarih atanmadı" if not period.get("baslangic_tarihi") else f"Başlangıç {period['baslangic_tarihi']}")]
+    lits = {k.get("literatur_durumu") for k in ks}
+    common = next(iter(lits)) if len(lits) == 1 else None
+    common_html = (f"<div class='note'><p><strong>Tüm konular: {esc(common)}.</strong> Hiçbir konu için literatür taranmadı; "
+                   "kaynak bulunduğu iddia edilmez.</p></div>") if common and "bekliyor" in common else ""
+    waiting = [n for n, k in enumerate(ks) if k.get("durum") == "bekliyor"]
+    rows = []
+    for n, k in enumerate(ks):
+        flags = []
+        if k.get("durum") != "bekliyor":
+            flags.append(badge(TOPIC_STATE_TR.get(k.get("durum"), k.get("durum")), "ok" if k.get("durum") == "tamamlandi" else ""))
+        if not common and k.get("literatur_durumu"):
+            flags.append(badge(k["literatur_durumu"]))
+        if k.get("gecmis"):
+            flags.append(badge(f"{len(k['gecmis'])} düzenleme"))
+        if k.get("kaynak") == "panel":
+            flags.append(badge("Panelden eklendi"))
+        prev = f"<dt>Değiştirdiği konu</dt><dd><code>{esc(k['onceki_id'])}</code></dd>" if k.get("onceki_id") else ""
+        can_edit = editable and k.get("durum") == "bekliyor"
+        actions = (f"<div class='actions'><a class='btn' href='/donem/{period['id']}/konu/{quote(k['id'])}/duzenle'>Konuyu düzenle</a></div>"
+                   if can_edit else "")
+        order = ""
+        if can_edit:
+            i = waiting.index(n)
+
+            def mv(direction: str, label: str, sym: str, enabled: bool) -> str:
+                return (f"<form method='post' action='/donem/{period['id']}/konu/{quote(k['id'])}/tasi'>{csrf_field()}"
+                        f"<input type='hidden' name='rev' value='{period['revizyon']}'><input type='hidden' name='yon' value='{direction}'>"
+                        f"<button class='btn icon' type='submit' aria-label='Gün {n + 1}, {esc(k['baslik'])}: {label}'"
+                        + ("" if enabled else " disabled") + f"><span aria-hidden='true'>{sym}</span></button></form>")
+            order = f"<div class='order'>{mv('yukari', 'yukarı taşı', '↑', i > 0)}{mv('asagi', 'aşağı taşı', '↓', i < len(waiting) - 1)}</div>"
+        rows.append(
+            f"<li><details class='topic' id='{esc(k['id'])}'><summary><span class='day'><small>Gün</small>{n + 1}</span>"
+            f"<span><span class='title'>{esc(k['baslik'])}</span><span class='area'>{esc(k.get('alan'))}</span>"
+            + (f"<span class='flags'>{''.join(flags)}</span>" if flags else "") + "<span class='chev'>Ayrıntılar</span></span></summary>"
+            f"<div class='body'><h3>Araştırma sorusu</h3><p class='q'>{esc(k.get('arastirma_sorusu'))}</p>"
+            f"<div class='scope'><div><h3>Dahil etme</h3>{_lst(k.get('dahil'))}</div><div><h3>Dışlama</h3>{_lst(k.get('haric'))}</div></div>"
+            + (f"<h3>YBS açısından katkı</h3><p class='small'>{esc(k['ybs_katkisi'])}</p>" if k.get("ybs_katkisi") else "")
+            + f"{actions}<details class='tech'><summary>Anahtar kelimeler ve kimlik</summary><dl class='facts'>"
+            f"<dt>Türkçe</dt><dd>{esc(', '.join(k.get('anahtar_tr') or []))}</dd><dt>İngilizce</dt><dd>{esc(', '.join(k.get('anahtar_en') or []))}</dd>"
+            f"<dt>Konu kimliği</dt><dd><code>{esc(k['id'])}</code></dd>{prev}<dt>Durum</dt><dd>{esc(TOPIC_STATE_TR.get(k.get('durum'), '—'))}</dd></dl>"
+            f"</details></div></details>{order}</li>")
+    lst = f"<ol class='topics'>{''.join(rows)}</ol>" if rows else "<p class='empty'>Bu dönemde henüz konu yok. Konu ekleyerek başlayın.</p>"
+    top_actions = (f"<div class='actions' style='margin:0 0 var(--s4)'><a class='btn primary' href='/donem/{period['id']}/konu/yeni'>Konu ekle</a>"
+                   "<span class='small muted'>Kaydetme araştırma başlatmaz.</span></div>") if editable else ""
+    approve = ""
+    if period["durum"] == "taslak" and ks:
+        approve = (f"<details class='tech'><summary>Dönem onayı</summary><form class='stack' method='post' action='/donem/{period['id']}/onayla'>"
+                   f"{csrf_field()}<input type='hidden' name='rev' value='{period['revizyon']}'>"
+                   "<p class='small'>Onay, dönemi araştırma kuyruğuna alınabilir olarak işaretler. Günlük motor ve zamanlama bağlı "
+                   "olmadığı için bu sürümde araştırma başlamaz. Başlamamış konular onaydan sonra da düzenlenebilir ve sıralanabilir.</p>"
+                   "<label class='check'><input type='checkbox' name='onay' value='evet' required> Konuları inceledim; dönemi onaylıyorum.</label>"
+                   "<div><button class='btn' type='submit'>Dönemi onayla</button></div></form></details>")
+    tech = (f"<details class='tech'><summary>Dönem ayrıntıları</summary><dl class='facts'><dt>Kimlik</dt><dd><code>{period['id']}</code></dd>"
+            f"<dt>Kaynak</dt><dd>{esc(period.get('kaynak'))}</dd><dt>Revizyon</dt><dd>{period.get('revizyon')}</dd>"
+            f"<dt>Son güncelleme</dt><dd>{local_time(period.get('guncelleme'))}</dd>"
+            f"<dt>Ana kaynak türü</dt><dd>{esc((period.get('ortak_olcutler') or {}).get('ana_kaynak_turu', '—'))}</dd>"
+            f"<dt>Dosya</dt><dd><a href='/p/donemler/{period['id']}.json'>plans/donemler/{period['id']}.json</a></dd>"
+            "<dt>İlk plan</dt><dd><a href='/p/plan_15gun.toml'>plan_15gun.toml (değiştirilmez)</a>, <a href='/p/surumler/'>önceki sürümler</a></dd></dl></details>")
+    has_next = bool(ps.next_period_status().get("sonraki"))
+    nxt = (f"<section class='section' aria-labelledby='h-sonraki'><div class='section-head'><h2 id='h-sonraki'>Sonraki dönem</h2></div>"
+           f"{next_period_html(st)}{'' if has_next else new_period_form()}</section>")
+    body = (f"<nav class='periods' aria-label='Dönemler'>{tabs}</nav>{common_html}{top_actions}"
+            f"<section class='section' aria-label='{esc(period['ad'])} konuları'>{lst}</section>{approve}{tech}{nxt}")
+    return layout("Konu planı", body, "plan", desc, status, st, flash)
+
+
+def view_topic_form(st: Store, pid: str, tid: str | None, values: dict | None = None, errors: dict | None = None,
+                    message: str | None = None) -> bytes:
+    period = st.planstore.get(pid)
+    k = next((x for x in period["konular"] if x["id"] == tid), None) if tid else None
+    if tid and (k is None or k.get("durum") != "bekliyor"):
+        return layout("Konu düzenlenemez", "<p>Yalnız başlamamış konular düzenlenebilir.</p><p><a href='/plan'>Konu planına dön</a></p>",
+                      "plan", st=st)
+    fields = ("baslik", "arastirma_sorusu", "alan", "anahtar_tr", "anahtar_en", "dahil", "haric", "ybs_katkisi")
+    v = values if values is not None else ({f: k.get(f) for f in fields} if k else {})
+    errors = errors or {}
+    areas = st.profile_areas()
+    if k and k.get("alan") and k["alan"] not in areas:
+        areas = [k["alan"], *areas]
+
+    def joined(x, sep):
+        return sep.join(x) if isinstance(x, list) else (x or "")
+
+    def aria(name, e, hint=True):
+        ids = " ".join(x for x in ((f"{name}-hint" if hint else ""), (f"{name}-err" if e else "")) if x)
+        return (" aria-invalid='true'" if e else "") + (f" aria-describedby='{ids}'" if ids else "")
+
+    def field(name, label, hint, ctrl):
+        e = errors.get(name)
+        return (f"<div class='field'><label for='{name}'>{label}</label>" + (f"<span class='hint' id='{name}-hint'>{hint}</span>" if hint else "")
+                + ctrl(name, e, bool(hint)) + (f"<span class='error' id='{name}-err'>{esc(e)}</span>" if e else "") + "</div>")
+
+    def text(name, e, h):
+        return f"<input type='text' id='{name}' name='{name}' maxlength='200' required value='{esc(v.get(name, ''))}'{aria(name, e, h)}>"
+
+    def area(sep="\n", rows=3):
+        return lambda name, e, h: f"<textarea id='{name}' name='{name}' rows='{rows}'{aria(name, e, h)}>{esc(joined(v.get(name), sep))}</textarea>"
+
+    def select(name, e, h):
+        opts = "".join(f"<option value='{esc(a)}'" + (" selected" if a == v.get("alan") else "") + f">{esc(a)}</option>" for a in areas)
+        return f"<select id='{name}' name='{name}' required{aria(name, e, h)}><option value=''>Alan seçin</option>{opts}</select>"
+
+    summary = ""
+    if errors:
+        items = "".join(f"<li><a href='#{f}'>{esc(m)}</a></li>" for f, m in errors.items())
+        summary = (f"<div class='note err' role='alert' id='hata-ozeti'><p><strong>{esc(message or 'Form kaydedilmedi.')}</strong></p>"
+                   f"<ul>{items}</ul></div>")
+    elif message:
+        summary = f"<div class='note err' role='alert'><p><strong>{esc(message)}</strong></p></div>"
+    action = f"/donem/{pid}/konu/{quote(tid)}/duzenle" if tid else f"/donem/{pid}/konu/ekle"
+    form = (f"{summary}<form class='stack' method='post' action='{action}' novalidate>{csrf_field()}"
+            f"<input type='hidden' name='rev' value='{period['revizyon']}'>"
+            + field("baslik", "Başlık", "", text)
+            + field("arastirma_sorusu", "Araştırma sorusu", "Tek, sınırları belli bir soru; soru işaretiyle bitsin.", area(rows=3))
+            + field("alan", "Araştırma alanı", "", select)
+            + field("anahtar_tr", "Anahtar kelimeler (Türkçe)", "Virgül veya satır sonuyla ayırın; 1–12 öğe.", area(", ", 2))
+            + field("anahtar_en", "Anahtar kelimeler (İngilizce)", "Virgül veya satır sonuyla ayırın; 1–12 öğe.", area(", ", 2))
+            + field("dahil", "Dahil etme ölçütleri", "Her ölçüt ayrı satıra; 1–10 satır.", area("\n", 4))
+            + field("haric", "Dışlama ölçütleri", "Her ölçüt ayrı satıra; 1–10 satır.", area("\n", 4))
+            + field("ybs_katkisi", "YBS açısından katkı (isteğe bağlı)", "En fazla 600 karakter.", area(rows=3))
+            + "<p class='small muted'>Kaydetme araştırma başlatmaz. Konu kimliği kayıtta bir kez verilir ve değişmez.</p>"
+            f"<div class='actions'><button class='btn primary' type='submit'>{'Değişiklikleri kaydet' if tid else 'Konuyu kaydet'}</button>"
+            f"<a class='link-more' href='/plan?donem={pid}'>Vazgeç</a></div></form>")
+    desc = esc(period["ad"]) + (f", konu kimliği <code>{esc(tid)}</code>" if tid else "")
+    return layout("Konuyu düzenle" if tid else "Konu ekle", form, "plan", desc, None, st)
+
+
+def view_archive(st: Store, q: str = "", tur: str = "") -> bytes:
+    groups = st.archive()
+    shown = archive.filtered(groups, q, tur)
+    opts = "".join(f"<option value='{k}'" + (" selected" if k == tur else "") + f">{v}</option>" for k, v in archive.KINDS.items())
+    filters = (f"<form class='filters' method='get' action='/arsiv' role='search' aria-label='Raporları filtrele'>"
+               f"<div><label for='q'>Ara</label><input type='text' id='q' name='q' value='{esc(q)}' maxlength='100' placeholder='Başlık veya konu'></div>"
+               f"<div><label for='tur'>Tür</label><select id='tur' name='tur'><option value=''>Tümü</option>{opts}</select></div>"
+               "<div><button class='btn' type='submit'>Filtrele</button></div>"
+               + ("<div><a class='link-more' href='/arsiv'>Filtreyi temizle</a></div>" if q or tur else "") + "</form>")
+    items = []
+    for g in shown:
+        cur = g.get("guncel")
+        meta = [badge(archive.KINDS.get(g["tur"], g["tur"])), badge(g["tarih"])]
+        if g.get("kosu_id"):
+            meta.append(badge(f"Koşu {g['kosu_id']}"))
+        if g.get("hata"):
+            meta.append(badge("Kayıt hatası", "err"))
+        vlist = []
+        for v in g["surumler"]:
+            read = f"/rapor/{quote(g['anahtar'])}?surum={quote(v['surum'])}"
+            dl = f"/indir/{v['kaynak']}/{quote(v['yol'])}"
+            tags = (badge("Güncel", "ok") if v is cur else "") + ("" if v.get("var") else badge("Dosya yok", "err"))
+            vlist.append(f"<li><div><span class='v'>{esc(v['surum'])}</span> {tags}<span class='d'>{esc(v.get('durum', ''))}"
+                         + (f". {esc(v['denetim'])}" if v.get("denetim") else "") + "</span></div><div class='actions' style='margin:0'>"
+                         + (f"<a class='btn{' primary' if v is cur else ''}' href='{read}'>{esc(v['surum'])} sürümünü oku</a>"
+                            f"<a class='link-more' href='{dl}'>Markdown indir</a>" if v.get("var") else "") + "</div></li>")
+        items.append(f"<li><h2>{esc(g['baslik'])}</h2><div class='meta'>{''.join(meta)}</div>"
+                     + (f"<p class='small'>{esc(g['aciklama'])}</p>" if g.get("aciklama") else "")
+                     + (f"<p class='small muted'>{esc(g['denetim_ozeti'])}</p>" if g.get("denetim_ozeti") else "")
+                     + (f"<p class='small'>{esc(g['hata'])}</p>" if g.get("hata") else "")
+                     + f"<ul class='versions' aria-label='Sürümler'>{''.join(vlist)}</ul></li>")
+    if not groups:
+        lst = "<p class='empty'>Henüz rapor yok. Raporlar, koşu klasöründe sürüm kaydı veya reports/ altında yayın oluştuğunda listelenir.</p>"
+    elif not shown:
+        lst = "<p class='empty'>Filtreye uyan rapor yok.</p>"
+    else:
+        lst = f"<ol class='archive'>{''.join(items)}</ol>"
+    counts = [badge(f"{len(groups)} araştırma")] + [badge(f"{v}: {sum(1 for g in groups if g['tur'] == k)}") for k, v in archive.KINDS.items()]
+    body = filters + f"<p class='small muted' role='status'>{len(shown)} kayıt gösteriliyor.</p>" + lst
+    return layout("Rapor arşivi", body, "arsiv", "Pilot, taslak ve tamamlanmış raporlar. Düzeltmeler aynı araştırmanın sürümleri "
+                  "olarak listelenir; yeni sürüm eskisinin üzerine yazılmaz.", counts, st)
+
+
+def view_reader(st: Store, key: str | None, surum: str | None) -> bytes:
+    groups = st.archive()
+    if not key:
+        g0 = next((g for g in groups if g.get("guncel")), None)
+        if not g0:
+            return layout("Rapor okuyucu", "<p class='empty'>Okunacak rapor yok.</p>", "arsiv", "", None, st)
+        key = g0["anahtar"]
+    found = archive.find(st.work, st.reports, key, surum)
+    if not found:
+        return layout("Rapor okuyucu", "<p class='empty'>Bu kayıt veya sürüm bulunamadı.</p><p><a href='/arsiv'>Rapor arşivine dön</a></p>",
+                      "arsiv", "", None, st)
+    g, v = found
+    f = archive.resolve(st.work, st.reports, v)
+    doc, toc = render_markdown(f.read_text(encoding="utf-8", errors="replace"))
+    is_cur = v.get("surum") == (g.get("guncel") or {}).get("surum")
+    status = [badge(archive.KINDS.get(g["tur"], g["tur"])), badge("Sürüm " + v["surum"]),
+              badge("Güncel sürüm", "ok") if is_cur else badge("Eski sürüm", "warn")]
+    stat_items = []
+    if g.get("aciklama"):
+        stat_items.append(f"<div><dt>Durum</dt><dd>{esc(g['aciklama'])}</dd></div>")
+    if g.get("denetim_ozeti"):
+        stat_items.append(f"<div><dt>Denetim</dt><dd>{esc(g['denetim_ozeti'])}</dd></div>")
+    if v.get("denetim"):
+        stat_items.append(f"<div><dt>Bu sürüm</dt><dd>{esc(v['denetim'])}</dd></div>")
+    doc_status = f"<dl class='doc-status'>{''.join(stat_items)}</dl>" if stat_items else ""
+    others = [x for x in g["surumler"] if x.get("surum") != v.get("surum") and x.get("var")]
+    other_html = "".join(f"<a class='link-more' href='/rapor/{quote(key)}?surum={quote(x['surum'])}'>{esc(x['surum'])} sürümünü aç</a>"
+                         for x in others)
+    rel = [f"<a href='/w/{quote(f.parent.name)}/{quote(name)}'>{esc(name)}</a>" for name in (v.get("ilgili") or [])
+           if v["kaynak"] == "w" and (f.parent / name).is_file()]
+    toc_list = "<ol>" + "".join(f"<li class='h{lvl}'><a href='#{sid}'>{esc(t)}</a></li>" for lvl, sid, t in toc) + "</ol>"
+    body = (doc_status
+            + f"<div class='actions' style='margin:0 0 var(--s5)'><a class='btn primary' href='/indir/{v['kaynak']}/{quote(v['yol'])}'>"
+            f"Markdown dosyasını indir</a>{other_html}<a class='link-more' href='/arsiv'>Arşive dön</a></div>"
+            "<div class='reader'><aside class='toc' aria-label='İçindekiler'>"
+            f"<details class='toc-narrow'><summary>İçindekiler</summary>{toc_list}</details>"
+            f"<nav class='toc-wide'><strong>İçindekiler</strong>{toc_list}</nav></aside><article class='doc'>{doc}</article></div>"
+            "<details class='tech'><summary>Dosya ayrıntıları</summary><dl class='facts'>"
+            f"<dt>Kayıt</dt><dd><code>{esc(key)}</code></dd><dt>Dosya</dt><dd><code>{esc(v['yol'])}</code></dd>"
+            f"<dt>Son değişiklik</dt><dd>{local_time(datetime.fromtimestamp(f.stat().st_mtime, timezone.utc))}</dd>"
+            + (f"<dt>İlgili dosyalar</dt><dd>{', '.join(rel)}</dd>" if rel else "") + "</dl></details>")
+    return layout("Rapor okuyucu", body, "arsiv", esc(g["baslik"]), status, st)
 
 
 class Handler(BaseHTTPRequestHandler):
     reports: Path
     work: Path
+    plans: Path
     db_path: Path
+    port: int = 8765
 
-    def _send(self, code: int, content: bytes) -> None:
+    @property
+    def store(self) -> Store:
+        return Store(self.reports, self.work, self.plans, self.db_path)
+
+    def _send(self, code: int, content: bytes, ctype: str = "text/html; charset=utf-8", extra: dict | None = None) -> None:
         self.send_response(code)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(content)))
+        self.send_header("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; "
+                                                    "base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "same-origin")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-YBS-Panel", f"surum={PANEL_VERSION}; baslangic={STARTED.isoformat(timespec='seconds')}; pid={os.getpid()}")
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
         self.end_headers()
         self.wfile.write(content)
 
+    def _redirect(self, location: str) -> None:
+        self._send(303, b"", extra={"Location": location})
+
+    def _allowed_hosts(self) -> set[str]:
+        return {f"127.0.0.1:{self.port}", f"localhost:{self.port}", f"[::1]:{self.port}"}
+
     def do_GET(self) -> None:  # noqa: N802
-        path = unquote(urlparse(self.path).path)
-        if path == "/":
-            return self._send(200, self._index())
-        for prefix, base in (("/r/", self.reports), ("/w/", self.work)):
+        u = urlparse(self.path)
+        path, qs = unquote(u.path), parse_qs(u.query)
+
+        def one(k: str) -> str:
+            return (qs.get(k) or [""])[0][:200]
+        flash = one("mesaj") or None
+        st = self.store
+        st.planstore.ensure_initial()
+        try:
+            if path == "/":
+                return self._send(200, view_home(st, flash))
+            if path in ("/plan", "/plan/"):
+                return self._send(200, view_plan(st, one("donem") or None, flash))
+            if path in ("/arsiv", "/arsiv/"):
+                return self._send(200, view_archive(st, one("q"), one("tur") if one("tur") in archive.KINDS else ""))
+            if path == "/rapor" or path.startswith("/rapor/"):
+                key = path[len("/rapor/"):].strip("/") if path.startswith("/rapor/") else ""
+                return self._send(200, view_reader(st, key or None, one("surum") or None))
+            m = re.fullmatch(r"/donem/(D\d{2,3})/konu/yeni", path)
+            if m:
+                return self._send(200, view_topic_form(st, m.group(1), None))
+            m = re.fullmatch(r"/donem/(D\d{2,3})/konu/([A-Za-z0-9-]{1,90})/duzenle", path)
+            if m:
+                return self._send(200, view_topic_form(st, m.group(1), m.group(2)))
+        except StoreError as exc:
+            return self._send(404, layout("Bulunamadı", f"<p>{esc(exc)}</p><p><a href='/plan'>Konu planına dön</a></p>", st=st))
+        if path.startswith("/indir/"):
+            return self._download(path[len("/indir/"):])
+        for prefix, base in (("/r/", self.reports), ("/w/", self.work), ("/p/", self.plans)):
             if path.startswith(prefix):
                 return self._browse(prefix, base, path[len(prefix):])
-        self._send(404, _page("Bulunamadı", "<p>Sayfa yok.</p>"))
+        self._send(404, layout("Bulunamadı", "<p>Bu adreste sayfa yok. <a href='/'>Ana ekrana dönün.</a></p>", st=st))
+
+    def _check_post(self) -> tuple[dict | None, str | None]:
+        if self.headers.get("Host", "") not in self._allowed_hosts():
+            return None, "Host başlığı yerel panel adresi değil."
+        allowed_origins = {f"http://{h}" for h in self._allowed_hosts()}
+        origin = self.headers.get("Origin")
+        if origin:
+            if origin not in allowed_origins:
+                return None, "İstek başka bir kökenden geldi."
+        else:
+            ref = self.headers.get("Referer", "")
+            if not any(ref.startswith(o + "/") for o in allowed_origins):
+                return None, "İsteğin kökeni doğrulanamadı (Origin ve Referer yok)."
+        if (self.headers.get("Content-Type") or "").split(";")[0].strip() != "application/x-www-form-urlencoded":
+            return None, "Desteklenmeyen form biçimi."
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            return None, "Geçersiz istek boyutu."
+        if n < 0 or n > MAX_BODY:
+            return None, "Form çok büyük."
+        raw = self.rfile.read(n).decode("utf-8", errors="replace")
+        form = {k: v[0] for k, v in parse_qs(raw, keep_blank_values=True).items()}
+        if not hmac.compare_digest(form.get("csrf", ""), csrf_token()):
+            return None, ("Form belirteci geçersiz veya süresi dolmuş (panel yeniden başlatılmış olabilir). "
+                          "Sayfayı yenileyip yeniden deneyin.")
+        return form, None
+
+    def do_POST(self) -> None:  # noqa: N802
+        path = unquote(urlparse(self.path).path)
+        form, err = self._check_post()
+        st = self.store
+        if err:
+            return self._send(403, layout("İstek reddedildi", f"<div class='note err' role='alert'><p><strong>{esc(err)}</strong></p></div>"
+                                                              "<p><a href='/plan'>Konu planına dön</a></p>", st=st))
+        areas = st.profile_areas()
+        ps = st.planstore
+        try:
+            rev = int(form.get("rev", "-1"))
+        except ValueError:
+            rev = -1
+        try:
+            if path == "/donem/yeni":
+                d = ps.create_period(form.get("ad", ""))
+                return self._redirect(f"/plan?donem={d['id']}&mesaj=donem")
+            m = re.fullmatch(r"/donem/(D\d{2,3})/konu/ekle", path)
+            if m:
+                try:
+                    k = ps.add_topic(m.group(1), form, areas, rev)
+                except StoreError as exc:
+                    if not exc.fields:
+                        raise
+                    return self._send(400, view_topic_form(st, m.group(1), None, form, exc.fields, str(exc)))
+                return self._redirect(f"/plan?donem={m.group(1)}&mesaj=eklendi#{quote(k['id'])}")
+            m = re.fullmatch(r"/donem/(D\d{2,3})/konu/([A-Za-z0-9-]{1,90})/duzenle", path)
+            if m:
+                try:
+                    ps.update_topic(m.group(1), m.group(2), form, areas, rev)
+                except StoreError as exc:
+                    return self._send(400, view_topic_form(st, m.group(1), m.group(2), form, exc.fields, str(exc)))
+                return self._redirect(f"/plan?donem={m.group(1)}&mesaj=guncellendi#{quote(m.group(2))}")
+            m = re.fullmatch(r"/donem/(D\d{2,3})/konu/([A-Za-z0-9-]{1,90})/tasi", path)
+            if m:
+                ps.move_topic(m.group(1), m.group(2), form.get("yon", ""), rev)
+                return self._redirect(f"/plan?donem={m.group(1)}&mesaj=tasindi#{quote(m.group(2))}")
+            m = re.fullmatch(r"/donem/(D\d{2,3})/onayla", path)
+            if m:
+                ps.approve(m.group(1), rev, form.get("onay") == "evet")
+                return self._redirect(f"/plan?donem={m.group(1)}&mesaj=onay")
+        except StoreError as exc:
+            if path == "/donem/yeni" and exc.fields:
+                return self._send(400, layout("Konu planı", new_period_form(form.get("ad", ""), exc.fields.get("ad", "")),
+                                              "plan", "", None, st))
+            return self._send(409 if "değişti" in str(exc) else 400,
+                              layout("Kaydedilmedi", f"<div class='note err' role='alert'><p><strong>{esc(exc)}</strong></p></div>"
+                                                     "<p><a href='/plan'>Konu planına dön</a></p>", "plan", st=st))
+        self._send(404, layout("Bulunamadı", "<p>Bu adreste işlem yok.</p>", st=st))
+
+    def _download(self, rel: str) -> None:
+        kind, _, rest = rel.partition("/")
+        if kind == "r":
+            base, rel = self.reports, rest
+        elif kind == "w":
+            base, rel = self.work, rest
+        else:
+            base = self.work  # eski biçim: /indir/<koşu>/<dosya>
+        target = (base / rel).resolve()
+        if not target.is_relative_to(base.resolve()) or target.suffix != ".md" or not target.is_file():
+            return self._send(404, layout("Bulunamadı", "<p>İndirilecek dosya yok.</p>", st=self.store))
+        self._send(200, target.read_bytes(), "text/markdown; charset=utf-8",
+                   {"Content-Disposition": f"attachment; filename=\"{target.name}\""})
 
     def _browse(self, prefix: str, base: Path, rel: str) -> None:
         target = (base / rel).resolve()
+        st = self.store
         if not target.is_relative_to(base.resolve()):
-            return self._send(403, _page("Yasak", "<p>Geçersiz yol.</p>"))
+            return self._send(403, layout("Erişim yok", "<p>Bu yol panel klasörlerinin dışında.</p>", st=st))
+        active = {"/w/": "files"}.get(prefix, "")
         if target.is_dir():
             items = "".join(
-                f"<li><a href='{prefix}{html.escape(p.relative_to(base).as_posix())}'>{html.escape(p.name)}</a></li>"
-                for p in sorted(target.iterdir()) if p.is_dir() or p.suffix in {".md", ".json", ".txt", ".toml"}
-            )
-            return self._send(200, _page(target.name, f"<ul>{items}</ul>"))
-        if target.is_file() and target.suffix in {".md", ".json", ".txt", ".toml"}:
+                f"<li><a href='{prefix}{quote(p.relative_to(base).as_posix())}'>{esc(p.name)}{'/' if p.is_dir() else ''}</a></li>"
+                for p in sorted(target.iterdir()) if (p.is_dir() or p.suffix in TEXT_SUFFIXES) and not p.name.startswith("."))
+            return self._send(200, layout(target.name, f"<ul class='files'>{items or '<li class=empty>Klasör boş.</li>'}</ul>",
+                                          active, f"Klasör: <code>{esc(prefix)}{esc(rel)}</code>", None, st))
+        if target.is_file() and target.suffix in TEXT_SUFFIXES:
             text = target.read_text(encoding="utf-8", errors="replace")
-            body = _md_table_html(text) if target.suffix == ".md" else f"<pre>{html.escape(text)}</pre>"
-            return self._send(200, _page(target.name, body))
-        self._send(404, _page("Bulunamadı", "<p>Sayfa yok.</p>"))
-
-    def _index(self) -> bytes:
-        days = sorted((p for p in self.reports.glob("*") if p.is_dir()), reverse=True) if self.reports.exists() else []
-        day_html = "".join(f"<li><a href='/r/{d.name}'>{d.name}</a></li>" for d in days) or "<li>Henüz rapor yok.</li>"
-        runs_html = "<p>Veritabanı yok.</p>"
-        if self.db_path.exists():
-            try:
-                con = sqlite3.connect(f"file:{self.db_path.as_posix()}?mode=ro", uri=True)
-                rows = con.execute(
-                    "SELECT r.id, r.run_date, r.status, r.stage, t.title FROM runs r "
-                    "JOIN topics t ON t.id=r.topic_id ORDER BY r.run_date DESC LIMIT 30"
-                ).fetchall()
-                con.close()
-                runs_html = "<table><tr><th>#</th><th>Tarih</th><th>Durum</th><th>Son aşama</th><th>Konu</th></tr>" + "".join(
-                    "<tr>" + "".join(f"<td>{html.escape(str(v or '-'))}</td>" for v in r) + "</tr>" for r in rows
-                ) + "</table>"
-            except sqlite3.Error as exc:
-                runs_html = f"<p>Veritabanı okunamadı: {html.escape(str(exc))}</p>"
-        works = sorted((p for p in self.work.glob("*") if p.is_dir()), reverse=True) if self.work.exists() else []
-        work_html = "".join(
-            f"<li><a href='/w/{w.name}/adaylar.md'>{w.name} — aday listesi</a> · "
-            f"<a href='/w/{w.name}/tarama_kaydi.md'>tarama kaydı</a> · <a href='/w/{w.name}'>tüm dosyalar</a></li>"
-            for w in works) or "<li>Çalışma klasörü yok.</li>"
-        return _page("YBS Araştırma Paneli", f"<h2>Koşular</h2>{runs_html}<h2>Çalışmadaki koşular (taslak, denetlenmemiş)</h2>"
-                     f"<ul>{work_html}</ul><h2>Yayımlanmış raporlar</h2><ul>{day_html}</ul>")
+            body = (f"<article class='doc'>{render_markdown(text)[0]}</article>" if target.suffix == ".md"
+                    else f"<pre>{esc(text)}</pre>")
+            return self._send(200, layout(target.name, body, active, f"Dosya: <code>{esc(prefix)}{esc(rel)}</code>", None, st))
+        self._send(404, layout("Bulunamadı", "<p>Bu adreste dosya yok.</p>", st=st))
 
     def log_message(self, fmt, *args):  # sessiz
         pass
+
+
+class ExclusiveServer(ThreadingHTTPServer):
+    """Port paylaşımını kapatır (Windows'ta SO_REUSEADDR ikinci sürecin aynı porta bağlanmasına izin verir)."""
+    allow_reuse_address = False
+
+    def server_bind(self):
+        if sys.platform == "win32" and hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
+def is_loopback(host: str) -> bool:
+    if host == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -154,13 +913,25 @@ def main(argv: list[str] | None = None) -> int:
     paths = cfg.get("paths", {})
     ap = argparse.ArgumentParser(prog="ybs-panel")
     ap.add_argument("--host", default=panel.get("host", "127.0.0.1"))
-    ap.add_argument("--port", type=int, default=panel.get("port", 8765))
+    ap.add_argument("--port", type=int, default=int(os.environ.get("YBS_PANEL_PORT") or panel.get("port", 8765)))
     args = ap.parse_args(argv)
+    if not is_loopback(args.host):
+        print(f"Panel yalnız yerel arayüzde çalışır (127.0.0.1, ::1, localhost). İstenen: {args.host}")
+        return 2
     Handler.reports = root / paths.get("reports", "reports")
     Handler.work = root / paths.get("work", "work")
+    Handler.plans = root / paths.get("plans", "plans")
     Handler.db_path = root / paths.get("state_db", "state/ybs.sqlite3")
-    srv = ThreadingHTTPServer((args.host, args.port), Handler)
-    print(f"Panel: http://{args.host}:{args.port}  (Ctrl+C ile durdur)")
+    Handler.port = args.port
+    try:
+        srv = ExclusiveServer((args.host, args.port), Handler)
+    except OSError as exc:
+        print(f"Port {args.port} kullanımda ({exc}). Muhtemelen başka bir panel açık: onu kapatın veya --port ile başka port seçin.")
+        return 1
+    created = PlanStore(Handler.plans).ensure_initial()
+    if created:
+        print(f"İlk dönem oluşturuldu: plans/donemler/{created['id']}.json (kaynak: plan_15gun.toml, değiştirilmedi)")
+    print(f"Panel sürümü {PANEL_VERSION}: http://{args.host}:{args.port}  (proje: {root}; Ctrl+C ile durdur)")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

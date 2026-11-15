@@ -18,6 +18,12 @@ alanlar = [
   "Endüstri 5.0 — yapay zekâ ve YBS perspektifi",
   "İnsan-bilgisayar etkileşimi",
 ]
+# Kullanıcı kararı (2026-11-15): bu iki alan profilde kalır. 15 günlük plan v2'de konu olarak yer almıyorlar;
+# sonraki konu planlarında değerlendirilmeleri gerekir.
+sonraki_planlarda_degerlendir = [
+  "Sürdürülebilirlik ve bilgi sistemleri",
+  "Endüstri 5.0 — yapay zekâ ve YBS perspektifi",
+]
 
 [tarama]
 diller = ["tr", "en"]

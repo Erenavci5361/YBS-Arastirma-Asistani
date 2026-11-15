@@ -136,3 +136,101 @@ def render_screening(work: Path) -> Path:
     out = work / "eleme.md"
     out.write_text("\n".join(lines), encoding="utf-8")
     return out
+
+
+GROUP_TR = {"dogrudan_ssbi": "Doğrudan SSBI", "genel_bi": "Genel BI (bağlam)", "kuramsal": "Tanım/kuram",
+            "kapsam_disi": "Kapsam dışı"}
+ROLE_TR = {"cekirdek_ssbi": "çekirdek SSBI", "destekleyici_ssbi": "destekleyici SSBI",
+           "baglam_genel_bi": "yalnız bağlam (genel BI)", "tanim_kuram": "tanım/kuram"}
+TYPE_TR = {"dergi_makalesi": "dergi makalesi", "konferans_bildirisi": "konferans bildirisi", "ogrenci_tezi": "öğrenci tezi",
+           "kitap": "kitap", "rapor": "rapor", "depo_kaydi": "depo kaydı", "belirsiz": "tür belirsiz"}
+
+
+def _peer_cell(v: dict) -> str:
+    if not v.get("kontrol_edildi"):
+        return "Kontrol edilmedi (uygunluk düşük/yok)."
+    hk = v["hakem"]
+    parts = [f"**{PEER_TR.get(hk['durum'], hk['durum'])}** ({TYPE_TR.get(v['kaynak_turu'], v['kaynak_turu'])})"]
+    for b in hk["dayanaklar"]:
+        when = (b.get("tarih") or "")[:10]
+        link = f" <{b['url']}>" if b.get("url") else ""
+        parts.append(f"{b['tur']}: {b['bulgu'][:160]}{link} [{when}]")
+    parts.append(f"Belirsizlik: {hk['belirsizlik']}")
+    return " · ".join(parts)
+
+
+def _access_cell(v: dict) -> str:
+    er = v["erisim"]
+    s = f"**{ACCESS_TR.get(er['duzey'], er['duzey'])}**"
+    if er.get("duzey") == "tam_metin":
+        s += f" — {er.get('eslesme')}; {er.get('surum')} <{er.get('baglanti')}>"
+    elif er.get("not"):
+        s += f" — {er['not']}"
+    if er.get("elle_kontrol"):
+        s += " · Elle açın: " + " ".join(f"<{u}>" for u in er["elle_kontrol"][:2])
+    return s
+
+
+def render_review(work: Path) -> Path:
+    """Tek tablo: sabit kimlik, künye, kanıt grubu, uygunluk gerekçesi, hakem dayanağı/belirsizliği, erişim, karar."""
+    cands = {c["aday_no"]: c for c in json.loads((work / "adaylar.json").read_text(encoding="utf-8"))}
+    deg = json.loads((work / "degerlendirme.json").read_text(encoding="utf-8"))
+    rules, deg = deg["kurallar"], deg["kayitlar"]
+    eleme = {e["aday_no"]: e for e in json.loads((work / "eleme.json").read_text(encoding="utf-8"))}
+    order_k = {"dahil": 0, "insana_sor": 1, "haric": 2}
+    order_g = {"dogrudan_ssbi": 0, "genel_bi": 1, "kuramsal": 2, "kapsam_disi": 3}
+    order_r = {"cekirdek_ssbi": 0, "destekleyici_ssbi": 1, "tanim_kuram": 2, "baglam_genel_bi": 3}
+    ids = sorted(eleme, key=lambda k: (order_k[eleme[k]["karar"]], order_r.get(eleme[k].get("rol"), 9),
+                                       eleme[k].get("oncelik", 0), order_g[eleme[k]["kanit_grubu"]], int(k[1:])))
+    from collections import Counter
+    cnt = Counter((eleme[k]["karar"], eleme[k]["kanit_grubu"]) for k in ids)
+    lines = ["# Kaynak inceleme tablosu (koşu #1, v2)", "",
+             "Sentez değildir. Kararlar künye + özete dayanır; hakem durumu dergi düzeyindedir, makaleye özgü hakem "
+             "raporu görülmemiştir. Kimlikler `kimlik_kaydi.json` ile sabittir (yeniden sıralamada değişmez).", "",
+             "| Karar | Doğrudan SSBI | Genel BI | Tanım/kuram | Kapsam dışı | Toplam |", "|---|---|---|---|---|---|"]
+    for kk in ("dahil", "insana_sor", "haric"):
+        row = [cnt.get((kk, g), 0) for g in ("dogrudan_ssbi", "genel_bi", "kuramsal", "kapsam_disi")]
+        lines.append(f"| {DECISION_TR[kk]} | " + " | ".join(map(str, row)) + f" | {sum(row)} |")
+    ozet = work / "eleme_ozet.md"
+    if ozet.exists():
+        lines += ["", ozet.read_text(encoding="utf-8").strip()]
+    lines += ["", "## Karar kuralları", "```", rules, "```", "",
+              "## Tablo", "",
+              "| Kimlik | Karar | Kanıt grubu | Başlık | Yazarlar | Yıl | Dergi / yayın yeri | DOI | Uygunluk gerekçesi | Hakem kontrolü: dayanak ve belirsizlik | Erişim |",
+              "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for k in ids:
+        c, e, v = cands[k], eleme[k], deg[k]
+        dec = DECISION_TR[e["karar"]]
+        if e["karar"] == "dahil":
+            dec += f" ({ROLE_TR.get(e.get('rol'), '')})"
+        if e["karar"] == "insana_sor":
+            dec += f" (öncelik {e.get('oncelik')})"
+        cr_venue = ((c.get("dogrulama") or {}).get("crossref") or {}).get("dergi_crossref")
+        venue = c.get("venue") or (f"OpenAlex: belirtilmemiş; Crossref: {cr_venue}" if cr_venue else "belirtilmemiş")
+        if cr_venue and c.get("venue") and _differs_soft(cr_venue, c["venue"]):
+            venue += f" (Crossref: {cr_venue})"
+        doi = f"[{c['doi']}](https://doi.org/{c['doi']})" if c.get("doi") else "yok"
+        why = e["gerekce"] + (f" **Not:** {e['not']}" if e.get("not") else "")
+        lines.append("| " + " | ".join(_cell(x) for x in (
+            k, dec, GROUP_TR[e["kanit_grubu"]], c.get("title"), ", ".join(c.get("authors") or []) or "belirtilmemiş",
+            c.get("year"), venue, doi, why, _peer_cell(v), _access_cell(v))) + " |")
+    changed = [(k, h) for k in ids for h in eleme[k].get("gecmis", []) if h["eski_karar"] != h["yeni_karar"]]
+    lines += ["", "## Karar değişiklikleri (v1 → v2)", "",
+              "| Kimlik | Eski karar | Eski gerekçe | Yeni karar | Neden |", "|---|---|---|---|---|"]
+    lines += ["| " + " | ".join(_cell(x) for x in (k, DECISION_TR[h["eski_karar"]], h["eski_gerekce"],
+                                                    DECISION_TR[h["yeni_karar"]], h["neden"])) + " |" for k, h in changed]
+    lines += ["", f"Değişmeyen v1 kararlarının eski gerekçeleri `eleme.json` → `gecmis` alanında; v1 dosyaları `surumler/v1_ilk_eleme/`."]
+    manual = [(k, u) for k in ids if eleme[k]["karar"] != "haric"
+              for u in dict.fromkeys(deg[k]["erisim"].get("elle_kontrol", []) + deg[k]["hakem"].get("elle_kontrol", []))]
+    lines += ["", "## Elle açılacak bağlantılar (otomatik istek engellendi; aşılmaya çalışılmadı)", ""]
+    lines += [f"- {k}: <{u}>" for k, u in manual]
+    out = work / "kaynak_inceleme.md"
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return out
+
+
+def _differs_soft(a: str, b: str) -> bool:
+    import html as _h
+    import re as _re
+    n = lambda x: _re.sub(r"[^a-z0-9]", "", _h.unescape(x).lower().replace("&", "and"))
+    return n(a) != n(b)

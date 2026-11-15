@@ -20,6 +20,7 @@ Her gün tek konu → hakemli literatür taraması → Türkçe, APA 7, 3–4 sa
 | `reports/YYYY-MM-DD/` | Yayınlama adımı | Yalnız denetimden geçmiş rapor. |
 | `wiki/` | Yalnız arşivci (ingest) | Yalnız denetlenmiş bilgi. |
 | `state/` | Motor (`db.py`) | Elle düzenleme yok. |
+| `plans/donemler/` | Yalnız panel formları (`planstore.py`) | Atomik yazma; silme yok; kaydetme araştırma başlatmaz. `plans/plan_15gun.toml` değiştirilmez. |
 
 ## Çekirdek kurallar
 1. **Erişim** — Büyük dosyaları baştan sona okuma; önce dizin/harita, sonra grep/glob ile ilgili kesit.

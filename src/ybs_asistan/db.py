@@ -223,6 +223,24 @@ def complete_stage(conn, run_id: int, stage: Stage, note: str | None = None) -> 
     log_stage(conn, run_id, stage, "completed", note)
 
 
+def reopen_run(conn, run_id: int, target: Stage, reason: str) -> None:
+    """Son tamamlanan aşamayı geriye alır; yalnız insan onayından önce ve gerekçeyle. Kayıt stage_log'a yazılır."""
+    if not reason.strip():
+        raise ValueError("Gerekçe zorunlu.")
+    run = conn.execute("SELECT stage FROM runs WHERE id=?", (run_id,)).fetchone()
+    if run is None:
+        raise ValueError(f"Koşu bulunamadı: {run_id}")
+    current = Stage(run["stage"]) if run["stage"] else None
+    gate = ORDER.index(Stage.APPROVED)
+    if current is None or ORDER.index(current) >= gate:
+        raise ValueError(f"Geri açma yalnız onaydan önce yapılır (şu an: {current}).")
+    if ORDER.index(target) >= ORDER.index(current):
+        raise ValueError(f"Hedef aşama ({target}) şimdiki aşamadan ({current}) önce olmalı.")
+    conn.execute("UPDATE runs SET stage=?, status=?, updated_at=?, error=NULL WHERE id=?",
+                 (target, RunStatus.RUNNING, now_iso(), run_id))
+    log_stage(conn, run_id, current, "reopened", f"{current} -> {target}: {reason}")
+
+
 def fail_run(conn, run_id: int, stage: Stage, error: str) -> None:
     conn.execute(
         "UPDATE runs SET status=?, updated_at=?, error=? WHERE id=?",

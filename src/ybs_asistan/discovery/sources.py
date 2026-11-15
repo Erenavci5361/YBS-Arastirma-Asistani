@@ -58,10 +58,12 @@ def strip_jats(text: str | None) -> str | None:
 
 # ------------------------------------------------------------------ OpenAlex
 def openalex_search(query: str, years: tuple[int, int], per_page: int = 25,
-                    field: str = "search.title_and_abstract", work_types: str = "article|review"):
+                    field: str = "search.title_and_abstract", work_types: str = "article|review",
+                    extra_filter: str = ""):
+    flt = f"publication_year:{years[0]}-{years[1]},type:{work_types}" + (f",{extra_filter}" if extra_filter else "")
     params = {
         field: query,
-        "filter": f"publication_year:{years[0]}-{years[1]},type:{work_types}",
+        "filter": flt,
         "per_page": per_page,
         "select": OPENALEX_SELECT,
     }

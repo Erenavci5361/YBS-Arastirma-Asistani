@@ -5,6 +5,7 @@ JSON/Markdown dosyalarıyla çalışır.
 """
 from __future__ import annotations
 
+import html
 import json
 import tomllib
 from datetime import datetime
@@ -44,15 +45,41 @@ def _key(rec: dict) -> str:
     return f"doi:{rec['doi']}" if rec.get("doi") else f"t:{sources.norm_title(rec.get('title'))}|{rec.get('year')}"
 
 
+# Kaynaklar arası çelişki denetlenen alanlar. Çelişen değer üzerine yazılmaz; ayrı saklanır.
+CONFLICT_FIELDS = ("title", "year", "venue", "authors")
+_SKIP_MERGE = ("found_via", "kaynak_servis", "temel_kaynak_adayi", "celiskiler", "alan_kaynagi", "aday_no")
+
+
+def _differs(field: str, a, b) -> bool:
+    if field in ("title", "venue"):
+        def n(x):
+            return sources.norm_title(html.unescape(str(x)).replace("&", " and "))
+        return n(a) != n(b)
+    if field == "authors":
+        return _first_family(a) != _first_family(b)
+    return a != b
+
+
 def _merge(base: dict, extra: dict) -> None:
+    """Boş alanı diğer kayıttan doldurur (alanın kaynağını yazar); dolu ve farklı alanı DEĞİŞTİRMEZ,
+    'celiskiler' listesine ayrı değer olarak ekler. Uyumsuz üst veri tek doğru kayıt gibi birleştirilmez."""
+    src = extra.get("kaynak_servis")
+    via = (extra.get("found_via") or [{}])[0].get("sorgu")
     for k, v in extra.items():
-        if k == "found_via":
+        if k in _SKIP_MERGE or v in (None, "", []):
             continue
-        if base.get(k) in (None, "", []) and v not in (None, "", []):
+        b = base.get(k)
+        if b in (None, "", []):
             base[k] = v
+            base.setdefault("alan_kaynagi", {})[k] = f"{src} ({via})"
+        elif k in CONFLICT_FIELDS and _differs(k, b, v):
+            c = {"alan": k, "deger": v, "kaynak": src, "sorgu": via}
+            lst = base.setdefault("celiskiler", [])
+            if not any(x["alan"] == k and x["deger"] == v for x in lst):
+                lst.append(c)
 
 
-QUERY_KEYS = ("servis", "ifade", "alan", "yil", "adet")
+QUERY_KEYS = ("servis", "ifade", "alan", "yil", "adet", "ek_filtre")
 
 
 def _previous_entries(work: Path) -> dict[str, dict]:
@@ -81,6 +108,7 @@ def _tag(item: dict, recs: list[dict], entry: dict) -> list[dict]:
         if pats and not any(p.search(f"{r.get('title') or ''} {r.get('abstract') or ''}") for p in pats):
             continue
         r["found_via"] = [{"sorgu": item["id"], "sira": rank}]
+        r["kaynak_servis"] = item["servis"]
         r["temel_kaynak_adayi"] = bool(item.get("temel_kaynak"))
         kept.append(r)
     if pats:
@@ -96,13 +124,23 @@ def discover(work: Path, raw_dir: Path, run_date: str, tz: str, budget: dict, ma
     previous = {} if force else _previous_entries(work)
     max_requests = int(budget.get("max_requests", 30))
     min_remaining_usd = float(budget.get("openalex_min_remaining_usd", 0.02))
-    max_candidates = int(q.get("max_aday", 30))
     log = {"baslangic": now_local(tz), "sorgular": [], "hatalar": [], "uyarilar": []}
+    lf = work / "tarama_kaydi.json"
+    prevlog = json.loads(lf.read_text(encoding="utf-8")) if lf.exists() else {}
+    # Geçmiş korunur: doğrulama kayıtları ve girdisi değişen (yeniden çalıştırılan) sorguların eski kayıtları.
+    for k in ("dogrulama", "dogrulama_gecmisi", "onceki_sorgular"):
+        if k in prevlog:
+            log[k] = prevlog[k]
+    cur_inputs = {it["id"]: it for it in q["sorgu"]}
+    for e in prevlog.get("sorgular", []):
+        it = cur_inputs.get(e["id"])
+        if e.get("raw_path") and (it is None or not _same_inputs(it, e)):
+            log.setdefault("onceki_sorgular", []).append(dict(e, degisti=now_local(tz)))
     per_query: list[tuple[str, list[dict]]] = []
     requests_made = 0
 
     for item in q["sorgu"]:
-        entry = {k: item.get(k) for k in ("id", "servis", "dil", "ifade", "alan", "yil", "amac")}
+        entry = {k: item.get(k) for k in ("id", "servis", "dil", "ifade", "alan", "yil", "amac", "ek_filtre")}
         if item["servis"] == "openalex" and not entry["alan"]:
             entry["alan"] = "search.title_and_abstract"
         entry["girdi"] = {k: item.get(k) for k in QUERY_KEYS}
@@ -130,7 +168,7 @@ def discover(work: Path, raw_dir: Path, run_date: str, tz: str, budget: dict, ma
             yil = tuple(item["yil"])
             if item["servis"] == "openalex":
                 resp, results = sources.openalex_search(item["ifade"], yil, per_page=item.get("adet", 25),
-                                                        field=entry["alan"])
+                                                        field=entry["alan"], extra_filter=item.get("ek_filtre", ""))
                 recs = [sources.openalex_to_record(w) for w in results]
                 rem = resp.meta.get("remaining_usd")
                 entry.update(sonuc_sayisi=resp.meta["count"], maliyet_usd=resp.meta["cost_usd"],
@@ -158,6 +196,20 @@ def discover(work: Path, raw_dir: Path, run_date: str, tz: str, budget: dict, ma
             log["hatalar"].append(f"{item['id']}: {exc}")
         log["sorgular"].append(entry)
 
+    # Önceki sorgu sürümlerinin kayıtları havuzdan düşmez (kaynak dizini değişse bile): en sona eklenir,
+    # found_via'da '<id>@onceki' olarak işaretlenir. Ağ çağrısı yok; ham yanıt SHA-256 ile doğrulanır.
+    by_id = {it["id"]: it for it in q["sorgu"]}
+    for e in log.get("onceki_sorgular", []):
+        if not (e.get("raw_path") and rawstore.verify(Path(e["raw_path"]), e["raw_sha256"])):
+            continue
+        body = json.loads(Path(e["raw_path"]).read_text(encoding="utf-8"))
+        if e["servis"] == "openalex":
+            recs = [sources.openalex_to_record(w) for w in body.get("results", [])]
+        else:
+            recs = [sources.crossref_to_record(it) for it in body.get("message", {}).get("items", [])]
+        item = dict(by_id.get(e["id"], {}), id=f"{e['id']}@onceki", servis=e["servis"])
+        per_query.append((item["id"], _tag(item, recs, {})))
+
     # Birleştirme (DOI, yoksa normalize başlık+yıl) ve sıra-sıra (round-robin) havuz seçimi.
     merged: dict[str, dict] = {}
     order: list[str] = []
@@ -178,19 +230,59 @@ def discover(work: Path, raw_dir: Path, run_date: str, tz: str, budget: dict, ma
                 merged[k] = rec
                 order.append(k)
     unique_total = len(order)
-    chosen = order[:max_candidates]
+    registry = assign_stable_ids(work, order, merged, now_local(tz))
     candidates = []
-    for i, k in enumerate(chosen, 1):
+    for pos, k in enumerate(order, 1):
         rec = merged[k]
-        rec["aday_no"] = f"A{i:02d}"
+        rec["havuz_sirasi"] = pos  # sıra-sıra (round-robin) birleştirme sırası; kimlik DEĞİLDİR
         candidates.append(rec)
+    if "max_aday" in q:
+        log["uyarilar"].append("sorgular.toml 'max_aday' artık havuzu kesmez; tüm tekil kayıtlar kaydedilir.")
     log.update(bitis=now_local(tz), istek_sayisi=requests_made,
                onbellekten=sum(1 for e in log["sorgular"] if e.get("onbellek")), tekil_kayit=unique_total,
-               havuza_alinan=len(candidates), havuz_disi=max(0, unique_total - len(candidates)),
+               havuza_alinan=len(candidates), havuz_disi=0, yeni_kimlik=registry["_yeni"],
                tekrar_birlesen=sum(len(r) for _, r in per_query) - unique_total)
     (work / "adaylar.json").write_text(json.dumps(candidates, ensure_ascii=False, indent=2), encoding="utf-8")
     (work / "tarama_kaydi.json").write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
     return log
+
+
+def _code_num(code: str) -> int:
+    return int(code[1:])
+
+
+def assign_stable_ids(work: Path, order: list[str], merged: dict[str, dict], when: str) -> dict:
+    """Sabit kaynak kimliği. work/<run>/kimlik_kaydi.json yalnız eklenir: bir kimlik bir kez verilir,
+    yeniden sıralamada değişmez, başka kayda devredilmez. Eşleşme: anahtar (DOI / başlık+yıl), sonra OpenAlex kimliği.
+    Kayıt yoksa ve eski adaylar.json varsa mevcut kimlikler tohum olarak alınır."""
+    f = work / "kimlik_kaydi.json"
+    if f.exists():
+        reg = json.loads(f.read_text(encoding="utf-8"))
+    else:
+        reg = {"aciklama": "Sabit aday kimlikleri; yalnız eklenir, silinmez/yeniden atanmaz.", "kayitlar": {}}
+        prev = work / "adaylar.json"
+        if prev.exists():
+            for r in json.loads(prev.read_text(encoding="utf-8")):
+                if r.get("aday_no"):
+                    reg["kayitlar"][_key(r)] = {"id": r["aday_no"], "openalex_id": r.get("openalex_id"),
+                                                "baslik": r.get("title"), "atama": f"tohum: önceki adaylar.json ({when})"}
+    by_oa = {v.get("openalex_id"): k for k, v in reg["kayitlar"].items() if v.get("openalex_id")}
+    used = {v["id"] for v in reg["kayitlar"].values()}
+    nxt = max((_code_num(c) for c in used), default=0) + 1
+    new = 0
+    for k in order:
+        rec = merged[k]
+        if k not in reg["kayitlar"] and rec.get("openalex_id") in by_oa:
+            reg["kayitlar"][k] = dict(reg["kayitlar"][by_oa[rec["openalex_id"]]], takma_anahtar=True)
+        if k not in reg["kayitlar"]:
+            reg["kayitlar"][k] = {"id": f"A{nxt:02d}", "openalex_id": rec.get("openalex_id"),
+                                  "baslik": rec.get("title"), "atama": when}
+            nxt += 1
+            new += 1
+        rec["aday_no"] = reg["kayitlar"][k]["id"]
+    f.write_text(json.dumps(reg, ensure_ascii=False, indent=2), encoding="utf-8")
+    reg["_yeni"] = new
+    return reg
 
 
 # ------------------------------------------------------------------ doğrulama / zenginleştirme
@@ -206,12 +298,14 @@ def peer_review(rec: dict, doaj: dict | None) -> tuple[str, str]:
         ed = (doaj.get("bibjson") or {}).get("editorial") or {}
         proc = ed.get("review_process") or []
         if proc:
-            return "dogrulandi", f"DOAJ dergi kaydı: {', '.join(proc)}; politika: {ed.get('review_url') or 'belirtilmemiş'}"
+            return "dolayli", (f"DOAJ dergi kaydı (dizin beyanı): {', '.join(proc)}; politika: {ed.get('review_url') or 'belirtilmemiş'}. "
+                              "Dergi düzeyinde; politika sayfası ayrıca okunmalı (check-pages).")
     lists = [INDIRECT_PEER_REVIEW_LISTS[x] for x in rec.get("venue_listed_in", []) if x in INDIRECT_PEER_REVIEW_LISTS]
     if lists:
         return "dolayli", ("Dergi, kabul ölçütü dış hakem süreci olan kayıtta: " + "; ".join(lists)
                            + ". Dergi düzeyinde dolaylı kanıt; dergi sayfasından teyit önerilir.")
-    return "belirsiz", "DOAJ'da hakem süreci kaydı yok ve hakem şartlı ulusal kayıtlarda bulunamadı; elle kontrol gerekli."
+    return "belirsiz", ("DOAJ'da hakem süreci kaydı bulunamadı (bu, hakemsizlik kanıtı değildir) ve hakem şartlı "
+                        "ulusal kayıtlarda bulunamadı; dergi politikası elle kontrol edilmeli.")
 
 
 def check_link(url: str) -> dict:
@@ -223,8 +317,10 @@ def check_link(url: str) -> dict:
         return {"url": url, "http": exc.status, "hata": str(exc)}
 
 
-def enrich(work: Path, raw_dir: Path, run_date: str, tz: str, mailto: str = "", force: bool = False) -> list[dict]:
-    """Önbellek: Crossref yanıtı raw/'da sağlamsa, DOAJ sonucu ve bağlantı kontrolü work/ önbelleğinde
+def enrich(work: Path, raw_dir: Path, run_date: str, tz: str, mailto: str = "", force: bool = False,
+           ids: set[str] | None = None) -> list[dict]:
+    """ids verilirse yalnız o adaylar doğrulanır (ağ çağrısını gerekli kayıtlarla sınırlamak için);
+    diğerleri ve önceki doğrulama sonuçları olduğu gibi kalır. Önbellek: Crossref yanıtı raw/'da sağlamsa, DOAJ sonucu ve bağlantı kontrolü work/ önbelleğinde
     varsa yeniden ağ çağrısı yapılmaz (girdi = DOI / ISSN / URL)."""
     cands = json.loads((work / "adaylar.json").read_text(encoding="utf-8"))
     cache_file = work / "dogrulama_onbellek.json"
@@ -234,10 +330,15 @@ def enrich(work: Path, raw_dir: Path, run_date: str, tz: str, mailto: str = "", 
     doaj_cache: dict[str, dict | None] = cache["doaj"]
     log = json.loads((work / "tarama_kaydi.json").read_text(encoding="utf-8"))
     log.setdefault("dogrulama", {"baslangic": now_local(tz), "crossref_istek": 0, "doaj_istek": 0, "baglanti_kontrol": 0, "hatalar": []})
+    if log["dogrulama"].get("bitis"):
+        log.setdefault("dogrulama_gecmisi", []).append(dict(log["dogrulama"]))
+    log["dogrulama"] = {}
     dl = log["dogrulama"]
-    dl.update(baslangic=now_local(tz), crossref_istek=0, doaj_istek=0, baglanti_kontrol=0, hatalar=[], onbellek_kullanim=0)
+    dl.update(kapsam=sorted(ids, key=_code_num) if ids is not None else "tum", baslangic=now_local(tz), crossref_istek=0, doaj_istek=0, baglanti_kontrol=0, hatalar=[], onbellek_kullanim=0)
 
     for rec in cands:
+        if ids is not None and rec["aday_no"] not in ids:
+            continue
         v: dict = {"crossref": None}
         # 1) Crossref DOI kaydıyla künye karşılaştırması
         if rec.get("doi"):
@@ -307,6 +408,9 @@ def enrich(work: Path, raw_dir: Path, run_date: str, tz: str, mailto: str = "", 
         if ok and link["url"] == rec.get("oa_pdf_url") and "pdf" not in ctype:
             ok = False  # PDF bağlantısı PDF döndürmedi: tam metin kanıtlanmış sayılmaz
             link["not"] = f"PDF bağlantısı '{ctype}' döndürdü"
+        elif ok and "pdf" not in ctype:
+            ok = False  # HTML açılış sayfası yanıt verdi; tam metnin orada olduğu bu adımda kanıtlanmadı
+            link["not"] = "HTML sayfa yanıt verdi; tam metin varlığı ve makale eşleşmesi 'fulltext' kontrolüne bırakıldı"
         if ok:
             rec["access_level"] = "tam_metin"
             rec["access_note"] = f"Yasal açık erişim ({rec['oa_status']}, lisans: {rec.get('oa_license') or 'belirtilmemiş'}); bağlantı yanıt verdi. Tam metin henüz indirilmedi/okunmadı."
