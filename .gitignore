@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+config/settings.toml
+state/*.sqlite3*
+logs/
+# work/: türev çalışma dosyaları (üçüncü taraf özetleri içerir) Git'e girmez;
+# yalnız kendi yazdığımız plan/karar/kayıt dosyaları izlenir.
+work/**
+!work/*/
+!work/*/kosu.toml
+!work/*/sorgular.toml
+!work/*/eleme.json
+!work/*/eleme_ozet.md
+!work/*/tarama_kaydi.md
+# raw/ içerik telif kısıtlı olabilir; Git'e girmez (bütünlük SQLite'taki SHA-256 ile izlenir)
+raw/
+.env.*
+!.env.example
+*.pem
+*.key
+secrets*
+*.sqlite3
+*.db
+*.egg-info/

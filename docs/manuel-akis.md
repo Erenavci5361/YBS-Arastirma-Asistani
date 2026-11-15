@@ -1,0 +1,51 @@
+# İlk deneme: tek konuluk manuel akış
+
+Amaç: Otomasyon kurmadan önce tüm aşamaları **bir konu** üzerinde elle yürütmek, kuralların
+(hakemlilik, erişim düzeyi, atıf, denetim ayrımı) pratikte işlediğini görmek. Ücretli API yok;
+model işi sizin Claude Code oturumlarınızda yapılır (`provider = "manual"`).
+
+Her adımın sonunda `advance` komutu ilgili kanıt dosyasını kontrol eder ve SQLite'a işler.
+Kesinti olursa `python -m ybs_asistan resume` kalınan aşamayı gösterir.
+
+| # | Aşama | Kim | Girdi → Çıktı (`work/<tarih>_<slug>/`) | Kapatma komutu |
+|---|---|---|---|---|
+| 1 | planned | Siz | konu başlığı → `kosu.toml` | `new-run` (otomatik) |
+| 2 | searched | Betik (skill: academic-search) | `sorgular.toml` → `discover` + `enrich` → `adaylar.json/md`, `tarama_kaydi.md` | `advance <id> searched` |
+| 3 | screened | Oturum A (skill: screen-papers) | `adaylar.json` → `eleme.json` → `render` → `eleme.md` | `advance <id> screened` |
+| 4 | approved | **Siz** | `eleme.md` → `onay.md` (onaylanan liste) | `approve <id>` |
+| 5 | fetched | Oturum A | onaylı liste → yasal/açık erişimli tam metin veya özet `raw/`'a; `kaynaklar.json` (erişim düzeyi dahil) | `advance <id> fetched` |
+| 6 | extracted | Betik/oturum A | `raw/` → `metin/*.txt` (üst başlık: Yazar, Yıl, Başlık, Dergi, Kaynak No, Erişim) + şüpheli içerik taraması | `advance <id> extracted` |
+| 7 | synthesized | Oturum A | `metin/` + sözleşme → `sentez.md`, `kaynak_tablosu.md` | `advance <id> synthesized` |
+| 8 | audited | **Yeni oturum B** (temiz bağlam) | yalnız `sentez.md` + `kaynaklar.json` + `metin/` → `denetim.md` (`Karar: ...`) | `advance <id> audited` |
+| 9 | published | Motor | `gecti` ise → `reports/<tarih>/<slug>/` | `publish <id>` |
+| 10 | wiki_ingested | (Aşama 2) | denetlenmiş bilgi → `wiki/` | henüz yok |
+
+`duzeltme` kararı: oturum A yalnız işaretli maddeleri düzeltir → oturum B (yine temiz) yeniden denetler.
+En fazla 2 tur; sonra koşu `failed` olur ve size döner.
+
+## Adım 2–3 kaynak dizinleri
+OpenAlex, Crossref ve DOAJ uygulandı ve koşu #1'de doğrulandı (ayrıntı: `.claude/skills/academic-search/references/`).
+DergiPark, TR Dizin ve Semantic Scholar henüz bağlanmadı. İlk plan notları:
+- **OpenAlex** — çok disiplinli künye/özet; `type` alanı makale türünü verir, hakemliliği kanıtlamaz.
+- **Crossref** — DOI üst verisi; DOI ≠ hakemli.
+- **DergiPark** ve **TR Dizin** — Türkçe hakemli dergiler için birincil adaylar.
+- **DOAJ** — açık erişimli dergilerin hakem süreci beyanı için kanıt kaynağı adayı.
+- **Semantic Scholar** — ek özet/atıf bilgisi (oran sınırları değişkendir).
+Erişim, yalnız yasal açık erişim veya kullanıcının kurumsal erişimiyle kendisinin indirdiği PDF'lerle yapılır.
+
+## Denetçi istemi (oturum B'ye verilecek, sentez sohbeti olmadan)
+1. Sentezdeki her atıf `kaynaklar.json`'da var mı; yazar/yıl/başlık birebir tutuyor mu?
+2. Her sayısal değer ve önemli iddia, belirtilen sayfa/bölümde gerçekten var mı? (`metin/` içinde arayın)
+3. `yalnizca_ozet` kaynağa sayfa veya özette olmayan ayrıntı atfedilmiş mi?
+4. Hakem durumu `belirsiz` olan kaynak hakemli gibi sunulmuş mu?
+5. Kaynakça ↔ metin içi atıf birebir mi, APA 7 biçimi doğru mu?
+6. "Kanıt sınırları" bölümü eksik kanıtı dürüstçe bildiriyor mu? Metin sadeleşebilir mi?
+Çıktının son satırı: `Karar: gecti` | `Karar: duzeltme` | `Karar: basarisiz`.
+
+## Önerilen ilk deneme konusu (onayınıza bağlı)
+"Self-servis iş zekâsı (Power BI) kullanımının örgütsel karar verme üzerindeki etkisi"
+— TR: `self-servis iş zekâsı, Power BI, karar verme` · EN: `self-service business intelligence, Power BI, decision making`
+
+```
+python -m ybs_asistan new-run --title "Self-servis iş zekâsı ve karar verme" --kw-tr "self-servis iş zekâsı; Power BI; karar verme" --kw-en "self-service business intelligence; Power BI; decision making"
+```

@@ -1,0 +1,51 @@
+# Bu dosyayı config/settings.toml olarak kopyalayın. settings.toml Git'e girmez.
+# Göreli yollar proje köküne göredir. VPS'de YBS_HOME ortam değişkeniyle kök değiştirilebilir.
+
+[paths]
+raw = "raw"
+work = "work"
+reports = "reports"
+wiki = "wiki"
+state_db = "state/ybs.sqlite3"
+logs = "logs"
+
+[llm]
+# "manual": hiçbir API çağrısı yapılmaz; motor istem paketlerini work/<run>/istemler/ altına yazar,
+#           siz bunları Claude Code oturumunda (sentez) ve AYRI bir oturumda (denetim) çalıştırırsınız.
+# Diğer sağlayıcılar (anthropic, openai_compatible, ollama) henüz uygulanmadı ve varsayılan kapalıdır.
+provider = "manual"
+allow_paid_calls = false     # true yapılmadıkça ücretli sağlayıcı başlatılmaz
+api_key_env = ""             # anahtar asla bu dosyaya yazılmaz; yalnız ortam değişkeni adı
+
+# Rol bazlı model seçimi. Model adlarını sağlayıcının güncel belgelerinden doğrulayarak siz girin.
+# Kural: auditor, synthesizer'dan daha zayıf bir model olamaz.
+[llm.roles.screener]
+model = ""
+[llm.roles.synthesizer]
+model = ""
+[llm.roles.auditor]
+model = ""
+
+[budget]
+max_cost_usd_per_run = 0.0   # 0 = ücretli çağrı yok
+max_revision_rounds = 2
+
+[search]
+# Anahtarsız, ücretsiz uç noktalar (belgeler 2026-11-15 okundu): OpenAlex, Crossref, DOAJ.
+enabled = ["openalex", "crossref", "doaj"]
+# OpenAlex anahtarsız: IP başına paylaşılan günlük 0,10 $ ücretsiz bütçe; arama 0,001 $.
+# API anahtarı kullanılmaz. Kalan bütçe bu eşiğin altına inerse OpenAlex sorguları durur.
+openalex_min_remaining_usd = 0.02
+max_requests = 30            # koşu başına arama isteği tavanı
+# Crossref "polite" havuzu için isteğe bağlı iletişim adresi. Boşsa public havuz kullanılır.
+polite_contact_email = ""
+
+[schedule]
+enabled = false
+timezone = "Europe/Istanbul"
+time = "08:00"
+catchup_max_runs_per_start = 1
+
+[panel]
+host = "127.0.0.1"
+port = 8765

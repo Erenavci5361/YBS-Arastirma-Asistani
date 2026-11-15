@@ -1,0 +1,9 @@
+baslik = "Self-servis iş zekâsının örgütsel karar verme süreçlerine etkisi"
+slug = "self-servis-is-zekasi-karar-verme"
+tarih = "2026-11-15"
+anahtar_tr = "self-servis iş zekâsı; karar verme; veri okuryazarlığı; veri yönetişimi"
+anahtar_en = "self-service business intelligence; decision making; data literacy; data governance"
+# Bu koşuya özgü daraltmalar (sözleşmeyi gevşetemez):
+yil_araligi = [2015, 2026]
+dahil_olcutleri = []
+haric_olcutleri = []

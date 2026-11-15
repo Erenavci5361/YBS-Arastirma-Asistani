@@ -1,0 +1,40 @@
+# Araştırma profili — motor ve ajanlar bu dosyayı okur.
+# Değişiklikler bir sonraki koşudan itibaren geçerlidir.
+
+[kullanici]
+rol = "Yönetim Bilişim Sistemleri (YBS) yüksek lisans öğrencisi"
+rapor_dili = "tr"
+
+[ilgi_alanlari]
+# Her alan için TR/EN arama terimleri, 15 günlük plan hazırlanırken ayrıntılandırılacak.
+alanlar = [
+  "Power BI ve self-servis iş zekâsı",
+  "İş zekâsı ve analitik",
+  "Veri madenciliği",
+  "Yapay zekâ uygulamaları (işletme ve YBS bağlamında)",
+  "Sosyal bilimlerde yapay zekâ",
+  "Dijital dönüşüm",
+  "Sürdürülebilirlik ve bilgi sistemleri",
+  "Endüstri 5.0 — yapay zekâ ve YBS perspektifi",
+  "İnsan-bilgisayar etkileşimi",
+]
+
+[tarama]
+diller = ["tr", "en"]
+kaynak_turu = "hakemli dergi makalesi"     # birincil hedef
+ikincil_kaynak_turu = ["hakemli konferans bildirisi"]   # yalnız açıkça hakemli ise
+haric = ["blog", "basın bülteni", "hakemsiz ön baskı (yalnız bağlam için, sayıya katılmaz)"]
+yil_araligi = { baslangic = 2015, bitis = 2026 }   # konuya göre koşu başında daraltılabilir
+hedef_kaynak_sayisi = { min = 6, ideal = 10, max = 15 }   # kota değil, üst sınır; az kanıt açıkça bildirilir
+aday_havuzu_max = 60     # eleme öncesi en fazla aday
+
+[rapor]
+uzunluk = "Kaynakça hariç yaklaşık 3–4 sayfa (≈1400–2000 kelime)"
+atif_stili = "APA 7"
+klasor_duzeni = "reports/YYYY-MM-DD/<konu-slug>/"
+
+[zamanlama]   # henüz etkin değil
+saat_dilimi = "Europe/Istanbul"
+saat = "08:00"
+plan_gun_sayisi = 15
+kacirilan_is_politikasi = "acilista_en_fazla_1_kosu"   # biriken günler sırayla, onaylı ilerler

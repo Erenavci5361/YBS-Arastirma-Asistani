@@ -1,0 +1,94 @@
+# Koşu #1 — sorgu planı (motor: python -m ybs_asistan discover 1)
+# Araştırma sorusu: Self-servis iş zekâsı (SSBI) araçları karar verme hızını, kalitesini ve kullanıcı
+# özerkliğini nasıl etkiliyor? Veri okuryazarlığı ve veri yönetişimi bu sonuçları nasıl değiştiriyor?
+# Power BI örnek teknolojidir; sorgular Power BI adıyla SINIRLANDIRILMAZ.
+# Alan: OpenAlex search.title_and_abstract (tam metin araması yanlış pozitifi artırdığı için kullanılmadı).
+# OpenAlex tür filtresi: article|review. Crossref tür filtresi: journal-article.
+
+max_aday = 30
+
+[[sorgu]]
+id = "Q01"
+servis = "openalex"
+dil = "en"
+ifade = '"self-service business intelligence" AND (decision OR "decision-making" OR "decision making")'
+yil = [2015, 2026]
+amac = "SSBI ve karar verme (çekirdek)"
+
+[[sorgu]]
+id = "Q02"
+servis = "openalex"
+dil = "en"
+ifade = '("self-service analytics" OR "self-service BI") AND (decision OR "decision-making" OR "decision making")'
+yil = [2015, 2026]
+amac = "Eş anlamlı terimlerle karar verme"
+
+[[sorgu]]
+id = "Q03"
+servis = "openalex"
+dil = "en"
+ifade = '("self-service business intelligence" OR "self-service BI" OR "self-service analytics") AND ("data literacy" OR governance)'
+yil = [2015, 2026]
+amac = "Düzenleyici değişkenler: veri okuryazarlığı / yönetişim"
+
+[[sorgu]]
+id = "Q04"
+servis = "openalex"
+dil = "en"
+ifade = '("self-service business intelligence" OR "self-service BI" OR "self-service analytics") AND (autonomy OR empowerment OR "end user" OR "end-user")'
+yil = [2015, 2026]
+amac = "Kullanıcı özerkliği"
+
+[[sorgu]]
+id = "Q05"
+servis = "openalex"
+dil = "en"
+ifade = '"business intelligence" AND ("decision quality" OR "decision speed" OR "decision-making speed")'
+yil = [2015, 2026]
+amac = "BI ve karar kalitesi/hızı (SSBI'ye genelleme için bağlam)"
+
+[[sorgu]]
+id = "Q06"
+servis = "openalex"
+dil = "tr"
+ifade = '"self-servis iş zekası" OR "self servis iş zekası" OR "self-service iş zekası" OR "kendi kendine hizmet iş zekası"'
+yil = [2015, 2026]
+amac = "Türkçe SSBI"
+
+[[sorgu]]
+id = "Q07"
+servis = "openalex"
+dil = "tr"
+ifade = '"iş zekası" AND ("karar verme" OR "karar alma" OR "karar destek")'
+yil = [2015, 2026]
+amac = "Türkçe BI ve karar verme"
+
+[[sorgu]]
+id = "Q08"
+servis = "crossref"
+dil = "en"
+ifade = "self-service business intelligence decision making data literacy governance"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["self[- ]?serv"]
+amac = "Crossref ile çapraz keşif (bibliyografik eşleşme; Boolean desteklemez)"
+
+[[sorgu]]
+id = "Q09"
+servis = "crossref"
+dil = "tr"
+ifade = "self servis iş zekası karar verme"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["self[- ]?servis?", "iş zek[aâ]s", "is zekas", "business intelligence"]
+amac = "Crossref Türkçe (DergiPark DOI'leri dahil)"
+
+[[sorgu]]
+id = "Q10"
+servis = "openalex"
+dil = "en"
+ifade = '"self-service business intelligence" OR "self-service BI"'
+yil = [2005, 2014]
+adet = 10
+temel_kaynak = true
+amac = "2015 öncesi temel kaynak adayları (ayrı işaretlenir)"

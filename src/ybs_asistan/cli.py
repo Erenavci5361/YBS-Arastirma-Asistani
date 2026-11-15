@@ -1,0 +1,376 @@
+"""Komut satırı. Aşama 1: manuel tek konu akışı; tarama/zamanlama yok.
+
+Kullanım:  python -m ybs_asistan <komut> [...]
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import shutil
+import sys
+import unicodedata
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from . import db
+from .config import load_settings
+from .providers import ProviderError, get_provider
+from .stages import Stage, next_stage
+
+# Her aşamanın tamamlandı sayılması için work/<run>/ altında olması gereken kanıt dosyası.
+ARTIFACTS: dict[Stage, str] = {
+    Stage.PLANNED: "kosu.toml",
+    Stage.SEARCHED: "adaylar.json",
+    Stage.SCREENED: "eleme.md",
+    Stage.APPROVED: "onay.md",
+    Stage.FETCHED: "kaynaklar.json",
+    Stage.EXTRACTED: "metin",
+    Stage.SYNTHESIZED: "sentez.md",
+    Stage.AUDITED: "denetim.md",
+}
+
+VERDICT_RX = re.compile(r"^\s*Karar\s*:\s*(gecti|duzeltme|basarisiz)\s*$", re.IGNORECASE | re.MULTILINE)
+
+
+def slugify(text: str) -> str:
+    tr = str.maketrans("çğıöşüÇĞİÖŞÜâÂ", "cgiosuCGIOSUaA")
+    norm = unicodedata.normalize("NFKD", text.translate(tr)).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", norm.lower()).strip("-")[:60] or "konu"
+
+
+def today(tz: str) -> str:
+    return datetime.now(ZoneInfo(tz)).strftime("%Y-%m-%d")
+
+
+# ---------------------------------------------------------------- komutlar
+def cmd_doctor(s, args) -> int:
+    ok = True
+    print(f"Proje kökü : {s.root}")
+    print(f"Ayar dosyası: {s.source_file.name}")
+    print(f"Python     : {sys.version.split()[0]}")
+    try:
+        ZoneInfo(s.timezone)
+        print(f"Saat dilimi: {s.timezone} OK")
+    except Exception as exc:  # tzdata eksik olabilir (Windows)
+        ok = False
+        print(f"Saat dilimi: HATA {exc} -> 'pip install tzdata'")
+    try:
+        prov = get_provider(s.llm)
+        print(f"Sağlayıcı  : {prov.name} (ücretli çağrı: {s.llm.get('allow_paid_calls', False)})")
+    except ProviderError as exc:
+        ok = False
+        print(f"Sağlayıcı  : HATA {exc}")
+    for d in s.paths.all_dirs():
+        print(f"{'var ' if d.exists() else 'YOK '} {d.relative_to(s.root) if d.is_relative_to(s.root) else d}")
+    if s.paths.state_db.exists():
+        with db.session(s.paths.state_db) as c:
+            v = c.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone()
+            print(f"SQLite     : şema v{v['value'] if v else '?'}")
+    else:
+        print("SQLite     : henüz oluşturulmadı -> 'init'")
+    return 0 if ok else 1
+
+
+def cmd_init(s, args) -> int:
+    for d in s.paths.all_dirs():
+        d.mkdir(parents=True, exist_ok=True)
+    with db.session(s.paths.state_db) as c:
+        db.init_db(c)
+    print(f"Klasörler ve veritabanı hazır: {s.paths.state_db}")
+    return 0
+
+
+def cmd_new_run(s, args) -> int:
+    run_date = args.date or today(s.timezone)
+    slug = args.slug or slugify(args.title)
+    work = s.paths.work / f"{run_date}_{slug}"
+    work.mkdir(parents=True, exist_ok=True)
+    kosu = work / "kosu.toml"
+    if not kosu.exists():
+        kosu.write_text(
+            f'baslik = "{args.title}"\nslug = "{slug}"\ntarih = "{run_date}"\n'
+            f'anahtar_tr = "{args.kw_tr}"\nanahtar_en = "{args.kw_en}"\n'
+            '# Bu koşuya özgü daraltmalar (sözleşmeyi gevşetemez):\nyil_araligi = [2015, 2026]\n'
+            'dahil_olcutleri = []\nharic_olcutleri = []\n',
+            encoding="utf-8",
+        )
+    with db.session(s.paths.state_db) as c:
+        db.init_db(c)
+        tid = db.upsert_topic(c, slug, args.title, args.kw_tr, args.kw_en)
+        rid = db.create_run(c, tid, run_date, work)
+        row = c.execute("SELECT stage FROM runs WHERE id=?", (rid,)).fetchone()
+        if row["stage"] is None:
+            db.complete_stage(c, rid, Stage.PLANNED, "kosu.toml oluşturuldu")
+    print(f"Koşu #{rid} hazır: {work}")
+    print("Sonraki adım: docs/manuel-akis.md -> Adım 2 (aday toplama), sonra 'advance'.")
+    return 0
+
+
+def _run_row(c, run_id):
+    row = c.execute(
+        "SELECT r.*, t.slug, t.title FROM runs r JOIN topics t ON t.id=r.topic_id WHERE r.id=?", (run_id,)
+    ).fetchone()
+    if row is None:
+        raise SystemExit(f"Koşu bulunamadı: {run_id}")
+    return row
+
+
+def cmd_status(s, args) -> int:
+    if not s.paths.state_db.exists():
+        print("Veritabanı yok. Önce: python -m ybs_asistan init")
+        return 0
+    with db.session(s.paths.state_db) as c:
+        rows = c.execute(
+            "SELECT r.id, r.run_date, r.status, r.stage, t.title FROM runs r "
+            "JOIN topics t ON t.id=r.topic_id ORDER BY r.run_date DESC, r.id DESC LIMIT 30"
+        ).fetchall()
+    if not rows:
+        print("Kayıtlı koşu yok.")
+    for r in rows:
+        nxt = next_stage(Stage(r["stage"]) if r["stage"] else None)
+        print(f"#{r['id']:<3} {r['run_date']}  {r['status']:<14} son={r['stage'] or '-':<14} "
+              f"sıradaki={nxt or '-':<14} {r['title']}")
+    return 0
+
+
+def cmd_resume(s, args) -> int:
+    """Kaçırılan/yarım işleri listeler. Aşama 1'de hiçbir şeyi kendiliğinden çalıştırmaz."""
+    if not s.paths.state_db.exists():
+        print("Bekleyen iş yok (veritabanı yok).")
+        return 0
+    with db.session(s.paths.state_db) as c:
+        rows = db.unfinished_runs(c)
+    if not rows:
+        print("Bekleyen iş yok.")  # boş döngü filtresi: yapılacak gerçek iş yoksa dur
+        return 0
+    for r in rows:
+        nxt = next_stage(Stage(r["stage"]) if r["stage"] else None)
+        print(f"#{r['id']} {r['run_date']} [{r['status']}] {r['title']} -> sıradaki aşama: {nxt}")
+        if r["error"]:
+            print(f"    son hata: {r['error']}")
+    return 0
+
+
+def cmd_advance(s, args) -> int:
+    stage = Stage(args.stage)
+    if stage is Stage.APPROVED:
+        print("Onay aşaması yalnız 'approve' komutuyla geçilir.")
+        return 2
+    if stage in (Stage.PUBLISHED, Stage.WIKI_INGESTED):
+        print("Bu aşama için 'publish' (veya ileride 'ingest') komutunu kullanın.")
+        return 2
+    with db.session(s.paths.state_db) as c:
+        run = _run_row(c, args.run_id)
+        artifact = Path(run["work_dir"]) / ARTIFACTS[stage]
+        if not artifact.exists() or (artifact.is_dir() and not any(artifact.iterdir())):
+            print(f"Eksik kanıt dosyası: {artifact}")
+            return 1
+        if stage is Stage.AUDITED:
+            m = VERDICT_RX.search(artifact.read_text(encoding="utf-8"))
+            if not m:
+                print("denetim.md içinde 'Karar: gecti|duzeltme|basarisiz' satırı yok.")
+                return 1
+            verdict = m.group(1).lower()
+            rnd = c.execute("SELECT COUNT(*) n FROM audits WHERE run_id=?", (run["id"],)).fetchone()["n"] + 1
+            c.execute("INSERT INTO audits(run_id, round, verdict, report_path, at) VALUES (?,?,?,?,?)",
+                      (run["id"], rnd, verdict, str(artifact), db.now_iso()))
+            if verdict != "gecti":
+                max_rounds = s.raw.get("budget", {}).get("max_revision_rounds", 2)
+                if verdict == "basarisiz" or rnd > max_rounds:
+                    db.fail_run(c, run["id"], stage, f"Denetim: {verdict} (tur {rnd})")
+                    print(f"Koşu başarısız işaretlendi (denetim: {verdict}, tur {rnd}). İnsan incelemesi gerekli.")
+                else:
+                    db.log_stage(c, run["id"], stage, "revision_requested", f"tur {rnd}")
+                    print(f"Denetim: düzeltme (tur {rnd}). sentez.md düzeltilip yeni denetim yapılmalı.")
+                return 1
+        try:
+            db.complete_stage(c, run["id"], stage, args.note)
+        except ValueError as exc:
+            print(exc)
+            return 1
+    print(f"Koşu #{args.run_id}: '{stage}' tamamlandı.")
+    return 0
+
+
+def cmd_approve(s, args) -> int:
+    with db.session(s.paths.state_db) as c:
+        run = _run_row(c, args.run_id)
+        onay = Path(run["work_dir"]) / "onay.md"
+        if not onay.exists():
+            print(f"Önce {onay} dosyasını yazın: onaylanan kaynak listesi ve onaylayan notu.")
+            return 1
+        try:
+            db.complete_stage(c, run["id"], Stage.APPROVED, args.note or "insan onayı")
+        except ValueError as exc:
+            print(exc)
+            return 1
+    print(f"Koşu #{args.run_id}: eleme listesi onaylandı.")
+    return 0
+
+
+def cmd_publish(s, args) -> int:
+    with db.session(s.paths.state_db) as c:
+        run = _run_row(c, args.run_id)
+        if run["stage"] != Stage.AUDITED:
+            print(f"Yayın için son aşama 'audited' olmalı (şu an: {run['stage']}).")
+            return 1
+        last = c.execute("SELECT verdict FROM audits WHERE run_id=? ORDER BY round DESC LIMIT 1",
+                         (run["id"],)).fetchone()
+        if not last or last["verdict"] != "gecti":
+            print("Son denetim kararı 'gecti' değil; yayın yapılmaz.")
+            return 1
+        work = Path(run["work_dir"])
+        out = s.paths.reports / run["run_date"] / run["slug"]
+        out.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(work / "sentez.md", out / "rapor.md")
+        shutil.copy2(work / "denetim.md", out / "denetim.md")
+        for extra in ("kaynak_tablosu.md",):
+            if (work / extra).exists():
+                shutil.copy2(work / extra, out / extra)
+        db.complete_stage(c, run["id"], Stage.PUBLISHED, str(out))
+    print(f"Rapor yayımlandı: {out}")
+    return 0
+
+
+def _work_of(s, run_id):
+    with db.session(s.paths.state_db) as c:
+        run = _run_row(c, run_id)
+    return run, Path(run["work_dir"])
+
+
+def cmd_discover(s, args) -> int:
+    """Gerçek ağ çağrısı: OpenAlex + Crossref arama (ücretsiz uç noktalar). Ücretli servis yok."""
+    from .discovery import collect, render
+    run, work = _work_of(s, args.run_id)
+    if run["stage"] != Stage.PLANNED:
+        print(f"discover yalnız 'planned' aşamasında çalışır (şu an: {run['stage']}).")
+        return 1
+    if not (work / "sorgular.toml").exists():
+        print(f"Eksik: {work / 'sorgular.toml'}")
+        return 1
+    sc = s.raw.get("search", {})
+    log = collect.discover(work, s.paths.raw, run["run_date"], s.timezone, sc, sc.get("polite_contact_email", ""),
+                           force=args.force)
+    render.render_scan_log(work)
+    print(f"Yeni istek: {log['istek_sayisi']} · önbellek: {log['onbellekten']} · tekil: {log['tekil_kayit']} · havuz: {log['havuza_alinan']} · hata: {len(log['hatalar'])}")
+    for h in log["hatalar"]:
+        print("  HATA", h)
+    return 0 if log["havuza_alinan"] else 1
+
+
+def cmd_enrich(s, args) -> int:
+    """Crossref DOI doğrulaması + DOAJ hakem beyanı + OA bağlantı kontrolü."""
+    from .discovery import collect, render
+    run, work = _work_of(s, args.run_id)
+    sc = s.raw.get("search", {})
+    cands = collect.enrich(work, s.paths.raw, run["run_date"], s.timezone, sc.get("polite_contact_email", ""),
+                           force=args.force)
+    render.render_scan_log(work)
+    render.render_candidates(work)
+    with db.session(s.paths.state_db) as c:
+        db.sync_candidates(c, run["id"], cands)
+    print(f"{len(cands)} aday doğrulandı/zenginleştirildi -> {work / 'adaylar.md'}")
+    return 0
+
+
+def cmd_render(s, args) -> int:
+    """eleme.json (eleyicinin kararları) ile aday listesini ve eleme.md'yi yeniden üret, DB'ye yansıt."""
+    import json as _json
+    from .discovery import render
+    run, work = _work_of(s, args.run_id)
+    render.render_scan_log(work)
+    render.render_candidates(work)
+    cands = _json.loads((work / "adaylar.json").read_text(encoding="utf-8"))
+    eleme = {}
+    if (work / "eleme.json").exists():
+        eleme = {e["aday_no"]: e for e in _json.loads((work / "eleme.json").read_text(encoding="utf-8"))}
+        missing = [c["aday_no"] for c in cands if c["aday_no"] not in eleme]
+        if missing:
+            print(f"Uyarı: eleme kararı olmayan adaylar: {', '.join(missing)}")
+        bad = [k for k, e in eleme.items() if e.get("karar") not in ("dahil", "haric", "insana_sor") or not e.get("gerekce")]
+        if bad:
+            print(f"HATA: geçersiz karar veya gerekçesiz kayıt: {', '.join(bad)}")
+            return 1
+        render.render_screening(work)
+    with db.session(s.paths.state_db) as c:
+        db.sync_candidates(c, run["id"], cands, eleme)
+    print(f"Güncellendi: {work / 'adaylar.md'}")
+    return 0
+
+
+def cmd_verify_raw(s, args) -> int:
+    """tarama_kaydi.json'daki her ham dosyanın SHA-256 değerini yeniden hesaplar."""
+    import json as _json
+    from . import rawstore
+    bad = checked = 0
+    for log_file in s.paths.work.glob("*/tarama_kaydi.json"):
+        log = _json.loads(log_file.read_text(encoding="utf-8"))
+        entries = [(q["raw_path"], q["raw_sha256"]) for q in log["sorgular"] if q.get("raw_path")]
+        for p, h in entries:
+            checked += 1
+            if not rawstore.verify(Path(p), h):
+                bad += 1
+                print(f"BOZUK/EKSİK: {p}")
+    adaylar = list(s.paths.work.glob("*/adaylar.json"))
+    for f in adaylar:
+        for c in _json.loads(f.read_text(encoding="utf-8")):
+            cr = (c.get("dogrulama") or {}).get("crossref") or {}
+            if cr.get("raw_path"):
+                checked += 1
+                if not rawstore.verify(Path(cr["raw_path"]), cr["raw_sha256"]):
+                    bad += 1
+                    print(f"BOZUK/EKSİK: {cr['raw_path']}")
+    print(f"Ham dosya bütünlüğü: {checked} kontrol, {bad} sorun.")
+    return 1 if bad else 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="ybs", description="YBS araştırma asistanı (Aşama 1, manuel)")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("doctor", help="ortam ve ayar kontrolü")
+    sub.add_parser("init", help="klasörleri ve SQLite şemasını oluştur")
+    n = sub.add_parser("new-run", help="tek konu için manuel koşu aç")
+    n.add_argument("--title", required=True)
+    n.add_argument("--slug")
+    n.add_argument("--kw-tr", default="")
+    n.add_argument("--kw-en", default="")
+    n.add_argument("--date", help="YYYY-MM-DD (varsayılan: bugün, Europe/Istanbul)")
+    sub.add_parser("status", help="koşuları listele")
+    sub.add_parser("resume", help="yarım/kaçırılan işleri göster (çalıştırmaz)")
+    a = sub.add_parser("advance", help="kanıt dosyası varsa aşamayı tamamla")
+    a.add_argument("run_id", type=int)
+    a.add_argument("stage", choices=[st.value for st in Stage])
+    a.add_argument("--note")
+    ap = sub.add_parser("approve", help="insan onayı kapısı")
+    ap.add_argument("run_id", type=int)
+    ap.add_argument("--note")
+    pb = sub.add_parser("publish", help="denetimden geçen raporu reports/ altına yayımla")
+    pb.add_argument("run_id", type=int)
+    for name, hlp in (("discover", "OpenAlex+Crossref ile aday topla (ağ erişimi)"),
+                      ("enrich", "Crossref DOI, DOAJ hakem ve OA bağlantı doğrulaması (ağ erişimi)"),
+                      ("render", "eleme.json ile aday listesini yeniden üret")):
+        sp = sub.add_parser(name, help=hlp)
+        sp.add_argument("run_id", type=int)
+        if name in ("discover", "enrich"):
+            sp.add_argument("--force", action="store_true", help="önbelleği yok say, tüm sorguları yeniden gönder")
+    sub.add_parser("verify-raw", help="raw/ dosyalarının SHA-256 bütünlüğünü denetle")
+    return p
+
+
+COMMANDS = {
+    "doctor": cmd_doctor, "init": cmd_init, "new-run": cmd_new_run, "status": cmd_status,
+    "resume": cmd_resume, "advance": cmd_advance, "approve": cmd_approve, "publish": cmd_publish,
+    "discover": cmd_discover, "enrich": cmd_enrich, "render": cmd_render, "verify-raw": cmd_verify_raw,
+}
+
+
+def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    args = build_parser().parse_args(argv)
+    return COMMANDS[args.cmd](load_settings(), args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

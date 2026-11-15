@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ybs-arastirma-asistani"
+version = "0.1.0"
+description = "Yerel/VPS taşınabilir YBS akademik literatür sentez asistanı"
+requires-python = ">=3.12"
+# Motor, keşif bağlayıcıları (OpenAlex/Crossref/DOAJ; urllib) ve panel yalnız standart kütüphane kullanır.
+# Geliştirme ortamı: Python 3.14.5, .venv (bkz. .python-version).
+dependencies = [
+  "tzdata>=2024.1; sys_platform == 'win32'",  # Windows'ta zoneinfo için IANA saat dilimi verisi
+]
+
+[project.optional-dependencies]
+# Onaydan sonraki tam metin çıkarma adımında kurulacak:
+pdf = ["pypdf>=4.0"]
+# Panel ileride FastAPI'ye taşınırsa:
+panel = ["fastapi>=0.110", "uvicorn>=0.29"]
+
+[project.scripts]
+ybs = "ybs_asistan.cli:main"
+ybs-panel = "ybs_panel.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

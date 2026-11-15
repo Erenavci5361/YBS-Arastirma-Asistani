@@ -1,0 +1,328 @@
+"""Keşif koşusu: sorgular -> ham yanıtlar (raw/) -> birleştirilmiş aday havuzu -> doğrulama.
+
+Ham API yanıtları rawstore ile bir kez yazılır; analiz katmanı yalnız work/<run>/ altındaki türev
+JSON/Markdown dosyalarıyla çalışır.
+"""
+from __future__ import annotations
+
+import json
+import tomllib
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from .. import rawstore
+from . import http, sources
+
+# Dergi listeleri: kabul ölçütü dış hakem süreci gerektirdiği bilinen ulusal kayıtlar.
+# Bu bir DOLAYLI kanıttır (dergi düzeyi; makale düzeyi değil).
+INDIRECT_PEER_REVIEW_LISTS = {
+    "norway-1": "Norveç Bilimsel Yayın Kanalları Kaydı, düzey 1",
+    "norway-2": "Norveç Bilimsel Yayın Kanalları Kaydı, düzey 2",
+    "jufo-1": "Finlandiya JUFO, düzey 1",
+    "jufo-2": "Finlandiya JUFO, düzey 2",
+    "jufo-3": "Finlandiya JUFO, düzey 3",
+}
+OA_OK_STATUSES = {"gold", "diamond", "hybrid", "green", "bronze"}
+
+
+def now_local(tz: str) -> str:
+    return datetime.now(ZoneInfo(tz)).isoformat(timespec="seconds")
+
+
+def load_queries(work: Path) -> dict:
+    with (work / "sorgular.toml").open("rb") as fh:
+        return tomllib.load(fh)
+
+
+def _store_raw(raw_dir: Path, run_date: str, name: str, resp: http.Response) -> tuple[str, str]:
+    path, digest = rawstore.store(raw_dir, run_date, name, resp.body)
+    return str(path), digest
+
+
+def _key(rec: dict) -> str:
+    return f"doi:{rec['doi']}" if rec.get("doi") else f"t:{sources.norm_title(rec.get('title'))}|{rec.get('year')}"
+
+
+def _merge(base: dict, extra: dict) -> None:
+    for k, v in extra.items():
+        if k == "found_via":
+            continue
+        if base.get(k) in (None, "", []) and v not in (None, "", []):
+            base[k] = v
+
+
+QUERY_KEYS = ("servis", "ifade", "alan", "yil", "adet")
+
+
+def _previous_entries(work: Path) -> dict[str, dict]:
+    """Önceki başarılı sorgular: girdi değişmediyse ve ham dosya sağlamsa ağ çağrısı tekrarlanmaz."""
+    f = work / "tarama_kaydi.json"
+    if not f.exists():
+        return {}
+    prev = json.loads(f.read_text(encoding="utf-8"))
+    return {e["id"]: e for e in prev.get("sorgular", []) if not e.get("hata") and e.get("raw_path")}
+
+
+def _same_inputs(item: dict, prev: dict) -> bool:
+    return all(prev.get("girdi", {}).get(k) == item.get(k) for k in QUERY_KEYS)
+
+
+def _tag(item: dict, recs: list[dict], entry: dict) -> list[dict]:
+    """Sıra bilgisini ekler; sorguda 'on_filtre' varsa başlık+özet üzerinde regex ön-filtresi uygular.
+
+    Ön-filtre yalnız Boolean desteklemeyen servisler (Crossref ilgililik araması) için kullanılır ve
+    elenen kayıt sayısı tarama kaydına yazılır. Bu bir anlamsal eleme değildir.
+    """
+    import re
+    pats = [re.compile(p, re.IGNORECASE) for p in item.get("on_filtre", [])]
+    kept = []
+    for rank, r in enumerate(recs, 1):
+        if pats and not any(p.search(f"{r.get('title') or ''} {r.get('abstract') or ''}") for p in pats):
+            continue
+        r["found_via"] = [{"sorgu": item["id"], "sira": rank}]
+        r["temel_kaynak_adayi"] = bool(item.get("temel_kaynak"))
+        kept.append(r)
+    if pats:
+        entry["on_filtre"] = item["on_filtre"]
+        entry["on_filtre_elenen"] = len(recs) - len(kept)
+    entry["havuza_aday"] = len(kept)
+    return kept
+
+
+def discover(work: Path, raw_dir: Path, run_date: str, tz: str, budget: dict, mailto: str = "",
+             force: bool = False) -> dict:
+    q = load_queries(work)
+    previous = {} if force else _previous_entries(work)
+    max_requests = int(budget.get("max_requests", 30))
+    min_remaining_usd = float(budget.get("openalex_min_remaining_usd", 0.02))
+    max_candidates = int(q.get("max_aday", 30))
+    log = {"baslangic": now_local(tz), "sorgular": [], "hatalar": [], "uyarilar": []}
+    per_query: list[tuple[str, list[dict]]] = []
+    requests_made = 0
+
+    for item in q["sorgu"]:
+        entry = {k: item.get(k) for k in ("id", "servis", "dil", "ifade", "alan", "yil", "amac")}
+        if item["servis"] == "openalex" and not entry["alan"]:
+            entry["alan"] = "search.title_and_abstract"
+        entry["girdi"] = {k: item.get(k) for k in QUERY_KEYS}
+        entry["zaman"] = now_local(tz)
+        prev = previous.get(item["id"])
+        if prev and _same_inputs(item, prev) and rawstore.verify(Path(prev["raw_path"]), prev["raw_sha256"]):
+            body = json.loads(Path(prev["raw_path"]).read_text(encoding="utf-8"))
+            if item["servis"] == "openalex":
+                recs = [sources.openalex_to_record(w) for w in body.get("results", [])]
+            else:
+                recs = [sources.crossref_to_record(it) for it in body.get("message", {}).get("items", [])]
+            for k in ("sonuc_sayisi", "maliyet_usd", "kalan_gunluk_usd", "oql", "not", "raw_path", "raw_sha256", "alinan", "http", "zaman"):
+                if k in prev:
+                    entry[k] = prev[k]
+            entry["onbellek"] = "Girdi değişmedi; önceki ham yanıt yeniden kullanıldı (ağ çağrısı yok)."
+            per_query.append((item["id"], _tag(item, recs, entry)))
+            log["sorgular"].append(entry)
+            continue
+        if requests_made >= max_requests:
+            log["uyarilar"].append(f"İstek tavanı ({max_requests}) doldu; {item['id']} çalıştırılmadı.")
+            entry["hata"] = "çalıştırılmadı (istek tavanı)"
+            log["sorgular"].append(entry)
+            continue
+        try:
+            yil = tuple(item["yil"])
+            if item["servis"] == "openalex":
+                resp, results = sources.openalex_search(item["ifade"], yil, per_page=item.get("adet", 25),
+                                                        field=entry["alan"])
+                recs = [sources.openalex_to_record(w) for w in results]
+                rem = resp.meta.get("remaining_usd")
+                entry.update(sonuc_sayisi=resp.meta["count"], maliyet_usd=resp.meta["cost_usd"],
+                             kalan_gunluk_usd=rem, oql=resp.meta["oql"])
+                if resp.meta.get("notice_present"):
+                    entry["not"] = "Yanıtta 'notice' alanı vardı (API anahtarı önerisi); veri olarak kaydedildi, uygulanmadı."
+            elif item["servis"] == "crossref":
+                resp, items = sources.crossref_search(item["ifade"], yil[0], yil[1],
+                                                      rows=item.get("adet", 20), mailto=mailto)
+                recs = [sources.crossref_to_record(it) for it in items]
+                entry.update(sonuc_sayisi=resp.meta["count"], maliyet_usd=0.0)
+                rem = None
+            else:
+                raise ValueError(f"Bilinmeyen servis: {item['servis']}")
+            requests_made += 1
+            entry["raw_path"], entry["raw_sha256"] = _store_raw(raw_dir, run_date, f"{item['id']}_{item['servis']}.json", resp)
+            entry["alinan"] = len(recs)
+            entry["http"] = resp.status
+            per_query.append((item["id"], _tag(item, recs, entry)))
+            if rem is not None and float(rem) < min_remaining_usd:
+                log["uyarilar"].append(f"OpenAlex kalan günlük bütçe {rem} $; kalan OpenAlex sorguları durduruldu.")
+                max_requests = requests_made  # güvenli dur
+        except (http.HttpError, ValueError, KeyError) as exc:
+            entry["hata"] = str(exc)
+            log["hatalar"].append(f"{item['id']}: {exc}")
+        log["sorgular"].append(entry)
+
+    # Birleştirme (DOI, yoksa normalize başlık+yıl) ve sıra-sıra (round-robin) havuz seçimi.
+    merged: dict[str, dict] = {}
+    order: list[str] = []
+    depth = max((len(r) for _, r in per_query), default=0)
+    for rank in range(depth):
+        for _, recs in per_query:
+            if rank >= len(recs):
+                continue
+            rec = recs[rank]
+            if not rec.get("title"):
+                continue
+            k = _key(rec)
+            if k in merged:
+                merged[k]["found_via"].extend(rec["found_via"])
+                merged[k]["temel_kaynak_adayi"] |= rec["temel_kaynak_adayi"]
+                _merge(merged[k], rec)
+            else:
+                merged[k] = rec
+                order.append(k)
+    unique_total = len(order)
+    chosen = order[:max_candidates]
+    candidates = []
+    for i, k in enumerate(chosen, 1):
+        rec = merged[k]
+        rec["aday_no"] = f"A{i:02d}"
+        candidates.append(rec)
+    log.update(bitis=now_local(tz), istek_sayisi=requests_made,
+               onbellekten=sum(1 for e in log["sorgular"] if e.get("onbellek")), tekil_kayit=unique_total,
+               havuza_alinan=len(candidates), havuz_disi=max(0, unique_total - len(candidates)),
+               tekrar_birlesen=sum(len(r) for _, r in per_query) - unique_total)
+    (work / "adaylar.json").write_text(json.dumps(candidates, ensure_ascii=False, indent=2), encoding="utf-8")
+    (work / "tarama_kaydi.json").write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
+    return log
+
+
+# ------------------------------------------------------------------ doğrulama / zenginleştirme
+def _first_family(names: list[str]) -> str:
+    return sources.norm_title(names[0].split()[-1]) if names else ""
+
+
+def peer_review(rec: dict, doaj: dict | None) -> tuple[str, str]:
+    """(durum, kanıt). DOI veya 'journal-article' etiketi tek başına kanıt sayılmaz."""
+    if rec.get("venue_type") not in ("journal", None):
+        return "belirsiz", f"Yayın yeri türü '{rec.get('venue_type')}'; dergi değil, hakem süreci belgelenmedi."
+    if doaj:
+        ed = (doaj.get("bibjson") or {}).get("editorial") or {}
+        proc = ed.get("review_process") or []
+        if proc:
+            return "dogrulandi", f"DOAJ dergi kaydı: {', '.join(proc)}; politika: {ed.get('review_url') or 'belirtilmemiş'}"
+    lists = [INDIRECT_PEER_REVIEW_LISTS[x] for x in rec.get("venue_listed_in", []) if x in INDIRECT_PEER_REVIEW_LISTS]
+    if lists:
+        return "dolayli", ("Dergi, kabul ölçütü dış hakem süreci olan kayıtta: " + "; ".join(lists)
+                           + ". Dergi düzeyinde dolaylı kanıt; dergi sayfasından teyit önerilir.")
+    return "belirsiz", "DOAJ'da hakem süreci kaydı yok ve hakem şartlı ulusal kayıtlarda bulunamadı; elle kontrol gerekli."
+
+
+def check_link(url: str) -> dict:
+    try:
+        r = http.get(url, timeout=20, retries=1, max_bytes=4096,
+                     extra_headers={"Accept": "application/pdf,text/html;q=0.9,*/*;q=0.5"})
+        return {"url": url, "http": r.status, "content_type": r.headers.get("content-type"), "final_url": r.url}
+    except http.HttpError as exc:
+        return {"url": url, "http": exc.status, "hata": str(exc)}
+
+
+def enrich(work: Path, raw_dir: Path, run_date: str, tz: str, mailto: str = "", force: bool = False) -> list[dict]:
+    """Önbellek: Crossref yanıtı raw/'da sağlamsa, DOAJ sonucu ve bağlantı kontrolü work/ önbelleğinde
+    varsa yeniden ağ çağrısı yapılmaz (girdi = DOI / ISSN / URL)."""
+    cands = json.loads((work / "adaylar.json").read_text(encoding="utf-8"))
+    cache_file = work / "dogrulama_onbellek.json"
+    cache = {"doaj": {}, "link": {}, "crossref": {}}
+    if cache_file.exists() and not force:
+        cache.update(json.loads(cache_file.read_text(encoding="utf-8")))
+    doaj_cache: dict[str, dict | None] = cache["doaj"]
+    log = json.loads((work / "tarama_kaydi.json").read_text(encoding="utf-8"))
+    log.setdefault("dogrulama", {"baslangic": now_local(tz), "crossref_istek": 0, "doaj_istek": 0, "baglanti_kontrol": 0, "hatalar": []})
+    dl = log["dogrulama"]
+    dl.update(baslangic=now_local(tz), crossref_istek=0, doaj_istek=0, baglanti_kontrol=0, hatalar=[], onbellek_kullanim=0)
+
+    for rec in cands:
+        v: dict = {"crossref": None}
+        # 1) Crossref DOI kaydıyla künye karşılaştırması
+        if rec.get("doi"):
+            try:
+                hit = cache["crossref"].get(rec["doi"])
+                if hit and rawstore.verify(Path(hit[0]), hit[1]):
+                    path, sha = hit
+                    msg = json.loads(Path(path).read_text(encoding="utf-8")).get("message", {})
+                    dl["onbellek_kullanim"] += 1
+                else:
+                    resp, msg = sources.crossref_work(rec["doi"], mailto)
+                    dl["crossref_istek"] += 1
+                    path, sha = _store_raw(raw_dir, run_date, f"crossref_doi_{rec['aday_no']}.json", resp)
+                    cache["crossref"][rec["doi"]] = [path, sha]
+                cr = sources.crossref_to_record(msg)
+                v["crossref"] = {
+                    "bulundu": True, "raw_path": path, "raw_sha256": sha,
+                    "baslik_eslesir": sources.norm_title(cr["title"]) == sources.norm_title(rec["title"]),
+                    "yil_crossref": cr["year"], "yil_eslesir": cr["year"] == rec.get("year"),
+                    "dergi_crossref": cr["venue"],
+                    "dergi_eslesir": sources.norm_title(cr["venue"]) == sources.norm_title(rec.get("venue")),
+                    "ilk_yazar_eslesir": _first_family(cr["authors"]) == _first_family(rec.get("authors", [])),
+                    "yazarlar_crossref": cr["authors"], "tur_crossref": cr["work_type"],
+                    "cilt": cr["volume"], "sayi": cr["issue"], "sayfa": cr["pages"],
+                }
+                for k_src, k_dst in (("issn", "issn"), ("volume", "volume"), ("issue", "issue"), ("pages", "pages"), ("publisher", "publisher")):
+                    if not rec.get(k_dst) and cr.get(k_src):
+                        rec[k_dst] = cr[k_src]
+                if not rec.get("abstract") and cr.get("abstract"):
+                    rec["abstract"], rec["abstract_source"] = cr["abstract"], "crossref"
+            except http.HttpError as exc:
+                v["crossref"] = {"bulundu": False, "hata": str(exc)}
+                dl["hatalar"].append(f"{rec['aday_no']} crossref: {exc}")
+        # 2) DOAJ dergi kaydı (hakem süreci beyanı)
+        doaj_rec = None
+        for issn in rec.get("issn") or []:
+            if issn not in doaj_cache:
+                try:
+                    resp, doaj_cache[issn] = sources.doaj_journal(issn)
+                    dl["doaj_istek"] += 1
+                    if doaj_cache[issn]:
+                        _store_raw(raw_dir, run_date, f"doaj_{issn}.json", resp)
+                except http.HttpError as exc:
+                    doaj_cache[issn] = None
+                    dl["hatalar"].append(f"{rec['aday_no']} doaj {issn}: {exc}")
+            if doaj_cache[issn]:
+                doaj_rec = doaj_cache[issn]
+                break
+        v["doaj_kaydi"] = bool(doaj_rec)
+        rec["peer_review_status"], rec["peer_review_evidence"] = peer_review(rec, doaj_rec)
+        # 3) Yasal açık erişim bağlantısı kontrolü (yalnız ilk 4 KB okunur, indirilmez)
+        link = None
+        if rec.get("is_oa") and rec.get("oa_status") in OA_OK_STATUSES:
+            url = rec.get("oa_pdf_url") or rec.get("oa_url") or rec.get("oa_landing_url")
+            if url:
+                if url in cache["link"]:
+                    link = cache["link"][url]
+                    dl["onbellek_kullanim"] += 1
+                else:
+                    link = check_link(url)
+                    link["zaman"] = now_local(tz)
+                    cache["link"][url] = link
+                    dl["baglanti_kontrol"] += 1
+        v["oa_baglanti"] = link
+        ok = bool(link and link.get("http") and 200 <= link["http"] < 300)
+        ctype = (link or {}).get("content_type") or ""
+        if ok and link["url"] == rec.get("oa_pdf_url") and "pdf" not in ctype:
+            ok = False  # PDF bağlantısı PDF döndürmedi: tam metin kanıtlanmış sayılmaz
+            link["not"] = f"PDF bağlantısı '{ctype}' döndürdü"
+        if ok:
+            rec["access_level"] = "tam_metin"
+            rec["access_note"] = f"Yasal açık erişim ({rec['oa_status']}, lisans: {rec.get('oa_license') or 'belirtilmemiş'}); bağlantı yanıt verdi. Tam metin henüz indirilmedi/okunmadı."
+        else:
+            rec["access_level"] = "yalnizca_ozet" if rec.get("abstract") else "yalnizca_kunye"
+            if link:
+                why = link.get("not") or link.get("http") or link.get("hata")
+                rec["access_note"] = (f"OA olarak işaretli ({rec.get('oa_status')}) ama bağlantı otomatik kontrolde doğrulanamadı "
+                                      f"({why}); tarayıcıda elle kontrol edilmeli: {link['url']}")
+            elif rec.get("is_oa"):
+                rec["access_note"] = f"OA durumu '{rec.get('oa_status')}', bağlantı yok."
+            else:
+                rec["access_note"] = "Açık erişim tam metin bulunamadı (OpenAlex: kapalı/bilinmiyor)."
+        rec["dogrulama"] = v
+    dl["bitis"] = now_local(tz)
+    cache_file.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
+    (work / "adaylar.json").write_text(json.dumps(cands, ensure_ascii=False, indent=2), encoding="utf-8")
+    (work / "tarama_kaydi.json").write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
+    return cands

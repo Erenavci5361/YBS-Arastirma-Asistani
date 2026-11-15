@@ -1,0 +1,239 @@
+"""SQLite iş durumu. Okunabilir içerik Markdown'dadır; burada yalnız durum ve üst veri tutulur."""
+from __future__ import annotations
+
+import sqlite3
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Iterator
+
+from .stages import ORDER, HUMAN_GATES, RunStatus, Stage, next_stage
+
+SCHEMA_VERSION = 2
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+
+CREATE TABLE IF NOT EXISTS topics (
+    id            INTEGER PRIMARY KEY,
+    plan_day      INTEGER,                 -- 15 günlük plandaki gün (manuel koşuda NULL olabilir)
+    slug          TEXT NOT NULL UNIQUE,
+    title         TEXT NOT NULL,
+    keywords_tr   TEXT NOT NULL DEFAULT '',
+    keywords_en   TEXT NOT NULL DEFAULT '',
+    created_at    TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS runs (
+    id            INTEGER PRIMARY KEY,
+    topic_id      INTEGER NOT NULL REFERENCES topics(id),
+    run_date      TEXT NOT NULL,           -- YYYY-MM-DD, Europe/Istanbul
+    status        TEXT NOT NULL,
+    stage         TEXT,                    -- son TAMAMLANAN aşama
+    work_dir      TEXT NOT NULL,
+    created_at    TEXT NOT NULL,
+    updated_at    TEXT NOT NULL,
+    error         TEXT,
+    UNIQUE (topic_id, run_date)
+);
+
+CREATE TABLE IF NOT EXISTS stage_log (
+    id            INTEGER PRIMARY KEY,
+    run_id        INTEGER NOT NULL REFERENCES runs(id),
+    stage         TEXT NOT NULL,
+    event         TEXT NOT NULL,           -- started / completed / failed / waiting_human
+    note          TEXT,
+    at            TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sources (
+    id                    INTEGER PRIMARY KEY,
+    run_id                INTEGER NOT NULL REFERENCES runs(id),
+    candidate_code        TEXT,                         -- A01, A02 ...
+    title                 TEXT NOT NULL,
+    authors_json          TEXT NOT NULL DEFAULT '[]',
+    year                  INTEGER,
+    venue                 TEXT,
+    doi                   TEXT,
+    url                   TEXT,
+    language              TEXT,
+    origin                TEXT,                         -- hangi dizinden geldi (openalex, dergipark, manuel...)
+    access_level          TEXT NOT NULL DEFAULT 'yalnizca_kunye'
+                          CHECK (access_level IN ('tam_metin','yalnizca_ozet','yalnizca_kunye')),
+    peer_review_status    TEXT NOT NULL DEFAULT 'belirsiz'
+                          CHECK (peer_review_status IN ('dogrulandi','dolayli','belirsiz','hayir')),
+    peer_review_evidence  TEXT,                         -- DOI kanıt sayılmaz
+    oa_url                TEXT,
+    access_note           TEXT,
+    is_review_or_meta     INTEGER NOT NULL DEFAULT 0,
+    screening             TEXT CHECK (screening IN ('dahil','haric','insana_sor')),
+    screening_reason      TEXT,
+    suspicious            INTEGER NOT NULL DEFAULT 0,
+    raw_path              TEXT,
+    raw_sha256            TEXT,
+    created_at            TEXT NOT NULL,
+    UNIQUE (run_id, candidate_code)
+);
+
+CREATE TABLE IF NOT EXISTS claims (
+    id            INTEGER PRIMARY KEY,
+    run_id        INTEGER NOT NULL REFERENCES runs(id),
+    source_id     INTEGER REFERENCES sources(id),
+    claim         TEXT NOT NULL,
+    locator       TEXT,                    -- "s. 12", "Bölüm 4.2", "özet"
+    audit_status  TEXT NOT NULL DEFAULT 'beklemede'
+                  CHECK (audit_status IN ('beklemede','dogrulandi','desteksiz','duzeltildi'))
+);
+
+CREATE TABLE IF NOT EXISTS audits (
+    id            INTEGER PRIMARY KEY,
+    run_id        INTEGER NOT NULL REFERENCES runs(id),
+    round         INTEGER NOT NULL,
+    verdict       TEXT NOT NULL CHECK (verdict IN ('gecti','duzeltme','basarisiz')),
+    report_path   TEXT NOT NULL,
+    at            TEXT NOT NULL
+);
+"""
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def connect(db_path: Path, read_only: bool = False) -> sqlite3.Connection:
+    if read_only:
+        conn = sqlite3.connect(f"file:{db_path.as_posix()}?mode=ro", uri=True)
+    else:
+        db_path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(db_path)
+        conn.execute("PRAGMA journal_mode=WAL")
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys=ON")
+    return conn
+
+
+@contextmanager
+def session(db_path: Path) -> Iterator[sqlite3.Connection]:
+    conn = connect(db_path)
+    try:
+        yield conn
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+
+def init_db(conn: sqlite3.Connection) -> None:
+    has_meta = conn.execute("SELECT 1 FROM sqlite_master WHERE name='meta'").fetchone()
+    if has_meta:
+        row = conn.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone()
+        if row and int(row["value"]) == 1:
+            # v1 -> v2: sources tablosu yeniden kurulur (yalnız boşsa; veri kaybı olmaz)
+            n = conn.execute("SELECT COUNT(*) n FROM sources").fetchone()["n"]
+            if n:
+                raise RuntimeError("v1 sources tablosu boş değil; elle göç gerekli.")
+            conn.execute("DROP TABLE sources")
+            conn.execute("UPDATE meta SET value=? WHERE key='schema_version'", (str(SCHEMA_VERSION),))
+    conn.executescript(SCHEMA)
+    conn.execute(
+        "INSERT OR IGNORE INTO meta(key, value) VALUES ('schema_version', ?)", (str(SCHEMA_VERSION),)
+    )
+
+
+def sync_candidates(conn, run_id: int, cands: list[dict], eleme: dict[str, dict] | None = None) -> int:
+    """work/<run>/adaylar.json içeriğini sources tablosuna yansıtır (idempotent)."""
+    import json as _json
+    eleme = eleme or {}
+    for c in cands:
+        e = eleme.get(c["aday_no"], {})
+        conn.execute(
+            """INSERT INTO sources(run_id, candidate_code, title, authors_json, year, venue, doi, url, language,
+                   origin, access_level, peer_review_status, peer_review_evidence, oa_url, access_note,
+                   is_review_or_meta, screening, screening_reason, created_at)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+               ON CONFLICT(run_id, candidate_code) DO UPDATE SET
+                   access_level=excluded.access_level, peer_review_status=excluded.peer_review_status,
+                   peer_review_evidence=excluded.peer_review_evidence, oa_url=excluded.oa_url,
+                   access_note=excluded.access_note, screening=excluded.screening,
+                   screening_reason=excluded.screening_reason, is_review_or_meta=excluded.is_review_or_meta""",
+            (run_id, c["aday_no"], c.get("title") or "", _json.dumps(c.get("authors", []), ensure_ascii=False),
+             c.get("year"), c.get("venue"), c.get("doi"), c.get("landing_url"), c.get("language"),
+             ",".join(sorted({f["sorgu"] for f in c.get("found_via", [])})),
+             c.get("access_level", "yalnizca_kunye"), c.get("peer_review_status", "belirsiz"),
+             c.get("peer_review_evidence"), c.get("oa_pdf_url") or c.get("oa_url"), c.get("access_note"),
+             1 if e.get("derleme") else 0, e.get("karar"), e.get("gerekce"), now_iso()),
+        )
+    return len(cands)
+
+
+def upsert_topic(conn, slug: str, title: str, kw_tr: str = "", kw_en: str = "",
+                 plan_day: int | None = None) -> int:
+    row = conn.execute("SELECT id FROM topics WHERE slug=?", (slug,)).fetchone()
+    if row:
+        return row["id"]
+    cur = conn.execute(
+        "INSERT INTO topics(plan_day, slug, title, keywords_tr, keywords_en, created_at) VALUES (?,?,?,?,?,?)",
+        (plan_day, slug, title, kw_tr, kw_en, now_iso()),
+    )
+    return cur.lastrowid
+
+
+def create_run(conn, topic_id: int, run_date: str, work_dir: Path) -> int:
+    """Aynı konu+tarih için ikinci koşu açılmaz (idempotent)."""
+    row = conn.execute(
+        "SELECT id FROM runs WHERE topic_id=? AND run_date=?", (topic_id, run_date)
+    ).fetchone()
+    if row:
+        return row["id"]
+    ts = now_iso()
+    cur = conn.execute(
+        "INSERT INTO runs(topic_id, run_date, status, stage, work_dir, created_at, updated_at) "
+        "VALUES (?,?,?,?,?,?,?)",
+        (topic_id, run_date, RunStatus.PENDING, None, str(work_dir), ts, ts),
+    )
+    return cur.lastrowid
+
+
+def log_stage(conn, run_id: int, stage: Stage, event: str, note: str | None = None) -> None:
+    conn.execute(
+        "INSERT INTO stage_log(run_id, stage, event, note, at) VALUES (?,?,?,?,?)",
+        (run_id, stage, event, note, now_iso()),
+    )
+
+
+def complete_stage(conn, run_id: int, stage: Stage, note: str | None = None) -> None:
+    """Aşamayı tamamlandı say. Yalnız sıradaki aşama tamamlanabilir (atlama yok)."""
+    run = conn.execute("SELECT stage FROM runs WHERE id=?", (run_id,)).fetchone()
+    if run is None:
+        raise ValueError(f"Koşu bulunamadı: {run_id}")
+    current = Stage(run["stage"]) if run["stage"] else None
+    expected = next_stage(current)
+    if stage != expected:
+        raise ValueError(f"Aşama sırası ihlali: beklenen {expected}, gelen {stage}")
+    status = RunStatus.DONE if stage == ORDER[-1] else RunStatus.RUNNING
+    following = next_stage(stage)
+    if following in HUMAN_GATES:
+        status = RunStatus.WAITING_HUMAN
+    conn.execute(
+        "UPDATE runs SET stage=?, status=?, updated_at=?, error=NULL WHERE id=?",
+        (stage, status, now_iso(), run_id),
+    )
+    log_stage(conn, run_id, stage, "completed", note)
+
+
+def fail_run(conn, run_id: int, stage: Stage, error: str) -> None:
+    conn.execute(
+        "UPDATE runs SET status=?, updated_at=?, error=? WHERE id=?",
+        (RunStatus.FAILED, now_iso(), error, run_id),
+    )
+    log_stage(conn, run_id, stage, "failed", error)
+
+
+def unfinished_runs(conn) -> list[sqlite3.Row]:
+    return conn.execute(
+        "SELECT r.*, t.title, t.slug FROM runs r JOIN topics t ON t.id=r.topic_id "
+        "WHERE r.status NOT IN (?) ORDER BY r.run_date, r.id",
+        (RunStatus.DONE,),
+    ).fetchall()
