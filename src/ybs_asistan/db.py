@@ -9,7 +9,7 @@ from typing import Iterator
 
 from .stages import ORDER, HUMAN_GATES, RunStatus, Stage, next_stage
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3   # v3: llm_calls (model çağrı defteri) eklendi; yalnız ekleyen göç
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
@@ -93,6 +93,32 @@ CREATE TABLE IF NOT EXISTS audits (
     report_path   TEXT NOT NULL,
     at            TEXT NOT NULL
 );
+
+-- v3: model çağrı defteri ve bütçe rezervasyonları. Tutarlar mikro-USD (1 USD = 1 000 000) tam sayıdır.
+-- Bütçeden düşülen tutar: reddedildi -> 0; tamamlandi -> gercek; diğer durumlar -> gercek varsa o, yoksa tahmini üst sınır.
+CREATE TABLE IF NOT EXISTS llm_calls (
+    id                    INTEGER PRIMARY KEY,
+    run_id                INTEGER REFERENCES runs(id),
+    provider              TEXT NOT NULL,
+    model                 TEXT NOT NULL,
+    role                  TEXT,
+    created_at            TEXT NOT NULL,           -- UTC ISO 8601
+    updated_at            TEXT NOT NULL,
+    period_day            TEXT NOT NULL,           -- UTC YYYY-MM-DD
+    period_month          TEXT NOT NULL,           -- UTC YYYY-MM
+    estimated_max_micro_usd INTEGER NOT NULL CHECK (estimated_max_micro_usd >= 0),
+    input_tokens_max      INTEGER,
+    output_tokens_max     INTEGER,
+    pricing_snapshot      TEXT,                    -- rezervasyon anındaki birim fiyatlar (JSON)
+    prompt_tokens         INTEGER,
+    completion_tokens     INTEGER,
+    actual_micro_usd      INTEGER CHECK (actual_micro_usd IS NULL OR actual_micro_usd >= 0),
+    cost_source           TEXT CHECK (cost_source IS NULL OR cost_source IN ('saglayici','fiyat_hesabi')),
+    status                TEXT NOT NULL CHECK (status IN ('rezerve','tamamlandi','reddedildi','basarisiz','maliyet_belirsiz')),
+    reason                TEXT
+);
+CREATE INDEX IF NOT EXISTS ix_llm_calls_month ON llm_calls(period_month);
+CREATE INDEX IF NOT EXISTS ix_llm_calls_run ON llm_calls(run_id);
 """
 
 
@@ -140,6 +166,9 @@ def init_db(conn: sqlite3.Connection) -> None:
     conn.execute(
         "INSERT OR IGNORE INTO meta(key, value) VALUES ('schema_version', ?)", (str(SCHEMA_VERSION),)
     )
+    # v2 -> v3: yalnız llm_calls tablosu eklenir (yukarıdaki SCHEMA); mevcut tablolara ve verilere dokunulmaz.
+    conn.execute("UPDATE meta SET value=? WHERE key='schema_version' AND CAST(value AS INTEGER) < ?",
+                 (str(SCHEMA_VERSION), SCHEMA_VERSION))
 
 
 def sync_candidates(conn, run_id: int, cands: list[dict], eleme: dict[str, dict] | None = None) -> int:

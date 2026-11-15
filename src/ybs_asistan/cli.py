@@ -351,6 +351,49 @@ def cmd_render(s, args) -> int:
     return 0
 
 
+def cmd_budget(s, args) -> int:
+    """Salt okunur bütçe özeti (UTC gün/ay). Veritabanını yalnız okuma kipinde açar, göç yapmaz, anahtar okumaz."""
+    import sqlite3 as _sqlite3
+    from . import budget
+    if not s.paths.state_db.exists():
+        print("Veritabanı yok; çağrı defteri boş.")
+        return 0
+    conn = db.connect(s.paths.state_db, read_only=True)
+    try:
+        if not conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='llm_calls'").fetchone():
+            print("Çağrı defteri yok: veritabanı henüz v3'e göç ettirilmedi (ilk 'ybs init' veya 'new-run' ekler). "
+                  "Ücretli çağrı yapılmadı.")
+            return 0
+        try:
+            sm = budget.summary(conn, s.raw)
+        except budget.BudgetError as exc:
+            print(f"Bütçe ayarı geçersiz: {exc}")
+            return 1
+    except _sqlite3.Error as exc:
+        print(f"Veritabanı okunamadı: {exc}")
+        return 1
+    finally:
+        conn.close()
+    f = budget.fmt
+    lim = sm["limitler"]
+    print(f"Ücretli çağrı izni (allow_paid_calls): {'açık' if sm['allow_paid_calls'] else 'kapalı'}")
+    print(f"Limitler: araştırma başına {f(lim['run'])} · günlük {f(lim['day'])} · aylık {f(lim['month'])}")
+    for key, label, period in (("gun", "Bugün (UTC)", sm["utc_gun"]), ("ay", "Bu ay (UTC)", sm["utc_ay"])):
+        d = sm[key]
+        print(f"{label} {period}: harcanan {f(d['harcanan'])} · açık/tutulan {f(d['acik_ve_tutulan'])} · "
+              f"kalan {f(d['kalan'])}")
+        for st_, v in sorted(d["durumlar"].items()):
+            print(f"    {st_}: {v['adet']} çağrı, düşülen {f(v['dusulen'])}")
+    if sm["dikkat"]:
+        print("Dikkat gerektiren çağrılar (rezerve / başarısız / maliyeti belirsiz):")
+        for r in sm["dikkat"]:
+            print(f"    #{r['id']} koşu {r['run_id']} {r['provider']}/{r['model']} [{r['status']}] {r['created_at']} "
+                  f"tahmini {f(r['estimated_max_micro_usd'])} gerçek {f(r['actual_micro_usd'])}")
+    else:
+        print("Dikkat gerektiren çağrı yok.")
+    return 0
+
+
 def cmd_verify_raw(s, args) -> int:
     """tarama_kaydi.json'daki her ham dosyanın SHA-256 değerini yeniden hesaplar."""
     import json as _json
@@ -420,13 +463,14 @@ def build_parser() -> argparse.ArgumentParser:
     ro.add_argument("--to", required=True, choices=["planned", "searched"])
     ro.add_argument("--reason", required=True)
     sub.add_parser("verify-raw", help="raw/ dosyalarının SHA-256 bütünlüğünü denetle")
+    sub.add_parser("budget", help="salt okunur model bütçesi ve çağrı defteri özeti (UTC)")
     return p
 
 
 COMMANDS = {
     "doctor": cmd_doctor, "init": cmd_init, "new-run": cmd_new_run, "status": cmd_status,
     "resume": cmd_resume, "advance": cmd_advance, "approve": cmd_approve, "publish": cmd_publish,
-    "reopen": cmd_reopen, "assess": cmd_assess, "check-pages": cmd_check_pages, "discover": cmd_discover, "enrich": cmd_enrich, "render": cmd_render, "verify-raw": cmd_verify_raw,
+    "reopen": cmd_reopen, "assess": cmd_assess, "check-pages": cmd_check_pages, "discover": cmd_discover, "enrich": cmd_enrich, "render": cmd_render, "verify-raw": cmd_verify_raw, "budget": cmd_budget,
 }
 
 

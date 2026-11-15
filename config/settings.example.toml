@@ -26,8 +26,24 @@ model = ""
 [llm.roles.auditor]
 model = ""
 
+# Model fiyatları: USD / 1 milyon token. Sağlayıcının güncel fiyat sayfasından doğrulayıp elle girin.
+# Fiyatı tanımlı olmayan model için ücretli çağrı reddedilir. Fiyat uydurulmaz; aşağıdaki biçim yalnız örnektir.
+# Değerleri tırnak içinde yazın (ondalık hassasiyet korunur).
+#   [llm.pricing."saglayici/model-adi"]
+#   input_usd_per_mtok = "…"
+#   output_usd_per_mtok = "…"
+#   dogrulama = "YYYY-MM-DD, fiyat sayfası URL'si"
+#   ucretsiz = false          # iki fiyat da 0 ise yalnız açıkça true yazılırsa kabul edilir
+[llm.pricing]
+
 [budget]
-max_cost_usd_per_run = 0.0   # 0 = ücretli çağrı yok
+# USD; tırnak içinde yazın (Decimal olarak okunur). Herhangi biri 0 ise ücretli çağrı reddedilir.
+# Günlük ve aylık dönemler UTC'ye göre hesaplanır.
+max_cost_usd_per_run = "0.25"
+max_cost_usd_per_day = "0.50"
+max_cost_usd_per_month = "5.00"
+# Maliyeti belirsiz (kullanım bilgisi gelmemiş) çağrı varken yeni ücretli çağrı başlatılmaz.
+block_on_unknown_cost = true
 max_revision_rounds = 2
 
 [search]
