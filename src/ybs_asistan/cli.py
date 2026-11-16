@@ -420,6 +420,85 @@ def cmd_verify_raw(s, args) -> int:
     return 1 if bad else 0
 
 
+def cmd_synthesis_preview(s, args) -> int:
+    """Ağsız sentez paketi önizlemesi: sağlayıcı/DB/anahtar yok, dosya yazmaz, kaynak metni dökmez."""
+    from .synthesis import PacketError, build_synthesis_task
+    run_dir = _work_run_dir(s, args.run_dir)
+    if run_dir is None:
+        return 2
+    try:
+        pk = build_synthesis_task(run_dir)
+    except PacketError as exc:
+        print(f"Paket hatası: {exc}")
+        return 1
+    print(f"Sentez paketi önizlemesi (ağsız, dosya yazılmadı): {run_dir.name}")
+    print(f"{'Kimlik':<7} {'Erişim':<15} {'Durum':<26} {'Karakter':>9}")
+    for src in pk.sources.values():
+        print(f"{src.id:<7} {src.access:<15} {src.durum:<26} {src.chars:>9}")
+    print(f"Dışlanan: {', '.join(pk.excluded) or '-'}")
+    print(f"Kaynak metni toplamı: {sum(x.chars for x in pk.sources.values())} karakter · "
+          f"sistem: {len(pk.task.system)} · kullanıcı istemi: {len(pk.task.user)} · "
+          f"toplam: {len(pk.task.system) + len(pk.task.user)} karakter")
+    print(f"Hedef çıktı: {pk.task.output_path.name} (yazılmadı). Token tahmini yapılmaz; sağlayıcı çağrılmadı.")
+    return 0
+
+
+def _work_run_dir(s, value: str) -> Path | None:
+    work = s.paths.work.resolve()
+    cand = Path(value)
+    run_dir = (cand if cand.is_absolute() else work / cand).resolve()
+    if not run_dir.is_relative_to(work) or run_dir == work or not run_dir.is_dir():
+        print(f"Çalışma klasörü bulunamadı veya work/ dışında: {value}")
+        return None
+    return run_dir
+
+
+def cmd_synthesis_export(s, args) -> int:
+    """Manuel sentez alışverişi: istemleri + manifesti YENİ bir dizine yazar. API/DB/anahtar yok."""
+    from .synthesis import PacketError, export_packet
+    run_dir = _work_run_dir(s, args.run_dir)
+    if run_dir is None:
+        return 2
+    try:
+        pk, man = export_packet(run_dir, Path(args.out))
+    except PacketError as exc:
+        print(f"Dışa aktarma hatası: {exc}")
+        return 1
+    out = Path(args.out).resolve()
+    print(f"Dışa aktarıldı: {out}")
+    print("  sentez.istem.md (sistem + veri uyarısı + görev), sistem.md, kullanici.md, manifest.json")
+    kaynaklar = ", ".join("{}({})".format(x["id"], x["erisim"]) for x in man["kaynaklar"])
+    print(f"  Kaynaklar: {kaynaklar}; dışlanan: {', '.join(man['dislanan']) or '-'}")
+    print(f"Manuel sentezi kaydedin: {out / 'sentez.md'} (koşunun sentez.md dosyası değiştirilmez).")
+    print(f"Denetim: python -m ybs_asistan synthesis-check {out / 'manifest.json'} <sentez dosyası>")
+    return 0
+
+
+def cmd_synthesis_check(s, args) -> int:
+    """Manuel sentez dosyasının yapısal atıf kontrolü; paket değişmişse hata. Aşama ilerletmez, yayımlamaz."""
+    from .synthesis import PacketChangedError, PacketError, check_citations, load_verified_packet
+    try:
+        pk = load_verified_packet(Path(args.manifest), allowed_root=s.paths.work)
+    except PacketChangedError as exc:
+        print(f"PAKET DEĞİŞMİŞ: {exc}")
+        return 3
+    except PacketError as exc:
+        print(f"Manifest/paket hatası: {exc}")
+        return 2
+    try:
+        text = Path(args.sentez).read_bytes().decode("utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        print(f"Sentez dosyası okunamadı: {exc.__class__.__name__}")
+        return 2
+    rep = check_citations(text, pk)
+    print(f"Sonuç: {'GEÇTİ (yapısal)' if rep.ok else 'GEÇMEDİ'}")
+    for e in rep.errors:
+        print(f"  - {e}")
+    print(f"Atıflanan: {', '.join(sorted(rep.cited)) or '-'}; atıflanmayan (künye hariç): {', '.join(sorted(rep.uncited)) or '-'}")
+    print(rep.note)
+    return 0 if rep.ok else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="ybs", description="YBS araştırma asistanı (Aşama 1, manuel)")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -464,6 +543,14 @@ def build_parser() -> argparse.ArgumentParser:
     ro.add_argument("--reason", required=True)
     sub.add_parser("verify-raw", help="raw/ dosyalarının SHA-256 bütünlüğünü denetle")
     sub.add_parser("budget", help="salt okunur model bütçesi ve çağrı defteri özeti (UTC)")
+    spv = sub.add_parser("synthesis-preview", help="ağsız: sentez paketinin kaynak/erişim/karakter özeti (dosya yazmaz)")
+    spv.add_argument("run_dir", help="work/ altındaki koşu klasörü (ad veya yol)")
+    sex = sub.add_parser("synthesis-export", help="manuel sentez: istemler + manifest YENİ dizine (API yok)")
+    sex.add_argument("run_dir", help="work/ altındaki koşu klasörü (ad veya yol)")
+    sex.add_argument("--out", required=True, help="henüz var olmayan, koşu klasörü dışındaki dizin")
+    sck = sub.add_parser("synthesis-check", help="manuel sentezin yapısal atıf denetimi (aşama ilerletmez)")
+    sck.add_argument("manifest", help="synthesis-export ile üretilen manifest.json")
+    sck.add_argument("sentez", help="denetlenecek sentez dosyası")
     return p
 
 
@@ -471,6 +558,8 @@ COMMANDS = {
     "doctor": cmd_doctor, "init": cmd_init, "new-run": cmd_new_run, "status": cmd_status,
     "resume": cmd_resume, "advance": cmd_advance, "approve": cmd_approve, "publish": cmd_publish,
     "reopen": cmd_reopen, "assess": cmd_assess, "check-pages": cmd_check_pages, "discover": cmd_discover, "enrich": cmd_enrich, "render": cmd_render, "verify-raw": cmd_verify_raw, "budget": cmd_budget,
+    "synthesis-preview": cmd_synthesis_preview, "synthesis-export": cmd_synthesis_export,
+    "synthesis-check": cmd_synthesis_check,
 }
 
 
