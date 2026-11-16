@@ -15,6 +15,8 @@ Kurallar:
   gerçekleşen biliniyorsa o, yoksa tahmini üst sınır. Başarısız veya belirsiz çağrının maliyeti sıfırlanmaz.
 - Kullanım ve maliyet bilgisi gelmezse çağrı "maliyet_belirsiz" olur; block_on_unknown_cost açıkken yeni ücretli
   çağrı başlatılmaz (güvenli duruş).
+- Kesin maliyet gerektiren çağrılar, belirsiz transport sonucu ve rezervasyon aşımı meta tablosunda kalıcı
+  alarm oluşturur; bu alarm ayarlardan bağımsız olarak tüm yeni ücretli rezervasyonları durdurur.
 - Günlük/aylık dönemler UTC'ye göre hesaplanır.
 """
 from __future__ import annotations
@@ -22,6 +24,7 @@ from __future__ import annotations
 import json
 import sqlite3
 from dataclasses import dataclass
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from decimal import ROUND_CEILING, Decimal, InvalidOperation
 from typing import Callable
@@ -33,6 +36,8 @@ MTOK = Decimal(1_000_000)
 OPEN_STATES = ("rezerve", "basarisiz", "maliyet_belirsiz")
 CHARGE_SQL = ("CASE status WHEN 'reddedildi' THEN 0 WHEN 'tamamlandi' THEN COALESCE(actual_micro_usd, estimated_max_micro_usd) "
               "ELSE COALESCE(actual_micro_usd, estimated_max_micro_usd) END")
+# Özet sınıflandırması: kesin (sağlayıcı/fiyat hesabı) maliyeti olan tamamlanmış veya başarısız çağrı "harcanan" sayılır.
+KNOWN_SQL = "status IN ('tamamlandi','basarisiz') AND actual_micro_usd IS NOT NULL"
 
 
 class BudgetError(RuntimeError):
@@ -91,6 +96,36 @@ def _charged(conn: sqlite3.Connection, where: str, args: tuple) -> int:
     return int(conn.execute(f"SELECT COALESCE(SUM({CHARGE_SQL}), 0) FROM llm_calls WHERE {where}", args).fetchone()[0])
 
 
+@contextmanager
+def _settlement(conn: sqlite3.Connection):
+    """Maliyet/durum ve güvenlik alarmı, rezervasyonlarla aynı yazma kilidinde."""
+    if conn.in_transaction:
+        raise BudgetError('Sonuçlandırma öncesi açık DB işlemini kapatın.')
+    conn.execute('BEGIN IMMEDIATE')
+    try:
+        yield
+        conn.commit()
+    except BaseException:
+        conn.rollback()
+        raise
+
+
+def _safety_alarm(conn, call_id: int, kind: str, now: str, **details) -> None:
+    # Mevcut meta tablosu: şema değişmez. Alarm kendiliğinden silinmez/eskimez.
+    value = {'call_id': call_id, 'tur': kind, 'zaman': now,
+             'aciklama': 'Ücretli çağrılar durduruldu; insan incelemesi gerekli.', **details}
+    conn.execute('INSERT OR IGNORE INTO meta(key,value) VALUES (?,?)',
+                 (f'llm_safety_block:{call_id}:{kind}', json.dumps(value, ensure_ascii=False)))
+
+
+def _overrun_alarm(conn, row, actual: int, reported_cost_usd, now: str) -> None:
+    if actual > row['estimated_max_micro_usd']:
+        _safety_alarm(conn, row['id'], 'rezervasyon_asimi', now,
+                      tahmini_ust_mikro_usd=row['estimated_max_micro_usd'],
+                      gercek_mikro_usd=actual,
+                      bildirilen_maliyet_usd=str(reported_cost_usd) if reported_cost_usd is not None else None)
+
+
 def _insert(conn, *, run_id, provider, model, role, now: datetime, est: int, tin, tout, snapshot, status, reason=None) -> int:
     iso = now.isoformat(timespec="seconds")
     cur = conn.execute(
@@ -115,6 +150,8 @@ def reserve(conn: sqlite3.Connection, cfg: dict, *, run_id: int | None, provider
         try:
             if not cfg.get("llm", {}).get("allow_paid_calls", False):
                 raise BudgetError("allow_paid_calls kapalı; ücretli çağrı yapılmaz.")
+            if conn.execute("SELECT 1 FROM meta WHERE key GLOB 'llm_safety_block:*' LIMIT 1").fetchone():
+                raise BudgetError('Kalıcı maliyet güvenliği blokajı var; yeni ücretli çağrı için insan incelemesi gerekli.')
             if run_id is None:
                 raise BudgetError("Ücretli çağrı bir araştırma koşusuna (run_id) bağlı olmalı.")
             if min(input_tokens_max, output_tokens_max) < 0 or output_tokens_max == 0:
@@ -164,40 +201,53 @@ def _open_row(conn, call_id: int) -> sqlite3.Row:
 
 
 def complete(conn: sqlite3.Connection, call_id: int, *, prompt_tokens: int | None, completion_tokens: int | None,
-             reported_cost_usd=None, clock: Callable[[], datetime] = utc_now) -> str:
+             reported_cost_usd=None, clock: Callable[[], datetime] = utc_now,
+             require_reported_cost: bool = False) -> str:
     """Çağrıyı sonuçlandırır. Sağlayıcının bildirdiği maliyet varsa o, yoksa token × rezervasyon fiyatı kullanılır.
-    Kullanım da maliyet de yoksa durum 'maliyet_belirsiz' olur (tahmini üst sınır düşülmeye devam eder)."""
-    row = _open_row(conn, call_id)
-    now = clock().astimezone(timezone.utc).isoformat(timespec="seconds")
-    if reported_cost_usd is not None:
-        actual, source = to_micro(usd(reported_cost_usd)), "saglayici"
-    elif prompt_tokens is not None and completion_tokens is not None and row["pricing_snapshot"]:
-        snap = json.loads(row["pricing_snapshot"])
-        actual = estimate_micro(usd(snap["input_usd_per_mtok"]), usd(snap["output_usd_per_mtok"]), prompt_tokens, completion_tokens)
-        source = "fiyat_hesabi"
-    else:
-        conn.execute("UPDATE llm_calls SET status='maliyet_belirsiz', updated_at=?, prompt_tokens=?, completion_tokens=?, "
-                     "reason=? WHERE id=?", (now, prompt_tokens, completion_tokens,
-                                             "Kullanım/maliyet bilgisi alınamadı; tahmini üst sınır düşülmeye devam ediyor.", call_id))
-        conn.commit()
-        return "maliyet_belirsiz"
-    conn.execute("UPDATE llm_calls SET status='tamamlandi', updated_at=?, prompt_tokens=?, completion_tokens=?, "
-                 "actual_micro_usd=?, cost_source=? WHERE id=?",
-                 (now, prompt_tokens, completion_tokens, actual, source, call_id))
-    conn.commit()
-    return "tamamlandi"
+    require_reported_cost=True ise tokenlardan maliyet türetilmez.
+    Maliyet belirlenemiyorsa 'maliyet_belirsiz' olur; tahmini üst sınır düşülmeye devam eder."""
+    with _settlement(conn):
+        row = _open_row(conn, call_id)
+        now = clock().astimezone(timezone.utc).isoformat(timespec="seconds")
+        if reported_cost_usd is not None:
+            actual, source = to_micro(usd(reported_cost_usd)), "saglayici"
+        elif not require_reported_cost and prompt_tokens is not None and completion_tokens is not None and row["pricing_snapshot"]:
+            snap = json.loads(row["pricing_snapshot"])
+            actual = estimate_micro(usd(snap["input_usd_per_mtok"]), usd(snap["output_usd_per_mtok"]), prompt_tokens, completion_tokens)
+            source = "fiyat_hesabi"
+        else:
+            conn.execute("UPDATE llm_calls SET status='maliyet_belirsiz', updated_at=?, prompt_tokens=?, completion_tokens=?, "
+                         "reason=? WHERE id=?", (now, prompt_tokens, completion_tokens,
+                                                 "Kullanım/maliyet bilgisi alınamadı; rezervasyon tutuluyor, insan incelemesi gerekli.", call_id))
+            if require_reported_cost:
+                _safety_alarm(conn, call_id, 'maliyet_belirsiz', now)
+            return "maliyet_belirsiz"
+        conn.execute("UPDATE llm_calls SET status='tamamlandi', updated_at=?, prompt_tokens=?, completion_tokens=?, "
+                     "actual_micro_usd=?, cost_source=? WHERE id=?",
+                     (now, prompt_tokens, completion_tokens, actual, source, call_id))
+        _overrun_alarm(conn, row, actual, reported_cost_usd, now)
+        return "tamamlandi"
 
 
 def fail(conn: sqlite3.Connection, call_id: int, *, reason: str, prompt_tokens: int | None = None,
-         completion_tokens: int | None = None, reported_cost_usd=None, clock: Callable[[], datetime] = utc_now) -> None:
-    """Başarısız çağrı. Maliyet sıfırlanmaz: sağlayıcı maliyet bildirdiyse o, yoksa tahmini üst sınır düşülür."""
-    _open_row(conn, call_id)
-    now = clock().astimezone(timezone.utc).isoformat(timespec="seconds")
-    actual = to_micro(usd(reported_cost_usd)) if reported_cost_usd is not None else None
-    conn.execute("UPDATE llm_calls SET status='basarisiz', updated_at=?, reason=?, prompt_tokens=?, completion_tokens=?, "
-                 "actual_micro_usd=?, cost_source=? WHERE id=?",
-                 (now, reason[:500], prompt_tokens, completion_tokens, actual, "saglayici" if actual is not None else None, call_id))
-    conn.commit()
+         completion_tokens: int | None = None, reported_cost_usd=None, clock: Callable[[], datetime] = utc_now,
+         cost_uncertain: bool = False) -> None:
+    """Başarısız çağrı; maliyet bilinmiyorsa tahmini üst sınır tutulur.
+    cost_uncertain=True ve maliyet yoksa maliyet_belirsiz + kalıcı blokaj kaydedilir.
+    Bildirilen gerçek maliyet rezervasyonu aşarsa ayrıca kalıcı aşım alarmı yazılır."""
+    with _settlement(conn):
+        row = _open_row(conn, call_id)
+        now = clock().astimezone(timezone.utc).isoformat(timespec="seconds")
+        actual = to_micro(usd(reported_cost_usd)) if reported_cost_usd is not None else None
+        unknown = cost_uncertain and actual is None
+        conn.execute("UPDATE llm_calls SET status=?, updated_at=?, reason=?, prompt_tokens=?, completion_tokens=?, "
+                     "actual_micro_usd=?, cost_source=? WHERE id=?",
+                     ('maliyet_belirsiz' if unknown else 'basarisiz', now, reason[:500], prompt_tokens,
+                      completion_tokens, actual, "saglayici" if actual is not None else None, call_id))
+        if unknown:
+            _safety_alarm(conn, call_id, 'maliyet_belirsiz', now)
+        if actual is not None:
+            _overrun_alarm(conn, row, actual, reported_cost_usd, now)
 
 
 def summary(conn: sqlite3.Connection, cfg: dict, *, clock: Callable[[], datetime] = utc_now) -> dict:
@@ -206,13 +256,19 @@ def summary(conn: sqlite3.Connection, cfg: dict, *, clock: Callable[[], datetime
     lim = limits(cfg)
     out = {"utc_gun": now.strftime("%Y-%m-%d"), "utc_ay": now.strftime("%Y-%m"), "limitler": lim,
            "allow_paid_calls": bool(cfg.get("llm", {}).get("allow_paid_calls", False))}
+    out['guvenlik_blokajlari'] = [json.loads(r[0]) for r in conn.execute(
+        "SELECT value FROM meta WHERE key GLOB 'llm_safety_block:*' ORDER BY key")]
     for key, col, val in (("gun", "period_day", out["utc_gun"]), ("ay", "period_month", out["utc_ay"])):
         rows = conn.execute(
             f"SELECT status, COUNT(*) n, COALESCE(SUM({CHARGE_SQL}),0) charged FROM llm_calls WHERE {col}=? GROUP BY status",
             (val,)).fetchall()
         by = {r[0]: {"adet": r[1], "dusulen": int(r[2])} for r in rows}
-        spent = by.get("tamamlandi", {}).get("dusulen", 0)
-        held = sum(by.get(s, {}).get("dusulen", 0) for s in OPEN_STATES)
+        # Harcanan: kesin maliyeti bilinen tamamlandi/basarisiz. Tutulan: maliyeti bilinmeyen açık durumlar
+        # (tahmini üst sınır). Her satır tek sınıfa girer; toplam CHARGE_SQL ile aynıdır (çift sayım yok).
+        spent, held = (int(v) for v in conn.execute(
+            f"SELECT COALESCE(SUM(CASE WHEN {KNOWN_SQL} THEN actual_micro_usd ELSE 0 END),0), "
+            f"COALESCE(SUM(CASE WHEN status IN {OPEN_STATES} AND NOT ({KNOWN_SQL}) THEN {CHARGE_SQL} ELSE 0 END),0) "
+            f"FROM llm_calls WHERE {col}=?", (val,)).fetchone())
         lim_k = lim["day" if key == "gun" else "month"]
         out[key] = {"harcanan": spent, "acik_ve_tutulan": held, "toplam_dusulen": spent + held,
                     "kalan": max(0, lim_k - spent - held), "durumlar": by}

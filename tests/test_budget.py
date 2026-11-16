@@ -1,6 +1,9 @@
 """Bütçe koruması ve çağrı defteri — geçici veritabanları, ağ yok, API anahtarı yok."""
 import tempfile
 import threading
+import json
+import subprocess
+import sys
 import unittest
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
@@ -115,7 +118,29 @@ class GateTest(LedgerBase):
         self.assertEqual(sm["dikkat"][0]["status"], "basarisiz")
         r2 = self.reserve(run=self.new_run(1))
         budget.fail(self.conn, r2.call_id, reason="zaman aşımı", reported_cost_usd="0.05")
-        self.assertEqual(budget.summary(self.conn, cfg())["gun"]["acik_ve_tutulan"], 250_000)
+        sm = budget.summary(self.conn, cfg())["gun"]
+        # Kesin maliyetli başarısız çağrı harcanan; bilinmeyen tahmini üst sınırla tutulur; toplam çift sayılmaz.
+        self.assertEqual((sm["harcanan"], sm["acik_ve_tutulan"], sm["toplam_dusulen"]), (50_000, 200_000, 250_000))
+
+    def test_summary_classifies_known_failed_cost_as_spent(self):
+        r = self.reserve()
+        budget.fail(self.conn, r.call_id, reason="uzlaştırıldı", reported_cost_usd="0.0000042",
+                    prompt_tokens=76, completion_tokens=4)
+        sm = budget.summary(self.conn, cfg())
+        self.assertEqual((sm["gun"]["harcanan"], sm["gun"]["acik_ve_tutulan"], sm["gun"]["toplam_dusulen"],
+                          sm["gun"]["kalan"]), (5, 0, 5, 500_000 - 5))
+        self.assertEqual(sm["ay"]["toplam_dusulen"], 5)
+        r2 = self.reserve(run=self.new_run(1))                   # açık rezervasyon: tahmini üst sınır tutulur
+        sm = budget.summary(self.conn, cfg())["gun"]
+        self.assertEqual((sm["harcanan"], sm["acik_ve_tutulan"], sm["toplam_dusulen"]), (5, 200_000, 200_005))
+        budget.fail(self.conn, r2.call_id, reason="timeout", cost_uncertain=True)
+        sm = budget.summary(self.conn, cfg())
+        self.assertEqual((sm["gun"]["harcanan"], sm["gun"]["acik_ve_tutulan"], sm["gun"]["toplam_dusulen"]),
+                         (5, 200_000, 200_005))
+        used = self.conn.execute(f"SELECT SUM({budget.CHARGE_SQL}) FROM llm_calls").fetchone()[0]
+        self.assertEqual(used, sm["gun"]["toplam_dusulen"])      # rezervasyon kapısıyla aynı toplam
+        with self.assertRaisesRegex(BudgetError, "Kalıcı"):
+            self.reserve(run=self.new_run(2))
 
     def test_unknown_cost_blocks_new_calls(self):
         r = self.reserve()
@@ -169,6 +194,117 @@ class ConcurrencyTest(LedgerBase):
         self.assertEqual(len(rejected), 8)
         total = budget.summary(self.conn, cfg())["gun"]["toplam_dusulen"]
         self.assertLessEqual(total, 500_000)
+
+
+class PersistentSafetyTest(LedgerBase):
+    def test_overrun_blocks_other_provider_after_real_process_restart(self):
+        r = self.reserve()
+        budget.complete(self.conn, r.call_id, prompt_tokens=40_000, completion_tokens=10_000,
+                        reported_cost_usd='0.2000011')
+        row = self.conn.execute('SELECT * FROM llm_calls WHERE id=?', (r.call_id,)).fetchone()
+        self.assertEqual(row['actual_micro_usd'], 200002)
+        self.assertEqual(row['status'], 'tamamlandi')
+        alarms = budget.summary(self.conn, cfg())['guvenlik_blokajlari']
+        self.assertEqual(len(alarms), 1)
+        self.assertEqual(alarms[0]['tur'], 'rezervasyon_asimi')
+        self.assertEqual(alarms[0]['bildirilen_maliyet_usd'], '0.2000011')
+        # Yeni interpreter: modül belleği, bağlantı, gün/ay ve sağlayıcı değişir.
+        script = (
+            'import sys,json; from pathlib import Path; from datetime import datetime,timezone; '
+            'from ybs_asistan import budget,db; c=db.connect(Path(sys.argv[1])); '
+            'cfg=json.loads(sys.argv[2]); '
+            '\ntry:\n budget.reserve(c,cfg,run_id=int(sys.argv[3]),provider="other-provider",'
+            'model="deneme/model",input_tokens_max=1,output_tokens_max=1,'
+            'clock=lambda: datetime(2030,1,1,tzinfo=timezone.utc))'
+            '\nexcept budget.BudgetError as exc:\n print(str(exc)); sys.exit(0)'
+            '\nelse:\n sys.exit(2)\nfinally:\n c.close()'
+        )
+        result = subprocess.run([sys.executable, '-c', script, str(self.path),
+                                 json.dumps(cfg(run='100', day='100', month='100', block=False)),
+                                 str(self.run)], capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('insan incelemesi', result.stdout)
+        self.assertEqual(self.statuses(), ['tamamlandi', 'reddedildi'])
+
+    def test_unknown_transport_cost_survives_connection_restart_and_disabled_flag(self):
+        r = self.reserve()
+        budget.fail(self.conn, r.call_id, reason='network outcome unknown', cost_uncertain=True)
+        self.assertEqual(self.statuses(), ['maliyet_belirsiz'])
+        self.assertEqual(budget.summary(self.conn, cfg())['gun']['acik_ve_tutulan'], 200000)
+        conn = db.connect(self.path)
+        try:
+            with self.assertRaisesRegex(BudgetError, 'insan incelemesi'):
+                self.reserve(cfg(block=False), conn=conn, tin=1, tout=1)
+        finally:
+            conn.close()
+
+    def test_parallel_reservations_wait_for_alarm_transaction_and_all_block(self):
+        r = self.reserve()
+        finalizing, release = threading.Event(), threading.Event()
+        settlement_errors = []
+        def held_clock():
+            finalizing.set()
+            if not release.wait(timeout=5):
+                raise RuntimeError('settlement test timeout')
+            return budget.utc_now()
+        def finalizer():
+            conn = db.connect(self.path)
+            try:
+                budget.complete(conn, r.call_id, prompt_tokens=1, completion_tokens=1,
+                                reported_cost_usd='0.200001', clock=held_clock)
+            except Exception as exc:
+                settlement_errors.append(repr(exc))
+            finally:
+                conn.close()
+        finalizer_thread = threading.Thread(target=finalizer)
+        finalizer_thread.start()
+        self.assertTrue(finalizing.wait(timeout=5))
+        barrier = threading.Barrier(9)
+        outcomes = []
+        def worker():
+            conn = db.connect(self.path)
+            try:
+                barrier.wait(timeout=5)
+                self.reserve(cfg(block=False), conn=conn, tin=1, tout=1)
+                outcomes.append('reserved')
+            except BudgetError:
+                outcomes.append('blocked')
+            except Exception as exc:
+                outcomes.append(type(exc).__name__)
+            finally:
+                conn.close()
+        threads = [threading.Thread(target=worker) for _ in range(8)]
+        for thread in threads:
+            thread.start()
+        barrier.wait(timeout=5)
+        release.set()
+        finalizer_thread.join(timeout=6)
+        for thread in threads:
+            thread.join(timeout=6)
+        self.assertFalse(finalizer_thread.is_alive())
+        self.assertEqual(settlement_errors, [])
+        self.assertFalse(any(thread.is_alive() for thread in threads))
+        self.assertEqual(outcomes, ['blocked'] * 8)
+        self.assertEqual(self.statuses().count('rezerve'), 0)
+
+    def test_success_of_previously_reserved_call_does_not_clear_safety_alarm(self):
+        first = self.reserve()
+        second = self.reserve(run=self.new_run(1))
+        budget.fail(self.conn, first.call_id, reason='outcome unknown', cost_uncertain=True)
+        budget.complete(self.conn, second.call_id, prompt_tokens=1, completion_tokens=1,
+                        reported_cost_usd='0.000003')
+        self.assertEqual(len(budget.summary(self.conn, cfg())['guvenlik_blokajlari']), 1)
+        with self.assertRaisesRegex(BudgetError, 'insan incelemesi'):
+            self.reserve(cfg(block=False), tin=1, tout=1)
+
+    def test_failed_call_with_reported_overrun_also_creates_alarm(self):
+        r = self.reserve()
+        budget.fail(self.conn, r.call_id, reason='failed with known cost', reported_cost_usd='0.200001')
+        row = self.conn.execute('SELECT * FROM llm_calls WHERE id=?', (r.call_id,)).fetchone()
+        self.assertEqual((row['status'], row['actual_micro_usd']), ('basarisiz', 200001))
+        self.assertEqual(budget.summary(self.conn, cfg())['guvenlik_blokajlari'][0]['tur'], 'rezervasyon_asimi')
+        with self.assertRaisesRegex(BudgetError, 'insan incelemesi'):
+            self.reserve(cfg(block=False), tin=1, tout=1)
 
 
 class MigrationTest(unittest.TestCase):

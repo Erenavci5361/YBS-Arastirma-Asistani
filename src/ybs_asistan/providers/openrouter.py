@@ -1,0 +1,200 @@
+"""Tek istekli OpenRouter Chat Completions; otomatik tekrar/göç/anahtar kaydı yok."""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import os
+import re
+import sqlite3
+from copy import deepcopy
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+from urllib import request
+from urllib.error import HTTPError
+
+from .. import budget
+from .base import LLMProvider, ProviderError, Result, Task
+from .manual import DATA_NOTICE
+
+ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions'
+MAX_RESPONSE_BYTES = 2_000_000
+
+
+class NoRedirect(request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise HTTPError(req.full_url, code, 'Yönlendirme engellendi.', headers, fp)
+
+
+def _positive_int(value) -> bool:
+    return type(value) is int and value > 0
+
+
+def _token_count(value):
+    return value if type(value) is int and value >= 0 else None
+
+
+def _cost(value):
+    if isinstance(value, bool) or not isinstance(value, (int, Decimal)):
+        return None
+    try:
+        cost = Decimal(value)
+        return cost if cost.is_finite() and cost >= 0 else None
+    except (InvalidOperation, ValueError):
+        return None
+
+
+def _price_cap(value: Decimal) -> float:
+    cap = float(value)
+    if not math.isfinite(cap):
+        raise ProviderError('Fiyat tavanı HTTP JSON sayısı olarak temsil edilemiyor.')
+    # JSON float dönüşümü doğrulanmış Decimal tavanını yukarı yuvarlamasın.
+    if Decimal(str(cap)) > value:
+        cap = math.nextafter(cap, 0.0)
+    return cap
+
+
+class OpenRouterProvider(LLMProvider):
+    name = 'openrouter'
+
+    def __init__(self, llm_cfg: dict, *, conn=None, budget_cfg=None, run_id=None):
+        super().__init__(deepcopy(llm_cfg))
+        self.conn = conn
+        self.run_id = run_id
+        self.budget_cfg = deepcopy(budget_cfg)
+
+    def _prepare(self, task: Task, packet_dir: Path):
+        if self.cfg.get('allow_paid_calls') is not True:
+            raise ProviderError('allow_paid_calls kapalı; OpenRouter çağrısı yapılmaz.')
+        if (self.conn is None or type(self.run_id) is not int or not self.budget_cfg
+                or self.budget_cfg.get('llm') != self.cfg):
+            raise ProviderError('Açık ve tutarlı bütçe bağlantısı/ayarları/run_id gerekli.')
+        if self.conn.in_transaction:
+            raise ProviderError('Önce açık DB işlemini sonuçlandırın.')
+        try:
+            row = self.conn.execute('SELECT work_dir FROM runs WHERE id=?', (self.run_id,)).fetchone()
+            self.conn.execute('SELECT id FROM llm_calls LIMIT 0')
+        except sqlite3.Error:
+            raise ProviderError('Hazır v3 bütçe defteri gerekli; otomatik göç yapılmaz.') from None
+        if row is None:
+            raise ProviderError('Araştırma koşusu bulunamadı.')
+        root = Path(row['work_dir']).resolve()
+        output, packet = task.output_path.resolve(), packet_dir.resolve()
+        if (not root.is_dir() or not output.is_relative_to(root) or output == root
+                or not packet.is_relative_to(root) or output.exists()):
+            raise ProviderError('Yeni çıktı ve paket yolu koşunun çalışma alanında olmalı.')
+        model = self.model_for(task.role)
+        # Router/variant/preset yerine doğrulanabilir tek model kimliği.
+        if not isinstance(model, str) or not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', model):
+            raise ProviderError('Rol için açık bir sağlayıcı/model kimliği gerekli.')
+        if model.startswith('openrouter/'):
+            raise ProviderError('Otomatik model yönlendirmesi desteklenmiyor.')
+        pricing = self.cfg.get('pricing', {}).get(model, {})
+        context = pricing.get('context_window_tokens')
+        if (not pricing.get('dogrulama') or not pricing.get('context_verification')
+                or pricing.get('text_only_pricing_verified') is not True or not _positive_int(context)):
+            raise ProviderError('Doğrulanmış metin fiyatı ve model bağlam üst sınırı gerekli.')
+        pin, pout, _ = budget.pricing_for(self.budget_cfg, model)
+        if not pin.is_finite() or not pout.is_finite():
+            raise ProviderError('Model fiyatları sonlu olmalı.')
+        maximum = self.cfg.get('max_tokens')
+        timeout = self.cfg.get('timeout_seconds')
+        if (not _positive_int(maximum) or maximum >= context or isinstance(timeout, bool)
+                or not isinstance(timeout, (int, float)) or not math.isfinite(timeout) or timeout <= 0):
+            raise ProviderError('Geçerli timeout_seconds ve max_tokens gerekli.')
+        payload = {'model': model, 'stream': False, 'max_tokens': maximum,
+                   'messages': [{'role': 'system', 'content': task.system + '\n\n' + DATA_NOTICE},
+                                {'role': 'user', 'content': task.user}],
+                   'transforms': [], 'plugins': [],
+                   'provider': {'allow_fallbacks': False, 'require_parameters': True,
+                                'max_price': {'prompt': _price_cap(pin), 'completion': _price_cap(pout), 'request': 0}}}
+        data = json.dumps(payload, ensure_ascii=False, sort_keys=True, allow_nan=False).encode('utf-8')
+        return root, output, model, context, maximum, timeout, data
+
+    def run(self, task: Task, packet_dir: Path) -> Result:
+        root, output, model, context, maximum, timeout, data = self._prepare(task, packet_dir)
+        env_name = self.cfg.get('api_key_env', '')
+        if not isinstance(env_name, str) or not env_name:
+            raise ProviderError('API anahtarı ortam değişkeninin adı gerekli.')
+        key = os.environ.get(env_name, '')
+        if not key or not re.fullmatch(r'[!-~]+', key):
+            raise ProviderError('API anahtarı ortam değişkeninde yok veya biçimi geçersiz.')
+        if key in data.decode('utf-8'):
+            raise ProviderError('Gizli anahtar istek içeriğinde bulundu; gönderilmedi.')
+        # Aynı koşu/HTTP gövdesi için kalıcı, atomik tek gönderim kilidi.
+        # Gönderim sonrası hata/başarıda silinmez; tekrar deneme insan incelemesi ister.
+        markers = root / '.openrouter-requests'
+        if not markers.resolve().is_relative_to(root):
+            raise ProviderError('İstek işaretleri koşunun çalışma alanında olmalı.')
+        markers.mkdir(exist_ok=True)
+        marker = markers / (hashlib.sha256(data).hexdigest() + '.request')
+        try:
+            with marker.open('x', encoding='ascii'):
+                pass
+        except FileExistsError:
+            raise ProviderError('Bu istek daha önce işaretlendi; otomatik yeniden gönderilmez.') from None
+        try:
+            reservation = budget.reserve(
+                self.conn, self.budget_cfg, run_id=self.run_id, provider=self.name, model=model,
+                role=str(task.role), input_tokens_max=context, output_tokens_max=maximum)
+        except BaseException:
+            marker.unlink()  # Henüz hiçbir HTTP isteği yapılmadı; yalnız kendi kilidimiz.
+            raise
+        marker.write_text(str(reservation.call_id), encoding='ascii')
+        req = request.Request(ENDPOINT, data=data, method='POST', headers={
+            'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json', 'Accept': 'application/json'})
+        # Proxy yok, TLS doğrulaması standart, redirect yok, otomatik retry yok.
+        opener = request.build_opener(request.ProxyHandler({}), NoRedirect())
+        network_error = None
+        try:
+            with opener.open(req, timeout=timeout) as response:
+                raw = response.read(MAX_RESPONSE_BYTES + 1)
+        except HTTPError as exc:
+            network_error = f'OpenRouter HTTP {exc.code}; tekrar gönderilmedi.'
+            exc.close()  # Gövde/header/hata metni log veya DB'ye taşınmaz.
+        except Exception:
+            network_error = 'OpenRouter ağ/transport hatası; sonuç belirsiz, tekrar gönderilmedi.'
+        if network_error:
+            network_error += ' Maliyet belirsiz; ücretli çağrılar durduruldu, insan incelemesi gerekli.'
+            budget.fail(self.conn, reservation.call_id, reason=network_error, cost_uncertain=True)
+            raise ProviderError(network_error)
+        invalid = False
+        try:
+            if len(raw) > MAX_RESPONSE_BYTES:
+                raise ValueError()
+            decoded = json.loads(raw, parse_float=Decimal)
+            if not isinstance(decoded, dict):
+                raise ValueError()
+        except (ValueError, UnicodeError, RecursionError):
+            invalid = True
+        if invalid:
+            budget.complete(self.conn, reservation.call_id, prompt_tokens=None, completion_tokens=None,
+                            require_reported_cost=True)
+            raise ProviderError('OpenRouter yanıtı geçerli JSON değil; maliyet belirsiz, insan incelemesi gerekli.')
+        usage = decoded.get('usage')
+        usage = usage if isinstance(usage, dict) else {}
+        tin, tout = _token_count(usage.get('prompt_tokens')), _token_count(usage.get('completion_tokens'))
+        cost = _cost(usage.get('cost'))
+        status = budget.complete(self.conn, reservation.call_id, prompt_tokens=tin, completion_tokens=tout,
+                                 reported_cost_usd=cost, require_reported_cost=True)
+        if status != 'tamamlandi':
+            raise ProviderError('OpenRouter maliyet alanı eksik/geçersiz; rezervasyon tutuldu, insan incelemesi gerekli.')
+        if budget.to_micro(cost) > reservation.estimated_max_micro_usd:
+            raise ProviderError('OpenRouter gerçek maliyeti rezervasyonu aştı; maliyet ve kalıcı alarm '
+                                'kaydedildi, ücretli çağrılar durduruldu; insan incelemesi gerekli.')
+        # Gerçek maliyet biliniyorsa hatalı/kesik içerikte de muhasebeleştirilir.
+        choices = decoded.get('choices')
+        choice = choices[0] if isinstance(choices, list) and len(choices) == 1 else None
+        message = choice.get('message') if isinstance(choice, dict) else None
+        content = message.get('content') if isinstance(message, dict) else None
+        invalid_tokens = any(usage.get(k) is not None and _token_count(usage[k]) is None
+                             for k in ('prompt_tokens', 'completion_tokens'))
+        if (decoded.get('error') is not None or decoded.get('model') != model or invalid_tokens
+                or not isinstance(content, str) or not content.strip() or message.get('role') != 'assistant'
+                or choice.get('finish_reason') != 'stop' or (tin is not None and tin > context)
+                or (tout is not None and tout > maximum)):
+            raise ProviderError('OpenRouter içerik/üst sınır doğrulaması başarısız; maliyet kaydedildi, çıktı yazılmadı.')
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with output.open('x', encoding='utf-8') as stream:
+            stream.write(content.replace(key, '[GİZLİ ANAHTAR KALDIRILDI]'))
+        return Result('completed', output, 'OpenRouter maliyeti kaydedildi; otomatik tekrar yok.')

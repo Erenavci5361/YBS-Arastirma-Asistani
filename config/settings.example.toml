@@ -12,10 +12,13 @@ logs = "logs"
 [llm]
 # "manual": hiçbir API çağrısı yapılmaz; motor istem paketlerini work/<run>/istemler/ altına yazar,
 #           siz bunları Claude Code oturumunda (sentez) ve AYRI bir oturumda (denetim) çalıştırırsınız.
-# Diğer sağlayıcılar (anthropic, openai_compatible, ollama) henüz uygulanmadı ve varsayılan kapalıdır.
+# openrouter: yalnız açık bütçe bağlantısı ve run_id ile; varsayılan kapalıdır.
+# Diğer sağlayıcılar (anthropic, openai_compatible, ollama) henüz uygulanmadı.
 provider = "manual"
 allow_paid_calls = false     # true yapılmadıkça ücretli sağlayıcı başlatılmaz
 api_key_env = ""             # anahtar asla bu dosyaya yazılmaz; yalnız ortam değişkeni adı
+timeout_seconds = 60        # OpenRouter tek HTTP isteği; otomatik tekrar yok
+max_tokens = 512            # istekte zorunlu çıktı üst sınırı
 
 # Rol bazlı model seçimi. Model adlarını sağlayıcının güncel belgelerinden doğrulayarak siz girin.
 # Kural: auditor, synthesizer'dan daha zayıf bir model olamaz.
@@ -34,6 +37,11 @@ model = ""
 #   output_usd_per_mtok = "…"
 #   dogrulama = "YYYY-MM-DD, fiyat sayfası URL'si"
 #   ucretsiz = false          # iki fiyat da 0 ise yalnız açıkça true yazılırsa kabul edilir
+# OpenRouter için aynı model fiyat kaydında ayrıca zorunlu:
+#   context_window_tokens = ... # resmi model bağlam sınırı; tamamı girdi olarak rezerve edilir
+#   context_verification = "YYYY-MM-DD, resmi model/belge URL'si"
+#   text_only_pricing_verified = true # yalnız girdi/çıktı fiyatlı metin modeli; ek ücret yok
+# Bu alanlar doğrulanmadan gerçek çağrı yapılmaz. Gerçek model/fiyat örneği gömülmez.
 [llm.pricing]
 
 [budget]
