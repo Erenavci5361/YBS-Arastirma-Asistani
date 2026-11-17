@@ -47,7 +47,7 @@ def plan(settings, pk, out_dir: Path) -> dict:
             est = budget.estimate_micro(pin, pout, ctx, mx)
     except budget.BudgetError:
         est = None
-    check = tokencheck.preflight(llm, model, chat_messages(pk.task), max_tokens=mx, context=ctx)
+    check = tokencheck.gate(llm, model, chat_messages(pk.task), max_tokens=mx, context=ctx)
     return {"saglayici": llm.get("provider", "manual"), "allow_paid_calls": bool(llm.get("allow_paid_calls")),
             "model": model or None, "max_tokens": mx, "timeout_seconds": llm.get("timeout_seconds"),
             "baglam_token_siniri": ctx, "tahmini_ust_rezervasyon_mikro_usd": est,

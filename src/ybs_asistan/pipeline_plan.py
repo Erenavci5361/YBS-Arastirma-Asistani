@@ -346,7 +346,7 @@ def _synthesis_next(settings, pk, pref: str) -> tuple[str, str | None]:
         return manual, None
     model = llm.get("roles", {}).get(str(Role.SYNTHESIZER), {}).get("model", "")
     ctx = ((llm.get("pricing") or {}).get(model) or {}).get("context_window_tokens")
-    chk = tokencheck.preflight(llm, model, chat_messages(pk.task), max_tokens=llm.get("max_tokens"), context=ctx)
+    chk = tokencheck.gate(llm, model, chat_messages(pk.task), max_tokens=llm.get("max_tokens"), context=ctx)
     if not chk.ok:
         return (manual + " Gerçek model adımı kapalı kalır.",
                 f"Token/bağlam ön kontrolü doğrulanamadı: {chk.gerekce[:ERR_LEN]}")

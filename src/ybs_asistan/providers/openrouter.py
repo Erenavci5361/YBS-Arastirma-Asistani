@@ -50,6 +50,52 @@ def chat_messages(task: Task) -> list[dict]:
             {'role': 'user', 'content': task.user}]
 
 
+RESULT_PREFIX = 'llm_cagri_sonucu:'
+ENDPOINT_NOTE = 'istekte kısıtlandı, yanıttan doğrulanmadı'
+
+
+def _short_str(value, key: str, limit: int = 200):
+    if not isinstance(value, str) or not value or len(value) > limit or key in value:
+        return None
+    return value
+
+
+def record_result(conn, call_id: int, decoded: dict, data: bytes, key: str) -> None:
+    """Ayrıştırılmış yanıtın denetlenebilir özeti -> meta('llm_cagri_sonucu:<id>'); şema değişmez.
+    Ham usage.cost Decimal metni olarak AYNEN saklanır (defterdeki yukarı yuvarlanmış mikro-USD'den ayrı).
+    Anahtar, HTTP başlıkları, mesaj içeriği ve ham yanıt saklanmaz. Hizmet veren endpoint yanıt şemasında
+    belgelenmediği için doğrulanmış sayılmaz."""
+    usage = decoded.get('usage') if isinstance(decoded.get('usage'), dict) else {}
+    raw_cost = usage.get('cost')
+    choices = decoded.get('choices')
+    choice = choices[0] if isinstance(choices, list) and len(choices) == 1 and isinstance(choices[0], dict) else {}
+    try:
+        only = json.loads(data).get('provider', {}).get('only')
+    except (ValueError, AttributeError):
+        only = None
+    rec = {
+        'ham_usage_cost': (str(raw_cost) if isinstance(raw_cost, (int, Decimal)) and not isinstance(raw_cost, bool)
+                           else None),
+        'yanit_model': _short_str(decoded.get('model'), key),
+        'finish_reason': _short_str(choice.get('finish_reason'), key, 50),
+        'prompt_tokens': _token_count(usage.get('prompt_tokens')),
+        'completion_tokens': _token_count(usage.get('completion_tokens')),
+        'total_tokens': _token_count(usage.get('total_tokens')),
+        'generation_id': _short_str(decoded.get('id'), key),
+        'endpoint': {'istek_kisiti': only if isinstance(only, list) else None,
+                     'durum': ENDPOINT_NOTE if only else 'istekte endpoint kısıtı yok; yanıttan doğrulanmadı'},
+        'istek_govdesi_sha256': hashlib.sha256(data).hexdigest(),
+    }
+    try:
+        conn.execute('INSERT INTO meta(key, value) VALUES (?, ?)',
+                     (f'{RESULT_PREFIX}{call_id}', json.dumps(rec, ensure_ascii=False, sort_keys=True)))
+        conn.commit()
+    except sqlite3.Error:
+        if conn.in_transaction:
+            conn.rollback()
+        raise ProviderError('Çağrı sonucu kaydı yazılamadı; maliyet defterde kayıtlı, çıktı yazılmadı.') from None
+
+
 def _price_cap(value: Decimal) -> float:
     cap = float(value)
     if not math.isfinite(cap):
@@ -110,14 +156,24 @@ class OpenRouterProvider(LLMProvider):
             raise ProviderError('Geçerli timeout_seconds ve max_tokens gerekli.')
         messages = chat_messages(task)
         # Zorunlu ön kontrol: anahtar okunmadan, istek kilidi ve bütçe rezervasyonundan önce.
-        check = tokencheck.preflight(self.cfg, model, messages, max_tokens=maximum, context=context)
+        check = tokencheck.gate(self.cfg, model, messages, max_tokens=maximum, context=context)
         if not check.ok:
             raise ProviderError('Token/bağlam ön kontrolü geçmedi; gerçek gönderim yapılmadı: ' + check.gerekce)
-        payload = {'model': model, 'stream': False, 'max_tokens': maximum,
-                   'messages': messages,
-                   'transforms': [], 'plugins': [],
-                   'provider': {'allow_fallbacks': False, 'require_parameters': True,
-                                'max_price': {'prompt': _price_cap(pin), 'completion': _price_cap(pout), 'request': 0}}}
+        max_price = {'prompt': _price_cap(pin), 'completion': _price_cap(pout), 'request': 0}
+        if check.politika == tokencheck.POLICY:
+            # Ayrı, açıkça seçilmiş politika: tek endpoint (provider.only, fallback yok) + belgelenmiş
+            # sıkıştırma kapatma alanı. Belgelenmemiş 'transforms' alanı gönderilmez. docs/baglam-politikasi.md
+            pol, _ = tokencheck.provider_side_policy(self.cfg, model)
+            payload = {'model': model, 'stream': False, 'max_tokens': maximum, 'messages': messages,
+                       'plugins': [{'id': 'context-compression', 'enabled': False}],
+                       'provider': {'only': [pol.endpoint], 'allow_fallbacks': False, 'require_parameters': True,
+                                    'max_price': max_price}}
+        else:
+            payload = {'model': model, 'stream': False, 'max_tokens': maximum,
+                       'messages': messages,
+                       'transforms': [], 'plugins': [],
+                       'provider': {'allow_fallbacks': False, 'require_parameters': True,
+                                    'max_price': max_price}}
         data = json.dumps(payload, ensure_ascii=False, sort_keys=True, allow_nan=False).encode('utf-8')
         return root, output, model, context, maximum, timeout, data
 
@@ -161,6 +217,9 @@ class OpenRouterProvider(LLMProvider):
                 raw = response.read(MAX_RESPONSE_BYTES + 1)
         except HTTPError as exc:
             network_error = f'OpenRouter HTTP {exc.code}; tekrar gönderilmedi.'
+            if exc.code == 400 and b'"context-compression"' in data:
+                network_error += (' Bağlam aşımı olabilir (sıkıştırma kapalı); içerik kırpılmadı,'
+                                  ' hata yanıtı sıfır maliyet sayılmadı.')
             exc.close()  # Gövde/header/hata metni log veya DB'ye taşınmaz.
         except Exception:
             network_error = 'OpenRouter ağ/transport hatası; sonuç belirsiz, tekrar gönderilmedi.'
@@ -187,6 +246,7 @@ class OpenRouterProvider(LLMProvider):
         cost = _cost(usage.get('cost'))
         status = budget.complete(self.conn, reservation.call_id, prompt_tokens=tin, completion_tokens=tout,
                                  reported_cost_usd=cost, require_reported_cost=True)
+        record_result(self.conn, reservation.call_id, decoded, data, key)
         if status != 'tamamlandi':
             raise ProviderError('OpenRouter maliyet alanı eksik/geçersiz; rezervasyon tutuldu, insan incelemesi gerekli.')
         if budget.to_micro(cost) > reservation.estimated_max_micro_usd:
