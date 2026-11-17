@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib import request
 from urllib.error import HTTPError
 
-from .. import budget
+from .. import budget, tokencheck
 from .base import LLMProvider, ProviderError, Result, Task
 from .manual import DATA_NOTICE
 
@@ -42,6 +42,12 @@ def _cost(value):
         return cost if cost.is_finite() and cost >= 0 else None
     except (InvalidOperation, ValueError):
         return None
+
+
+def chat_messages(task: Task) -> list[dict]:
+    """HTTP gövdesine giden mesajların tek kaynağı (ön kontrol ve plan aynı listeyi sayar)."""
+    return [{'role': 'system', 'content': task.system + '\n\n' + DATA_NOTICE},
+            {'role': 'user', 'content': task.user}]
 
 
 def _price_cap(value: Decimal) -> float:
@@ -102,9 +108,13 @@ class OpenRouterProvider(LLMProvider):
         if (not _positive_int(maximum) or maximum >= context or isinstance(timeout, bool)
                 or not isinstance(timeout, (int, float)) or not math.isfinite(timeout) or timeout <= 0):
             raise ProviderError('Geçerli timeout_seconds ve max_tokens gerekli.')
+        messages = chat_messages(task)
+        # Zorunlu ön kontrol: anahtar okunmadan, istek kilidi ve bütçe rezervasyonundan önce.
+        check = tokencheck.preflight(self.cfg, model, messages, max_tokens=maximum, context=context)
+        if not check.ok:
+            raise ProviderError('Token/bağlam ön kontrolü geçmedi; gerçek gönderim yapılmadı: ' + check.gerekce)
         payload = {'model': model, 'stream': False, 'max_tokens': maximum,
-                   'messages': [{'role': 'system', 'content': task.system + '\n\n' + DATA_NOTICE},
-                                {'role': 'user', 'content': task.user}],
+                   'messages': messages,
                    'transforms': [], 'plugins': [],
                    'provider': {'allow_fallbacks': False, 'require_parameters': True,
                                 'max_price': {'prompt': _price_cap(pin), 'completion': _price_cap(pout), 'request': 0}}}

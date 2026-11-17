@@ -152,6 +152,24 @@ def cmd_resume(s, args) -> int:
     return 0
 
 
+def _audit_gate(path: Path):
+    """advance(audited) ve publish için ortak denetim doğrulaması: rapor biçimi (check_audit_report) VE
+    raporun mevcut sentez/kaynak paketine hash ile bağlı olması (check_audit_binding). İkisi ayrı koşuldur."""
+    from .audit_export import AuditReportCheck, check_audit_binding, check_audit_report
+    try:
+        text = path.read_bytes().decode("utf-8")
+    except FileNotFoundError:
+        return AuditReportCheck(None, False, [f"Denetim raporu yok: {path.name}"])
+    except (OSError, UnicodeDecodeError) as exc:
+        return AuditReportCheck(None, False, [f"Denetim raporu okunamadı: {exc.__class__.__name__}"])
+    chk = check_audit_report(text)
+    binding = check_audit_binding(path.parent, text)
+    if binding:
+        chk.errors.extend(binding)
+        chk.ok = False
+    return chk
+
+
 def cmd_advance(s, args) -> int:
     stage = Stage(args.stage)
     if stage is Stage.APPROVED:
@@ -167,11 +185,13 @@ def cmd_advance(s, args) -> int:
             print(f"Eksik kanıt dosyası: {artifact}")
             return 1
         if stage is Stage.AUDITED:
-            m = VERDICT_RX.search(artifact.read_text(encoding="utf-8"))
-            if not m:
-                print("denetim.md içinde 'Karar: gecti|duzeltme|basarisiz' satırı yok.")
+            chk = _audit_gate(artifact)
+            if not chk.ok:
+                print("denetim.md doğrulanamadı; aşama/DB değiştirilmedi:")
+                for e in chk.errors:
+                    print(f"  - {e}")
                 return 1
-            verdict = m.group(1).lower()
+            verdict = chk.verdict
             rnd = c.execute("SELECT COUNT(*) n FROM audits WHERE run_id=?", (run["id"],)).fetchone()["n"] + 1
             c.execute("INSERT INTO audits(run_id, round, verdict, report_path, at) VALUES (?,?,?,?,?)",
                       (run["id"], rnd, verdict, str(artifact), db.now_iso()))
@@ -231,6 +251,12 @@ def cmd_publish(s, args) -> int:
             print("Son denetim kararı 'gecti' değil; yayın yapılmaz.")
             return 1
         work = Path(run["work_dir"])
+        chk = _audit_gate(work / "denetim.md")      # yayın anındaki dosya yeniden doğrulanır
+        if not chk.ok or chk.verdict != "gecti":
+            print("denetim.md yayın için geçerli bir 'gecti' raporu değil; yayın yapılmadı:")
+            for e in chk.errors or [f"karar: {chk.verdict}"]:
+                print(f"  - {e}")
+            return 1
         out = next_report_dir(s.paths.reports / run["run_date"] / run["slug"])
         out.mkdir(parents=True, exist_ok=True)  # next_report_dir rapor.md içeren klasörü asla döndürmez
         shutil.copy2(work / "sentez.md", out / "rapor.md")
@@ -453,6 +479,74 @@ def _work_run_dir(s, value: str) -> Path | None:
     return run_dir
 
 
+def cmd_fetch_extract(s, args) -> int:
+    """Ağsız: onay.json'daki dahil kaynakların yerel PDF/özetinden YENİ dizine sentez paketi. DB/aşama yok."""
+    from .fetch_extract import ExtractError, build_package
+    run_dir = _work_run_dir(s, args.run_dir)
+    if run_dir is None:
+        return 2
+    picks = {}
+    for item in args.pdf or []:
+        sid, sep, pre = item.partition("=")
+        if not sep or not sid.strip() or len(pre.strip()) < 8:
+            print(f"Geçersiz --pdf değeri (beklenen KİMLİK=<en az 8 karakter sha önek>): {item}")
+            return 2
+        picks[sid.strip()] = pre.strip()
+    try:
+        res = build_package(run_dir, Path(args.out), s.paths.raw, picks)
+    except ExtractError as exc:
+        print(f"fetch-extract HATASI (paket üretilmedi): {exc}")
+        return 1
+    print(f"Paket üretildi: {res.out_dir}")
+    for e in res.entries:
+        print(f"  {e['aday_no']}: {e['durum']} · {e.get('erisim_duzeyi', 'hariç')}")
+    for n in res.notes:
+        print(f"  NOT: {n}")
+    print(f"Ayrıntı: {res.out_dir / 'cikarim_raporu.md'} (aşama ilerletilmedi)")
+    return 0
+
+
+def cmd_run_pipeline(s, args) -> int:
+    """Salt okunur plan: aşama çalıştırmaz, DB/dosya yazmaz, ağ/model çağrısı yapmaz."""
+    from .pipeline_plan import build_plan
+    if not args.plan:
+        print("Bu sürümde yalnız --plan desteklenir; hiçbir aşama çalıştırılmaz.")
+        return 2
+    run_dir = _work_run_dir(s, args.run_dir)
+    if run_dir is None:
+        return 2
+    paket = None
+    if args.paket:
+        paket = _work_run_dir(s, args.paket)
+        if paket is None:
+            return 2
+    p = build_plan(s, run_dir, paket)
+    print("\n".join(p.lines()))
+    return 1 if p.engel else 0
+
+
+def cmd_audit_export(s, args) -> int:
+    """Ağsız: yapısal atıf kontrolü geçerse temiz bağlamlı denetçi paketi YENİ dizine. Denetim kaydı/aşama yok."""
+    from .audit_export import AuditBlocked, export_audit
+    packet = _work_run_dir(s, args.paket_dir)
+    if packet is None:
+        return 2
+    try:
+        ap = export_audit(packet, Path(args.sentez), Path(args.out))
+    except AuditBlocked as exc:
+        print(f"Denetim paketi HAZIRLANMADI: {exc}")
+        for e in exc.errors:
+            print(f"  - {e}")
+        return 1
+    print(f"Denetim paketi: {ap.out_dir} (denetim_durumu: hazirlandi_denetlenmedi)")
+    print("  denetim.istem.md, sistem.md, kullanici.md, manifest.json")
+    print(f"YENİ/TEMİZ bir oturumda çalıştırıp çıktıyı {ap.task.output_path} olarak kaydedin. Aşama ilerletilmedi.")
+    print(f"Paket kimliği: {ap.manifest['paket_kimligi']}")
+    print("advance/publish için: rapor -> work/<koşu>/denetim.md, manifest.json -> work/<koşu>/denetim_manifest.json; "
+          "rapor 'Denetlenen paket: <kimlik>' satırını içermeli ve sentez work/<koşu>/sentez.md ile aynı olmalı.")
+    return 0
+
+
 def cmd_synthesis_export(s, args) -> int:
     """Manuel sentez alışverişi: istemleri + manifesti YENİ bir dizine yazar. API/DB/anahtar yok."""
     from .synthesis import PacketError, export_packet
@@ -545,6 +639,18 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("budget", help="salt okunur model bütçesi ve çağrı defteri özeti (UTC)")
     spv = sub.add_parser("synthesis-preview", help="ağsız: sentez paketinin kaynak/erişim/karakter özeti (dosya yazmaz)")
     spv.add_argument("run_dir", help="work/ altındaki koşu klasörü (ad veya yol)")
+    fx = sub.add_parser("fetch-extract", help="ağsız: onay.json + yerel PDF/özet -> YENİ dizine kaynaklar.json + metin/")
+    fx.add_argument("run_dir", help="work/ altındaki koşu klasörü (ad veya yol)")
+    fx.add_argument("--out", required=True, help="henüz var olmayan, koşu klasörü ve raw/ dışındaki dizin")
+    fx.add_argument("--pdf", action="append", help="birden çok yerel PDF varsa seçim: KİMLİK=<sha256 önek> (tekrarlanabilir)")
+    rpp = sub.add_parser("run-pipeline", help="salt okunur: doğrulanan durum, sıradaki işlem ve engel (yalnız --plan)")
+    rpp.add_argument("run_dir", help="work/ altındaki koşu klasörü (ad veya yol)")
+    rpp.add_argument("--plan", action="store_true", help="yalnız planla; hiçbir aşamayı çalıştırma (zorunlu)")
+    rpp.add_argument("--paket", help="kaynak paketi dizini (work/ altında; kaynaklar.json + metin/). Varsayılan: koşu klasörü")
+    aex = sub.add_parser("audit-export", help="ağsız: atıf kontrolü + temiz bağlamlı denetçi paketi YENİ dizine")
+    aex.add_argument("paket_dir", help="work/ altındaki sentez paketi (kaynaklar.json + metin/)")
+    aex.add_argument("sentez", help="denetlenecek sentez dosyası")
+    aex.add_argument("--out", required=True, help="henüz var olmayan, paket dışındaki dizin")
     sex = sub.add_parser("synthesis-export", help="manuel sentez: istemler + manifest YENİ dizine (API yok)")
     sex.add_argument("run_dir", help="work/ altındaki koşu klasörü (ad veya yol)")
     sex.add_argument("--out", required=True, help="henüz var olmayan, koşu klasörü dışındaki dizin")
@@ -558,7 +664,7 @@ COMMANDS = {
     "doctor": cmd_doctor, "init": cmd_init, "new-run": cmd_new_run, "status": cmd_status,
     "resume": cmd_resume, "advance": cmd_advance, "approve": cmd_approve, "publish": cmd_publish,
     "reopen": cmd_reopen, "assess": cmd_assess, "check-pages": cmd_check_pages, "discover": cmd_discover, "enrich": cmd_enrich, "render": cmd_render, "verify-raw": cmd_verify_raw, "budget": cmd_budget,
-    "synthesis-preview": cmd_synthesis_preview, "synthesis-export": cmd_synthesis_export,
+    "fetch-extract": cmd_fetch_extract, "audit-export": cmd_audit_export, "run-pipeline": cmd_run_pipeline, "synthesis-preview": cmd_synthesis_preview, "synthesis-export": cmd_synthesis_export,
     "synthesis-check": cmd_synthesis_check,
 }
 

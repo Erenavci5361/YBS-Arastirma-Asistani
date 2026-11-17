@@ -1,5 +1,6 @@
 """Manuel akışın uçtan uca kuru denemesi (geçici YBS_HOME, ağ/API yok)."""
 import io
+import json
 import os
 import shutil
 import tempfile
@@ -56,10 +57,22 @@ class ManualFlowTest(unittest.TestCase):
         (work / "sentez.md").write_text("# sentez", encoding="utf-8")
         self.assertEqual(self.run_cli("advance", "1", "synthesized")[0], 0)
 
-        (work / "denetim.md").write_text("n\nKarar: duzeltme\n", encoding="utf-8")
+        from ybs_asistan.audit_export import export_audit
+        (work / "kaynaklar.json").write_text(json.dumps({"kaynaklar": [
+            {"aday_no": "A01", "durum": "kullanildi", "erisim_duzeyi": "tam_metin", "metin": "metin/A01.txt"}]}),
+            encoding="utf-8")
+        (work / "metin" / "A01.txt").write_text("# A01\n=== [PDF sayfa 1] ===\nx\n", encoding="utf-8")
+        (work / "sentez.md").write_text("## Bulgular\nB [A01, s. 1].\n", encoding="utf-8")
+        ap = export_audit(work, work / "sentez.md", self.home / "denetim_paketi")
+        shutil.copyfile(self.home / "denetim_paketi" / "manifest.json", work / "denetim_manifest.json")
+        table = (f"Denetlenen paket: {ap.manifest['paket_kimligi']}\n"
+                 "| No | İddia | Kaynak | Konum | Sonuç | Ciddiyet |\n|---|---|---|---|---|---|\n")
+        (work / "denetim.md").write_text(table + "| 1 | x | A01 | s. 1 | dogrulanamadi | onemli |\nKarar: duzeltme\n",
+                                         encoding="utf-8")
         self.assertEqual(self.run_cli("advance", "1", "audited")[0], 1)
         self.assertEqual(self.run_cli("publish", "1")[0], 1)              # denetimden geçmedi
-        (work / "denetim.md").write_text("n\nKarar: gecti\n", encoding="utf-8")
+        (work / "denetim.md").write_text(table + "| 1 | x | A01 | s. 1 | desteklendi | onemli |\nKarar: gecti\n",
+                                         encoding="utf-8")
         self.assertEqual(self.run_cli("advance", "1", "audited")[0], 0)
         self.assertEqual(self.run_cli("publish", "1")[0], 0)
 

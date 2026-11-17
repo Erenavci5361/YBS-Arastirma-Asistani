@@ -14,12 +14,17 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from ybs_asistan import budget, db
+from ybs_asistan import budget, db, tokencheck
 from ybs_asistan.providers import get_provider
 from ybs_asistan.providers.base import ProviderError, Role, Task
 
 KEY = 'synthetic-secret-not-a-real-key'
 MODEL = 'fixture/text-model'
+
+
+def synthetic_counter(entry, model, messages):
+    """Testlere özgü deterministik sayıcı: mesaj başına kelime + 4. Gerçek tokenizer değildir."""
+    return sum(len(m['content'].split()) + 4 for m in messages), False, 'sentetik test sayıcısı'
 
 
 def configuration():
@@ -32,7 +37,11 @@ def configuration():
                                     'dogrulama': 'fixture only; not real pricing',
                                     'context_window_tokens': 1000,
                                     'context_verification': 'fixture only',
-                                    'text_only_pricing_verified': True}}},
+                                    'text_only_pricing_verified': True}},
+                # Yalnız testte kayıtlı sentetik sayıcı (gerçek tokenizer değildir).
+                'tokenizer': {MODEL: {'model': MODEL, 'yontem': 'test_sentetik', 'sohbet_sablonu': 'test',
+                                      'sablon_dogrulama': 'fixture only',
+                                      'saglayici_sablon_payi_token': 0}}},
         'budget': {'max_cost_usd_per_run': '0.25', 'max_cost_usd_per_day': '0.50',
                    'max_cost_usd_per_month': '5', 'block_on_unknown_cost': True},
     }
@@ -61,6 +70,7 @@ class OpenRouterTest(unittest.TestCase):
         self.task = Task(Role.SYNTHESIZER, 'sentez', 'Sabit kurallar', 'Veri', self.root / 'output.md')
         self.addCleanup(patch.stopall)
         patch.dict(os.environ, {'YBS_TEST_ONLY_KEY': KEY}).start()
+        patch.dict(tokencheck.COUNTERS, {'test_sentetik': synthetic_counter}).start()
         # Her testte HTTP sahtesi unutulursa gerçek bağlantı yerine hata olur.
         self.network = patch.object(socket.socket, 'connect', side_effect=AssertionError('REAL NETWORK FORBIDDEN')).start()
         # DNS de ağa çıkmasın; gerçek transport testinde yerel sahte adres dönsün.
