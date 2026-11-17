@@ -42,6 +42,10 @@ class Plan:
     sonraki: str = ""
     engel: str | None = None
     notlar: list[str] = field(default_factory=list)
+    onay_ok: bool = False            # DB insan onayı + geçerli onay.json
+    paket_dogrulandi: bool = False   # seçilen paket sözleşme + onay uyumu + ham hash (aşama kaydından bağımsız)
+    paket_ok: bool = False           # onay + kaynak paketi + ham dosya + fetched/extracted doğrulandı
+    run_id: int | None = None
 
     def lines(self) -> list[str]:
         out = [f"Koşu: {self.run_dir.name} · DB aşaması: {self.stage or 'bilinmiyor'}",
@@ -189,6 +193,7 @@ def build_plan(settings, run_dir: Path, paket: Path | None = None) -> Plan:
         plan.sonraki = "Yapılandırılmış onay kaydı onay.json yazılmalı/düzeltilmeli (insan; onay.md'den türetilmez)."
         plan.engel = f"onay.json: {_short([exc])}"
         return plan
+    plan.onay_ok = True
     plan.dogrulanan.append(f"onay.json geçerli: dahil {', '.join(ap.approved)}; hariç {', '.join(ap.excluded) or '-'}.")
 
     # 2) Kaynak paketi (seçilen dizin veya koşu klasörü: kaynaklar.json + metin/)
@@ -227,10 +232,12 @@ def build_plan(settings, run_dir: Path, paket: Path | None = None) -> Plan:
                            f"{_sha_file(pkg / 'kaynaklar.json')[:12]}).")
     plan.dogrulanan.append("Kaynak paketi sentez sözleşmesini geçti ve onay.json ile uyumlu: "
                            + ", ".join(f"{k}({v.access})" for k, v in pk.sources.items()) + ".")
+    plan.paket_dogrulandi, plan.run_id = True, rid
     for st in (Stage.FETCHED, Stage.EXTRACTED):
         if not _reached(plan, st):
             plan.sonraki = f"'advance {ref} {st}' (paket doğrulandı; aşama kaydı eksik)."
             return plan
+    plan.paket_ok, plan.run_id = True, rid
 
     # 3) Sentez
     sentez = run / "sentez.md"
