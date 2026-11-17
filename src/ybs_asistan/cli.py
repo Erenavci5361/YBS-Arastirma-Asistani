@@ -593,6 +593,12 @@ def cmd_synthesis_check(s, args) -> int:
     return 0 if rep.ok else 1
 
 
+def cmd_synthesis_run(s, args) -> int:
+    """Kontrollü sentez çalıştırma; varsayılan yalnız plan. Ayrıntı: synthesis_run.py."""
+    from .synthesis_run import execute
+    return execute(s, Path(args.manifest), real=args.gercek, name=args.cikti_adi)
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="ybs", description="YBS araştırma asistanı (Aşama 1, manuel)")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -657,6 +663,10 @@ def build_parser() -> argparse.ArgumentParser:
     sck = sub.add_parser("synthesis-check", help="manuel sentezin yapısal atıf denetimi (aşama ilerletmez)")
     sck.add_argument("manifest", help="synthesis-export ile üretilen manifest.json")
     sck.add_argument("sentez", help="denetlenecek sentez dosyası")
+    srn = sub.add_parser("synthesis-run", help="kontrollü sentez: varsayılan yalnız plan; --gercek + onay ile tek çağrı")
+    srn.add_argument("manifest", help="synthesis-export ile üretilen manifest.json")
+    srn.add_argument("--gercek", action="store_true", help="tek gerçek sağlayıcı çağrısı (ayrıca onay ister)")
+    srn.add_argument("--cikti-adi", help="work/<koşu>/sentez_calismalari/ altındaki yeni dizin adı (varsayılan: UTC zaman)")
     return p
 
 
@@ -665,7 +675,7 @@ COMMANDS = {
     "resume": cmd_resume, "advance": cmd_advance, "approve": cmd_approve, "publish": cmd_publish,
     "reopen": cmd_reopen, "assess": cmd_assess, "check-pages": cmd_check_pages, "discover": cmd_discover, "enrich": cmd_enrich, "render": cmd_render, "verify-raw": cmd_verify_raw, "budget": cmd_budget,
     "fetch-extract": cmd_fetch_extract, "audit-export": cmd_audit_export, "run-pipeline": cmd_run_pipeline, "synthesis-preview": cmd_synthesis_preview, "synthesis-export": cmd_synthesis_export,
-    "synthesis-check": cmd_synthesis_check,
+    "synthesis-check": cmd_synthesis_check, "synthesis-run": cmd_synthesis_run,
 }
 
 
