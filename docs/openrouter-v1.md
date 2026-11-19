@@ -144,6 +144,41 @@ ve işaret kaldırma insan incelemesi gerektirir; otomatik retry yoktur.
 Sonraki tek öneri: gerçek çağrıları açmadan bu değişikliklerin kod ve bütçe
 güvenliği incelemesini yapmak. Bu görevde commit/push yapılmaz.
 
+### Denetim pilotu: A24 v2 (`a24-v2-or-1`) — 19 Kasım 2026
+
+Tek gerçek denetim çağrısı `docs/deneme_denetim.py gonder` ile, audit-export paketi
+`558dbe0deb53430019ab23211b0dded77cab13dbd98e00b537ee54c227f66551` üzerinden yapıldı
+(model `qwen/qwen3-235b-a22b-2507`, endpoint `deepinfra/fp8`, `max_tokens` 4000;
+sentezi yazan modelle aynı model ve mevcut istem).
+
+- Sağlayıcı çağrısı tamamlandı, `finish_reason=stop`. Ham maliyet 0.0007219 USD;
+  defter kaydı 722 mikro-USD (rezervasyon 25793).
+- Model taslakta `Karar: gecti` yazdı; `check_audit_report` bu kararla `kritik`
+  satırlar (1, 2, 4, 5) arasındaki çelişkiyi yakaladı. Paket kimliği eşleşti,
+  ancak geçerli içerik kararı oluşmadı (`icerik_karari: null`).
+- Arşivdeki Claude Code denetimiyle bilgi amaçlı karşılaştırmada Qwen'in 10
+  bilinen sorunun hiçbirini yakalamadığı bildirildi (tüm iddialar `desteklendi`,
+  düzeltme listesi boş, konum yorumu yok).
+- Sonuç yalnız bu modele, bu isteme ve tek A24 koşusuna aittir; genellenmez.
+
+Dosyalar (`C:\Users\W11'\Desktop\YBS-Yedekler\2026-11-19_a24-v2_denetim_paketi\`):
+- Geçersiz taslak: `denetim_calismalari\a24-v2-or-1\denetim.GECERSIZ_INCELEME_GEREKIR.md`
+  (koşu kaydı aynı dizinde `rapor.json`).
+- Manuel (Claude Code, temiz bağlam) denetim raporu: `denetim_a24_v2_pilot.md`
+  (`Karar: duzeltme`, `check_audit_report` geçerli).
+
+Mevcut çalışma biçimi: denetim **manuel** yürütülür (temiz bağlamlı Claude Code
+oturumu/alt ajanı). OpenRouter denetimi karar kaynağı olarak kullanılmaz.
+
+Sonraki model karşılaştırması için kabul ölçütleri (aynı paket ve istemle):
+1. Rapor `check_audit_report` geçer; `Denetlenen paket:` satırı beklenen kimlikle
+   eşleşir; karar tablodaki sonuç/ciddiyet satırlarıyla tutarlıdır.
+2. Yanlış yazar ve sayfa atıflarını (ör. veri yönetimi → Imhoff ve White, s. 4;
+   Moore ile Alpar ve Schulz ayrımı) PDF sırası belirtilerek somut kaynak
+   dayanağıyla yakalar.
+3. Kaynakta dayanağı olmayan iddiaları (ör. teknik altyapı, daha geniş kitle,
+   inovasyon) somut kaynak dayanağıyla `desteklenmedi`/`asiri_genelleme` olarak işaretler.
+
 ## Resmi dayanaklar
 
 - [API sözleşmesi ve max_tokens](https://openrouter.ai/docs/api_reference/overview)
