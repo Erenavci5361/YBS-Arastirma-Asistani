@@ -101,6 +101,7 @@ class SynthesisRunTest(unittest.TestCase):
         self._ctr.start()
         self.http = []
         self.mode, self.content = "ok", GOOD
+        self.finish, self.cout = "stop", 40
         self._op = mock.patch.object(orm.request, "build_opener", side_effect=lambda *h: self)
         self._op.start()
         self.run = self.home / "work" / "2026-01-01_sentetik"
@@ -134,9 +135,9 @@ class SynthesisRunTest(unittest.TestCase):
         self.http.append(json.loads(req.data))
         if self.mode == "timeout":
             raise TimeoutError()
-        return FakeResp(json.dumps({"model": MODEL, "choices": [{"finish_reason": "stop", "message": {
+        return FakeResp(json.dumps({"model": MODEL, "choices": [{"finish_reason": self.finish, "message": {
             "role": "assistant", "content": self.content}}],
-            "usage": {"prompt_tokens": 500, "completion_tokens": 40, "cost": 0.000321}}).encode())
+            "usage": {"prompt_tokens": 500, "completion_tokens": self.cout, "cost": 0.000321}}).encode())
 
     def go(self, real=True, name="c1", confirm=None):
         out = []
@@ -210,6 +211,28 @@ class SynthesisRunTest(unittest.TestCase):
         self.assertTrue(rap["saglayici"]["basarili"])
         self.assertIn("A99", text)
         self.assertEqual(len(self.http), 1)
+
+    def _draft_report(self, suffix, durum, marker):
+        code, text, _ = self.go()
+        self.assertEqual(code, 4)                                   # SAGLAYICI_BASARISIZ
+        self.assertFalse((self.out() / "sentez.md").exists())
+        self.assertTrue((self.out() / ("sentez" + suffix)).is_file())
+        rap = json.loads((self.out() / "rapor.json").read_text(encoding="utf-8"))
+        self.assertFalse(rap["saglayici"]["basarili"])
+        self.assertIsNone(rap["atif_denetimi"])
+        self.assertEqual(rap["cikti_durumu"], durum)
+        self.assertEqual(rap["inceleme_taslagi"], "sentez" + suffix)
+        self.assertIn("İnceleme taslağı (" + durum, text)
+        self.assertNotIn(marker, text)                              # taslak metni konsola basılmaz
+        self.assertEqual(len(self.http), 1)
+
+    def test_truncated_response_reported_as_review_draft(self):
+        self.finish, self.content = "length", "KESIKSENTEZMETNI yarım"
+        self._draft_report(orm.TRUNCATED_SUFFIX, "KESIK_TASLAK_INCELEME_GEREKIR", "KESIKSENTEZMETNI")
+
+    def test_provider_rejection_reported_as_review_draft(self):
+        self.cout, self.content = 500, "REDSENTEZMETNI üst sınırı aşan"   # max_tokens 64 aşılır
+        self._draft_report(orm.REJECTED_SUFFIX, "SAGLAYICI_RED_TASLAK_INCELEME_GEREKIR", "REDSENTEZMETNI")
 
     def test_timeout_reports_unknown_cost_and_blocks_next(self):
         self.mode = "timeout"

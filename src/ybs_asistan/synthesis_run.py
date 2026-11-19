@@ -22,7 +22,7 @@ from pathlib import Path
 from . import budget, db, tokencheck
 from .providers import ProviderError, get_provider
 from .providers.base import Role
-from .providers.openrouter import chat_messages
+from .providers.openrouter import REJECTED_SUFFIX, TRUNCATED_SUFFIX, chat_messages
 from .synthesis import check_citations, load_verified_packet
 
 ONAY = "EVET TEK SENTEZ CAGRISI"
@@ -174,6 +174,15 @@ def _execute_db(settings, conn, pk, p, run, out, confirm, echo) -> int:
     else:
         rapor["atif_denetimi"] = None
         rapor["cikti_durumu"] = "cikti_yok"
+    # İnceleme taslakları (sentez çıktısı DEĞİL; atıf denetimi çalıştırılmaz, metin yazdırılmaz).
+    rapor["inceleme_taslagi"] = None
+    if not ok_provider:
+        for suffix, durum in ((TRUNCATED_SUFFIX, "KESIK_TASLAK_INCELEME_GEREKIR"),
+                              (REJECTED_SUFFIX, "SAGLAYICI_RED_TASLAK_INCELEME_GEREKIR")):
+            draft = out / ("sentez" + suffix)
+            if draft.is_file():
+                rapor["inceleme_taslagi"], rapor["cikti_durumu"] = draft.name, durum
+                break
     with (out / "rapor.json").open("x", encoding="utf-8") as fh:
         json.dump(rapor, fh, ensure_ascii=False, indent=2)
     _echo_report(rapor, out, echo)
@@ -197,6 +206,8 @@ def _echo_report(r: dict, out: Path, echo) -> None:
              f"{budget.fmt(act) if act is not None else 'BİLİNMİYOR (sıfır sayılmaz)'}; "
              f"tutulan üst sınır {budget.fmt(c['estimated_max_micro_usd'])}")
     a = r["atif_denetimi"]
+    if r.get("inceleme_taslagi"):
+        echo(f"İnceleme taslağı ({r['cikti_durumu']}; metin yazdırılmaz): {out / r['inceleme_taslagi']}")
     if a is None:
         echo("Atıf denetimi: çalıştırılmadı (çıktı yok).")
     else:

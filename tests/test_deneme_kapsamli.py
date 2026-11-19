@@ -40,6 +40,7 @@ class DenemeKapsamliTest(unittest.TestCase):
         patch.dict(os.environ, {"YBS_OPENROUTER_KEY": KEY}).start()
         patch.object(socket.socket, "connect", side_effect=AssertionError("ağ yasak")).start()
         self.sent, self.content, self.error, self.finish = [], GOOD, None, "stop"
+        self.cout = 400
 
     def fake_open(self, req, timeout):
         self.sent.append(req)
@@ -47,7 +48,7 @@ class DenemeKapsamliTest(unittest.TestCase):
             raise self.error
         return io.BytesIO(json.dumps({"id": "gen-1", "model": dk.MODEL, "choices": [{"finish_reason": self.finish,
                           "message": {"role": "assistant", "content": self.content}}],
-                          "usage": {"prompt_tokens": 3000, "completion_tokens": 400, "cost": 0.00049}}).encode())
+                          "usage": {"prompt_tokens": 3000, "completion_tokens": self.cout, "cost": 0.00049}}).encode())
 
     def run_main(self, *args, confirm=None):
         out = []
@@ -143,6 +144,21 @@ class DenemeKapsamliTest(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertFalse((self.root / "deneme.sqlite3").exists())
         self.assertEqual(self.sent, [])
+
+    def test_provider_rejection_kept_as_review_draft(self):
+        self.cout, self.content = 5000, "REDMETNI max_tokens aşımı"        # max_tokens 1200 aşılır
+        code, text = self.run_main("gonder", str(self.root), "d1", self.expected())
+        self.assertEqual(code, 1)
+        out = self.root / "sentez_calismalari" / "d1"
+        self.assertFalse((out / "sentez.md").exists())
+        self.assertTrue((out / ("sentez" + dk.REJECTED_SUFFIX)).is_file())
+        rap = json.loads((out / "rapor.json").read_text(encoding="utf-8"))
+        self.assertEqual(rap["cikti_durumu"], "SAGLAYICI_RED_TASLAK_INCELEME_GEREKIR")
+        self.assertEqual(rap["saglayici_red_taslagi"], "sentez" + dk.REJECTED_SUFFIX)
+        self.assertIsNone(rap["kesik_taslak"])
+        self.assertIsNone(rap["atif_denetimi"])
+        self.assertEqual(rap["sonuc_kaydi"][0]["dogrulama_hatalari"], ["cikti_token_ust_siniri_asildi"])
+        self.assertNotIn("REDMETNI", text)
 
     def test_length_keeps_marked_draft_not_synthesis(self):
         self.finish, self.content = "length", "KESIKMETIN-ICERIGI yarım kalan cümle"

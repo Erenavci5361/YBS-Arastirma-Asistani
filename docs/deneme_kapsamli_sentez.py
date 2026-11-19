@@ -25,7 +25,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from ybs_asistan import budget, db                                              # noqa: E402
 from ybs_asistan.providers.base import ProviderError                            # noqa: E402
-from ybs_asistan.providers.openrouter import (RESULT_PREFIX, TRUNCATED_SUFFIX, OpenRouterProvider,  # noqa: E402
+from ybs_asistan.providers.openrouter import (REJECTED_SUFFIX, RESULT_PREFIX, TRUNCATED_SUFFIX,  # noqa: E402
+                                              OpenRouterProvider,
                                               build_request)
 from ybs_asistan.synthesis import build_synthesis_task, check_citations        # noqa: E402
 from ybs_asistan.synthesis_run import _out_dir                                  # noqa: E402
@@ -134,13 +135,17 @@ def main(argv: list[str], *, confirm=input, echo=print) -> int:
             "SELECT value FROM meta WHERE key IN (%s)" % ",".join("?" * len(rows)),
             [f"{RESULT_PREFIX}{r['id']}" for r in rows])] if rows else []
         draft = out / ("sentez" + TRUNCATED_SUFFIX)
+        rejected = out / ("sentez" + REJECTED_SUFFIX)
         rapor["kesik_taslak"] = draft.name if draft.is_file() else None
+        rapor["saglayici_red_taslagi"] = rejected.name if rejected.is_file() else None
         if task.output_path.is_file():
             rep = check_citations(task.output_path.read_text(encoding="utf-8"), pk)
             rapor["atif_denetimi"] = {"gecti": rep.ok, "hatalar": rep.errors, "not": rep.note}
             rapor["cikti_durumu"] = "yapisal_denetimden_gecti" if rep.ok else "INCELEME_GEREKEN_TASLAK"
         elif draft.is_file():                 # kesik metin: sentez sayılmaz, atıf denetimi çalıştırılmaz
             rapor["atif_denetimi"], rapor["cikti_durumu"] = None, "KESIK_TASLAK_INCELEME_GEREKIR"
+        elif rejected.is_file():              # sağlayıcı reddi: sentez sayılmaz, atıf denetimi çalıştırılmaz
+            rapor["atif_denetimi"], rapor["cikti_durumu"] = None, "SAGLAYICI_RED_TASLAK_INCELEME_GEREKIR"
         else:
             rapor["atif_denetimi"], rapor["cikti_durumu"] = None, "cikti_yok"
         with (out / "rapor.json").open("x", encoding="utf-8") as fh:
@@ -152,6 +157,8 @@ def main(argv: list[str], *, confirm=input, echo=print) -> int:
         echo(f"DEFTER: {r}")
     if rapor["kesik_taslak"]:
         echo(f"KESİK TASLAK (metin yazdırılmaz): {out / rapor['kesik_taslak']}")
+    if rapor["saglayici_red_taslagi"]:
+        echo(f"SAĞLAYICI RED TASLAĞI (metin yazdırılmaz): {out / rapor['saglayici_red_taslagi']}")
     echo(f"SENTEZ SONUCU: {rapor['cikti_durumu']}" + (f" — {rapor['atif_denetimi']['hatalar'][:3]}"
                                              if rapor["atif_denetimi"] and not rapor["atif_denetimi"]["gecti"] else ""))
     echo(f"ÇIKTI: {out}")

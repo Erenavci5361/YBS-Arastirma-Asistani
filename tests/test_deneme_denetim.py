@@ -55,14 +55,14 @@ class DenemeDenetimTest(unittest.TestCase):
         self.addCleanup(patch.stopall)
         patch.dict(os.environ, {"YBS_OPENROUTER_KEY": KEY}).start()
         patch.object(socket.socket, "connect", side_effect=AssertionError("ağ yasak")).start()
-        self.sent, self.content, self.finish = [], audit_text(self.pid), "stop"
+        self.sent, self.content, self.finish, self.usage_out = [], audit_text(self.pid), "stop", 900
 
     def fake_open(self, req, timeout):
         self.sent.append(req)
         return io.BytesIO(json.dumps({"id": "gen-1", "model": dd._pilot()[0]["roles"]["auditor"]["model"],
                                       "choices": [{"finish_reason": self.finish,
                                                    "message": {"role": "assistant", "content": self.content}}],
-                                      "usage": {"prompt_tokens": 3000, "completion_tokens": 900,
+                                      "usage": {"prompt_tokens": 3000, "completion_tokens": self.usage_out,
                                                 "cost": 0.00077}}).encode())
 
     def run_main(self, *args, confirm=None):
@@ -165,6 +165,24 @@ class DenemeDenetimTest(unittest.TestCase):
         self.assertEqual(r["denetim_durumu"], "KESIK_TASLAK_INCELEME_GEREKIR")
         self.assertEqual(self.ledger(), ["tamamlandi"])
         self.assertNotIn("KESIKDENETIM", text)
+
+    def test_provider_rejection_kept_as_review_draft(self):
+        self.usage_out = 9000                       # max_tokens 4000 aşılır (DeepSeek senaryosu)
+        code, text = self.run_main("gonder", str(self.root), "d1", self.expected())
+        self.assertEqual(code, 1)
+        out = self.root / dd.OUT_PARENT / "d1"
+        self.assertFalse((out / "denetim.md").exists())
+        draft = out / ("denetim" + dd.REJECTED_SUFFIX)
+        self.assertTrue(draft.read_text(encoding="utf-8").startswith("<!-- SAĞLAYICI REDDİ"))
+        r = self.rapor()
+        self.assertEqual(r["saglayici"]["durum"], "basarisiz")
+        self.assertEqual(r["denetim_durumu"], "SAGLAYICI_RED_TASLAK_INCELEME_GEREKIR")
+        self.assertEqual(r["inceleme_taslagi"], draft.name)
+        self.assertIsNone(r["rapor_dogrulamasi"])
+        self.assertIsNone(r["icerik_karari"])
+        self.assertEqual(r["sonuc_kaydi"][0]["dogrulama_hatalari"], ["cikti_token_ust_siniri_asildi"])
+        self.assertEqual(r["sonuc_kaydi"][0]["inceleme_taslagi"], draft.name)
+        self.assertNotIn("Bulgular tablosu", text)                 # taslak metni konsola basılmaz
 
     def test_wrong_body_hash_stops_before_db_and_key(self):
         with patch.dict(os.environ, {"YBS_OPENROUTER_KEY": ""}):

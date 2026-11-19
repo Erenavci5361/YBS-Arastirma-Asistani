@@ -206,8 +206,27 @@ Sonuçlar ve sınırlar:
   ancak varsayım genel güvence sayılmamalı.
 - Sağlayıcı, model/üst sınır doğrulamasını geçemeyen yanıtın metnini saklamaz (yalnız
   maliyet kaydı); ücreti ödenmiş metin kaybolabilir. Ayrı inceleme taslağı ancak kod
-  değişikliğiyle mümkündür.
+  değişikliğiyle mümkündür. (20 Kasım'da giderildi; aşağıya bakın. `a24-v2-ds-2` metni
+  geriye dönük kurtarılamaz.)
 - Çalışma biçimi değişmedi: içerik denetimi **manuel** yürütülür.
+
+### Sağlayıcı reddinde inceleme taslağı — 20 Kasım 2026
+
+`OpenRouterProvider.run()` maliyeti önceki gibi kaydeder; ret sırası, mesajlar, alarm ve
+kilitler değişmedi. Yanıt `error` alanı içermiyorsa, geçerli JSON ise, tek `choice` ve boş
+olmayan metin taşıyorsa, reddedildiğinde metin ayrı taslağa yazılır:
+
+- Yalnız `finish_reason=length` hatası varsa: `<çıktı>.KESIK_INCELEME_GEREKIR.md` (mevcut yol).
+- Diğer tüm ret yolları (maliyet alanı eksik, rezervasyon aşımı, model uyuşmazlığı, token
+  değeri/üst sınır, rol, beklenmeyen `finish_reason`; `length` ile birlikte başka hata dahil):
+  `<çıktı>.SAGLAYICI_RED_INCELEME_GEREKIR.md`, başlıkta doğrulama hata kodları.
+- Taslak sentez/denetim çıktısı DEĞİLDİR. Anahtar ayıklanır; dosya üzerine yazılmadan (`x`)
+  açılır. Yazma hatası veya mevcut dosya asıl reddi maskelemez (taslak adı kaydedilmez).
+- Sonuç kaydına (`llm_cagri_sonucu:<id>`, şema aynı) `dogrulama_hatalari`, geçerliyse
+  `reasoning_tokens` ve yazılan taslağın adı (`inceleme_taslagi`) eklenir. Akıl yürütme
+  metni ve mesaj içeriği kaydedilmez. Token aşımı için yeni kalıcı alarm yoktur.
+- `synthesis_run.py` ve iki deneme betiği, kesik/sağlayıcı ret taslağını `rapor.json`
+  içinde bildirir; taslak metni konsola basılmaz.
 
 ## Resmi dayanaklar
 

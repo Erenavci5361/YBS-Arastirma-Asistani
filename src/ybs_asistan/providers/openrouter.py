@@ -54,7 +54,59 @@ RESULT_PREFIX = 'llm_cagri_sonucu:'
 TRUNCATED_SUFFIX = '.KESIK_INCELEME_GEREKIR.md'
 TRUNCATED_HEADER = ('<!-- KESİK — İNCELEME GEREKİR: finish_reason=length (max_tokens sınırı). Bu metin sentez '
                     'çıktısı DEĞİLDİR; atıf denetimi, denetim, yayın veya aşama ilerletme için kullanılamaz. -->\n')
+REJECTED_SUFFIX = '.SAGLAYICI_RED_INCELEME_GEREKIR.md'
+REJECTED_HEADER = ('<!-- SAĞLAYICI REDDİ — İNCELEME GEREKİR: doğrulama hataları: {kodlar}; finish_reason={finish}; '
+                   'prompt_tokens={tin}; completion_tokens={tout}. Bu metin sentez veya denetim çıktısı DEĞİLDİR; '
+                   'atıf denetimi, denetim, yayın veya aşama ilerletme için kullanılamaz. -->\n')
 ENDPOINT_NOTE = 'istekte kısıtlandı, yanıttan doğrulanmadı'
+
+
+def _validation_codes(status, cost_overrun, decoded, single, has_text, message, model, usage,
+                      tin, tout, context, maximum, finish) -> list[str]:
+    """Yanıt doğrulama hata kodları (metin içermez). Boş liste = yayımlanabilir yanıt."""
+    codes = []
+    if status != 'tamamlandi':
+        codes.append('maliyet_alani_eksik_veya_gecersiz')
+    if cost_overrun:
+        codes.append('maliyet_rezervasyonu_asti')
+    if decoded.get('error') is not None:
+        codes.append('hata_alani_var')
+    if not single:
+        codes.append('tek_choice_yok')
+    if decoded.get('model') != model:
+        codes.append('model_uyusmazligi')
+    if any(usage.get(k) is not None and _token_count(usage[k]) is None for k in ('prompt_tokens', 'completion_tokens')):
+        codes.append('gecersiz_token_degeri')
+    if not has_text:
+        codes.append('icerik_yok_veya_bos')
+    if message.get('role') != 'assistant':
+        codes.append('rol_assistant_degil')
+    if tin is not None and tin > context:
+        codes.append('girdi_token_baglami_asti')
+    if tout is not None and tout > maximum:
+        codes.append('cikti_token_ust_siniri_asildi')
+    if finish == 'length':
+        codes.append('finish_reason_length')
+    elif finish != 'stop':
+        codes.append('finish_reason_beklenmeyen')
+    return codes
+
+
+def _reasoning_tokens(usage: dict):
+    details = usage.get('completion_tokens_details')
+    return _token_count(details.get('reasoning_tokens')) if isinstance(details, dict) else None
+
+
+def _write_draft(path: Path, body: str) -> str | None:
+    """İnceleme taslağını üzerine yazmadan oluşturur. Başarısızlık (mevcut dosya dahil) asıl reddi maskelemez:
+    None döner, çağıran özgün ProviderError'ı fırlatır."""
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open('x', encoding='utf-8') as stream:
+            stream.write(body)
+    except OSError:
+        return None
+    return path.name
 
 
 def _short_str(value, key: str, limit: int = 200):
@@ -63,7 +115,7 @@ def _short_str(value, key: str, limit: int = 200):
     return value
 
 
-def record_result(conn, call_id: int, decoded: dict, data: bytes, key: str) -> None:
+def record_result(conn, call_id: int, decoded: dict, data: bytes, key: str, extra: dict | None = None) -> None:
     """Ayrıştırılmış yanıtın denetlenebilir özeti -> meta('llm_cagri_sonucu:<id>'); şema değişmez.
     Ham usage.cost Decimal metni olarak AYNEN saklanır (defterdeki yukarı yuvarlanmış mikro-USD'den ayrı).
     Anahtar, HTTP başlıkları, mesaj içeriği ve ham yanıt saklanmaz. Hizmet veren endpoint yanıt şemasında
@@ -89,6 +141,8 @@ def record_result(conn, call_id: int, decoded: dict, data: bytes, key: str) -> N
                      'durum': ENDPOINT_NOTE if only else 'istekte endpoint kısıtı yok; yanıttan doğrulanmadı'},
         'istek_govdesi_sha256': hashlib.sha256(data).hexdigest(),
     }
+    if extra:   # yalnız kodlar, sayılar ve dosya adı (run() üretir); mesaj/akıl yürütme metni değil
+        rec.update(extra)
     try:
         conn.execute('INSERT INTO meta(key, value) VALUES (?, ?)',
                      (f'{RESULT_PREFIX}{call_id}', json.dumps(rec, ensure_ascii=False, sort_keys=True)))
@@ -262,32 +316,43 @@ class OpenRouterProvider(LLMProvider):
         cost = _cost(usage.get('cost'))
         status = budget.complete(self.conn, reservation.call_id, prompt_tokens=tin, completion_tokens=tout,
                                  reported_cost_usd=cost, require_reported_cost=True)
-        record_result(self.conn, reservation.call_id, decoded, data, key)
-        if status != 'tamamlandi':
-            raise ProviderError('OpenRouter maliyet alanı eksik/geçersiz; rezervasyon tutuldu, insan incelemesi gerekli.')
-        if budget.to_micro(cost) > reservation.estimated_max_micro_usd:
-            raise ProviderError('OpenRouter gerçek maliyeti rezervasyonu aştı; maliyet ve kalıcı alarm '
-                                'kaydedildi, ücretli çağrılar durduruldu; insan incelemesi gerekli.')
-        # Gerçek maliyet biliniyorsa hatalı/kesik içerikte de muhasebeleştirilir.
+        # Gerçek maliyet biliniyorsa hatalı/kesik içerikte de muhasebeleştirilir (yukarıda). Aşağıdaki
+        # doğrulama yalnız sınıflandırır; ret sırası ve mesajları öncekiyle aynıdır.
+        cost_overrun = status == 'tamamlandi' and budget.to_micro(cost) > reservation.estimated_max_micro_usd
         choices = decoded.get('choices')
-        choice = choices[0] if isinstance(choices, list) and len(choices) == 1 else None
-        message = choice.get('message') if isinstance(choice, dict) else None
-        content = message.get('content') if isinstance(message, dict) else None
-        invalid_tokens = any(usage.get(k) is not None and _token_count(usage[k]) is None
-                             for k in ('prompt_tokens', 'completion_tokens'))
-        others_ok = not (decoded.get('error') is not None or decoded.get('model') != model or invalid_tokens
-                         or not isinstance(content, str) or not content.strip() or message.get('role') != 'assistant'
-                         or (tin is not None and tin > context) or (tout is not None and tout > maximum))
-        if others_ok and choice.get('finish_reason') == 'length':
-            # Kesik yanıt: maliyeti ödenmiş metin kaybolmasın diye AYRI taslağa yazılır; sentez çıktısı DEĞİLDİR.
-            draft = output.with_name(output.stem + TRUNCATED_SUFFIX)
-            draft.parent.mkdir(parents=True, exist_ok=True)
-            with draft.open('x', encoding='utf-8') as stream:
-                stream.write(TRUNCATED_HEADER + content.replace(key, '[GİZLİ ANAHTAR KALDIRILDI]'))
+        single = isinstance(choices, list) and len(choices) == 1 and isinstance(choices[0], dict)
+        choice = choices[0] if single else {}
+        message = choice.get('message') if isinstance(choice.get('message'), dict) else {}
+        content = message.get('content')
+        has_text = isinstance(content, str) and bool(content.strip())
+        finish = choice.get('finish_reason')
+        codes = _validation_codes(status, cost_overrun, decoded, single, has_text, message, model, usage,
+                                  tin, tout, context, maximum, finish)
+        # Taslak yalnız: error alanı yok + geçerli JSON + tek choice + boş olmayan metin. Akıl yürütme metni yazılmaz.
+        draft_name = None
+        if codes and decoded.get('error') is None and single and has_text:
+            safe = content.replace(key, '[GİZLİ ANAHTAR KALDIRILDI]')
+            if codes == ['finish_reason_length']:
+                draft_name = _write_draft(output.with_name(output.stem + TRUNCATED_SUFFIX), TRUNCATED_HEADER + safe)
+            else:
+                header = REJECTED_HEADER.format(kodlar=', '.join(codes), finish=_short_str(finish, key, 50),
+                                                tin=tin, tout=tout)
+                draft_name = _write_draft(output.with_name(output.stem + REJECTED_SUFFIX), header + safe)
+        record_result(self.conn, reservation.call_id, decoded, data, key, extra={
+            'dogrulama_hatalari': codes, 'reasoning_tokens': _reasoning_tokens(usage), 'inceleme_taslagi': draft_name})
+        note = f' İnceleme taslağı: {draft_name}' if draft_name else ''
+        if status != 'tamamlandi':
+            raise ProviderError('OpenRouter maliyet alanı eksik/geçersiz; rezervasyon tutuldu, insan incelemesi gerekli.'
+                                + note)
+        if cost_overrun:
+            raise ProviderError('OpenRouter gerçek maliyeti rezervasyonu aştı; maliyet ve kalıcı alarm '
+                                'kaydedildi, ücretli çağrılar durduruldu; insan incelemesi gerekli.' + note)
+        if codes == ['finish_reason_length']:
             raise ProviderError(f'Yanıt max_tokens sınırında kesildi (finish_reason=length); maliyet kaydedildi, '
-                                f'sentez çıktısı yazılmadı. Kesik taslak: {draft.name}')
-        if not others_ok or choice.get('finish_reason') != 'stop':
-            raise ProviderError('OpenRouter içerik/üst sınır doğrulaması başarısız; maliyet kaydedildi, çıktı yazılmadı.')
+                                f'sentez çıktısı yazılmadı. Kesik taslak: {draft_name or "yazılamadı"}')
+        if codes:
+            raise ProviderError('OpenRouter içerik/üst sınır doğrulaması başarısız; maliyet kaydedildi, çıktı yazılmadı.'
+                                + note)
         output.parent.mkdir(parents=True, exist_ok=True)
         with output.open('x', encoding='utf-8') as stream:
             stream.write(content.replace(key, '[GİZLİ ANAHTAR KALDIRILDI]'))

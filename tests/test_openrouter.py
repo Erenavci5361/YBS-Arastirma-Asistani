@@ -393,6 +393,145 @@ class OpenRouterTest(unittest.TestCase):
                 self.provider().run(self.task, self.root)
             self.assertEqual(self.sent, [])
 
+    # --- Sağlayıcı reddinde inceleme taslağı (metin kaybolmaz; çıktı sayılmaz) ---
+    REJECTED = 'output.SAGLAYICI_RED_INCELEME_GEREKIR.md'
+    TRUNCATED = 'output.KESIK_INCELEME_GEREKIR.md'
+
+    def result_record(self):
+        from ybs_asistan.providers.openrouter import RESULT_PREFIX
+        call_id = self.rows()[-1]['id']
+        row = self.conn.execute('SELECT value FROM meta WHERE key=?', (f'{RESULT_PREFIX}{call_id}',)).fetchone()
+        return json.loads(row[0])
+
+    def test_output_token_overrun_keeps_rejected_draft_without_new_alarm(self):
+        raw = response(usage={'prompt_tokens': 20, 'completion_tokens': 500, 'cost': 0.00004})
+        with self.fake_http(raw=raw):
+            with self.assertRaisesRegex(ProviderError, 'içerik/üst sınır.*İnceleme taslağı: ' + self.REJECTED):
+                self.provider().run(self.task, self.root)
+        self.assertFalse(self.task.output_path.exists())
+        body = (self.root / self.REJECTED).read_text(encoding='utf-8')
+        self.assertTrue(body.startswith('<!-- SAĞLAYICI REDDİ — İNCELEME GEREKİR'))
+        self.assertIn('cikti_token_ust_siniri_asildi', body)
+        self.assertTrue(body.endswith('Sahte yanıt'))
+        rec = self.result_record()
+        self.assertEqual(rec['dogrulama_hatalari'], ['cikti_token_ust_siniri_asildi'])
+        self.assertEqual(rec['inceleme_taslagi'], self.REJECTED)
+        self.assertIsNone(rec['reasoning_tokens'])
+        self.assertEqual(self.rows()[0]['actual_micro_usd'], 40)
+        self.task.user = 'farklı istek: token aşımı kalıcı alarm koymaz'
+        with self.fake_http():
+            self.provider().run(self.task, self.root)
+        self.assertEqual(len(self.sent), 1)
+
+    def test_reasoning_tokens_recorded_but_reasoning_text_never_stored(self):
+        raw = response(choices=[{'finish_reason': 'stop', 'message': {
+                           'role': 'assistant', 'content': 'Görünür metin', 'reasoning': 'GIZLI-DUSUNCE-METNI'}}],
+                       usage={'prompt_tokens': 20, 'completion_tokens': 900, 'cost': 0.00004,
+                              'completion_tokens_details': {'reasoning_tokens': 880}})
+        with self.fake_http(raw=raw):
+            with self.assertRaises(ProviderError):
+                self.provider().run(self.task, self.root)
+        self.assertEqual(self.result_record()['reasoning_tokens'], 880)
+        self.assertIn('Görünür metin', (self.root / self.REJECTED).read_text(encoding='utf-8'))
+        for path in self.root.rglob('*'):
+            if path.is_file():
+                self.assertNotIn(b'GIZLI-DUSUNCE-METNI', path.read_bytes())
+        self.assertNotIn('GIZLI-DUSUNCE-METNI', '\n'.join(self.conn.iterdump()))
+
+    def test_invalid_reasoning_tokens_value_is_not_recorded(self):
+        raw = response(usage={'prompt_tokens': 20, 'completion_tokens': 10, 'cost': 0.00004,
+                              'completion_tokens_details': {'reasoning_tokens': -3}})
+        with self.fake_http(raw=raw):
+            self.provider().run(self.task, self.root)
+        rec = self.result_record()
+        self.assertIsNone(rec['reasoning_tokens'])
+        self.assertEqual(rec['dogrulama_hatalari'], [])
+        self.assertIsNone(rec['inceleme_taslagi'])
+
+    def test_valid_length_uses_truncated_draft(self):
+        raw = response(choices=[{'finish_reason': 'length', 'message': {'role': 'assistant', 'content': 'yarım'}}])
+        with self.fake_http(raw=raw):
+            with self.assertRaisesRegex(ProviderError, 'Kesik taslak: ' + self.TRUNCATED):
+                self.provider().run(self.task, self.root)
+        self.assertTrue((self.root / self.TRUNCATED).read_text(encoding='utf-8').startswith('<!-- KESİK'))
+        self.assertFalse((self.root / self.REJECTED).exists())
+        rec = self.result_record()
+        self.assertEqual(rec['dogrulama_hatalari'], ['finish_reason_length'])
+        self.assertEqual(rec['inceleme_taslagi'], self.TRUNCATED)
+
+    def test_length_with_other_failure_uses_rejected_draft(self):
+        raw = response(choices=[{'finish_reason': 'length', 'message': {'content': 'yarım, rol yok'}}])
+        with self.fake_http(raw=raw):
+            with self.assertRaisesRegex(ProviderError, 'içerik/üst sınır'):
+                self.provider().run(self.task, self.root)
+        self.assertFalse((self.root / self.TRUNCATED).exists())
+        self.assertFalse(self.task.output_path.exists())
+        self.assertIn('yarım, rol yok', (self.root / self.REJECTED).read_text(encoding='utf-8'))
+        self.assertEqual(self.result_record()['dogrulama_hatalari'], ['rol_assistant_degil', 'finish_reason_length'])
+
+    def test_cost_overrun_and_missing_cost_keep_draft_and_existing_alarms(self):
+        with self.fake_http(raw=response(usage={'prompt_tokens': 20, 'completion_tokens': 10, 'cost': 0.001101})):
+            with self.assertRaisesRegex(ProviderError, 'rezervasyonu aştı.*İnceleme taslağı'):
+                self.provider().run(self.task, self.root)
+        self.assertIn('maliyet_rezervasyonu_asti', self.result_record()['dogrulama_hatalari'])
+        self.assertTrue((self.root / self.REJECTED).is_file())
+        self.task.user = 'alarm sonrası yeni istek'
+        with self.fake_http(), self.assertRaisesRegex(budget.BudgetError, 'insan incelemesi'):
+            self.provider().run(self.task, self.root)
+        self.assertEqual(self.sent, [])
+
+    def test_missing_cost_keeps_draft_and_cost_stays_unknown(self):
+        with self.fake_http(raw=response(usage={'prompt_tokens': 20, 'completion_tokens': 10})):
+            with self.assertRaisesRegex(ProviderError, 'maliyet alanı eksik.*İnceleme taslağı'):
+                self.provider().run(self.task, self.root)
+        self.assertIsNone(self.rows()[0]['actual_micro_usd'])
+        self.assertEqual(self.result_record()['dogrulama_hatalari'], ['maliyet_alani_eksik_veya_gecersiz'])
+        self.assertTrue((self.root / self.REJECTED).is_file())
+
+    def test_error_field_or_multiple_choices_write_no_draft(self):
+        cases = [response(error={'message': 'sağlayıcı hatası'}),
+                 response(choices=[{'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': 'a'}},
+                                   {'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': 'b'}}])]
+        for i, raw in enumerate(cases):
+            with self.subTest(i=i):
+                self.task.user = f'istek {i}'
+                with self.fake_http(raw=raw), self.assertRaises(ProviderError):
+                    self.provider().run(self.task, self.root)
+                self.assertIsNone(self.result_record()['inceleme_taslagi'])
+                self.assertFalse((self.root / self.REJECTED).exists())
+
+    def test_rejected_draft_redacts_key(self):
+        raw = response(model='fixture/other-model',
+                       choices=[{'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': 'x ' + KEY}}])
+        with self.fake_http(raw=raw), self.assertRaises(ProviderError):
+            self.provider().run(self.task, self.root)
+        body = (self.root / self.REJECTED).read_text(encoding='utf-8')
+        self.assertIn('[GİZLİ ANAHTAR KALDIRILDI]', body)
+        self.assertIn('model_uyusmazligi', body)
+        for path in self.root.rglob('*'):
+            if path.is_file():
+                self.assertNotIn(KEY.encode(), path.read_bytes())
+
+    def test_existing_draft_not_overwritten_and_rejection_not_masked(self):
+        (self.root / self.REJECTED).write_text('ONCEKI TASLAK', encoding='utf-8')
+        raw = response(usage={'prompt_tokens': 20, 'completion_tokens': 500, 'cost': 0.00004})
+        with self.fake_http(raw=raw):
+            with self.assertRaisesRegex(ProviderError, 'içerik/üst sınır') as ctx:
+                self.provider().run(self.task, self.root)
+        self.assertNotIn('İnceleme taslağı', str(ctx.exception))
+        self.assertEqual((self.root / self.REJECTED).read_text(encoding='utf-8'), 'ONCEKI TASLAK')
+        self.assertIsNone(self.result_record()['inceleme_taslagi'])
+
+    def test_draft_write_failure_does_not_mask_rejection(self):
+        (self.root / 'blok').write_text('dosya, klasör değil', encoding='utf-8')
+        self.task.output_path = self.root / 'blok' / 'output.md'
+        raw = response(choices=[{'finish_reason': 'length', 'message': {'role': 'assistant', 'content': 'yarım'}}])
+        with self.fake_http(raw=raw):
+            with self.assertRaisesRegex(ProviderError, 'Kesik taslak: yazılamadı'):
+                self.provider().run(self.task, self.root)
+        self.assertIsNone(self.result_record()['inceleme_taslagi'])
+        self.assertEqual(self.rows()[0]['status'], 'tamamlandi')
+
 
 if __name__ == '__main__':
     unittest.main()

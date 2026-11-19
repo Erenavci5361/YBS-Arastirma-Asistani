@@ -37,7 +37,7 @@ from ybs_asistan.audit_export import (BOUND_RX, MANIFEST, check_audit_report,   
                                       package_id, verify_inputs)
 from ybs_asistan.providers.base import ProviderError, Role, Task                    # noqa: E402
 from ybs_asistan.providers.manual import DATA_NOTICE                                # noqa: E402
-from ybs_asistan.providers.openrouter import (RESULT_PREFIX, TRUNCATED_SUFFIX,       # noqa: E402
+from ybs_asistan.providers.openrouter import (REJECTED_SUFFIX, RESULT_PREFIX, TRUNCATED_SUFFIX,  # noqa: E402
                                               OpenRouterProvider, build_request)
 from ybs_asistan.synthesis_run import _out_dir                                      # noqa: E402
 
@@ -223,6 +223,7 @@ def send(packet_dir: Path, name: str, expected: str, *, confirm=input, echo=prin
             "SELECT value FROM meta WHERE key IN (%s)" % ",".join("?" * len(rows)),
             [f"{RESULT_PREFIX}{r['id']}" for r in rows])] if rows else []
         draft = out / ("denetim" + TRUNCATED_SUFFIX)
+        rejected = out / ("denetim" + REJECTED_SUFFIX)
         rapor["inceleme_taslagi"] = None
         rapor["rapor_dogrulamasi"], rapor["icerik_karari"] = None, None
         if task.output_path.is_file():
@@ -240,6 +241,9 @@ def send(packet_dir: Path, name: str, expected: str, *, confirm=input, echo=prin
         elif draft.is_file():                  # kesik metin: denetim sayılmaz, doğrulama çalıştırılmaz
             rapor["inceleme_taslagi"] = draft.name
             rapor["denetim_durumu"] = "KESIK_TASLAK_INCELEME_GEREKIR"
+        elif rejected.is_file():               # sağlayıcı reddi: denetim sayılmaz, doğrulama çalıştırılmaz
+            rapor["inceleme_taslagi"] = rejected.name
+            rapor["denetim_durumu"] = "SAGLAYICI_RED_TASLAK_INCELEME_GEREKIR"
         else:
             rapor["denetim_durumu"] = "cikti_yok"
         with (out / "rapor.json").open("x", encoding="utf-8") as fh:
