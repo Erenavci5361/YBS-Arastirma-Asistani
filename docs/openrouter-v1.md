@@ -179,6 +179,36 @@ Sonraki model karşılaştırması için kabul ölçütleri (aynı paket ve iste
 3. Kaynakta dayanağı olmayan iddiaları (ör. teknik altyapı, daha geniş kitle,
    inovasyon) somut kaynak dayanağıyla `desteklenmedi`/`asiri_genelleme` olarak işaretler.
 
+### İkinci denetçi denemesi: DeepSeek (`a24-v2-ds-2`) — 19 Kasım 2026
+
+Aynı paket, istem ve `max_tokens` 4000 ile `deepseek/deepseek-v3.2`, endpoint
+`gmicloud/fp8` (0.2088 / 0.3096 USD/Mtok, bağlam 163840; resmi endpoint verisi
+2026-11-19; `discount: 0.28` alanı vardı). Yapılandırma yalnız bellekte, scratchpad'deki
+sürümlenmemiş bir sarmalayıcıyla `deneme_denetim.send(llm=…, cfg=…)` üzerinden verildi;
+Qwen ayarları değişmedi. `reasoning` alanı gönderilmedi (model düzeyi varsayılan
+`default_enabled: false`; endpoint'e özel varsayılan yayınlanmamış). Gövde SHA-256
+`c2972208c6fc53b614c90e3c91c2f58066eb5bb49efa62609567b4c2c65fae0f`, rezervasyon 35449 mikro-USD.
+
+- `a24-v2-ds-1`: anahtar ortamda yoktu; HTTP, rezervasyon ve kilit oluşmadı (yalnız `rapor.json`).
+- `a24-v2-ds-2`: çağrı gitti, `finish_reason=stop`, yanıt modeli eşleşti; ancak
+  **14369 çıktı tokenı** döndü (`max_tokens` 4000, girdi 4156). Sağlayıcının üst sınır
+  doğrulaması yanıtı reddetti; **metin saklanmadı**, rapor doğrulaması ve içerik kararı yok.
+- Maliyet: ham 0.0053164152 USD, defter 5317 mikro-USD (rezervasyonun altında).
+  Pilot DB'de ay toplamı 6039 mikro-USD. Bu gövdenin kilidi oluştu; aynı istek tekrar gönderilemez.
+- Neden belirsiz: endpoint `max_tokens` sınırını uygulamamış görünüyor; akıl yürütme
+  tokenları mı yoksa sınırın yok sayılması mı olduğu `completion_tokens_details`
+  kaydedilmediği için ayırt edilemedi. Bu deneme DeepSeek'in denetim kalitesi hakkında
+  bilgi vermez.
+
+Sonuçlar ve sınırlar:
+- Bütçe rezervasyonu çıktının `max_tokens` ile sınırlı kalacağını varsayar; bu endpoint bu
+  varsayımı bozdu. Maliyet bu kez büyük girdi payı sayesinde rezervasyonun altında kaldı,
+  ancak varsayım genel güvence sayılmamalı.
+- Sağlayıcı, model/üst sınır doğrulamasını geçemeyen yanıtın metnini saklamaz (yalnız
+  maliyet kaydı); ücreti ödenmiş metin kaybolabilir. Ayrı inceleme taslağı ancak kod
+  değişikliğiyle mümkündür.
+- Çalışma biçimi değişmedi: içerik denetimi **manuel** yürütülür.
+
 ## Resmi dayanaklar
 
 - [API sözleşmesi ve max_tokens](https://openrouter.ai/docs/api_reference/overview)
