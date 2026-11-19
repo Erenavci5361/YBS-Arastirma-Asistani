@@ -51,6 +51,9 @@ def chat_messages(task: Task) -> list[dict]:
 
 
 RESULT_PREFIX = 'llm_cagri_sonucu:'
+TRUNCATED_SUFFIX = '.KESIK_INCELEME_GEREKIR.md'
+TRUNCATED_HEADER = ('<!-- KESİK — İNCELEME GEREKİR: finish_reason=length (max_tokens sınırı). Bu metin sentez '
+                    'çıktısı DEĞİLDİR; atıf denetimi, denetim, yayın veya aşama ilerletme için kullanılamaz. -->\n')
 ENDPOINT_NOTE = 'istekte kısıtlandı, yanıttan doğrulanmadı'
 
 
@@ -106,14 +109,64 @@ def _price_cap(value: Decimal) -> float:
     return cap
 
 
+def build_request(llm_cfg: dict, budget_cfg: dict, task: Task):
+    """İstek gövdesinin TEK üretim yolu: ağ, anahtar, DB, kilit veya dosya kullanmaz. _prepare ve plan aynı
+    fonksiyonu çağırır; böylece plan modunda hesaplanan gövde hash'i gönderilecek gövdeyle aynıdır.
+    Dönüş: (model, context, max_tokens, timeout, data)."""
+    model = llm_cfg.get('roles', {}).get(str(task.role), {}).get('model', '')
+    # Router/variant/preset yerine doğrulanabilir tek model kimliği.
+    if not isinstance(model, str) or not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', model):
+        raise ProviderError('Rol için açık bir sağlayıcı/model kimliği gerekli.')
+    if model.startswith('openrouter/'):
+        raise ProviderError('Otomatik model yönlendirmesi desteklenmiyor.')
+    pricing = llm_cfg.get('pricing', {}).get(model, {})
+    context = pricing.get('context_window_tokens')
+    if (not pricing.get('dogrulama') or not pricing.get('context_verification')
+            or pricing.get('text_only_pricing_verified') is not True or not _positive_int(context)):
+        raise ProviderError('Doğrulanmış metin fiyatı ve model bağlam üst sınırı gerekli.')
+    pin, pout, _ = budget.pricing_for(budget_cfg, model)
+    if not pin.is_finite() or not pout.is_finite():
+        raise ProviderError('Model fiyatları sonlu olmalı.')
+    maximum = llm_cfg.get('max_tokens')
+    timeout = llm_cfg.get('timeout_seconds')
+    if (not _positive_int(maximum) or maximum >= context or isinstance(timeout, bool)
+            or not isinstance(timeout, (int, float)) or not math.isfinite(timeout) or timeout <= 0):
+        raise ProviderError('Geçerli timeout_seconds ve max_tokens gerekli.')
+    messages = chat_messages(task)
+    # Zorunlu ön kontrol: anahtar okunmadan, istek kilidi ve bütçe rezervasyonundan önce.
+    check = tokencheck.gate(llm_cfg, model, messages, max_tokens=maximum, context=context)
+    if not check.ok:
+        raise ProviderError('Token/bağlam ön kontrolü geçmedi; gerçek gönderim yapılmadı: ' + check.gerekce)
+    max_price = {'prompt': _price_cap(pin), 'completion': _price_cap(pout), 'request': 0}
+    if check.politika == tokencheck.POLICY:
+        # Ayrı, açıkça seçilmiş politika: tek endpoint (provider.only, fallback yok) + belgelenmiş
+        # sıkıştırma kapatma alanı. Belgelenmemiş 'transforms' alanı gönderilmez. docs/baglam-politikasi.md
+        pol, _ = tokencheck.provider_side_policy(llm_cfg, model)
+        payload = {'model': model, 'stream': False, 'max_tokens': maximum, 'messages': messages,
+                   'plugins': [{'id': 'context-compression', 'enabled': False}],
+                   'provider': {'only': [pol.endpoint], 'allow_fallbacks': False, 'require_parameters': True,
+                                'max_price': max_price}}
+    else:
+        payload = {'model': model, 'stream': False, 'max_tokens': maximum,
+                   'messages': messages,
+                   'transforms': [], 'plugins': [],
+                   'provider': {'allow_fallbacks': False, 'require_parameters': True,
+                                'max_price': max_price}}
+    data = json.dumps(payload, ensure_ascii=False, sort_keys=True, allow_nan=False).encode('utf-8')
+    return model, context, maximum, timeout, data
+
+
 class OpenRouterProvider(LLMProvider):
     name = 'openrouter'
 
-    def __init__(self, llm_cfg: dict, *, conn=None, budget_cfg=None, run_id=None):
+    def __init__(self, llm_cfg: dict, *, conn=None, budget_cfg=None, run_id=None,
+                 expected_body_sha256: str | None = None):
         super().__init__(deepcopy(llm_cfg))
         self.conn = conn
         self.run_id = run_id
         self.budget_cfg = deepcopy(budget_cfg)
+        # İsteğe bağlı: verilirse gövde hash'i anahtar okunmadan, kilit ve rezervasyondan ÖNCE doğrulanır.
+        self.expected_body_sha256 = expected_body_sha256
 
     def _prepare(self, task: Task, packet_dir: Path):
         if self.cfg.get('allow_paid_calls') is not True:
@@ -135,50 +188,13 @@ class OpenRouterProvider(LLMProvider):
         if (not root.is_dir() or not output.is_relative_to(root) or output == root
                 or not packet.is_relative_to(root) or output.exists()):
             raise ProviderError('Yeni çıktı ve paket yolu koşunun çalışma alanında olmalı.')
-        model = self.model_for(task.role)
-        # Router/variant/preset yerine doğrulanabilir tek model kimliği.
-        if not isinstance(model, str) or not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', model):
-            raise ProviderError('Rol için açık bir sağlayıcı/model kimliği gerekli.')
-        if model.startswith('openrouter/'):
-            raise ProviderError('Otomatik model yönlendirmesi desteklenmiyor.')
-        pricing = self.cfg.get('pricing', {}).get(model, {})
-        context = pricing.get('context_window_tokens')
-        if (not pricing.get('dogrulama') or not pricing.get('context_verification')
-                or pricing.get('text_only_pricing_verified') is not True or not _positive_int(context)):
-            raise ProviderError('Doğrulanmış metin fiyatı ve model bağlam üst sınırı gerekli.')
-        pin, pout, _ = budget.pricing_for(self.budget_cfg, model)
-        if not pin.is_finite() or not pout.is_finite():
-            raise ProviderError('Model fiyatları sonlu olmalı.')
-        maximum = self.cfg.get('max_tokens')
-        timeout = self.cfg.get('timeout_seconds')
-        if (not _positive_int(maximum) or maximum >= context or isinstance(timeout, bool)
-                or not isinstance(timeout, (int, float)) or not math.isfinite(timeout) or timeout <= 0):
-            raise ProviderError('Geçerli timeout_seconds ve max_tokens gerekli.')
-        messages = chat_messages(task)
-        # Zorunlu ön kontrol: anahtar okunmadan, istek kilidi ve bütçe rezervasyonundan önce.
-        check = tokencheck.gate(self.cfg, model, messages, max_tokens=maximum, context=context)
-        if not check.ok:
-            raise ProviderError('Token/bağlam ön kontrolü geçmedi; gerçek gönderim yapılmadı: ' + check.gerekce)
-        max_price = {'prompt': _price_cap(pin), 'completion': _price_cap(pout), 'request': 0}
-        if check.politika == tokencheck.POLICY:
-            # Ayrı, açıkça seçilmiş politika: tek endpoint (provider.only, fallback yok) + belgelenmiş
-            # sıkıştırma kapatma alanı. Belgelenmemiş 'transforms' alanı gönderilmez. docs/baglam-politikasi.md
-            pol, _ = tokencheck.provider_side_policy(self.cfg, model)
-            payload = {'model': model, 'stream': False, 'max_tokens': maximum, 'messages': messages,
-                       'plugins': [{'id': 'context-compression', 'enabled': False}],
-                       'provider': {'only': [pol.endpoint], 'allow_fallbacks': False, 'require_parameters': True,
-                                    'max_price': max_price}}
-        else:
-            payload = {'model': model, 'stream': False, 'max_tokens': maximum,
-                       'messages': messages,
-                       'transforms': [], 'plugins': [],
-                       'provider': {'allow_fallbacks': False, 'require_parameters': True,
-                                    'max_price': max_price}}
-        data = json.dumps(payload, ensure_ascii=False, sort_keys=True, allow_nan=False).encode('utf-8')
+        model, context, maximum, timeout, data = build_request(self.cfg, self.budget_cfg, task)
         return root, output, model, context, maximum, timeout, data
 
     def run(self, task: Task, packet_dir: Path) -> Result:
         root, output, model, context, maximum, timeout, data = self._prepare(task, packet_dir)
+        if self.expected_body_sha256 is not None and hashlib.sha256(data).hexdigest() != self.expected_body_sha256:
+            raise ProviderError('İstek gövdesi beklenen SHA-256 ile eşleşmiyor; anahtar okunmadı, gönderilmedi.')
         env_name = self.cfg.get('api_key_env', '')
         if not isinstance(env_name, str) or not env_name:
             raise ProviderError('API anahtarı ortam değişkeninin adı gerekli.')
@@ -259,10 +275,18 @@ class OpenRouterProvider(LLMProvider):
         content = message.get('content') if isinstance(message, dict) else None
         invalid_tokens = any(usage.get(k) is not None and _token_count(usage[k]) is None
                              for k in ('prompt_tokens', 'completion_tokens'))
-        if (decoded.get('error') is not None or decoded.get('model') != model or invalid_tokens
-                or not isinstance(content, str) or not content.strip() or message.get('role') != 'assistant'
-                or choice.get('finish_reason') != 'stop' or (tin is not None and tin > context)
-                or (tout is not None and tout > maximum)):
+        others_ok = not (decoded.get('error') is not None or decoded.get('model') != model or invalid_tokens
+                         or not isinstance(content, str) or not content.strip() or message.get('role') != 'assistant'
+                         or (tin is not None and tin > context) or (tout is not None and tout > maximum))
+        if others_ok and choice.get('finish_reason') == 'length':
+            # Kesik yanıt: maliyeti ödenmiş metin kaybolmasın diye AYRI taslağa yazılır; sentez çıktısı DEĞİLDİR.
+            draft = output.with_name(output.stem + TRUNCATED_SUFFIX)
+            draft.parent.mkdir(parents=True, exist_ok=True)
+            with draft.open('x', encoding='utf-8') as stream:
+                stream.write(TRUNCATED_HEADER + content.replace(key, '[GİZLİ ANAHTAR KALDIRILDI]'))
+            raise ProviderError(f'Yanıt max_tokens sınırında kesildi (finish_reason=length); maliyet kaydedildi, '
+                                f'sentez çıktısı yazılmadı. Kesik taslak: {draft.name}')
+        if not others_ok or choice.get('finish_reason') != 'stop':
             raise ProviderError('OpenRouter içerik/üst sınır doğrulaması başarısız; maliyet kaydedildi, çıktı yazılmadı.')
         output.parent.mkdir(parents=True, exist_ok=True)
         with output.open('x', encoding='utf-8') as stream:

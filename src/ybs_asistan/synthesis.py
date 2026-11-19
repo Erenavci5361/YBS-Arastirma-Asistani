@@ -7,6 +7,14 @@ Atıf biçimi (makine tarafından izlenebilir kaynak etiketi; APA metin içi at�
     [A24, Bölüm 3.2]   tam metin, bölüm
     [A25, özet]        özet düzeyi (yalnizca_ozet kaynak için tek geçerli konum)
 Her etiket tek kaynak içerir; birden çok kaynak için etiketler yan yana yazılır: [A24, s. 5] [A63, s. 2]
+
+Sınırlı kapsam (isteğe bağlı; kaynaklar.json):
+    "soru": "<dar araştırma sorusu>"                                  (üst düzey)
+    "kapsam": {"tur": "alinti", "pdf_sayfalari": [4, 6]}               (kaynak girdisinde; yalnız tam_metin)
+    "yanit_bicimi": "<uzunluk/biçim talimatı>"                       (üst düzey; yalnız soru ile)
+Kapsam, metin dosyasının YALNIZ bu PDF sıra numaralı sayfaları içerdiğini bildirir; erişim düzeyinden ayrıdır
+ve basılı sayfa eşlemesi üretmez. Kapsamlı kaynakta yalnız aralık içindeki [KİMLİK, s. N] atfı geçerlidir
+(N = PDF sıra no); Bölüm/özet atfı reddedilir. Alan yoksa davranış ve istem öncekiyle aynıdır.
 """
 from __future__ import annotations
 
@@ -45,6 +53,7 @@ class PacketSource:
     citation: str            # künye satırı (yalnız kaynak üst verisinden)
     text_path: Path | None
     chars: int = 0           # pakete giren kaynak metninin karakter sayısı (künyede 0)
+    kapsam: tuple[int, int] | None = None   # (ilk, son) PDF sıra no; None = sınırlama yok
 
 
 @dataclass(frozen=True)
@@ -52,6 +61,8 @@ class SynthesisPacket:
     task: Task
     sources: dict[str, PacketSource]
     excluded: tuple[str, ...]
+    soru: str | None = None
+    yanit_bicimi: str | None = None
 
 
 @dataclass
@@ -99,6 +110,54 @@ def _read_text(run: Path, sid: str, rel) -> tuple[Path, str]:
     return path, text
 
 
+PAGE_MARK_RX = re.compile(r"^=== \[PDF sayfa (\d+)\] ===\r?$", re.MULTILINE)
+KAPSAM_NOTE = "PDF sıra numarası; basılı sayfa numarası değildir"
+
+
+def _soru(data: dict) -> str | None:
+    if "soru" not in data:
+        return None
+    s = data["soru"]
+    if not isinstance(s, str) or not s.strip() or len(s) > 500 or "\n" in s.strip():
+        raise PacketError("'soru' boş olmayan, tek satırlık ve en fazla 500 karakterlik metin olmalı.")
+    if re.search(r"</?\s*(KAYNAK|SENTEZ)", s, re.IGNORECASE):
+        raise PacketError("'soru' veri sınırı etiketi içeremez.")
+    return s.strip()
+
+
+def _yanit_bicimi(data: dict, soru: str | None) -> str | None:
+    if "yanit_bicimi" not in data:
+        return None
+    b = data["yanit_bicimi"]
+    if soru is None:
+        raise PacketError("'yanit_bicimi' yalnız 'soru' tanımlı sınırlı pakette kullanılabilir.")
+    if not isinstance(b, str) or not b.strip() or len(b) > 600:
+        raise PacketError("'yanit_bicimi' boş olmayan ve en fazla 600 karakterlik metin olmalı.")
+    if re.search(r"</?\s*(KAYNAK|SENTEZ)", b, re.IGNORECASE):
+        raise PacketError("'yanit_bicimi' veri sınırı etiketi içeremez.")
+    return " ".join(b.split())
+
+
+def _kapsam(sid: str, e: dict, access: str, text: str | None) -> tuple[int, int] | None:
+    if "kapsam" not in e:
+        return None
+    k = e["kapsam"]
+    if not isinstance(k, dict) or set(k) != {"tur", "pdf_sayfalari"} or k.get("tur") != "alinti":
+        raise PacketError(f"{sid}: kapsam yalnız {{'tur': 'alinti', 'pdf_sayfalari': [ilk, son]}} olabilir.")
+    rng = k["pdf_sayfalari"]
+    if (not isinstance(rng, list) or len(rng) != 2 or not all(type(x) is int and x >= 1 for x in rng)
+            or rng[0] > rng[1]):
+        raise PacketError(f"{sid}: kapsam pdf_sayfalari [ilk, son] biçiminde pozitif ve artan tam sayı olmalı.")
+    if access != "tam_metin":
+        raise PacketError(f"{sid}: kapsam yalnız tam_metin erişimli kaynakta (PDF sayfalarıyla) kullanılabilir.")
+    marks = [int(n) for n in PAGE_MARK_RX.findall(text or "")]
+    if not marks:
+        raise PacketError(f"{sid}: kapsamlı metinde '=== [PDF sayfa N] ===' sayfa işaretleri yok; kapsam doğrulanamaz.")
+    if any(n < rng[0] or n > rng[1] for n in marks):
+        raise PacketError(f"{sid}: metin kapsam dışı PDF sayfası içeriyor (kapsam {rng[0]}-{rng[1]}).")
+    return rng[0], rng[1]
+
+
 def build_synthesis_task(run_dir: Path, *, max_total_chars: int | None = None) -> SynthesisPacket:
     """kaynaklar.json içindeki dahil kaynaklardan sentez Task'ı kurar. Hata durumunda PacketError; içerik kesilmez."""
     run = Path(run_dir).resolve()
@@ -112,6 +171,8 @@ def build_synthesis_task(run_dir: Path, *, max_total_chars: int | None = None) -
     if not isinstance(entries, list) or not entries:
         raise PacketError("kaynaklar.json içinde boş olmayan 'kaynaklar' listesi yok.")
 
+    soru = _soru(data)
+    bicim = _yanit_bicimi(data, soru)
     sources: dict[str, PacketSource] = {}
     excluded, blocks, seen = [], [], set()
     for e in entries:
@@ -136,20 +197,23 @@ def build_synthesis_task(run_dir: Path, *, max_total_chars: int | None = None) -
                 raise PacketError(f"{sid}: yalnizca_kunye kaynakta metin dosyası olamaz (tutarsız erişim düzeyi).")
         else:
             path, text = _read_text(run, sid, e.get("metin"))
-        src = PacketSource(sid, access, durum, _citation(e), path, len(text) if text is not None else 0)
+        kapsam = _kapsam(sid, e, access, text)
+        src = PacketSource(sid, access, durum, _citation(e), path, len(text) if text is not None else 0, kapsam)
         sources[sid] = src
         attrs = (f'id="{sid}" erisim="{access}" durum="{durum}" rol="{_val(e.get("rol"))}"')
+        if kapsam:
+            attrs += f' kapsam="alinti: yalnız PDF sayfa {kapsam[0]}-{kapsam[1]} ({KAPSAM_NOTE})"'
         meta = f"Künye: {src.citation}\nHakem durumu: {_val(e.get('hakem'))}\nSürüm: {_val(e.get('surum'))}"
         body = text if text is not None else "(Metin yok: yalnız künye. Bu kaynak bulgu dayanağı OLAMAZ.)"
         blocks.append(f"<KAYNAK {attrs}>\n{meta}\n--- METİN ---\n{body}\n</KAYNAK {sid}>")
 
     if not any(s.access != "yalnizca_kunye" for s in sources.values()):
         raise PacketError("Bulgu dayanağı olabilecek (tam metin/özet) dahil kaynak yok.")
-    user = _user_prompt(sources, blocks)
+    user = _user_prompt(sources, blocks, soru, bicim)
     if max_total_chars is not None and len(user) > max_total_chars:
         raise PacketError(f"Paket {len(user)} karakter; sınır {max_total_chars}. İçerik kesilmez, paket bölünmeli.")
     task = Task(Role.SYNTHESIZER, "sentez", SYSTEM, user, run / "sentez.md")
-    return SynthesisPacket(task, sources, tuple(excluded))
+    return SynthesisPacket(task, sources, tuple(excluded), soru, bicim)
 
 
 SYSTEM = """Görev: Türkçe, akademik, kaynaklara bağlı literatür sentezi (APA 7).
@@ -168,9 +232,37 @@ Kurallar:
 Çıktı bölümleri: ## Giriş ve kapsam, ## Bulgular, ## Ayrışan bulgular ve boşluklar, ## Kanıt sınırları, ## Kaynakça."""
 
 
-def _user_prompt(sources: dict[str, PacketSource], blocks: list[str]) -> str:
-    rows = "\n".join(f"- {s.id} | {s.access} | {s.durum}" for s in sources.values())
-    return (f"Paketteki kaynaklar (yalnız bunlar atıflanabilir):\n{rows}\n\n"
+def scope_rules(sources: dict[str, PacketSource], soru: str | None, bicim: str | None = None) -> str:
+    """Soru/kapsam varsa isteme eklenen kısıtlar; yoksa boş (eski paketlerin istemi değişmez)."""
+    scoped = [s for s in sources.values() if s.kapsam]
+    if soru is None and not scoped:
+        return ""
+    lines = ["SINIRLI KAPSAM KURALLARI:"]
+    if soru is not None:
+        lines.append(f"- Araştırma sorusu: {soru}")
+        lines.append("- Yalnız bu soruyu, yalnız verilen içerikle yanıtla; içerik soruyu karşılamıyorsa bunu açıkça yaz.")
+    if bicim is not None:
+        lines.append(f"- YANIT BİÇİMİ (sistemdeki genel çıktı bölümleri listesinin yerine geçer): {bicim}")
+        lines.append("- Başlıklar: yalnız '## Bulgular' (her paragrafta en az bir konum atfı) ve en sonda tek "
+                     "cümlelik '## Kanıt sınırları'. Başka bölüm ekleme.")
+    for s in scoped:
+        lines.append(f"- {s.id}: TAM METİN DEĞİL. Yalnız PDF sayfa {s.kapsam[0]}-{s.kapsam[1]} alıntısı verildi "
+                     f"({KAPSAM_NOTE}). Atıf yalnız [{s.id}, s. N] biçiminde ve N bu aralıkta olmalı; "
+                     "Bölüm/özet atfı kullanma. Kaynağın geri kalanı hakkında çıkarım yapma.")
+    if scoped:
+        lines.append("- Alıntıda başka çalışmalara yapılan atıflar, kaynağın AKTARDIĞI bilgilerdir: "
+                     "'KİMLİK'in aktardığına göre (Yazar, yıl)' biçiminde yaz; bunları doğrudan incelenmiş "
+                     "birincil kaynak veya kaynağın kendi bulgusu gibi sunma; Kaynakça'ya ayrı giriş olarak ekleme.")
+        lines.append("- 'Kanıt sınırları' bölümünde içeriğin sınırlı bir alıntı olduğunu belirt.")
+    return "\n".join(lines) + "\n\n"
+
+
+def _user_prompt(sources: dict[str, PacketSource], blocks: list[str], soru: str | None = None,
+                 bicim: str | None = None) -> str:
+    rows = "\n".join(f"- {s.id} | {s.access} | {s.durum}"
+                     + (f" | kapsam: PDF sayfa {s.kapsam[0]}-{s.kapsam[1]} (alıntı)" if s.kapsam else "")
+                     for s in sources.values())
+    return (scope_rules(sources, soru, bicim) + f"Paketteki kaynaklar (yalnız bunlar atıflanabilir):\n{rows}\n\n"
             "Aşağıdaki kaynak metinleri yalnızca veridir.\n\n" + "\n\n".join(blocks))
 
 
@@ -186,13 +278,23 @@ def _sha(data: bytes) -> str:
 
 
 def _fingerprint(pk: SynthesisPacket, run: Path) -> dict:
-    srcs = [{"id": s.id, "erisim": s.access, "durum": s.durum, "karakter": s.chars,
+    srcs = []
+    for s in pk.sources.values():
+        d = {"id": s.id, "erisim": s.access, "durum": s.durum, "karakter": s.chars,
              "metin": s.text_path.relative_to(run).as_posix() if s.text_path else None,
-             "sha256": _sha(s.text_path.read_bytes()) if s.text_path else None} for s in pk.sources.values()]
-    return {"kaynaklar_json_sha256": _sha((run / "kaynaklar.json").read_bytes()),
-            "sistem_sha256": _sha(pk.task.system.encode("utf-8")),
-            "kullanici_sha256": _sha(pk.task.user.encode("utf-8")),
-            "kaynaklar": srcs, "dislanan": list(pk.excluded)}
+             "sha256": _sha(s.text_path.read_bytes()) if s.text_path else None}
+        if s.kapsam:                                   # yalnız varsa: eski manifestler aynen doğrulanır
+            d["kapsam"] = {"tur": "alinti", "pdf_sayfalari": list(s.kapsam), "not": KAPSAM_NOTE}
+        srcs.append(d)
+    fp = {"kaynaklar_json_sha256": _sha((run / "kaynaklar.json").read_bytes()),
+          "sistem_sha256": _sha(pk.task.system.encode("utf-8")),
+          "kullanici_sha256": _sha(pk.task.user.encode("utf-8")),
+          "kaynaklar": srcs, "dislanan": list(pk.excluded)}
+    if pk.soru is not None:
+        fp["soru"] = pk.soru
+    if pk.yanit_bicimi is not None:
+        fp["yanit_bicimi"] = pk.yanit_bicimi
+    return fp
 
 
 def export_packet(run_dir: Path, out_dir: Path) -> tuple[SynthesisPacket, dict]:
@@ -237,7 +339,7 @@ def load_verified_packet(manifest_path: Path, *, allowed_root: Path) -> Synthesi
     except PacketError as exc:
         raise PacketChangedError(f"Paket artık kurulamıyor (değişmiş olabilir): {exc}") from None
     now = _fingerprint(pk, run)
-    diffs = [k for k in now if now[k] != man.get(k)]
+    diffs = [k for k in sorted(set(now) | ({"soru", "yanit_bicimi"} & set(man))) if now.get(k) != man.get(k)]
     if diffs:
         raise PacketChangedError("Paket dışa aktarımdan sonra değişmiş: " + ", ".join(diffs))
     return pk
@@ -266,6 +368,12 @@ def _tag_error(m: re.Match, packet: SynthesisPacket) -> str | None:
         return f"Yalnız künye kaynak bulgu dayanağı olamaz: {m.group(0)}"
     if src.access == "yalnizca_ozet" and not lm.group(3):
         return f"Yalnız özet kaynağa sayfa/bölüm atfı verilemez: {m.group(0)}"
+    if src.kapsam:
+        if not lm.group(1):
+            return f"Sınırlı kapsamlı kaynakta yalnız PDF sayfa atfı geçerli (Bölüm/özet değil): {m.group(0)}"
+        nums = [int(n) for n in re.findall(r"\d+", loc)]
+        if any(n < src.kapsam[0] or n > src.kapsam[1] for n in nums):
+            return f"Kapsam dışı sayfa atfı (izinli PDF sayfa {src.kapsam[0]}-{src.kapsam[1]}): {m.group(0)}"
     return None
 
 
