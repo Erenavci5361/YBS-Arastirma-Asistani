@@ -316,7 +316,11 @@ def build_plan(settings, run_dir: Path, paket: Path | None = None) -> Plan:
         plan.sonraki = f"'publish {ref}' (yayın kapısı raporu ve bağlantıyı yeniden doğrular)."
         return plan
     plan.dogrulanan.append("Yayın aşaması DB'de tamamlanmış.")
-    plan.sonraki = "Tamamlandı (wiki ingest ayrı adım; bu sürümde yok)."
+    if not _reached(plan, Stage.WIKI_INGESTED):
+        plan.sonraki = f"'ingest {ref}' (yayımlanan raporu denetim bağını doğrulayarak wiki/ dizinine bağlar)."
+        return plan
+    plan.dogrulanan.append("Wiki aşaması DB'de tamamlanmış.")
+    plan.sonraki = "Tamamlandı."
     return plan
 
 

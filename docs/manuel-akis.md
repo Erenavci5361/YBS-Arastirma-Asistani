@@ -18,7 +18,7 @@ Kesinti olursa `python -m ybs_asistan resume` kalınan aşamayı gösterir.
 | 7 | synthesized | Oturum A | `metin/` + sözleşme → `sentez.md`, `kaynak_tablosu.md` | `advance <id> synthesized` |
 | 8 | audited | **Yeni oturum B** (temiz bağlam) | yalnız `sentez.md` + `kaynaklar.json` + `metin/` → `denetim.md` (`Karar: ...`) | `advance <id> audited` |
 | 9 | published | Motor | `gecti` ise → `reports/<tarih>/<slug>/` | `publish <id>` |
-| 10 | wiki_ingested | (Aşama 2) | denetlenmiş bilgi → `wiki/` | henüz yok |
+| 10 | wiki_ingested | Arşivci (betik) | yayımlanan rapor (denetim bağı yeniden doğrulanır) → `wiki/raporlar/<tarih>_<slug>.md` + `wiki/index.md` "Raporlar" satırı; içerik kopyalanmaz, rapora göreli bağlantı | `ingest <id>` (tekrar çalıştırma idempotent) |
 
 `duzeltme` kararı: oturum A yalnız işaretli maddeleri düzeltir → oturum B (yine temiz) yeniden denetler.
 En fazla 2 tur; sonra koşu `failed` olur ve size döner.

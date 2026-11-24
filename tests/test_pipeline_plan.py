@@ -174,6 +174,10 @@ class PipelinePlanTest(_PlanBase):
         self.assertEqual(self.cli("publish", "1")[0], 0)
         code, out = self.plan()
         self.assertEqual(code, 0)
+        self.assertIn("ingest 1", out)
+        self.assertEqual(self.cli("ingest", "1")[0], 0)
+        code, out = self.plan()
+        self.assertEqual(code, 0)
         self.assertIn("Tamamlandı", out)
         self.assertNotIn("Engel:", out)
 

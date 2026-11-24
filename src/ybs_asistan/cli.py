@@ -175,8 +175,11 @@ def cmd_advance(s, args) -> int:
     if stage is Stage.APPROVED:
         print("Onay aşaması yalnız 'approve' komutuyla geçilir.")
         return 2
-    if stage in (Stage.PUBLISHED, Stage.WIKI_INGESTED):
-        print("Bu aşama için 'publish' (veya ileride 'ingest') komutunu kullanın.")
+    if stage is Stage.PUBLISHED:
+        print("Bu aşama için 'publish' komutunu kullanın.")
+        return 2
+    if stage is Stage.WIKI_INGESTED:
+        print("Bu aşama için 'ingest' komutunu kullanın.")
         return 2
     with db.session(s.paths.state_db) as c:
         run = _run_row(c, args.run_id)
@@ -266,6 +269,28 @@ def cmd_publish(s, args) -> int:
                 shutil.copy2(work / extra, out / extra)
         db.complete_stage(c, run["id"], Stage.PUBLISHED, str(out))
     print(f"Rapor yayımlandı: {out}")
+    return 0
+
+
+def cmd_ingest(s, args) -> int:
+    """Arşivci: yayımlanan raporu wiki/ dizinine bağlar; başarılıysa 'wiki_ingested'. Tekrar çalıştırma idempotent."""
+    from .ingest import IngestError, ingest
+    with db.session(s.paths.state_db) as c:
+        run = _run_row(c, args.run_id)
+        try:
+            res = ingest(conn=c, settings=s, run=run)
+        except IngestError as exc:
+            print(f"Wiki'ye işlenmedi: {exc}")
+            return 1
+        for line in res.checks:
+            print(f"  ✓ {line}")
+        print(f"Kayıt: {res.entry} ({'yazıldı' if res.entry_changed else 'değişmedi'}); "
+              f"dizin: {res.index} ({'güncellendi' if res.index_changed else 'değişmedi'})")
+        if run["stage"] == Stage.PUBLISHED:
+            db.complete_stage(c, run["id"], Stage.WIKI_INGESTED, str(res.entry))
+            print(f"Koşu #{args.run_id}: 'wiki_ingested' tamamlandı.")
+        else:
+            print(f"Koşu #{args.run_id} zaten 'wiki_ingested'; aşama değiştirilmedi.")
     return 0
 
 
@@ -621,6 +646,8 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--note")
     pb = sub.add_parser("publish", help="denetimden geçen raporu reports/ altına yayımla")
     pb.add_argument("run_id", type=int)
+    ig = sub.add_parser("ingest", help="yayımlanan raporu denetim bağını doğrulayarak wiki/ dizinine bağla (ağsız)")
+    ig.add_argument("run_id", type=int)
     for name, hlp in (("discover", "OpenAlex+Crossref ile aday topla (ağ erişimi)"),
                       ("enrich", "Crossref DOI, DOAJ hakem ve OA bağlantı doğrulaması (ağ erişimi)"),
                       ("render", "eleme.json ile aday listesini yeniden üret")):
@@ -672,7 +699,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 COMMANDS = {
     "doctor": cmd_doctor, "init": cmd_init, "new-run": cmd_new_run, "status": cmd_status,
-    "resume": cmd_resume, "advance": cmd_advance, "approve": cmd_approve, "publish": cmd_publish,
+    "resume": cmd_resume, "advance": cmd_advance, "approve": cmd_approve, "publish": cmd_publish, "ingest": cmd_ingest,
     "reopen": cmd_reopen, "assess": cmd_assess, "check-pages": cmd_check_pages, "discover": cmd_discover, "enrich": cmd_enrich, "render": cmd_render, "verify-raw": cmd_verify_raw, "budget": cmd_budget,
     "fetch-extract": cmd_fetch_extract, "audit-export": cmd_audit_export, "run-pipeline": cmd_run_pipeline, "synthesis-preview": cmd_synthesis_preview, "synthesis-export": cmd_synthesis_export,
     "synthesis-check": cmd_synthesis_check, "synthesis-run": cmd_synthesis_run,
