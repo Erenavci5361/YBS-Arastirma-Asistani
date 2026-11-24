@@ -30,6 +30,7 @@ RESULTS = ("desteklendi", "kismen", "desteklenmedi", "dogrulanamadi", "konum_hat
            "celiski", "nedensellik_abartisi", "asiri_genelleme")
 SEVERITIES = ("kritik", "onemli", "kucuk")
 ROW_RX = re.compile(r"^\|\s*(\d+)\s*\|([^|]*)\|([^|]*)\|([^|]*)\|\s*([a-z_]+)\s*\|\s*([a-z]+)\s*\|\s*$", re.MULTILINE)
+ROW_START_RX = re.compile(r"^\s*\|\s*(\d+)\s*\|")
 
 
 class AuditBlocked(ValueError):
@@ -273,7 +274,17 @@ def check_audit_report(text: str) -> AuditReportCheck:
     if len(anys) != 1 or not VERDICT_RX.fullmatch(lines[-1]):
         errs.append("Tam olarak bir 'Karar:' satırı olmalı ve son satır olmalı.")
     verdict = anys[-1] if len(anys) == 1 and not bad else None
-    rows = ROW_RX.findall(text or "")
+    rows = []
+    for ln in text.splitlines():
+        start = ROW_START_RX.match(ln)
+        if not start:
+            continue
+        m = ROW_RX.fullmatch(ln)
+        if m:
+            rows.append(m.groups())
+        else:  # numaralı ama biçim dışı satır sessizce atlanmaz
+            errs.append(f"Satır {start.group(1)}: tablo satırı belgelenen biçimde değil "
+                        "(6 sütun; Sonuç ve Ciddiyet hücresinde yalnız tek değer).")
     if not rows:
         errs.append("Bulgular tablosunda geçerli satır yok.")
     blocking = []

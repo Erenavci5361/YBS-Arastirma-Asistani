@@ -147,6 +147,23 @@ class AuditReportTests(unittest.TestCase):
         self.assertFalse(self.check("| 1 | x | A01 | s | belki | onemli |", "duzeltme").ok)
         self.assertFalse(check_audit_report("Karar: gecti\nKarar: gecti").ok)
 
+    def test_malformed_row_between_valid_rows_is_not_skipped(self):
+        # Regresyon: Sonuç hücresinde açıklama olan satır sessizce atlanıp 'gecti' kabul ediliyordu.
+        rows = ("| 1 | x | A01 | s. 2 | desteklendi | onemli |\n"
+                "| 2 | y | A01 | s. 3 | desteklenmedi (kaynakta yok) | onemli |\n"
+                "| 3 | z | A01 | s. 4 | desteklendi | kucuk |")
+        r = self.check(rows, "gecti")
+        self.assertFalse(r.ok)
+        self.assertTrue(any(e.startswith("Satır 2:") for e in r.errors), r.errors)
+        self.assertFalse(self.check("| 1 | x | A01 | s. 2 | desteklendi | onemli (not) |", "duzeltme").ok)
+        self.assertFalse(self.check("| 1 | x | A01 | s. 2 | desteklendi |", "duzeltme").ok)
+
+    def test_valid_rows_with_spacing_still_pass(self):
+        rows = ("| 1 | x | A01 | PDF s. 2 |  desteklendi  | onemli |\n"
+                "|2|y|A01|s. 3|kismen|kucuk|")
+        r = self.check(rows, "gecti")
+        self.assertTrue(r.ok, r.errors)
+
 
 if __name__ == "__main__":
     unittest.main()
