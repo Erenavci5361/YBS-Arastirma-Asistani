@@ -5,10 +5,12 @@ sayfa_kontrol.json (`pdf_kimlik.raw_path` + `raw_sha256`; üst düzeyde veya `al
 Çıktı: YENİ bir dizine kaynaklar.json + metin/<KİMLİK>.txt + cikarim_raporu.md (build_synthesis_task sözleşmesi).
 
 Kurallar: ağ çağrısı yok; raw/ yalnız okunur. Çıkarmadan önce SHA-256 doğrulanır. Kayıtlı PDF eksik/bozuksa
-veya hash uyuşmazsa HATA (sessiz düşürme yok). Hiç PDF kaydı olmayan kaynak özet varsa yalnizca_ozet, yoksa
-yalnizca_kunye olur ve nedeni yazılır. Metin kesilmez; sayfalar PDF sayfa SIRASIYLA işaretlenir (basılı sayfa
-numarası DEĞİLDİR). Paket önce geçici dizinde kurulur, build_synthesis_task ile doğrulanır, sonra tek adımda
-hedef ada taşınır; hata olursa geçici dizin silinir, hedef hiç oluşmaz.
+veya hash uyuşmazsa HATA (sessiz düşürme yok). PDF yalnız kimliği assess ile AYNI kuralla (pdf_kimlik.decide)
+doğrulanırsa tam_metin olur; SHA-256 ve metin çıkarılabilmesi kimlik sayılmaz. Kimliği doğrulanmış PDF'i olmayan
+kaynak özet varsa yalnizca_ozet, yoksa yalnizca_kunye olur ve nedeni yazılır. Metin kesilmez; sayfalar PDF sayfa
+SIRASIYLA işaretlenir (basılı sayfa numarası DEĞİLDİR). Paket önce geçici dizinde kurulur,
+build_synthesis_task ile doğrulanır, sonra tek adımda hedef ada taşınır; hata olursa geçici dizin silinir,
+hedef hiç oluşmaz.
 """
 from __future__ import annotations
 
@@ -20,7 +22,7 @@ import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import rawstore
+from . import pdf_kimlik, rawstore
 from .approval import load_approval
 from .synthesis import PacketError, build_synthesis_task
 
@@ -147,14 +149,23 @@ def build_package(run_dir: Path, out_dir: Path, raw_root: Path, picks: dict[str,
     for sid, durum in approved.items():
         c = cands[sid]                                   # load_approval adaylar.json'da varlığı doğruladı
         e = _base_entry(sid, durum, c)
-        recs = _pdf_records(pages_db.get(sid) or {})
-        if recs:
-            rec, surum = _choose_pdf(sid, recs, picks.get(sid))
+        recs, rejected, found = [], [], {}
+        for rec, surum in _pdf_records(pages_db.get(sid) or {}):
             path = _resolve_raw(sid, rec["raw_path"], raw_root)
             body = path.read_bytes()
             if rawstore.sha256_bytes(body) != rec["raw_sha256"]:
                 raise ExtractError(f"{sid}: SHA-256 uyuşmuyor ({path.name}); ham dosya değişmiş olabilir.")
-            pages, parser = _extract_pages(sid, body)
+            pages, parser = _extract_pages(sid, body)    # bozuk/metinsiz kayıtlı PDF: HATA (sessiz düşürme yok)
+            v = pdf_kimlik.decide(rec, c, pages=pages)   # assess ile aynı kural, aynı PDF + aynı künye
+            found[rec["raw_sha256"]] = (path, pages, parser, v)
+            (recs if v.ok else rejected).append((rec, surum))
+        pick = (picks.get(sid) or "").lower()
+        if pick and any(r["raw_sha256"].startswith(pick) for r, _ in rejected) \
+                and not any(r["raw_sha256"].startswith(pick) for r, _ in recs):
+            raise ExtractError(f"{sid}: --pdf seçimi kimliği doğrulanmamış bir PDF'e işaret ediyor.")
+        if recs:
+            rec, surum = _choose_pdf(sid, recs, picks.get(sid))
+            path, pages, parser, v = found[rec["raw_sha256"]]
             empty = [i for i, p in enumerate(pages, 1) if not p.strip()]
             rel = _rel_raw(path, raw_root)
             head = (f"# {sid} | erişim: tam_metin | kaynak dosya: {rel} | sha256: {rec['raw_sha256']} | "
@@ -164,7 +175,8 @@ def build_package(run_dir: Path, out_dir: Path, raw_root: Path, picks: dict[str,
             files[sid] = "\n".join(parts) + "\n"
             e.update(erisim_duzeyi="tam_metin", metin=f"metin/{sid}.txt", yerel_dosya=rel,
                      yerel_sha256=rec["raw_sha256"], pdf_sayfa_sayisi=len(pages),
-                     erisim_gerekcesi="Yerel PDF SHA-256 doğrulandı; metin pypdf ile sayfa sayfa çıkarıldı.")
+                     erisim_gerekcesi=f"Yerel PDF SHA-256 doğrulandı; {v.gerekce}; metin pypdf ile sayfa sayfa "
+                                      "çıkarıldı.")
             if surum:
                 e["surum"] = f"{surum} (OpenAlex konum etiketi; dosyadan doğrulanmadı)"
             if empty:
@@ -173,12 +185,17 @@ def build_package(run_dir: Path, out_dir: Path, raw_root: Path, picks: dict[str,
             files[sid] = (f"# {sid} | erişim: yalnizca_ozet | kaynak: adaylar.json abstract "
                           f"({c.get('abstract_source') or 'belirtilmemiş'}) | yerel PDF yok\n\n=== [Özet] ===\n"
                           f"{c['abstract']}\n")
+            g = found[rejected[0][0]["raw_sha256"]][3].gerekce if rejected else ""
+            why = (f"Yerel PDF var ama {g[0].lower()}{g[1:]}" if rejected
+                   else "sayfa_kontrol.json'da doğrulanmış yerel PDF kaydı yok")
             e.update(erisim_duzeyi="yalnizca_ozet", metin=f"metin/{sid}.txt",
-                     erisim_gerekcesi="sayfa_kontrol.json'da doğrulanmış yerel PDF kaydı yok; yalnız özet kullanıldı.")
-            res.notes.append(f"{sid}: yerel PDF yok -> yalnizca_ozet.")
+                     erisim_gerekcesi=f"{why}; yalnız özet kullanıldı.")
+            res.notes.append(f"{sid}: " + ("PDF kimliği doğrulanmadı" if rejected else "yerel PDF yok")
+                             + " -> yalnizca_ozet.")
         else:
             e.update(erisim_duzeyi="yalnizca_kunye",
-                     erisim_gerekcesi="Yerel PDF kaydı ve özet yok; yalnız künye (bulgu dayanağı olamaz).")
+                     erisim_gerekcesi=("Yerel PDF kimliği doğrulanmadı ve özet yok" if rejected else
+                                       "Yerel PDF kaydı ve özet yok") + "; yalnız künye (bulgu dayanağı olamaz).")
             res.notes.append(f"{sid}: yerel PDF ve özet yok -> yalnizca_kunye.")
         res.entries.append(e)
     for sid in approval.excluded:

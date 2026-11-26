@@ -260,8 +260,6 @@ def fetch_pdf(url: str, raw_dir: Path, run_date: str, name: str, when: str, rec:
     Durumlar: indirildi | boyut_siniri_asildi | indirme_basarisiz | pdf_dogrulamasi_basarisiz |
     ayristirici_dogrulamasi_yok (pypdf yok; dosya raw/'a yazılmaz, geçerli sayılmaz).
     Geçersiz veya eksik dosya raw/'a geçerli kaynak olarak kaydedilmez; gövde döndürülmez."""
-    import os
-    import tempfile
     res: dict = {"url": url, "zaman": when, "sinir_bayt": max_bytes}
     try:
         r = http.get(url, timeout=60, retries=0, max_bytes=max_bytes + 1, extra_headers={"Accept": "application/pdf"})
@@ -279,10 +277,19 @@ def fetch_pdf(url: str, raw_dir: Path, run_date: str, name: str, when: str, rec:
     if res["content_length"] is not None and res["content_length"] != len(r.body):
         res.update(durum=PDF_FAILED, hata=f"Eksik indirme: Content-Length {res['content_length']}, alınan {len(r.body)}.")
         return res, None
+    return record_pdf(res, r.body, raw_dir, run_date, name, rec)
+
+
+def record_pdf(res: dict, data: bytes, raw_dir: Path, run_date: str, name: str,
+               rec: dict | None = None) -> tuple[dict, bytes | None]:
+    """İndirilmiş PDF gövdesinin ortak kaydı (fetch_pdf ve doğrudan PDF dönen makale URL'si): doğrular; yalnız
+    geçerli dosya raw/'a yazılır; kayda raw_path, raw_sha256, durum, pdf_imza ve metin_kimlik eklenir."""
+    import os
+    import tempfile
     fd, tmp = tempfile.mkstemp(suffix=".pdf", prefix="ybs_")
     try:
         with os.fdopen(fd, "wb") as fh:
-            fh.write(r.body)
+            fh.write(data)
         body = Path(tmp).read_bytes()
         ok, problems, parser = validate_pdf(body)
         res.update(ayristirici=parser, sorunlar=problems)
@@ -294,7 +301,9 @@ def fetch_pdf(url: str, raw_dir: Path, run_date: str, name: str, when: str, rec:
         res.update(durum=PDF_OK, raw_path=str(path), raw_sha256=sha)
         res["not"] = ("Kontroller (HTTP, Content-Length, imza, %%EOF, ayrıştırıcı) bütünlüğün kusursuz kanıtı değildir.")
         if rec is not None:
-            res.update(pdf_identity(body, rec))
+            res.update(pdf_identity(body, rec))          # eski ham-bayt bayrakları (geriye uyum için korunur)
+            from .. import pdf_kimlik                    # assess/fetch-extract ile ortak metin kanıtı
+            res["metin_kimlik"] = pdf_kimlik.decide({}, rec, body).kanit
         return res, body
     finally:
         try:

@@ -228,7 +228,8 @@ class FetchExtractChainTest(unittest.TestCase):
         shutil.rmtree(self.run / "metin")
         self.raw = self.s.paths.raw / "2026-01-01"
         self.raw.mkdir(parents=True)
-        self.pdfs = {"A01": make_pdf(["Birinci sayfa", "Ikinci sayfa bulgu"]), "A02": make_pdf(["Onaysiz"])}
+        self.pdfs = {"A01": make_pdf(["Sentetik Kaynak A01 - Deneme - Birinci sayfa", "Ikinci sayfa bulgu"]),
+                     "A02": make_pdf(["Sentetik Kaynak A02 - Deneme - Onaysiz"])}   # ilk sayfa künyeyi taşır
         sk = {}
         for sid, body in self.pdfs.items():
             f = self.raw / f"{sid}.pdf"
@@ -236,7 +237,7 @@ class FetchExtractChainTest(unittest.TestCase):
             sk[sid] = {"pdf_kimlik": {"raw_path": str(f), "raw_sha256": sha(body)}}
         self.put_sk(sk)
         (self.run / "adaylar.json").write_text(json.dumps([
-            {"aday_no": s, "title": f"Sentetik {s}", "authors": ["Deneme, A."], "year": 2024, "abstract": "ozet"}
+            {"aday_no": s, "title": f"Sentetik Kaynak {s}", "authors": ["Deneme, A."], "year": 2024, "abstract": "ozet"}
             for s in ("A01", "A02")]), encoding="utf-8")
         self.extract_calls = 0
         orig = fetch_extract.build_package
@@ -313,7 +314,7 @@ class FetchExtractChainTest(unittest.TestCase):
 
     def test_ambiguous_pdf_requires_explicit_pick(self):
         self.make_db(upto=Stage.APPROVED)
-        alt = make_pdf(["Alternatif surum"])
+        alt = make_pdf(["Sentetik Kaynak A01 - Deneme - Alternatif surum"])
         (self.raw / "A01_alt.pdf").write_bytes(alt)
         sk = self.get_sk()
         sk["A01"]["alternatif_konumlar"] = [{"pdf_kimlik": {"raw_path": str(self.raw / "A01_alt.pdf"),

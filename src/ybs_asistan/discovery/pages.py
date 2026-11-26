@@ -133,7 +133,15 @@ def check_pages(work: Path, raw_dir: Path, run_date: str, tz: str, ids: set[str]
                 entry["politika_baglantilari"] = pc.policy_links(page, res.get("final_url") or url)
             elif body and ctype.startswith("application/pdf"):
                 entry["eslesme"] = {"eslesir": None, "not": "Bağlantı doğrudan PDF; meta etiketi yok."}
-                entry["pdf_kimlik"] = pc.pdf_identity(body, rec)
+                # Normal PDF indirme akışıyla aynı kayıt: doğrulama, raw/ yolu, SHA-256, imza, metin_kimlik.
+                pres = {k: res.get(k) for k in ("url", "final_url", "http", "content_type", "zaman")}
+                pres.update(kaynak="makale URL'si doğrudan PDF döndürdü", alinan_bayt=len(body))
+                if len(body) >= pc.MAX_HTML:            # sayfa getirme sınırında kesilmiş olabilir: geçerli sayılmaz
+                    pres.update(durum=pc.PDF_TOO_BIG, hata=f"Sayfa getirme sınırı ({pc.MAX_HTML} bayt); "
+                                                         "PDF kesilmiş olabilir, kaydedilmedi.")
+                else:
+                    pres, _ = pc.record_pdf(pres, body, raw_dir, run_date, f"pdf_{cid}.pdf", rec)
+                entry["pdf_kimlik"] = pres
             # Springer kısa DOI adresi yalnız yönlendirme sayfası döndürür; yayıncının standart makale adresi denenir.
             fu = res.get("final_url") or ""
             if (rec.get("doi") and "link.springer.com/10." in fu

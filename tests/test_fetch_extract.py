@@ -46,9 +46,10 @@ class FetchExtractTests(unittest.TestCase):
         for d in (self.raw / "2026-01-01", self.run, self.outs):
             d.mkdir(parents=True)
         self.pdfs = {
-            "A10": make_pdf(["Birinci sayfa SSBI metni", "", "Ucuncu sayfa bulgu"]),
-            "A11": make_pdf(["Alternatif konum metni"]),
-            "A13": make_pdf(["Onaysiz kaynak metni"]),
+            # İlk sayfa künyeyi taşır (başlık + yazar): PDF kimliği assess ile aynı kuralla doğrulanır.
+            "A10": make_pdf(["Sentetik Kaynak A10 - Deneme - Birinci sayfa SSBI metni", "", "Ucuncu sayfa bulgu"]),
+            "A11": make_pdf(["Sentetik Kaynak A11 - Deneme - Alternatif konum metni"]),
+            "A13": make_pdf(["Sentetik Kaynak A13 - Deneme - Onaysiz kaynak metni"]),
         }
         sk = {}
         for sid, body in self.pdfs.items():
@@ -58,7 +59,7 @@ class FetchExtractTests(unittest.TestCase):
             sk[sid] = ({"alternatif_konumlar": [{"surum": "publishedVersion", "pdf_kimlik": rec}]}
                        if sid == "A11" else {"pdf_kimlik": rec})
         sk["A15"] = {"pdf_kimlik": {"url": "x", "durum": "indirme_basarisiz"}}   # başarısız kayıt = PDF yok
-        cands = [{"aday_no": s, "title": f"Sentetik {s}", "authors": ["Deneme, A."], "year": 2024,
+        cands = [{"aday_no": s, "title": f"Sentetik Kaynak {s}", "authors": ["Deneme, A."], "year": 2024,
                   "venue": "Sentetik Dergi", "doi": f"10.0000/{s.lower()}", "abstract": f"{s} sentetik ozet."}
                  for s in ("A10", "A11", "A12", "A13", "A14", "A15")]
         cands[4].pop("abstract")                                                  # A14: özet yok
@@ -161,14 +162,33 @@ class FetchExtractTests(unittest.TestCase):
 
     def test_multiple_pdfs_require_explicit_pick(self):
         sk = json.loads((self.run / "sayfa_kontrol.json").read_text(encoding="utf-8"))
-        a11 = sk["sayfalar"]["A11"]["alternatif_konumlar"][0]["pdf_kimlik"]
-        sk["sayfalar"]["A10"]["alternatif_konumlar"] = [{"pdf_kimlik": a11}]
+        other = make_pdf(["Sentetik Kaynak A10 - Deneme - ikinci surum"])       # aynı makalenin başka dosyası
+        p = self.raw / "2026-01-01" / f"{sha(other)[:12]}_pdf_A10_alt.pdf"
+        p.write_bytes(other)
+        sk["sayfalar"]["A10"]["alternatif_konumlar"] = [{"pdf_kimlik": {"raw_path": str(p), "raw_sha256": sha(other)}}]
         self.put("sayfa_kontrol.json", sk)
         self.fails("birden çok farklı yerel PDF")
         self.fails("tam olarak birine", picks={"A10": "ffffffff"})
         self.fails("onaylı olmayan", picks={"A13": sha(self.pdfs["A13"])[:8]})
         res = self.build(picks={"A10": sha(self.pdfs["A10"])[:8]})
         self.assertIn("Birinci sayfa", (res.out_dir / "metin" / "A10.txt").read_text(encoding="utf-8"))
+
+    def test_other_articles_pdf_is_not_counted_for_a10(self):
+        """A11'in PDF'i A10 kaydına eklenirse kimlik doğrulanmaz: seçime girmez, tahmin gerektirmez."""
+        sk = json.loads((self.run / "sayfa_kontrol.json").read_text(encoding="utf-8"))
+        a11 = sk["sayfalar"]["A11"]["alternatif_konumlar"][0]["pdf_kimlik"]
+        sk["sayfalar"]["A10"]["alternatif_konumlar"] = [{"pdf_kimlik": a11}]
+        self.put("sayfa_kontrol.json", sk)
+        self.fails("kimliği doğrulanmamış", picks={"A10": sha(self.pdfs["A11"])[:8]})
+        e = {x["aday_no"]: x for x in json.loads((self.build().out_dir / "kaynaklar.json").read_text(
+            encoding="utf-8"))["kaynaklar"]}["A10"]
+        self.assertEqual((e["erisim_duzeyi"], e["yerel_sha256"]), ("tam_metin", sha(self.pdfs["A10"])))
+        sk["sayfalar"]["A10"] = {"pdf_kimlik": a11}                              # yalnız yanlış PDF
+        self.put("sayfa_kontrol.json", sk)
+        e = {x["aday_no"]: x for x in json.loads((self.build("p3").out_dir / "kaynaklar.json").read_text(
+            encoding="utf-8"))["kaynaklar"]}["A10"]
+        self.assertEqual(e["erisim_duzeyi"], "yalnizca_ozet")
+        self.assertIn("kimliği doğrulanmadı", e["erisim_gerekcesi"])
 
     def test_never_overwrites(self):
         (self.outs / "paket").mkdir()

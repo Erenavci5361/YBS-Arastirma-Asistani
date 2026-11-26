@@ -370,7 +370,7 @@ def cmd_assess(s, args) -> int:
     if not (work / "uygunluk.json").exists():
         print(f"Eksik: {work / 'uygunluk.json'} (eleyicinin uygunluk değerlendirmesi)")
         return 1
-    d = assess.apply(work)
+    d = assess.apply(work, s.paths.raw)   # PDF kimliği fetch-extract ile aynı kuralla, raw/'dan
     print("Öneri:", dict(Counter(v["oneri"] for v in d.values())), "->", work / "degerlendirme.json")
     return 0
 

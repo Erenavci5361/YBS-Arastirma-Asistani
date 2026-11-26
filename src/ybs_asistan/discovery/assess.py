@@ -15,6 +15,8 @@ import json
 import re
 from pathlib import Path
 
+from .. import pdf_kimlik
+
 INDEX_NAMES = {"jufo-1": "JUFO 1", "jufo-2": "JUFO 2", "jufo-3": "JUFO 3", "norway-1": "Norveç kanal kaydı 1",
                "norway-2": "Norveç kanal kaydı 2", "doaj": "DOAJ", "tr-dizin": "TR Dizin", "erih-plus": "ERIH PLUS"}
 CONF_RX = re.compile(r"aisel\.aisnet\.org/(ecis|pacis|amcis|icis|wi|hicss|mcis)\d*|context=(ecis|pacis|amcis|icis)|"
@@ -107,7 +109,22 @@ def _pdf_valid(k: dict) -> bool:
     return bool(k.get("pdf_imza")) and k.get("durum", "indirildi") == "indirildi" and not k.get("gecersiz")
 
 
-def access(rec: dict, page: dict, dayanak: str) -> dict:
+def _identity(pk: dict, rec: dict, raw_root: Path | None) -> tuple["pdf_kimlik.Verdict | None", str | None]:
+    """(kimlik kararı, kullanılamama nedeni). fetch-extract ile aynı kural (pdf_kimlik.decide).
+    raw/ kökü verildiğinde (CLI) PDF yalnız yerel dosya gerçekten kullanılabiliyorsa değerlendirilir; saklı
+    kimlik kanıtı veya bayraklar dosyanın varlığını kanıtlamaz. raw/ kökü yoksa (eski çağrı) kayıt bayrakları."""
+    if raw_root is None:
+        return (pdf_kimlik.decide(pk, rec) if _pdf_valid(pk) else None), None
+    if pk.get("durum", "indirildi") != "indirildi" or pk.get("gecersiz") \
+            or not (pk.get("pdf_imza") or pk.get("raw_path")):
+        return None, None                                # PDF kaydı yok veya indirme başarısız
+    body, why = pdf_kimlik.local_pdf(pk, raw_root)
+    if body is None:
+        return None, f"yerel PDF kullanılamıyor ({why}); saklı kimlik kanıtı tek başına yetmez"
+    return pdf_kimlik.decide(pk, rec, body), None
+
+
+def access(rec: dict, page: dict, dayanak: str, raw_root: Path | None = None) -> dict:
     eslesme = page.get("eslesme") or {}
     ft = page.get("tam_metin_isaretleri") or {}
     pk = page.get("pdf_kimlik") or {}
@@ -116,18 +133,19 @@ def access(rec: dict, page: dict, dayanak: str) -> dict:
     host = (ms.get("final_url") or ms.get("url") or "")
     preprint = "ssrn" in host or version == "submittedVersion"
     out = {"duzey": None, "baglanti": None, "eslesme": None, "surum": None, "not": None, "elle_kontrol": []}
-    if _pdf_valid(pk) and (pk.get("doi_pdfde") or pk.get("baslik_kelimeleri_pdfde")):
-        out.update(duzey="tam_metin", baglanti=pk.get("final_url") or pk.get("url"),
-                   eslesme=("PDF içinde DOI bulundu" if pk.get("doi_pdfde") else "PDF içinde başlık kelimeleri bulundu"))
+    pkv, pk_unusable = _identity(pk, rec, raw_root)
+    if pkv and pkv.ok:
+        out.update(duzey="tam_metin", baglanti=pk.get("final_url") or pk.get("url"), eslesme=pkv.gerekce)
     elif ft.get("html_tam_metin") and eslesme.get("eslesir"):
         out.update(duzey="tam_metin", baglanti=ms.get("final_url") or ms.get("url"),
                    eslesme=f"HTML tam metin ({', '.join(ft.get('bolumler') or [])}; {ft.get('kelime')} kelime); eşleşme: {eslesme.get('dayanak')}")
     if out["duzey"] is None:
         for alt in page.get("alternatif_konumlar") or []:
             ak, at, ae = alt.get("pdf_kimlik") or {}, alt.get("tam_metin_isaretleri") or {}, alt.get("eslesme") or {}
-            if _pdf_valid(ak) and (ak.get("doi_pdfde") or ak.get("baslik_kelimeleri_pdfde")):
+            akv, _ = _identity(ak, rec, raw_root)
+            if akv and akv.ok:
                 out.update(duzey="tam_metin", baglanti=ak.get("final_url") or ak.get("url"),
-                           eslesme=f"Alternatif OA konumu ({alt.get('kaynak')}): PDF içinde " + ("DOI" if ak.get("doi_pdfde") else "başlık kelimeleri") + " bulundu")
+                           eslesme=f"Alternatif OA konumu ({alt.get('kaynak')}): {akv.gerekce}")
                 version = alt.get("surum") or version
                 break
             if at.get("html_tam_metin") and ae.get("eslesir"):
@@ -152,8 +170,11 @@ def access(rec: dict, page: dict, dayanak: str) -> dict:
     if pk.get("durum", "indirildi") != "indirildi":
         label = "PDF doğrulanamadı" if pk.get("durum") == "ayristirici_dogrulamasi_yok" else "PDF geçersiz"
         why.append(f"{label} ({pk.get('durum')}): {pk.get('hata') or ''}".strip())
-    elif pk.get("pdf_imza") and not (pk.get("doi_pdfde") or pk.get("baslik_kelimeleri_pdfde")):
-        why.append("PDF indirildi ama içinde DOI/başlık bulunamadı (eşleşme kanıtlanmadı)")
+    elif pk_unusable:
+        why.append(f"PDF kaydı var ama {pk_unusable}")
+        out["elle_kontrol"].append(pk.get("url"))
+    elif pkv is not None and not pkv.ok:
+        why.append(f"PDF indirildi ama {pkv.gerekce[0].lower()}{pkv.gerekce[1:]}")
         out["elle_kontrol"].append(pk.get("url"))
     if preprint and rec.get("is_oa"):
         why.append("açık sürüm ön baskı/gönderilmiş sürüm" + (" (SSRN)" if "ssrn" in host else ""))
@@ -201,7 +222,7 @@ def suggest(u: dict, stype: str, hk: dict) -> tuple[str, str]:
     return "insana_sor", "K6"
 
 
-def derive(work: Path) -> dict:
+def derive(work: Path, raw_root: Path | None = None) -> dict:
     cands = {c["aday_no"]: c for c in json.loads((work / "adaylar.json").read_text(encoding="utf-8"))}
     uy = json.loads((work / "uygunluk.json").read_text(encoding="utf-8"))["kayitlar"]
     skf = work / "sayfa_kontrol.json"
@@ -215,7 +236,7 @@ def derive(work: Path) -> dict:
         hk = peer(rec, page, journal, stype) if page else {
             "durum": "belirsiz", "dayanaklar": [], "elle_kontrol": [],
             "belirsizlik": "Uygunluk düşük/yok olduğu için hakem ve erişim kontrolü yapılmadı (ağ çağrısı sınırlandı)."}
-        er = access(rec, page, u["dayanak"]) if page else {
+        er = access(rec, page, u["dayanak"], raw_root) if page else {
             "duzey": "yalnizca_ozet" if u["dayanak"] == "baslik_ozet" else "yalnizca_kunye",
             "not": "Erişim kontrolü yapılmadı (uygunluk düşük/yok).", "elle_kontrol": []}
         karar, kural = suggest(u, stype, hk)
@@ -224,10 +245,10 @@ def derive(work: Path) -> dict:
     return out
 
 
-def apply(work: Path) -> dict:
+def apply(work: Path, raw_root: Path | None = None) -> dict:
     """derive() sonucunu degerlendirme.json'a yazar ve adaylar.json'daki hakem/erişim alanlarını günceller
     (DB ve panel aynı değerleri gösterir). Eski değerler 'onceki_hakem'/'onceki_erisim' olarak saklanır."""
-    d = derive(work)
+    d = derive(work, raw_root)
     (work / "degerlendirme.json").write_text(json.dumps({"kurallar": RULES, "kayitlar": d}, ensure_ascii=False, indent=1),
                                            encoding="utf-8")
     f = work / "adaylar.json"
