@@ -118,13 +118,27 @@ def _tag(item: dict, recs: list[dict], entry: dict) -> list[dict]:
     return kept
 
 
+def validate_only(q: dict, only: str | None) -> None:
+    """'--sorgu' kimliği sorgular.toml'da yoksa ağ çağrısı ve dosya yazımından önce reddeder."""
+    if only is None:
+        return
+    known = [it["id"] for it in q.get("sorgu", [])]
+    if only not in known:
+        raise ValueError(f"Bilinmeyen sorgu kimliği: {only!r}. sorgular.toml kimlikleri: {', '.join(known)}")
+
+
 def discover(work: Path, raw_dir: Path, run_date: str, tz: str, budget: dict, mailto: str = "",
-             force: bool = False) -> dict:
+             force: bool = False, only: str | None = None) -> dict:
+    """only verilirse yalnız o sorgu ağ çağrısına uygundur; diğerleri yalnız geçerli önbellekten gelir,
+    önbelleği eksik/bozuk olanlar 'kapsam dışı' kaydıyla atlanır. force yalnız seçilen sorguya uygulanır."""
     q = load_queries(work)
-    previous = {} if force else _previous_entries(work)
+    validate_only(q, only)
+    previous = _previous_entries(work)
     max_requests = int(budget.get("max_requests", 30))
     min_remaining_usd = float(budget.get("openalex_min_remaining_usd", 0.02))
     log = {"baslangic": now_local(tz), "sorgular": [], "hatalar": [], "uyarilar": []}
+    if only is not None:
+        log["secili_sorgu"] = only
     lf = work / "tarama_kaydi.json"
     prevlog = json.loads(lf.read_text(encoding="utf-8")) if lf.exists() else {}
     # Geçmiş korunur: doğrulama kayıtları ve girdisi değişen (yeniden çalıştırılan) sorguların eski kayıtları.
@@ -145,7 +159,8 @@ def discover(work: Path, raw_dir: Path, run_date: str, tz: str, budget: dict, ma
             entry["alan"] = "search.title_and_abstract"
         entry["girdi"] = {k: item.get(k) for k in QUERY_KEYS}
         entry["zaman"] = now_local(tz)
-        prev = previous.get(item["id"])
+        selected = only is None or item["id"] == only
+        prev = None if (force and selected) else previous.get(item["id"])
         if prev and _same_inputs(item, prev) and rawstore.verify(Path(prev["raw_path"]), prev["raw_sha256"]):
             body = json.loads(Path(prev["raw_path"]).read_text(encoding="utf-8"))
             if item["servis"] == "openalex":
@@ -157,6 +172,12 @@ def discover(work: Path, raw_dir: Path, run_date: str, tz: str, budget: dict, ma
                     entry[k] = prev[k]
             entry["onbellek"] = "Girdi değişmedi; önceki ham yanıt yeniden kullanıldı (ağ çağrısı yok)."
             per_query.append((item["id"], _tag(item, recs, entry)))
+            log["sorgular"].append(entry)
+            continue
+        if not selected:
+            log["uyarilar"].append(f"--sorgu {only}: {item['id']} kapsam dışı; geçerli önbellek yok, ağ çağrısı yapılmadı.")
+            entry["hata"] = f"çalıştırılmadı (kapsam dışı: --sorgu {only})"
+            entry["kapsam_disi"] = True
             log["sorgular"].append(entry)
             continue
         if requests_made >= max_requests:

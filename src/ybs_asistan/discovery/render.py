@@ -31,7 +31,7 @@ def render_scan_log(work: Path) -> Path:
     for s in log["sorgular"]:
         lines.append("| " + " | ".join(_cell(x) for x in (
             s["id"], s["servis"], s["dil"], f"`{s['ifade']}`", s.get("alan") or "query.bibliographic",
-            f"{s['yil'][0]}–{s['yil'][1]}", s.get("sonuc_sayisi", "HATA"), s.get("alinan", 0),
+            f"{s['yil'][0]}–{s['yil'][1]}", s.get("sonuc_sayisi", "KAPSAM DIŞI" if s.get("kapsam_disi") else "HATA"), s.get("alinan", 0),
             s.get("maliyet_usd"), s["zaman"] + (" (önbellek)" if s.get("onbellek") else ""), s.get("amac"))) + " |")
     pf = [s for s in log["sorgular"] if s.get("on_filtre")]
     if pf:

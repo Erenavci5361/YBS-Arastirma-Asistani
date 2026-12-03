@@ -324,13 +324,25 @@ def cmd_discover(s, args) -> int:
     if not (work / "sorgular.toml").exists():
         print(f"Eksik: {work / 'sorgular.toml'}")
         return 1
+    only = getattr(args, "sorgu", None)
+    try:  # bilinmeyen kimlik: ağ çağrısı ve dosya yazımından önce red
+        collect.validate_only(collect.load_queries(work), only)
+    except ValueError as exc:
+        print(exc)
+        return 1
     sc = s.raw.get("search", {})
     log = collect.discover(work, s.paths.raw, run["run_date"], s.timezone, sc, sc.get("polite_contact_email", ""),
-                           force=args.force)
+                           force=args.force, only=only)
     render.render_scan_log(work)
     print(f"Yeni istek: {log['istek_sayisi']} · önbellek: {log['onbellekten']} · tekil: {log['tekil_kayit']} · havuz: {log['havuza_alinan']} · hata: {len(log['hatalar'])}")
     for h in log["hatalar"]:
         print("  HATA", h)
+    if only is not None:
+        # Seçilen sorgu başarısızsa önbellekten dolan havuz başarı sayılmaz; tarama kaydı yukarıda yazıldı.
+        sel = next((e for e in log["sorgular"] if e["id"] == only), None)
+        if sel is None or sel.get("hata"):
+            print(f"Seçilen sorgu {only} tamamlanmadı: {sel.get('hata') if sel else 'kayıt yok'}")
+            return 1
     return 0 if log["havuza_alinan"] else 1
 
 
@@ -655,6 +667,9 @@ def build_parser() -> argparse.ArgumentParser:
         sp.add_argument("run_id", type=int)
         if name in ("discover", "enrich"):
             sp.add_argument("--force", action="store_true", help="önbelleği yok say, tüm sorguları yeniden gönder")
+        if name == "discover":
+            sp.add_argument("--sorgu", metavar="SORGU_ID",
+                            help="yalnız bu sorgu ağ çağrısına uygun; diğerleri yalnız önbellekten, yoksa kapsam dışı")
         if name == "enrich":
             sp.add_argument("--ids", help="yalnız bu adaylar (virgülle: A05,A11); ağ çağrısını sınırlar")
     cp = sub.add_parser("check-pages", help="makale/dergi sayfası: eşleşme, OA tam metin, hakem politikası (ağ erişimi)")
