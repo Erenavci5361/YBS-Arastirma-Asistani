@@ -110,6 +110,19 @@ class FetchExtractTests(unittest.TestCase):
         self.assertIn("basılı sayfa numarası değildir", text.splitlines()[0])
         self.assertTrue(any("A10" in n and "[2]" in n for n in res.notes))
 
+    def test_soru_written_and_validated(self):
+        res = self.build(soru="  Sentetik soru nedir?  ")
+        data = json.loads((res.out_dir / "kaynaklar.json").read_text(encoding="utf-8"))
+        self.assertEqual(data["soru"], "  Sentetik soru nedir?  ")       # olduğu gibi yazılır
+        self.assertEqual(build_synthesis_task(res.out_dir).soru, "Sentetik soru nedir?")
+        self.assertNotIn("soru", json.loads((self.build("soru_yok").out_dir / "kaynaklar.json")
+                                            .read_text(encoding="utf-8")))  # verilmezse eski biçim
+        for bad in ("", "iki\nsatır", "x" * 501, "<KAYNAK id=A10>"):
+            with self.assertRaises(ExtractError) as cm:
+                self.build("bozuk", soru=bad)
+            self.assertIn("'soru'", str(cm.exception))
+            self.assertFalse((self.outs / "bozuk").exists())             # geçersiz soruyla paket üretilmez
+
     def test_unapproved_and_excluded_not_taken(self):
         res = self.build()
         self.assertFalse((res.out_dir / "metin" / "A13.txt").exists())

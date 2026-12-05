@@ -270,6 +270,33 @@ def reopen_run(conn, run_id: int, target: Stage, reason: str) -> None:
     log_stage(conn, run_id, current, "reopened", f"{current} -> {target}: {reason}")
 
 
+def set_run_title(conn, run_id: int, title: str, reason: str) -> str:
+    """Koşunun konu başlığını değiştirir (kimlik/slug/klasör değişmez); eski→yeni ve gerekçe stage_log'a yazılır.
+    Başlık konu kaydındadır: konu başka koşularla paylaşılıyorsa hiçbir şey yazılmadan reddedilir.
+    Tüm denetimler yazmadan önce yapılır; güncelleme ve kayıt çağıranın tek işleminde (db.session) birlikte
+    commit/rollback olur. Döner: eski başlık."""
+    title, reason = title.strip(), reason.strip()
+    if not reason:
+        raise ValueError("Gerekçe zorunlu.")
+    if not title or "\n" in title or len(title) > 300:
+        raise ValueError("Başlık boş olmayan, tek satırlık ve en fazla 300 karakterlik metin olmalı.")
+    run = conn.execute("SELECT r.stage, r.topic_id, t.title FROM runs r JOIN topics t ON t.id=r.topic_id "
+                       "WHERE r.id=?", (run_id,)).fetchone()
+    if run is None:
+        raise ValueError(f"Koşu bulunamadı: {run_id}")
+    if run["title"] == title:
+        raise ValueError("Yeni başlık mevcut başlıkla aynı.")
+    shared = conn.execute("SELECT COUNT(*) FROM runs WHERE topic_id=?", (run["topic_id"],)).fetchone()[0]
+    if shared > 1:
+        raise ValueError(f"Konu başlığı {shared} koşu tarafından paylaşılıyor; yalnız bu koşu güncellenemez, "
+                         "hiçbir şey değiştirilmedi.")
+    conn.execute("UPDATE topics SET title=? WHERE id=?", (title, run["topic_id"]))
+    conn.execute("UPDATE runs SET updated_at=? WHERE id=?", (now_iso(), run_id))
+    log_stage(conn, run_id, run["stage"] or Stage.PLANNED, "title_changed",
+              f"{run['title']!r} -> {title!r}: {reason}")
+    return run["title"]
+
+
 def fail_run(conn, run_id: int, stage: Stage, error: str) -> None:
     conn.execute(
         "UPDATE runs SET status=?, updated_at=?, error=? WHERE id=?",

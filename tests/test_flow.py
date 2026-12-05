@@ -82,5 +82,70 @@ class ManualFlowTest(unittest.TestCase):
         self.assertIn("1", text)  # wiki_ingested bekliyor -> hâlâ yarım iş
 
 
+    def test_set_title_updates_db_only_with_reason(self):
+        from ybs_asistan import db
+        self.assertEqual(self.run_cli("new-run", "--title", "Eski başlık", "--slug", "konu-x", "--date", "2026-11-20")[0], 0)
+        work = next((self.home / "work").iterdir())
+        kosu_before = (work / "kosu.toml").read_bytes()
+        self.assertEqual(self.run_cli("set-title", "1", "--title", "Yeni başlık", "--reason", " ")[0], 1)
+        self.assertEqual(self.run_cli("set-title", "1", "--title", "iki\nsatır", "--reason", "r")[0], 1)
+        self.assertEqual(self.run_cli("set-title", "1", "--title", "Eski başlık", "--reason", "r")[0], 1)
+        self.assertEqual(self.run_cli("set-title", "9", "--title", "Yeni", "--reason", "r")[0], 1)
+        code, out = self.run_cli("set-title", "1", "--title", " Yeni başlık ", "--reason", "soru daraltıldı")
+        self.assertEqual(code, 0, out)
+        self.assertIn("Yeni başlık", self.run_cli("status")[1])
+        self.assertEqual((work / "kosu.toml").read_bytes(), kosu_before)    # dosya değişmez
+        with db.session(self.home / "state" / "ybs.sqlite3") as c:
+            run = c.execute("SELECT r.stage, r.work_dir, t.slug, t.title FROM runs r JOIN topics t "
+                            "ON t.id=r.topic_id WHERE r.id=1").fetchone()
+            log = c.execute("SELECT stage, note FROM stage_log WHERE event='title_changed'").fetchall()
+        self.assertEqual((run["stage"], run["slug"], run["title"]), ("planned", "konu-x", "Yeni başlık"))
+        self.assertEqual(Path(run["work_dir"]), work)
+        self.assertEqual(len(log), 1)
+        self.assertIn("'Eski başlık' -> 'Yeni başlık': soru daraltıldı", log[0]["note"])
+
+    def _titles_and_log(self):
+        from ybs_asistan import db
+        with db.session(self.home / "state" / "ybs.sqlite3") as c:
+            titles = [r["title"] for r in c.execute(
+                "SELECT t.title FROM runs r JOIN topics t ON t.id=r.topic_id ORDER BY r.id")]
+            log = c.execute("SELECT COUNT(*) FROM stage_log WHERE event='title_changed'").fetchone()[0]
+            upd = [r["updated_at"] for r in c.execute("SELECT updated_at FROM runs ORDER BY id")]
+        return titles, log, upd
+
+    def test_set_title_rejected_when_topic_shared_by_two_runs(self):
+        for d in ("2026-11-20", "2026-11-21"):     # aynı slug -> aynı konu kaydı, iki koşu
+            self.assertEqual(self.run_cli("new-run", "--title", "Ortak", "--slug", "ortak", "--date", d)[0], 0)
+        before = self._titles_and_log()
+        self.assertEqual(before[0], ["Ortak", "Ortak"])
+        for rid in ("1", "2"):
+            code, out = self.run_cli("set-title", rid, "--title", "Yalnız bu koşu", "--reason", "r")
+            self.assertEqual(code, 1)
+            self.assertIn("2 koşu tarafından paylaşılıyor", out)
+        self.assertEqual(self._titles_and_log(), before)          # başlık, kayıt ve updated_at değişmedi
+
+    def test_set_title_update_and_log_are_one_transaction(self):
+        from ybs_asistan import db
+        self.assertEqual(self.run_cli("new-run", "--title", "Eski", "--slug", "tek", "--date", "2026-11-20")[0], 0)
+        before = self._titles_and_log()
+        orig = db.log_stage
+
+        def boom(conn, run_id, stage, event, note=None):
+            if event == "title_changed":
+                raise RuntimeError("kayıt yazılamadı")
+            return orig(conn, run_id, stage, event, note)
+
+        db.log_stage = boom
+        try:
+            with self.assertRaises(RuntimeError):
+                self.run_cli("set-title", "1", "--title", "Yeni", "--reason", "r")
+        finally:
+            db.log_stage = orig
+        self.assertEqual(self._titles_and_log(), before)          # kayıt yazılamazsa başlık da geri alınır
+        self.assertEqual(self.run_cli("set-title", "1", "--title", "Yeni", "--reason", "r")[0], 0)
+        titles, log, _ = self._titles_and_log()
+        self.assertEqual((titles, log), (["Yeni"], 1))
+
+
 if __name__ == "__main__":
     unittest.main()

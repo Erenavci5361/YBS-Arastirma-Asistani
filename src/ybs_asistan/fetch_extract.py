@@ -121,7 +121,8 @@ def _base_entry(sid: str, durum: str, c: dict) -> dict:
     return e
 
 
-def build_package(run_dir: Path, out_dir: Path, raw_root: Path, picks: dict[str, str] | None = None) -> Outcome:
+def build_package(run_dir: Path, out_dir: Path, raw_root: Path, picks: dict[str, str] | None = None,
+                  soru: str | None = None) -> Outcome:
     run, out, raw_root = Path(run_dir).resolve(), Path(out_dir).resolve(), Path(raw_root).resolve()
     picks = dict(picks or {})
     if out.exists():
@@ -211,6 +212,8 @@ def build_package(run_dir: Path, out_dir: Path, raw_root: Path, picks: dict[str,
         doc = {"aciklama": "fetch-extract (ağsız) çıktısı; kararlar onay.json'dan. "
                            "Sayfa etiketleri PDF sırasıdır, basılı sayfa değildir.",
                "kosu_klasoru": str(run), "kaynaklar": res.entries}
+        if soru is not None:                  # doğrulama sentez sözleşmesinde (_soru); geçmezse paket üretilmez
+            doc["soru"] = soru
         with (tmp / "kaynaklar.json").open("x", encoding="utf-8") as fh:
             fh.write(json.dumps(doc, ensure_ascii=False, indent=1))
         report = ["# Çıkarım raporu", "", "| Kimlik | Durum | Erişim | Gerekçe |", "|---|---|---|---|"]

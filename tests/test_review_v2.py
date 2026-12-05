@@ -249,5 +249,68 @@ class AssessRuleTest(unittest.TestCase):
         self.assertIn("hakemsizlik kanıtı değildir", hk["belirsizlik"])
 
 
+class ReviewLabelTest(unittest.TestCase):
+    """render_review: kanıt grubu etiketleri konudan bağımsız; kimlikler, toplamlar ve kararlar korunur."""
+
+    def _write(self, work: Path):
+        groups = ["dogrudan_ssbi", "dogrudan_ssbi", "genel_bi", "kuramsal", "kapsam_disi", "genel_bi"]
+        kararlar = ["dahil", "insana_sor", "dahil", "dahil", "haric", "haric"]
+        roller = {"A01": "cekirdek_ssbi", "A03": "baglam_genel_bi", "A04": "tanim_kuram"}
+        cands, deg, eleme = [], {}, []
+        for i, (g, k) in enumerate(zip(groups, kararlar), 1):
+            no = f"A{i:02d}"
+            cands.append({"aday_no": no, "title": f"Tedarik zinciri dayanıklılığı çalışması {i}",
+                          "authors": ["Yazar, X."], "year": 2020 + i, "venue": "Lojistik Dergisi", "doi": f"10.9/td{i}"})
+            deg[no] = {"kontrol_edildi": False, "erisim": {"duzey": "yalnizca_ozet"}, "hakem": {}}
+            e = {"aday_no": no, "karar": k, "kanit_grubu": g, "gerekce": f"gerekçe {i}"}
+            if no in roller:
+                e["rol"] = roller[no]
+            if k == "insana_sor":
+                e["oncelik"] = 1
+            eleme.append(e)
+        (work / "adaylar.json").write_text(json.dumps(cands, ensure_ascii=False), encoding="utf-8")
+        (work / "degerlendirme.json").write_text(json.dumps({"kurallar": "K1", "kayitlar": deg}, ensure_ascii=False),
+                                                 encoding="utf-8")
+        (work / "eleme.json").write_text(json.dumps(eleme, ensure_ascii=False), encoding="utf-8")
+        return eleme
+
+    def test_non_ssbi_topic_labels_and_totals(self):
+        from ybs_asistan.discovery import render
+        with tempfile.TemporaryDirectory() as d:
+            work = Path(d)
+            eleme = self._write(work)
+            before = (work / "eleme.json").read_bytes()
+            text = render.render_review(work).read_text(encoding="utf-8")
+            self.assertEqual((work / "eleme.json").read_bytes(), before)  # eleme.json'a dokunulmaz
+            # Grup kimlikleri ve sırası değişmedi
+            self.assertEqual([g for g, _ in render.EVIDENCE_GROUPS],
+                             ["dogrudan_ssbi", "genel_bi", "kuramsal", "kapsam_disi"])
+            labels = [lbl for _, lbl in render.EVIDENCE_GROUPS]
+            header = next(ln for ln in text.splitlines() if ln.startswith("| Karar |"))
+            heads = [h.strip() for h in header.strip("|").split("|")][1:-1]
+            self.assertEqual(heads, labels)  # özet başlıkları = ortak eşleme
+            for h in heads:  # özet tablosunun kanıt grubu başlıkları konudan bağımsız
+                self.assertNotIn("SSBI", h)
+                self.assertNotIn("Genel BI", h)
+            self.assertIn("| Dahil | 1 | 1 | 1 | 0 | 3 |", text)
+            self.assertIn("| İnsana Sor | 1 | 0 | 0 | 0 | 1 |", text)
+            self.assertIn("| Hariç | 0 | 1 | 0 | 1 | 2 |", text)
+            rows = {ln.split(" | ")[0][2:]: ln.split(" | ") for ln in text.splitlines()
+                    if ln.startswith("| A0")}
+            self.assertEqual(len(rows), len(eleme))
+            for e in eleme:  # hücre etiketi = özet sütunu etiketi; karar korunur
+                cells = rows[e["aday_no"]]
+                self.assertEqual(cells[2], render.GROUP_TR[e["kanit_grubu"]])
+                self.assertIn(cells[2], labels)
+                self.assertNotIn("SSBI", cells[2])      # Kanıt grubu hücresi konudan bağımsız
+                self.assertNotIn("Genel BI", cells[2])
+                self.assertTrue(cells[1].startswith(render.DECISION_TR[e["karar"]]))
+            self.assertEqual(rows["A02"][1], "İnsana Sor (öncelik 1)")
+            # Dahil hücresindeki rol etiketleri görev öncesindeki değerlerinde
+            self.assertEqual(rows["A01"][1], "Dahil (çekirdek SSBI)")
+            self.assertEqual(rows["A03"][1], "Dahil (yalnız bağlam (genel BI))")
+            self.assertEqual(rows["A04"][1], "Dahil (tanım/kuram)")
+
+
 if __name__ == "__main__":
     unittest.main()

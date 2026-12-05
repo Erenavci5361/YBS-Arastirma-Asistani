@@ -210,6 +210,32 @@ class AuditGateTest(unittest.TestCase):
         self.assertIn("eşleşmiyor", out)
         self.assertEqual(before, self.state())
 
+    def test_process_attachment_change_breaks_binding(self):
+        ek = self.home / "surec_dogrulama.md"
+        ek.write_text("# Süreç eki\nA01 onay kaydı.\n", encoding="utf-8")
+        (self.work / "denetim_manifest.json").unlink()
+        ap = export_audit(self.work, self.work / "sentez.md", self.home / "denetim_paketi_ek", surec_eki=ek)
+        shutil.copyfile(ap.out_dir / "manifest.json", self.work / "denetim_manifest.json")
+        pid = ap.manifest["paket_kimligi"]
+        self.assertNotEqual(pid, self.pid)
+        self.audit(GOOD, pid=self.pid)                                        # eksiz paketin raporu kabul edilmez
+        self.assertIn("eşleşmiyor", self.cli("advance", "1", "audited")[1])
+        self.audit(GOOD, pid=pid)
+        saved = ek.read_bytes()
+        ek.write_text("# Süreç eki\nsonradan değişti\n", encoding="utf-8")
+        before = self.state()
+        code, out = self.cli("advance", "1", "audited")
+        self.assertEqual(code, 1)
+        self.assertIn("süreç eki", out)
+        self.assertEqual(before, self.state())
+        man = json.loads((self.work / "denetim_manifest.json").read_text(encoding="utf-8"))
+        man["surec_eki_sha256"] = None                                        # bozuk ek alanı
+        (self.work / "denetim_manifest.json").write_text(json.dumps(man), encoding="utf-8")
+        self.assertIn("süreç eki alanları bozuk", self.cli("advance", "1", "audited")[1])
+        shutil.copyfile(ap.out_dir / "manifest.json", self.work / "denetim_manifest.json")
+        ek.write_bytes(saved)
+        self.assertEqual(self.cli("advance", "1", "audited")[0], 0)          # ek geri gelince bağ geçerli
+
     def test_binding_alone_is_not_semantic_pass(self):
         self.audit(CRITICAL)                                                  # bağlantı geçerli, rapor kritik
         self.assertEqual(self.cli("advance", "1", "audited")[0], 1)

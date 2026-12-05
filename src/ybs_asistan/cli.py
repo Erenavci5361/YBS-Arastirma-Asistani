@@ -308,6 +308,19 @@ def cmd_reopen(s, args) -> int:
     return 0
 
 
+def cmd_set_title(s, args) -> int:
+    """Koşunun DB'deki konu başlığını gerekçeyle günceller; dosya, aşama ve kimlik değişmez."""
+    with db.session(s.paths.state_db) as c:
+        try:
+            old = db.set_run_title(c, args.run_id, args.title, args.reason)
+        except ValueError as exc:
+            print(exc)
+            return 1
+    print(f"Koşu #{args.run_id} başlığı güncellendi: {old!r} -> {args.title.strip()!r}. Gerekçe kaydedildi.")
+    print("kosu.toml, yayımlanmış rapor ve paketler değiştirilmedi.")
+    return 0
+
+
 def _work_of(s, run_id):
     with db.session(s.paths.state_db) as c:
         run = _run_row(c, run_id)
@@ -530,7 +543,7 @@ def cmd_fetch_extract(s, args) -> int:
             return 2
         picks[sid.strip()] = pre.strip()
     try:
-        res = build_package(run_dir, Path(args.out), s.paths.raw, picks)
+        res = build_package(run_dir, Path(args.out), s.paths.raw, picks, soru=args.soru)
     except ExtractError as exc:
         print(f"fetch-extract HATASI (paket üretilmedi): {exc}")
         return 1
@@ -569,7 +582,8 @@ def cmd_audit_export(s, args) -> int:
     if packet is None:
         return 2
     try:
-        ap = export_audit(packet, Path(args.sentez), Path(args.out))
+        ap = export_audit(packet, Path(args.sentez), Path(args.out),
+                          Path(args.surec_eki) if args.surec_eki else None)
     except AuditBlocked as exc:
         print(f"Denetim paketi HAZIRLANMADI: {exc}")
         for e in exc.errors:
@@ -683,6 +697,11 @@ def build_parser() -> argparse.ArgumentParser:
     ro.add_argument("run_id", type=int)
     ro.add_argument("--to", required=True, choices=["planned", "searched"])
     ro.add_argument("--reason", required=True)
+    st = sub.add_parser("set-title", help="koşunun DB konu başlığını güncelle (gerekçe zorunlu; dosya değişmez; "
+                                            "konu başka koşularla paylaşılıyorsa reddedilir)")
+    st.add_argument("run_id", type=int)
+    st.add_argument("--title", required=True)
+    st.add_argument("--reason", required=True)
     sub.add_parser("verify-raw", help="raw/ dosyalarının SHA-256 bütünlüğünü denetle")
     sub.add_parser("budget", help="salt okunur model bütçesi ve çağrı defteri özeti (UTC)")
     spv = sub.add_parser("synthesis-preview", help="ağsız: sentez paketinin kaynak/erişim/karakter özeti (dosya yazmaz)")
@@ -691,6 +710,7 @@ def build_parser() -> argparse.ArgumentParser:
     fx.add_argument("run_dir", help="work/ altındaki koşu klasörü (ad veya yol)")
     fx.add_argument("--out", required=True, help="henüz var olmayan, koşu klasörü ve raw/ dışındaki dizin")
     fx.add_argument("--pdf", action="append", help="birden çok yerel PDF varsa seçim: KİMLİK=<sha256 önek> (tekrarlanabilir)")
+    fx.add_argument("--soru", help="pakete üst düzey 'soru' alanı (tek satır, ≤500 karakter; sınırlı sentez paketi)")
     rpp = sub.add_parser("run-pipeline", help="salt okunur: doğrulanan durum, sıradaki işlem ve engel (yalnız --plan)")
     rpp.add_argument("run_dir", help="work/ altındaki koşu klasörü (ad veya yol)")
     rpp.add_argument("--plan", action="store_true", help="yalnız planla; hiçbir aşamayı çalıştırma (zorunlu)")
@@ -699,6 +719,8 @@ def build_parser() -> argparse.ArgumentParser:
     aex.add_argument("paket_dir", help="work/ altındaki sentez paketi (kaynaklar.json + metin/)")
     aex.add_argument("sentez", help="denetlenecek sentez dosyası")
     aex.add_argument("--out", required=True, help="henüz var olmayan, paket dışındaki dizin")
+    aex.add_argument("--surec-eki", help="isteğe bağlı süreç eki (UTF-8): denetçiye <SUREC_EKI> verisi olarak sunulur, "
+                                         "SHA-256'sı paket kimliğine girer; değişirse denetim bağı bozulur")
     sex = sub.add_parser("synthesis-export", help="manuel sentez: istemler + manifest YENİ dizine (API yok)")
     sex.add_argument("run_dir", help="work/ altındaki koşu klasörü (ad veya yol)")
     sex.add_argument("--out", required=True, help="henüz var olmayan, koşu klasörü dışındaki dizin")
@@ -715,7 +737,7 @@ def build_parser() -> argparse.ArgumentParser:
 COMMANDS = {
     "doctor": cmd_doctor, "init": cmd_init, "new-run": cmd_new_run, "status": cmd_status,
     "resume": cmd_resume, "advance": cmd_advance, "approve": cmd_approve, "publish": cmd_publish, "ingest": cmd_ingest,
-    "reopen": cmd_reopen, "assess": cmd_assess, "check-pages": cmd_check_pages, "discover": cmd_discover, "enrich": cmd_enrich, "render": cmd_render, "verify-raw": cmd_verify_raw, "budget": cmd_budget,
+    "reopen": cmd_reopen, "set-title": cmd_set_title, "assess": cmd_assess, "check-pages": cmd_check_pages, "discover": cmd_discover, "enrich": cmd_enrich, "render": cmd_render, "verify-raw": cmd_verify_raw, "budget": cmd_budget,
     "fetch-extract": cmd_fetch_extract, "audit-export": cmd_audit_export, "run-pipeline": cmd_run_pipeline, "synthesis-preview": cmd_synthesis_preview, "synthesis-export": cmd_synthesis_export,
     "synthesis-check": cmd_synthesis_check, "synthesis-run": cmd_synthesis_run,
 }

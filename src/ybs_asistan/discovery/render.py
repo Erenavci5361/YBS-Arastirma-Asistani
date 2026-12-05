@@ -138,8 +138,11 @@ def render_screening(work: Path) -> Path:
     return out
 
 
-GROUP_TR = {"dogrudan_ssbi": "Doğrudan SSBI", "genel_bi": "Genel BI (bağlam)", "kuramsal": "Tanım/kuram",
-            "kapsam_disi": "Kapsam dışı"}
+# Kanıt grubu kimlikleri (eleme.json) tarihsel olarak koşu #1'den gelir ve değişmez; görünen etiketler
+# konudan bağımsızdır. Özet sütunları ve tablo hücreleri bu tek sıralı eşlemeyi kullanır.
+EVIDENCE_GROUPS = (("dogrudan_ssbi", "Doğrudan kanıt"), ("genel_bi", "Genel bağlam"),
+                   ("kuramsal", "Tanım/kuram"), ("kapsam_disi", "Kapsam dışı"))
+GROUP_TR = dict(EVIDENCE_GROUPS)
 ROLE_TR = {"cekirdek_ssbi": "çekirdek SSBI", "destekleyici_ssbi": "destekleyici SSBI",
            "baglam_genel_bi": "yalnız bağlam (genel BI)", "tanim_kuram": "tanım/kuram"}
 TYPE_TR = {"dergi_makalesi": "dergi makalesi", "konferans_bildirisi": "konferans bildirisi", "ogrenci_tezi": "öğrenci tezi",
@@ -178,7 +181,7 @@ def render_review(work: Path) -> Path:
     rules, deg = deg["kurallar"], deg["kayitlar"]
     eleme = {e["aday_no"]: e for e in json.loads((work / "eleme.json").read_text(encoding="utf-8"))}
     order_k = {"dahil": 0, "insana_sor": 1, "haric": 2}
-    order_g = {"dogrudan_ssbi": 0, "genel_bi": 1, "kuramsal": 2, "kapsam_disi": 3}
+    order_g = {g: i for i, (g, _) in enumerate(EVIDENCE_GROUPS)}
     order_r = {"cekirdek_ssbi": 0, "destekleyici_ssbi": 1, "tanim_kuram": 2, "baglam_genel_bi": 3}
     ids = sorted(eleme, key=lambda k: (order_k[eleme[k]["karar"]], order_r.get(eleme[k].get("rol"), 9),
                                        eleme[k].get("oncelik", 0), order_g[eleme[k]["kanit_grubu"]], int(k[1:])))
@@ -187,9 +190,10 @@ def render_review(work: Path) -> Path:
     lines = ["# Kaynak inceleme tablosu (koşu #1, v2)", "",
              "Sentez değildir. Kararlar künye + özete dayanır; hakem durumu dergi düzeyindedir, makaleye özgü hakem "
              "raporu görülmemiştir. Kimlikler `kimlik_kaydi.json` ile sabittir (yeniden sıralamada değişmez).", "",
-             "| Karar | Doğrudan SSBI | Genel BI | Tanım/kuram | Kapsam dışı | Toplam |", "|---|---|---|---|---|---|"]
+             "| Karar | " + " | ".join(lbl for _, lbl in EVIDENCE_GROUPS) + " | Toplam |",
+             "|---|" + "---|" * len(EVIDENCE_GROUPS) + "---|"]
     for kk in ("dahil", "insana_sor", "haric"):
-        row = [cnt.get((kk, g), 0) for g in ("dogrudan_ssbi", "genel_bi", "kuramsal", "kapsam_disi")]
+        row = [cnt.get((kk, g), 0) for g, _ in EVIDENCE_GROUPS]
         lines.append(f"| {DECISION_TR[kk]} | " + " | ".join(map(str, row)) + f" | {sum(row)} |")
     ozet = work / "eleme_ozet.md"
     if ozet.exists():
