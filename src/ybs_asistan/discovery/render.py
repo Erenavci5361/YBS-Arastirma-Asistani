@@ -143,8 +143,9 @@ def render_screening(work: Path) -> Path:
 EVIDENCE_GROUPS = (("dogrudan_ssbi", "Doğrudan kanıt"), ("genel_bi", "Genel bağlam"),
                    ("kuramsal", "Tanım/kuram"), ("kapsam_disi", "Kapsam dışı"))
 GROUP_TR = dict(EVIDENCE_GROUPS)
-ROLE_TR = {"cekirdek_ssbi": "çekirdek SSBI", "destekleyici_ssbi": "destekleyici SSBI",
-           "baglam_genel_bi": "yalnız bağlam (genel BI)", "tanim_kuram": "tanım/kuram"}
+# Rol kimlikleri (eleme.json) de tarihsel adlarını korur; görünen etiketler konudan bağımsızdır.
+ROLE_TR = {"cekirdek_ssbi": "çekirdek", "destekleyici_ssbi": "destekleyici",
+           "baglam_genel_bi": "yalnız bağlam", "tanim_kuram": "tanım/kuram"}
 TYPE_TR = {"dergi_makalesi": "dergi makalesi", "konferans_bildirisi": "konferans bildirisi", "ogrenci_tezi": "öğrenci tezi",
            "kitap": "kitap", "rapor": "rapor", "depo_kaydi": "depo kaydı", "belirsiz": "tür belirsiz"}
 
@@ -187,7 +188,7 @@ def render_review(work: Path) -> Path:
                                        eleme[k].get("oncelik", 0), order_g[eleme[k]["kanit_grubu"]], int(k[1:])))
     from collections import Counter
     cnt = Counter((eleme[k]["karar"], eleme[k]["kanit_grubu"]) for k in ids)
-    lines = ["# Kaynak inceleme tablosu (koşu #1, v2)", "",
+    lines = ["# Kaynak inceleme tablosu", "",
              "Sentez değildir. Kararlar künye + özete dayanır; hakem durumu dergi düzeyindedir, makaleye özgü hakem "
              "raporu görülmemiştir. Kimlikler `kimlik_kaydi.json` ile sabittir (yeniden sıralamada değişmez).", "",
              "| Karar | " + " | ".join(lbl for _, lbl in EVIDENCE_GROUPS) + " | Toplam |",
@@ -205,8 +206,8 @@ def render_review(work: Path) -> Path:
     for k in ids:
         c, e, v = cands[k], eleme[k], deg[k]
         dec = DECISION_TR[e["karar"]]
-        if e["karar"] == "dahil":
-            dec += f" ({ROLE_TR.get(e.get('rol'), '')})"
+        if e["karar"] == "dahil" and e.get("rol") in ROLE_TR:  # rol eksik/bilinmiyorsa yalnız "Dahil"
+            dec += f" ({ROLE_TR[e['rol']]})"
         if e["karar"] == "insana_sor":
             dec += f" (öncelik {e.get('oncelik')})"
         cr_venue = ((c.get("dogrulama") or {}).get("crossref") or {}).get("dergi_crossref")
@@ -219,11 +220,11 @@ def render_review(work: Path) -> Path:
             k, dec, GROUP_TR[e["kanit_grubu"]], c.get("title"), ", ".join(c.get("authors") or []) or "belirtilmemiş",
             c.get("year"), venue, doi, why, _peer_cell(v), _access_cell(v))) + " |")
     changed = [(k, h) for k in ids for h in eleme[k].get("gecmis", []) if h["eski_karar"] != h["yeni_karar"]]
-    lines += ["", "## Karar değişiklikleri (v1 → v2)", "",
+    lines += ["", "## Karar değişiklikleri", "",
               "| Kimlik | Eski karar | Eski gerekçe | Yeni karar | Neden |", "|---|---|---|---|---|"]
     lines += ["| " + " | ".join(_cell(x) for x in (k, DECISION_TR[h["eski_karar"]], h["eski_gerekce"],
                                                     DECISION_TR[h["yeni_karar"]], h["neden"])) + " |" for k, h in changed]
-    lines += ["", f"Değişmeyen v1 kararlarının eski gerekçeleri `eleme.json` → `gecmis` alanında; v1 dosyaları `surumler/v1_ilk_eleme/`."]
+    lines += ["", "Kararı değişmeyen yeniden değerlendirmelerin eski gerekçeleri `eleme.json` → `gecmis` alanındadır."]
     manual = [(k, u) for k in ids if eleme[k]["karar"] != "haric"
               for u in dict.fromkeys(deg[k]["erisim"].get("elle_kontrol", []) + deg[k]["hakem"].get("elle_kontrol", []))]
     lines += ["", "## Elle açılacak bağlantılar (otomatik istek engellendi; aşılmaya çalışılmadı)", ""]

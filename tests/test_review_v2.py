@@ -253,9 +253,12 @@ class ReviewLabelTest(unittest.TestCase):
     """render_review: kanıt grubu etiketleri konudan bağımsız; kimlikler, toplamlar ve kararlar korunur."""
 
     def _write(self, work: Path):
-        groups = ["dogrudan_ssbi", "dogrudan_ssbi", "genel_bi", "kuramsal", "kapsam_disi", "genel_bi"]
-        kararlar = ["dahil", "insana_sor", "dahil", "dahil", "haric", "haric"]
-        roller = {"A01": "cekirdek_ssbi", "A03": "baglam_genel_bi", "A04": "tanim_kuram"}
+        groups = ["dogrudan_ssbi", "dogrudan_ssbi", "genel_bi", "kuramsal", "kapsam_disi", "genel_bi",
+                  "dogrudan_ssbi", "genel_bi", "kuramsal"]
+        kararlar = ["dahil", "insana_sor", "dahil", "dahil", "haric", "haric", "dahil", "dahil", "dahil"]
+        # A08: rol eksik; A09: bilinmeyen rol kimliği
+        roller = {"A01": "cekirdek_ssbi", "A03": "baglam_genel_bi", "A04": "tanim_kuram",
+                  "A07": "destekleyici_ssbi", "A09": "bilinmeyen_rol"}
         cands, deg, eleme = [], {}, []
         for i, (g, k) in enumerate(zip(groups, kararlar), 1):
             no = f"A{i:02d}"
@@ -267,6 +270,8 @@ class ReviewLabelTest(unittest.TestCase):
                 e["rol"] = roller[no]
             if k == "insana_sor":
                 e["oncelik"] = 1
+                e["gecmis"] = [{"eski_karar": "dahil", "eski_gerekce": "eski gerekçe 2",
+                                "yeni_karar": "insana_sor", "neden": "tam metin gerekli"}]
             eleme.append(e)
         (work / "adaylar.json").write_text(json.dumps(cands, ensure_ascii=False), encoding="utf-8")
         (work / "degerlendirme.json").write_text(json.dumps({"kurallar": "K1", "kayitlar": deg}, ensure_ascii=False),
@@ -279,9 +284,18 @@ class ReviewLabelTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             work = Path(d)
             eleme = self._write(work)
-            before = (work / "eleme.json").read_bytes()
+            inputs = ("adaylar.json", "degerlendirme.json", "eleme.json")
+            before = {n: (work / n).read_bytes() for n in inputs}
             text = render.render_review(work).read_text(encoding="utf-8")
-            self.assertEqual((work / "eleme.json").read_bytes(), before)  # eleme.json'a dokunulmaz
+            for n in inputs:  # girdi JSON dosyalarına dokunulmaz
+                self.assertEqual((work / n).read_bytes(), before[n], n)
+            lines = text.splitlines()
+            self.assertEqual(lines[0], "# Kaynak inceleme tablosu")  # koşu/sürüm etiketi yok
+            self.assertIn("## Karar değişiklikleri", lines)
+            self.assertNotIn("surumler/", text)
+            self.assertNotIn("v1", text)
+            # eleme.json'daki gerçek karar geçmişi görünür
+            self.assertIn("| A02 | Dahil | eski gerekçe 2 | İnsana Sor | tam metin gerekli |", text)
             # Grup kimlikleri ve sırası değişmedi
             self.assertEqual([g for g, _ in render.EVIDENCE_GROUPS],
                              ["dogrudan_ssbi", "genel_bi", "kuramsal", "kapsam_disi"])
@@ -292,12 +306,16 @@ class ReviewLabelTest(unittest.TestCase):
             for h in heads:  # özet tablosunun kanıt grubu başlıkları konudan bağımsız
                 self.assertNotIn("SSBI", h)
                 self.assertNotIn("Genel BI", h)
-            self.assertIn("| Dahil | 1 | 1 | 1 | 0 | 3 |", text)
+            self.assertIn("| Dahil | 2 | 2 | 2 | 0 | 6 |", text)
             self.assertIn("| İnsana Sor | 1 | 0 | 0 | 0 | 1 |", text)
             self.assertIn("| Hariç | 0 | 1 | 0 | 1 | 2 |", text)
-            rows = {ln.split(" | ")[0][2:]: ln.split(" | ") for ln in text.splitlines()
-                    if ln.startswith("| A0")}
+            table = lines[lines.index("## Tablo"):lines.index("## Karar değişiklikleri")]
+            row_lines = [ln for ln in table if ln.startswith("| A0")]
+            rows = {ln.split(" | ")[0][2:]: ln.split(" | ") for ln in row_lines}
             self.assertEqual(len(rows), len(eleme))
+            # Sıralama: karar → rol → öncelik → kanıt grubu → numara (rol eksik/bilinmeyen en sonda)
+            self.assertEqual([ln.split(" | ")[0][2:] for ln in row_lines],
+                             ["A01", "A07", "A04", "A03", "A08", "A09", "A02", "A06", "A05"])
             for e in eleme:  # hücre etiketi = özet sütunu etiketi; karar korunur
                 cells = rows[e["aday_no"]]
                 self.assertEqual(cells[2], render.GROUP_TR[e["kanit_grubu"]])
@@ -306,10 +324,19 @@ class ReviewLabelTest(unittest.TestCase):
                 self.assertNotIn("Genel BI", cells[2])
                 self.assertTrue(cells[1].startswith(render.DECISION_TR[e["karar"]]))
             self.assertEqual(rows["A02"][1], "İnsana Sor (öncelik 1)")
-            # Dahil hücresindeki rol etiketleri görev öncesindeki değerlerinde
-            self.assertEqual(rows["A01"][1], "Dahil (çekirdek SSBI)")
-            self.assertEqual(rows["A03"][1], "Dahil (yalnız bağlam (genel BI))")
+            # Rol kimlikleri değişmedi; görünen dört rol etiketi konudan bağımsız
+            self.assertEqual(render.ROLE_TR, {"cekirdek_ssbi": "çekirdek", "destekleyici_ssbi": "destekleyici",
+                                              "baglam_genel_bi": "yalnız bağlam", "tanim_kuram": "tanım/kuram"})
+            self.assertEqual(rows["A01"][1], "Dahil (çekirdek)")
+            self.assertEqual(rows["A07"][1], "Dahil (destekleyici)")
+            self.assertEqual(rows["A03"][1], "Dahil (yalnız bağlam)")
             self.assertEqual(rows["A04"][1], "Dahil (tanım/kuram)")
+            self.assertEqual(rows["A08"][1], "Dahil")  # rol eksik
+            self.assertEqual(rows["A09"][1], "Dahil")  # rol bilinmiyor
+            for cells in rows.values():
+                self.assertNotIn("SSBI", cells[1])
+                self.assertNotIn("BI)", cells[1])
+                self.assertNotIn("()", cells[1])
 
 
 if __name__ == "__main__":
