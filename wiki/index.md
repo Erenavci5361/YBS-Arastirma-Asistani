@@ -4,3 +4,9 @@ Yalnız denetimden geçmiş (`Karar: gecti`) bilgiler işlenir. Yazan: arşivci 
 
 - `kavramlar/` — kavram sayfaları
 - `kaynaklar/` — kaynak özet sayfaları
+
+## Raporlar
+
+- [Self-servis iş zekâsı, karar verme ve kullanıcı özerkliği: Koşu #1 literatür sentezi (taslak)](raporlar/2026-11-15_self-servis-is-zekasi-karar-verme.md) — 2026-11-15 · koşu #1 · denetim: gecti
+- [İş yerinde üretken yapay zekâya güven ve çalışanların kullanım niyeti: Kaynaklı literatür sentezi](raporlar/2026-11-29_uretken-yz-guven-kullanim-niyeti.md) — 2026-11-29 · koşu #2 · denetim: gecti
+- [YZ destekli karar görevlerinde güven ile doğru/hatalı öneriye tepki: Kaynaklı literatür sentezi](raporlar/2026-12-02_yz-destekli-karar-uygun-guvenme.md) — 2026-12-02 · koşu #3 · denetim: gecti
