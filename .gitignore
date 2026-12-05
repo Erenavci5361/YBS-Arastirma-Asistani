@@ -24,3 +24,8 @@ secrets*
 *.sqlite3
 *.db
 *.egg-info/
+
+# Depo kökündeki yerel çalışma klasörleri: geliştirme kopyaları, izole koşular, yedekler (Git'e girmez)
+/YBS-Gelistirme/
+/YBS-Izole/
+/YBS-Yedekler/
