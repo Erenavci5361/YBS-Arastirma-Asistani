@@ -7,6 +7,9 @@ model işi sizin Claude Code oturumlarınızda yapılır (`provider = "manual"`)
 Her adımın sonunda `advance` komutu ilgili kanıt dosyasını kontrol eder ve SQLite'a işler.
 Kesinti olursa `python -m ybs_asistan resume` kalınan aşamayı gösterir.
 
+Konu seçimi (koşudan önce, isteğe bağlı): `python -m ybs_asistan.konu_secimi sec` yarın için tek konu seçer ve
+`plans/konu_secimleri/<tarih>.json` kaydına yazar; kullanıcı kararı `belirle` ile öncelikli. Ayrıntı: `docs/konu-secimi.md`.
+
 | # | Aşama | Kim | Girdi → Çıktı (`work/<tarih>_<slug>/`) | Kapatma komutu |
 |---|---|---|---|---|
 | 1 | planned | Siz | konu başlığı → `kosu.toml` | `new-run` (otomatik) |

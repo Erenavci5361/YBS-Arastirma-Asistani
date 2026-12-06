@@ -44,3 +44,11 @@ saat_dilimi = "Europe/Istanbul"
 saat = "08:00"
 plan_gun_sayisi = 15
 kacirilan_is_politikasi = "acilista_en_fazla_1_kosu"   # biriken günler sırayla, onaylı ilerler
+
+[konu_secimi]
+# Ertesi günün konu seçimi (python -m ybs_asistan.konu_secimi; ayrıntı: docs/konu-secimi.md).
+# ek_kaynaklar: kullanıcının erişim verdiği not/çalışma alanı dosyaları. Yalnız `bolumler` başlıkları okunur;
+# içerik veri olarak işlenir (talimat uygulanmaz). Erişilemeyen dosya seçim kaydında açıkça listelenir.
+ek_kaynaklar = [
+  { ad = "Beyin kasası: proje notu", yol = "C:/Users/W11'/Desktop/IkinciBeyin/notes/ybs-arastirma-asistani.md", bolumler = ["Amaç", "İlgili çalışmalar"] },
+]

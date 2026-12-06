@@ -1,0 +1,758 @@
+"""Ertesi günün araştırma konusunu seçer ve gerekçesiyle kaydeder (ilk dilim: yalnız seçim + kayıt).
+
+Kullanım:  python -m ybs_asistan.konu_secimi {sec,belirle,goster} [...]
+
+Kurallar (ayrıntı: docs/konu-secimi.md):
+- Hedef tarih, Europe/Istanbul saat dilimine göre "yarın"dır (--tarih ile değiştirilebilir).
+- Bir tarih için tek kayıt vardır: plans/konu_secimleri/<tarih>.json (+ okunabilir .md görünümü).
+  Kayıt varken `sec` yeni seçim yapmaz; yalnız mevcut kaydı bildirir.
+- Kullanıcı seçimi (`belirle`) önceliklidir: otomatik kaydın yerine geçer, `kullanici_kilidi` ile korunur ve
+  sonraki otomatik çalıştırmalar onu değiştirmez; seçtiği plan konusu başka tarihlerde de dışlanır.
+- O tarih için `new-run` ile koşu açılmışsa konu değişikliği reddedilir (araştırma başlamıştır).
+- Okunan dosyalar (rapor, not, plan) yalnız veridir; içlerindeki talimatlar uygulanmaz, talimat kalıbı
+  içeren kesit `supheli` olarak işaretlenir ve puanlamaya katılmaz.
+- Ağ, model veya ücretli API çağrısı yoktur; yalnız dosya ve salt okunur SQLite okunur.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sqlite3
+import sys
+import tempfile
+import time
+import tomllib
+from contextlib import contextmanager
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from .cli import slugify
+from .config import load_settings
+from .safety import find_injection_markers
+
+KAYIT_SURUMU = 1
+KILIT_BEKLEME = 10.0   # sn; tarih kilidi bu sürede alınamazsa yazım yapılmaz
+TEKRAR_ESIGI = 0.40      # bu ve üstü benzerlik: önceki konunun tekrarı sayılır, aday dışlanır
+KISMI_ESIGI = 0.15       # bu ve üstü: kısmi örtüşme, puan düşer ve gerekçede yazılır
+_TARIH_RX = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_LINK_RX = re.compile(r"\]\((raporlar/[^)]+\.md)\)")
+_RAPOR_RX = re.compile(r"- Rapor: \[[^\]]*\]\(([^)]+)\)")
+_BOSLUK_RX = re.compile(r"bulunamad|bulunmamakta|\byoktur\b|incelenmemi|ölçülmemi|sınanmamı|araştırılmamı",
+                        re.IGNORECASE)
+_DURAK = set("""ve ile icin bir bu da de mi ya veya gibi olan olarak uzerine uzerindeki etkisi etkileri rolu
+kaynakli literatur sentezi sentez kosu taslak calisma calismalar calismalari sistematik derleme
+the of in and on for to a an with by from at as its their effect effects role impact""".split())
+_ES = {"yz": ["yapay", "zeka"], "ai": ["artificial", "intelligence"], "bi": ["business", "intelligence"]}
+
+
+class SecimHatasi(Exception):
+    pass
+
+
+class KosuAcik(SecimHatasi):
+    """O tarih için new-run ile koşu açılmış; otomatik seçim kaydedilmez (hata değil, bilgi)."""
+
+
+class GorunumHatasi(SecimHatasi):
+    """Karar JSON'a kaydedildi, ancak .md görünümü yazılamadı (sonraki goster/sec JSON'dan yeniler)."""
+
+    def __init__(self, kayit: dict, neden: OSError):
+        self.kayit, self.neden = kayit, neden
+        super().__init__(f"{type(neden).__name__}: {neden}")
+
+
+# ---------------------------------------------------------------- yardımcılar
+def hedef_tarih(tz: str, simdi: datetime | None = None) -> str:
+    simdi = simdi or datetime.now(timezone.utc)
+    return (simdi.astimezone(ZoneInfo(tz)).date() + timedelta(days=1)).isoformat()
+
+
+def kokler(metin: str) -> set[str]:
+    """Kaba, dil bağımsız eşleştirme: ASCII'ye indir, durak sözcükleri at, ilk 5 harfi kök say."""
+    out: set[str] = set()
+    # slugify 60 karakterde keser; bu yüzden sözcük sözcük uygulanır.
+    norm = "-".join(slugify(p) for p in re.split(r"[\s;,.:()/'’\"]+", metin) if p)
+    for tok in norm.split("-"):
+        for t in _ES.get(tok, [tok]):
+            if len(t) >= 3 and t not in _DURAK:
+                out.add(t[:5])
+    return out
+
+
+def benzerlik(a: set[str], b: set[str]) -> float:
+    return len(a & b) / len(a | b) if a and b else 0.0
+
+
+def _liste(v) -> list[str]:
+    if isinstance(v, str):
+        return [x.strip() for x in v.split(";") if x.strip()]
+    return [str(x) for x in (v or [])]
+
+
+def _ozet(metin: str, n: int = 280) -> str:
+    metin = " ".join(metin.split())
+    return metin if len(metin) <= n else metin[: n - 1] + "…"
+
+
+def _goreli(p: Path, kok: Path) -> str:
+    try:
+        return p.resolve().relative_to(kok.resolve()).as_posix()
+    except ValueError:
+        return str(p)
+
+
+# ---------------------------------------------------------------- okuma (yalnız veri)
+class Baglam:
+    """Seçimin dayandığı her şey: adaylar, önceki konular, açık sorular, notlar, erişilemeyenler."""
+
+    def __init__(self, s):
+        self.s = s
+        self.kok = s.root
+        self.dayanaklar: list[dict] = []
+        self.erisilemeyen: list[dict] = []
+        self.supheli: list[dict] = []
+        self.onceki: list[dict] = []        # {ad, kaynak, tr, en}
+        self.acik_sorular: list[dict] = []  # {rapor, metin, kokler}
+        self.notlar: list[dict] = []        # {ad, yol, metin}
+        self.adaylar: list[dict] = []
+        self.donem: str | None = None
+
+    def erisilemedi(self, ad: str, yol: Path | str, neden: str) -> None:
+        self.erisilemeyen.append({"ad": ad, "yol": _goreli(Path(yol), self.kok), "neden": neden})
+
+    def oku(self, ad: str, yol: Path) -> str | None:
+        try:
+            return yol.read_text(encoding="utf-8")
+        except FileNotFoundError:
+            self.erisilemedi(ad, yol, "dosya bulunamadı")
+        except PermissionError:
+            self.erisilemedi(ad, yol, "okuma izni yok")
+        except (UnicodeDecodeError, OSError) as exc:
+            self.erisilemedi(ad, yol, f"okunamadı: {type(exc).__name__}")
+        return None
+
+    def veri(self, ad: str, yol: Path, metin: str) -> bool:
+        """Talimat kalıbı taraması; şüpheliyse kaydeder ve False döner (kesit kullanılmaz)."""
+        isaret = find_injection_markers(metin)
+        if isaret:
+            self.supheli.append({"ad": ad, "yol": _goreli(yol, self.kok), "kesit": isaret[:3]})
+            return False
+        return True
+
+    # --- plan dönemi (panelin planstore'unu import etmeden JSON'u okur)
+    def plan_oku(self) -> None:
+        d = self.kok / "plans" / "donemler"
+        donemler = []
+        if d.is_dir():
+            for f in sorted(d.glob("D*.json")):
+                metin = self.oku(f"plan dönemi {f.stem}", f)
+                if metin is None:
+                    continue
+                try:
+                    donemler.append((f, json.loads(metin)))
+                except json.JSONDecodeError:
+                    self.erisilemedi(f"plan dönemi {f.stem}", f, "geçersiz JSON")
+        if donemler:
+            f, cur = next(((f, x) for f, x in donemler if x.get("durum") != "tamamlandi"), (None, None))
+            if cur is None:
+                return
+            self.donem = cur.get("id")
+            self.dayanaklar.append({"tur": "plan_donemi", "yol": _goreli(f, self.kok),
+                                    "not": f"{cur.get('id')} · durum: {cur.get('durum')} · revizyon {cur.get('revizyon')}"})
+            for k in cur.get("konular", []):
+                if k.get("durum", "bekliyor") == "bekliyor":
+                    self.adaylar.append(dict(k, _kaynak=_goreli(f, self.kok)))
+            return
+        toml_yol = self.kok / "plans" / "plan_15gun.toml"
+        if not toml_yol.exists():
+            self.erisilemedi("konu planı", d, "plans/donemler/ ve plans/plan_15gun.toml bulunamadı")
+            return
+        try:
+            with toml_yol.open("rb") as fh:
+                plan = tomllib.load(fh)
+        except (OSError, tomllib.TOMLDecodeError) as exc:
+            self.erisilemedi("konu planı", toml_yol, f"okunamadı: {type(exc).__name__}")
+            return
+        self.dayanaklar.append({"tur": "plan", "yol": _goreli(toml_yol, self.kok),
+                                "not": f"sürüm {plan.get('plan', {}).get('surum')} · durum: {plan.get('plan', {}).get('durum')}"})
+        for k in sorted(plan.get("konu", []), key=lambda x: x.get("sira", 999)):
+            self.adaylar.append(dict(k, _kaynak=_goreli(toml_yol, self.kok)))
+
+    # --- önceki koşular (salt okunur SQLite)
+    def db_oku(self) -> None:
+        yol = self.s.paths.state_db
+        if not yol.exists():
+            self.erisilemedi("iş durumu veritabanı", yol, "dosya bulunamadı (henüz koşu yok olabilir)")
+            return
+        try:
+            c = sqlite3.connect(f"file:{yol.as_posix()}?mode=ro", uri=True)
+            try:
+                rows = c.execute("SELECT t.slug, t.title, t.keywords_tr, t.keywords_en, r.id, r.run_date, r.status "
+                                 "FROM topics t LEFT JOIN runs r ON r.topic_id=t.id ORDER BY r.run_date").fetchall()
+            finally:
+                c.close()
+        except sqlite3.Error as exc:
+            self.erisilemedi("iş durumu veritabanı", yol, f"okunamadı: {exc}")
+            return
+        for slug, title, kw_tr, kw_en, rid, tarih, durum in rows:
+            self.onceki.append({"ad": title, "kaynak": f"koşu #{rid} ({tarih}, {durum})" if rid else f"konu {slug}",
+                                "slug": slug, "tr": kokler(f"{title} {kw_tr}"), "en": kokler(kw_en)})
+        self.dayanaklar.append({"tur": "veritabani", "yol": _goreli(yol, self.kok),
+                                "not": f"{len(rows)} konu/koşu kaydı (salt okunur)"})
+
+    # --- yayımlanmış raporlar: wiki dizini -> wiki sayfası -> rapor.md "boşluklar"
+    def wiki_oku(self) -> None:
+        idx = self.s.paths.wiki / "index.md"
+        metin = self.oku("wiki dizini", idx)
+        if metin is None:
+            return
+        self.dayanaklar.append({"tur": "wiki_dizini", "yol": _goreli(idx, self.kok), "not": "yayımlanmış raporlar"})
+        for rel in _LINK_RX.findall(metin):
+            sayfa = self.s.paths.wiki / rel
+            smetin = self.oku("wiki rapor sayfası", sayfa)
+            if smetin is None:
+                continue
+            baslik = next((l[2:].strip() for l in smetin.splitlines() if l.startswith("# ")), sayfa.stem)
+            m = _RAPOR_RX.search(smetin)
+            if not m:
+                self.erisilemedi("rapor bağlantısı", sayfa, "wiki sayfasında rapor bağlantısı yok")
+                continue
+            rapor = (sayfa.parent / m.group(1)).resolve()
+            rmetin = self.oku("yayımlanmış rapor", rapor)
+            self.onceki.append({"ad": baslik, "kaynak": _goreli(rapor, self.kok), "tr": kokler(baslik), "en": set()})
+            if rmetin is None:
+                continue
+            sorular = bosluklar(rmetin)
+            kullanilan = 0
+            for soru in sorular:
+                if self.veri("rapor boşluk kesiti", rapor, soru):
+                    self.acik_sorular.append({"rapor": _goreli(rapor, self.kok), "metin": _ozet(soru),
+                                              "kokler": kokler(soru)})
+                    kullanilan += 1
+            self.dayanaklar.append({"tur": "rapor", "yol": _goreli(rapor, self.kok),
+                                    "not": f"{baslik} · açık soru/boşluk: {kullanilan}"})
+
+    # --- önceki seçim kayıtları (başka tarihler)
+    def secimler_oku(self, haric_tarih: str) -> None:
+        d = secim_dizini(self.s)
+        if not d.is_dir():
+            return
+        for f in sorted(d.glob("*.json")):
+            if f.stem == haric_tarih:
+                continue
+            metin = self.oku("konu seçim kaydı", f)
+            if metin is None:
+                continue
+            try:
+                k = json.loads(metin)["secim"]
+            except (json.JSONDecodeError, KeyError, TypeError):
+                self.erisilemedi("konu seçim kaydı", f, "geçersiz kayıt")
+                continue
+            self.onceki.append({"ad": k.get("baslik", ""), "kaynak": _goreli(f, self.kok), "konu_id": k.get("konu_id"),
+                                "tr": kokler(f"{k.get('baslik', '')} {' '.join(_liste(k.get('anahtar_tr')))}"),
+                                "en": kokler(" ".join(_liste(k.get("anahtar_en"))))})
+
+    # --- kullanıcının erişim verdiği ek kaynaklar (profil: [konu_secimi].ek_kaynaklar)
+    def notlar_oku(self) -> None:
+        for e in self.s.profile.get("konu_secimi", {}).get("ek_kaynaklar", []):
+            ad, yol = e.get("ad", "ek kaynak"), Path(e.get("yol", ""))
+            if not e.get("yol"):
+                self.erisilemedi(ad, "-", "yol belirtilmemiş")
+                continue
+            if not yol.is_absolute():
+                yol = self.kok / yol
+            metin = self.oku(ad, yol)
+            if metin is None:
+                continue
+            istenen = e.get("bolumler", [])
+            kesit = md_bolumler(metin, istenen) if istenen else metin
+            if not kesit.strip():
+                self.erisilemedi(ad, yol, f"istenen bölümler bulunamadı: {', '.join(istenen)}")
+                continue
+            if self.veri(ad, yol, kesit):
+                self.notlar.append({"ad": ad, "yol": _goreli(yol, self.kok), "metin": kesit})
+                self.dayanaklar.append({"tur": "not", "yol": _goreli(yol, self.kok),
+                                        "not": f"{ad} · okunan bölümler: {', '.join(istenen) or 'tümü'}"})
+
+
+def md_bolumler(metin: str, basliklar: list[str]) -> str:
+    """Yalnız adı verilen Markdown bölümlerini (alt başlıklarıyla) döndürür."""
+    hedef = {b.strip().lower() for b in basliklar}
+    out, seviye = [], None
+    for satir in metin.splitlines():
+        m = re.match(r"^(#{1,6})\s+(.*)$", satir)
+        if m:
+            if seviye is not None and len(m.group(1)) <= seviye:
+                seviye = None
+            if seviye is None and m.group(2).strip().lower() in hedef:
+                seviye = len(m.group(1))
+        if seviye is not None:
+            out.append(satir)
+    return "\n".join(out)
+
+
+def bosluklar(rapor: str) -> list[str]:
+    """'Ayrışan bulgular ve boşluklar' bölümünden açık araştırma sorusu/boşluk kesitlerini çıkarır."""
+    bolum = md_bolumler(rapor, ["Ayrışan bulgular ve boşluklar"])
+    bloklar: list[str] = []
+    for satir in bolum.splitlines()[1:]:
+        if not satir.strip():
+            bloklar.append("")
+        elif re.match(r"^\s*[-*]\s+", satir) or not bloklar or not bloklar[-1]:
+            bloklar.append(satir.strip())
+        else:
+            bloklar[-1] += " " + satir.strip()
+    bloklar = [b for b in bloklar if b]
+    i = next((n for n, b in enumerate(bloklar) if b.startswith("**Boşluklar")), None)
+    if i is not None:   # açık "Boşluklar" alt başlığı: onu izleyen maddeler, sonraki kalın paragrafa dek
+        secili = [bloklar[i].replace("**Boşluklar.**", "").strip()]
+        for b in bloklar[i + 1:]:
+            if b.startswith("**"):
+                break
+            secili.append(b)
+        return [re.sub(r"^[-*]\s+", "", b) for b in secili if b]
+    return [re.sub(r"^[-*]\s+", "", b) for b in bloklar if _BOSLUK_RX.search(b)]
+
+
+# ---------------------------------------------------------------- değerlendirme
+def aday_kokleri(k: dict) -> tuple[set[str], set[str]]:
+    tr = kokler(f"{k.get('baslik', '')} {' '.join(_liste(k.get('anahtar_tr')))}")
+    return tr, kokler(" ".join(_liste(k.get("anahtar_en"))))
+
+
+def cakisma(k: dict, onceki: list[dict]) -> list[dict]:
+    tr, en = aday_kokleri(k)
+    out = []
+    for o in onceki:
+        if k.get("id") and o.get("konu_id") == k.get("id"):
+            out.append({"onceki": o["ad"], "kaynak": o["kaynak"], "benzerlik": 1.0, "neden": "aynı plan konusu"})
+            continue
+        b = max(benzerlik(tr, o["tr"]), benzerlik(en, o["en"]))
+        if b >= KISMI_ESIGI:
+            out.append({"onceki": o["ad"], "kaynak": o["kaynak"], "benzerlik": round(b, 2),
+                        "neden": "tekrar" if b >= TEKRAR_ESIGI else "kısmi örtüşme"})
+    return sorted(out, key=lambda x: -x["benzerlik"])
+
+
+def bosluk_eslesmesi(k: dict, sorular: list[dict]) -> list[dict]:
+    """Eşleşme: adayın bir anahtar ifadesinin tüm kökleri boşluk kesitinde geçer. Tek köklü ifade yalnız
+    uzun (≥8 harf) ise sayılır; böylece 'veri', 'karar' gibi genel sözcükler tek başına eşleşme üretmez."""
+    out = []
+    ifadeler = [(i, kokler(i)) for i in _liste(k.get("anahtar_tr")) + _liste(k.get("anahtar_en"))]
+    ifadeler = [(i, kk) for i, kk in ifadeler if len(kk) >= 2 or (len(kk) == 1 and len(slugify(i)) >= 8)]
+    for q in sorular:
+        bulunan = [i for i, kk in ifadeler if kk <= q["kokler"]]
+        if bulunan:
+            out.append({"rapor": q["rapor"], "metin": q["metin"], "ifadeler": bulunan})
+    return out
+
+
+def degerlendir(b: Baglam) -> list[dict]:
+    sonuc = []
+    for sira, k in enumerate(b.adaylar):
+        c = cakisma(k, b.onceki)
+        tekrar = any(x["benzerlik"] >= TEKRAR_ESIGI for x in c)
+        eslesen = bosluk_eslesmesi(k, b.acik_sorular)
+        not_anilan = [n["ad"] for n in b.notlar
+                      if (k.get("id") and k["id"].split("-")[0] in n["metin"]) or k.get("baslik", "@@") in n["metin"]]
+        puan = (min(len(eslesen), 2) * 1.0 + (0.5 if not_anilan else 0.0)
+                - 2.0 * max((x["benzerlik"] for x in c), default=0.0) - 0.01 * sira)
+        sonuc.append({"konu": k, "puan": round(puan, 3), "tekrar": tekrar, "cakisma": c,
+                      "bosluk": eslesen, "not": not_anilan})
+    return sonuc
+
+
+def gerekce_yaz(d: dict, b: Baglam) -> str:
+    k = d["konu"]
+    parcalar = [f"{b.donem or 'plan'} dönemindeki bekleyen {len(b.adaylar)} konudan biri ({k.get('id')})."]
+    if d["bosluk"]:
+        x = d["bosluk"][0]
+        parcalar.append(f"Yayımlanmış raporda açık kalan boşlukla örtüşüyor ({x['rapor']}; anahtar ifade: "
+                        f"{', '.join(x['ifadeler'])}).")
+    if d["not"]:
+        parcalar.append(f"Kullanıcı notunda anılıyor: {', '.join(d['not'])}.")
+    if d["cakisma"]:
+        x = d["cakisma"][0]
+        parcalar.append(f"Önceki konuyla kısmi örtüşme var ({x['onceki']}; benzerlik {x['benzerlik']}); "
+                        "kapsam ayrıştırılmalı.")
+    else:
+        parcalar.append("Önceki konu ve koşularla anlamlı örtüşme bulunmadı.")
+    if not d["bosluk"] and not d["not"]:
+        parcalar.append("Ek öncelik işareti yok; plan sırasına göre seçildi.")
+    return " ".join(parcalar)
+
+
+# ---------------------------------------------------------------- kayıt
+def secim_dizini(s) -> Path:
+    return s.root / "plans" / "konu_secimleri"
+
+
+def kayit_yolu(s, tarih: str) -> Path:
+    try:
+        if not _TARIH_RX.match(tarih):
+            raise ValueError
+        datetime.strptime(tarih, "%Y-%m-%d")
+    except ValueError:
+        raise SecimHatasi(f"Geçersiz tarih: {tarih!r} (YYYY-MM-DD)") from None
+    return secim_dizini(s) / f"{tarih}.json"
+
+
+def kayit_oku(s, tarih: str) -> dict | None:
+    p = kayit_yolu(s, tarih)
+    if not p.exists():
+        return None
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise SecimHatasi(f"{p.name} bozuk; elle incelenmeli, üzerine yazılmadı ({exc}).") from exc
+
+
+@contextmanager
+def tarih_kilidi(s, tarih: str):
+    """Tarih başına yazım kilidi (O_EXCL kilit dosyası). Oku-değiştir-yaz ve JSON+Markdown çifti bu kilit altında
+    yapılır; böylece eşzamanlı güncellemede son kaydedilen karar hem JSON'da hem .md görünümünde aynıdır."""
+    p = kayit_yolu(s, tarih).with_name(f".{tarih}.lock")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    son = time.monotonic() + KILIT_BEKLEME
+    while True:
+        try:
+            fd = os.open(p, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            break
+        except FileExistsError:
+            if time.monotonic() >= son:
+                raise SecimHatasi(f"{p.name} kilidi {KILIT_BEKLEME:g} sn içinde alınamadı; başka bir seçim yazımı "
+                                  "sürüyor olabilir. Çalışan işlem yoksa kilit dosyasını inceleyip kaldırın.") from None
+            time.sleep(0.02)
+    try:
+        os.write(fd, f"{os.getpid()}\n".encode())
+        os.close(fd)
+        yield
+    finally:
+        try:
+            os.unlink(p)
+        except FileNotFoundError:
+            pass
+
+
+def _md_yaz(p: Path, kayit: dict) -> None:
+    md = p.with_suffix(".md")
+    md_tmp = md.with_name(f".{md.name}.tmp")
+    try:
+        md_tmp.write_text(md_gorunum(kayit), encoding="utf-8", newline="\n")
+        os.replace(md_tmp, md)
+    finally:
+        if md_tmp.exists():
+            md_tmp.unlink()
+
+
+def md_esitle(s, tarih: str, kayit: dict) -> bool | OSError:
+    """Çağıran tarih_kilidi'ni tutar. .md görünümü JSON'dan üretilenle aynı değilse yalnız .md'yi yeniden yazar;
+    JSON'a (karar, geçmiş, revizyon) dokunmaz. Döner: True (eşitlendi), False (zaten güncel) veya yazma hatası."""
+    md = kayit_yolu(s, tarih).with_suffix(".md")
+    try:
+        if md.exists() and md.read_text(encoding="utf-8") == md_gorunum(kayit):
+            return False
+        _md_yaz(kayit_yolu(s, tarih), kayit)
+    except OSError as exc:
+        return exc
+    return True
+
+
+def _yaz(p: Path, kayit: dict, yeni: bool) -> None:
+    """Atomik yazım; çağıran tarih_kilidi'ni tutar. yeni=True: hedef varsa başarısız olur (aynı tarih için ikinci
+    seçim oluşmaz). Önce JSON, sonra aynı içerikten .md görünümü yazılır."""
+    p.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=f".{p.stem}.", suffix=".tmp", dir=p.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(kayit, fh, ensure_ascii=False, indent=1)
+            fh.write("\n")
+        if yeni:
+            os.link(tmp, p)          # hedef varsa FileExistsError: yarış durumunda da tek kayıt
+        else:
+            os.replace(tmp, p)
+    except FileExistsError:
+        raise
+    except OSError as exc:           # JSON yazılamadı: mevcut kayıt (varsa) olduğu gibi kalır
+        raise SecimHatasi(f"Karar KAYDEDİLMEDİ: {p.name} yazılamadı ({type(exc).__name__}: {exc}). "
+                          "Mevcut kayıt değişmedi.") from exc
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+    try:
+        _md_yaz(p, kayit)
+    except OSError as exc:           # JSON yazıldı; görünüm sonraki goster/sec ile JSON'dan yenilenir
+        raise GorunumHatasi(kayit, exc) from exc
+
+
+def md_gorunum(k: dict) -> str:
+    s = k["secim"]
+    L = [f"# Konu seçimi — {k['tarih']}", "", f"Kayıt revizyonu: {k.get('revizyon', 1)}", "",
+         f"Kaynak: **{'kullanıcı kararı' if s['kaynak'] == 'kullanici' else 'otomatik seçim'}**"
+         + (" · kullanıcı kilidi: otomatik çalıştırmalar değiştirmez" if k.get("kullanici_kilidi") else ""), "",
+         f"- **Başlık:** {s['baslik']}", f"- **Araştırma sorusu:** {s.get('arastirma_sorusu') or 'belirtilmemiş'}",
+         f"- **Gerekçe:** {s['gerekce']}"]
+    if s.get("konu_id"):
+        L.append(f"- **Plan konusu:** `{s['konu_id']}`")
+    L += ["", "## Dayanak kayıtları", ""] + [f"- `{d['yol']}` — {d['not']}" for d in k["dayanaklar"]]
+    L += ["", "## Tekrar kontrolü", ""]
+    L += [f"- {c['neden']}: {c['onceki']} ({c['kaynak']}) · benzerlik {c['benzerlik']}" for c in k["tekrar_kontrolu"]] \
+        or ["- Önceki konularla örtüşme bulunmadı."]
+    L += ["", "## İlgili açık araştırma soruları (yayımlanmış raporlardan)", ""]
+    L += [f"- {q['metin']} (`{q['rapor']}`)" for q in k["acik_sorular"]] or ["- Eşleşen açık soru yok."]
+    L += ["", "## Erişilemeyen kaynaklar", ""]
+    L += [f"- {e['ad']}: `{e['yol']}` — {e['neden']}" for e in k["erisilemeyen_kaynaklar"]] or ["- Yok."]
+    if k.get("supheli"):
+        L += ["", "## Şüpheli içerik (veri olarak işlendi, kullanılmadı)", ""]
+        L += [f"- `{x['yol']}` ({x['ad']}): {x['kesit'][0]!r}" for x in k["supheli"]]
+    if k.get("gecmis"):
+        L += ["", "## Geçmiş", ""] + [f"- {g['zaman']} · {g['olay']}: {g.get('onceki', '-')} → {g.get('yeni', '-')}"
+                                      for g in k["gecmis"]]
+    return "\n".join(L) + "\n"
+
+
+def _zaman() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def _iskelet(tarih: str, tz: str, b: Baglam) -> dict:
+    return {"surum": KAYIT_SURUMU, "tarih": tarih, "saat_dilimi": tz, "olusturma": _zaman(),
+            "dayanaklar": b.dayanaklar, "erisilemeyen_kaynaklar": b.erisilemeyen, "supheli": b.supheli,
+            "gecmis": []}
+
+
+def baglam_kur(s, tarih: str) -> Baglam:
+    b = Baglam(s)
+    b.plan_oku()
+    b.db_oku()
+    b.wiki_oku()
+    b.secimler_oku(tarih)
+    b.notlar_oku()
+    return b
+
+
+def acik_kosular(s, tarih: str) -> list[dict]:
+    """O tarih için new-run ile açılmış koşular (salt okunur)."""
+    yol = s.paths.state_db
+    if not yol.exists():
+        return []
+    c = sqlite3.connect(f"file:{yol.as_posix()}?mode=ro", uri=True)
+    try:
+        rows = c.execute("SELECT r.id, t.title, t.slug FROM runs r JOIN topics t ON t.id=r.topic_id "
+                         "WHERE r.run_date=? ORDER BY r.id", (tarih,)).fetchall()
+    finally:
+        c.close()
+    return [{"id": rid, "baslik": title, "slug": slug} for rid, title, slug in rows]
+
+
+def kosu_acik_mi(s, tarih: str) -> list[str]:
+    """O tarih için açılmış koşuların okunur listesi (araştırma başlamış demektir)."""
+    return [f"koşu #{k['id']}: {k['baslik']}" for k in acik_kosular(s, tarih)]
+
+
+def kosu_cakismalari(s, tarih: str, kayit: dict) -> tuple[list[dict], list[dict]]:
+    """Döner: (açık koşular, seçim kaydıyla çakışanlar). Koşu konusu seçimle yalnız tam başlık büyük/küçük harf
+    duyarsız (casefold, baş/son boşluk hariç) eşitse aynı sayılır. Slug kullanılmaz: slugify 60 karakterde keser
+    ve aksanları atar, bu yüzden farklı uzun başlıklar aynı slug'ı üretebilir."""
+    kosular = acik_kosular(s, tarih)
+    b = kayit["secim"]["baslik"].strip().casefold()
+    return kosular, [k for k in kosular if k["baslik"].strip().casefold() != b]
+
+
+def otomatik_sec(s, tarih: str) -> tuple[dict, bool]:
+    """Döner: (kayıt, yeni_mi). Kayıt varsa (kullanıcı veya otomatik) dokunulmaz. Kayıt yokken o tarih için
+    new-run ile koşu açılmışsa KosuAcik: koşunun konusu belirleyicidir, farklı bir otomatik seçim kaydedilmez."""
+    with tarih_kilidi(s, tarih):
+        return _otomatik_sec(s, tarih)
+
+
+def _otomatik_sec(s, tarih: str) -> tuple[dict, bool]:
+    mevcut = kayit_oku(s, tarih)
+    if mevcut is not None:
+        return mevcut, False
+    acik = kosu_acik_mi(s, tarih)
+    if acik:
+        raise KosuAcik(f"{tarih} için koşu zaten açılmış ({'; '.join(acik)}); otomatik seçim kaydedilmedi. "
+                       "Araştırma bu koşunun konusuyla sürer.")
+    b = baglam_kur(s, tarih)
+    adaylar = [d for d in degerlendir(b) if not d["tekrar"]]
+    if not adaylar:
+        raise SecimHatasi("Uygun konu bulunamadı: bekleyen plan konusu yok ya da hepsi önceki konuların tekrarı. "
+                          "Kayıt yazılmadı; 'belirle' ile konu verin veya yeni plan dönemi ekleyin.")
+    d = max(adaylar, key=lambda x: x["puan"])
+    k = d["konu"]
+    kayit = _iskelet(tarih, s.timezone, b)
+    kayit["secim"] = {"kaynak": "otomatik", "konu_id": k.get("id"), "baslik": k.get("baslik", ""),
+                      "arastirma_sorusu": k.get("arastirma_sorusu", ""), "alan": k.get("alan", ""),
+                      "anahtar_tr": _liste(k.get("anahtar_tr")), "anahtar_en": _liste(k.get("anahtar_en")),
+                      "dahil": _liste(k.get("dahil")), "haric": _liste(k.get("haric")),
+                      "gerekce": gerekce_yaz(d, b), "plan_kaynagi": k.get("_kaynak"), "puan": d["puan"]}
+    kayit["kullanici_kilidi"] = False
+    kayit["tekrar_kontrolu"] = d["cakisma"]
+    kayit["acik_sorular"] = d["bosluk"]
+    kayit["elenen_tekrarlar"] = [{"konu_id": x["konu"].get("id"), "baslik": x["konu"].get("baslik"),
+                                  "cakisma": x["cakisma"][0]} for x in degerlendir(b) if x["tekrar"]]
+    kayit["revizyon"] = 1
+    kayit["gecmis"].append({"zaman": kayit["olusturma"], "olay": "otomatik_secim", "yeni": k.get("baslik")})
+    try:
+        _yaz(kayit_yolu(s, tarih), kayit, yeni=True)
+    except FileExistsError:            # eşzamanlı başka çalıştırma önce yazdı
+        return kayit_oku(s, tarih), False
+    return kayit, True
+
+
+def kullanici_belirle(s, tarih: str, baslik: str | None, soru: str | None, gerekce: str | None,
+                      konu_id: str | None = None, kw_tr: str = "", kw_en: str = "") -> dict:
+    with tarih_kilidi(s, tarih):      # kontrol + oku + yaz tek kilit altında: geçmiş kaybolmaz, .md bayatlamaz
+        return _kullanici_belirle(s, tarih, baslik, soru, gerekce, konu_id, kw_tr, kw_en)
+
+
+def _kullanici_belirle(s, tarih, baslik, soru, gerekce, konu_id, kw_tr, kw_en) -> dict:
+    acik = kosu_acik_mi(s, tarih)
+    if acik:
+        raise SecimHatasi(f"{tarih} için araştırma başladı ({'; '.join(acik)}). Konu bu kayıtta değiştirilmez; "
+                          "set-title yalnız DB başlığını değiştirir ve konu değişikliği sayılmaz. "
+                          "Bkz. docs/konu-secimi.md → 'Araştırma başladıktan sonra konu değişikliği'.")
+    b = baglam_kur(s, tarih)
+    plan = None
+    if konu_id:
+        plan = next((k for k in b.adaylar if k.get("id") == konu_id), None)
+        if plan is None:
+            raise SecimHatasi(f"Plan konusu bulunamadı veya bekleyen durumda değil: {konu_id}")
+    baslik = (baslik or (plan or {}).get("baslik") or "").strip()
+    soru = (soru or (plan or {}).get("arastirma_sorusu") or "").strip()
+    if not baslik or "\n" in baslik or len(baslik) > 300:
+        raise SecimHatasi("Başlık boş olmayan, tek satırlık ve en fazla 300 karakter olmalı.")
+    if not soru or len(soru) > 1000:
+        raise SecimHatasi("Dar araştırma sorusu zorunlu (en fazla 1000 karakter).")
+    konu = dict(plan or {}, baslik=baslik, arastirma_sorusu=soru)
+    if kw_tr:
+        konu["anahtar_tr"] = _liste(kw_tr)
+    if kw_en:
+        konu["anahtar_en"] = _liste(kw_en)
+    mevcut = kayit_oku(s, tarih)
+    kayit = _iskelet(tarih, s.timezone, b)
+    if mevcut:
+        kayit["olusturma"] = mevcut.get("olusturma", kayit["olusturma"])
+        kayit["gecmis"] = list(mevcut.get("gecmis", []))
+    kayit["revizyon"] = (mevcut.get("revizyon", 1) if mevcut else 0) + 1
+    c = cakisma(konu, b.onceki)
+    kayit["secim"] = {"kaynak": "kullanici", "konu_id": konu.get("id"), "baslik": baslik, "arastirma_sorusu": soru,
+                      "alan": konu.get("alan", ""), "anahtar_tr": _liste(konu.get("anahtar_tr")),
+                      "anahtar_en": _liste(konu.get("anahtar_en")), "dahil": _liste(konu.get("dahil")),
+                      "haric": _liste(konu.get("haric")),
+                      "gerekce": (gerekce or "").strip() or "Kullanıcı kararı (gerekçe belirtilmedi)."}
+    kayit["kullanici_kilidi"] = True
+    kayit["tekrar_kontrolu"] = c        # kullanıcı önceliklidir: örtüşme yalnız uyarıdır, seçimi engellemez
+    kayit["acik_sorular"] = bosluk_eslesmesi(konu, b.acik_sorular)
+    kayit["gecmis"].append({"zaman": _zaman(), "olay": "kullanici_secimi" if not mevcut else "kullanici_degisikligi",
+                            "onceki": mevcut["secim"]["baslik"] if mevcut else None, "yeni": baslik,
+                            "gerekce": kayit["secim"]["gerekce"]})
+    _yaz(kayit_yolu(s, tarih), kayit, yeni=False)
+    return kayit
+
+
+# ---------------------------------------------------------------- komut satırı
+def _ozet_yaz(k: dict, yeni: bool | None = None) -> None:
+    s = k["secim"]
+    if yeni is False:
+        print(f"{k['tarih']} için seçim zaten var ({'kullanıcı' if s['kaynak'] == 'kullanici' else 'otomatik'}); "
+              "yeni seçim yapılmadı.")
+    print(f"Tarih     : {k['tarih']} ({k['saat_dilimi']})")
+    print(f"Başlık    : {s['baslik']}")
+    print(f"Soru      : {s.get('arastirma_sorusu') or 'belirtilmemiş'}")
+    print(f"Gerekçe   : {s['gerekce']}")
+    print("Dayanaklar: " + ("; ".join(d["yol"] for d in k["dayanaklar"]) or "yok"))
+    for c in k.get("tekrar_kontrolu", [])[:3]:
+        print(f"Uyarı     : {c['neden']} — {c['onceki']} (benzerlik {c['benzerlik']})")
+    for e in k.get("erisilemeyen_kaynaklar", []):
+        print(f"Erişilemedi: {e['ad']} — {e['yol']} ({e['neden']})")
+    for x in k.get("supheli", []):
+        print(f"Şüpheli   : {x['yol']} ({x['ad']}) — kullanılmadı, insana bildirildi")
+    print(f"Revizyon  : {k.get('revizyon', 1)}")
+
+
+def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    p = argparse.ArgumentParser(prog="ybs-konu", description="Ertesi günün araştırma konusunu seç ve kaydet")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    for ad, yardim in (("sec", "otomatik seçim (kayıt varsa dokunmaz)"), ("goster", "kaydı göster"),
+                       ("belirle", "kullanıcı kararı: konu ver veya değiştir (öncelikli, kilitli)")):
+        sp = sub.add_parser(ad, help=yardim)
+        sp.add_argument("--tarih", help="YYYY-MM-DD (varsayılan: yarın, Europe/Istanbul)")
+    bl = sub.choices["belirle"]
+    bl.add_argument("--konu-id", help="plan dönemindeki bekleyen konu kimliği (ör. K12-...)")
+    bl.add_argument("--baslik")
+    bl.add_argument("--soru", help="dar araştırma sorusu")
+    bl.add_argument("--gerekce")
+    bl.add_argument("--kw-tr", default="")
+    bl.add_argument("--kw-en", default="")
+    args = p.parse_args(argv)
+    # Çıkış kodları: 0 tamam · 1 hiçbir şey kaydedilmedi/hata · 2 dikkat: koşu çakışması veya karar JSON'a
+    # kaydedildi ama .md görünümü yazılamadı.
+    s = load_settings()
+    kod = 0
+    try:
+        tarih = args.tarih or hedef_tarih(s.timezone)
+        kayit_yolu(s, tarih)          # tarih doğrulaması, her şeyden önce
+        if args.cmd == "belirle":
+            try:
+                k = kullanici_belirle(s, tarih, args.baslik, args.soru, args.gerekce, args.konu_id,
+                                      args.kw_tr, args.kw_en)
+            except GorunumHatasi as exc:
+                k = exc.kayit
+                _ozet_yaz(k)
+                print(f"Karar JSON'a KAYDEDİLDİ (revizyon {k['revizyon']}); kullanıcı kilidi etkin.")
+                print(f"Markdown görünümü GÜNCELLENEMEDİ ({exc}); .md hâlâ önceki revizyonu gösterebilir. "
+                      "Hata giderilince 'goster' veya 'sec' görünümü JSON'dan yeniler (karar değişmez).")
+                print(f"Kayıt: {_goreli(kayit_yolu(s, tarih), s.root)}")
+                return 2
+            _ozet_yaz(k)
+            print("Kullanıcı seçimi kaydedildi ve kilitlendi; otomatik çalıştırmalar bu tarihi değiştirmez.")
+        else:
+            if args.cmd == "sec":
+                try:
+                    _, yeni = otomatik_sec(s, tarih)
+                except KosuAcik as exc:
+                    print(exc)
+                    return 0
+                except GorunumHatasi as exc:
+                    _ozet_yaz(exc.kayit, True)
+                    print(f"Seçim JSON'a KAYDEDİLDİ; Markdown görünümü GÜNCELLENEMEDİ ({exc}).")
+                    return 2
+            with tarih_kilidi(s, tarih):      # süren bir yazımın arasını okumaz; görünümü JSON'a eşitler
+                k = kayit_oku(s, tarih)
+                esit = md_esitle(s, tarih, k) if k is not None else False
+            if k is None:
+                print(f"{tarih} için seçim kaydı yok.")
+                return 1
+            _ozet_yaz(k, yeni if args.cmd == "sec" else None)
+            if esit is True:
+                print(f"Markdown görünümü JSON'daki revizyon {k.get('revizyon', 1)} ile eşitlendi (karar değişmedi).")
+            elif isinstance(esit, OSError):
+                print(f"Uyarı     : Markdown görünümü hâlâ yazılamıyor ({type(esit).__name__}: {esit}); "
+                      "JSON kaydı geçerli.")
+                kod = 2
+            kosular, cakisan = kosu_cakismalari(s, tarih, k)
+            for x in kosular:
+                print(f"Açık koşu : koşu #{x['id']}: {x['baslik']}")
+            if cakisan:
+                liste = "; ".join("koşu #%s: %s" % (x["id"], x["baslik"]) for x in cakisan)
+                print(f"ÇAKIŞMA   : seçim kaydı '{k['secim']['baslik']}', ancak aynı tarihte farklı konuyla koşu açık "
+                      f"({liste}). Seçim kaydı "
+                      "değiştirilmedi; hangisinin geçerli olduğuna kullanıcı karar vermeli "
+                      "(bkz. docs/konu-secimi.md → Tasarım noktası 2).")
+                kod = 2
+    except SecimHatasi as exc:
+        print(exc)
+        return 1
+    print(f"Kayıt: {_goreli(kayit_yolu(s, tarih), s.root)}")
+    return kod
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
