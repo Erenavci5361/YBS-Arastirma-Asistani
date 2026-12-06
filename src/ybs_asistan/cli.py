@@ -155,7 +155,7 @@ def cmd_resume(s, args) -> int:
 def _audit_gate(path: Path):
     """advance(audited) ve publish için ortak denetim doğrulaması: rapor biçimi (check_audit_report) VE
     raporun mevcut sentez/kaynak paketine hash ile bağlı olması (check_audit_binding). İkisi ayrı koşuldur."""
-    from .audit_export import AuditReportCheck, check_audit_binding, check_audit_report
+    from .audit_export import AuditReportCheck, check_audit_report, verify_audit_binding
     try:
         text = path.read_bytes().decode("utf-8")
     except FileNotFoundError:
@@ -163,10 +163,12 @@ def _audit_gate(path: Path):
     except (OSError, UnicodeDecodeError) as exc:
         return AuditReportCheck(None, False, [f"Denetim raporu okunamadı: {exc.__class__.__name__}"])
     chk = check_audit_report(text)
-    binding = check_audit_binding(path.parent, text)
+    binding, man_bytes = verify_audit_binding(path.parent, text)
     if binding:
         chk.errors.extend(binding)
         chk.ok = False
+    else:                                            # bağ geçti: yayın bu manifest baytlarından karar verir
+        chk.manifest_bytes = man_bytes
     return chk
 
 
@@ -242,6 +244,48 @@ def next_report_dir(base: Path) -> Path:
     return base / f"surum-{n}"
 
 
+def _stage_and_publish(reports: Path, out: Path, work: Path, ek_bytes: bytes | None, ek_name: str) -> None:
+    """Tüm yayın dosyalarını önce reports/ kökündeki gizli geçici klasöre yazar, sonra tek os.rename ile
+    nihai klasöre taşır. Geçici klasör panelin taradığı reports/<tarih>/<slug>/ derinliğinde değildir;
+    hata olursa silinir ve nihai klasör hiç oluşmaz (yarım rapor görünmez). Hata OSError olarak yükselir."""
+    import os
+    import uuid
+    created_root = not reports.exists()
+    reports.mkdir(parents=True, exist_ok=True)
+    tmp = reports / f".yayin-yarim-{uuid.uuid4().hex[:8]}"
+    tmp.mkdir()
+    made: list[Path] = []                            # bu çağrıda oluşturulan üst klasörler (hata olursa geri alınır)
+    try:
+        for src, name in ((work / "sentez.md", "rapor.md"), (work / "denetim.md", "denetim.md")):
+            shutil.copy2(src, tmp / name)
+        for extra in ("kaynak_tablosu.md",):
+            if (work / extra).exists():
+                shutil.copy2(work / extra, tmp / extra)
+        if ek_bytes is not None:                     # doğrulanan baytlar, sabit hedef ad
+            with (tmp / ek_name).open("xb") as fh:
+                fh.write(ek_bytes)
+        for p in reversed([p for p in out.parents if p.is_relative_to(reports) and p != reports]):
+            if not p.exists():
+                p.mkdir()
+                made.append(p)
+        if out.exists():                             # next_report_dir rapor.md içeren klasörü döndürmez;
+            out.rmdir()                              # boş kalıntı kaldırılır, dolu ise OSError (dokunulmaz)
+        os.rename(tmp, out)                          # nihai yayın tek adımda görünür olur
+    except BaseException:
+        shutil.rmtree(tmp, ignore_errors=True)
+        for p in reversed(made):
+            try:
+                p.rmdir()
+            except OSError:
+                pass
+        if created_root:
+            try:
+                reports.rmdir()
+            except OSError:
+                pass
+        raise
+
+
 def cmd_publish(s, args) -> int:
     with db.session(s.paths.state_db) as c:
         run = _run_row(c, args.run_id)
@@ -260,13 +304,19 @@ def cmd_publish(s, args) -> int:
             for e in chk.errors or [f"karar: {chk.verdict}"]:
                 print(f"  - {e}")
             return 1
+        from .audit_export import PUBLISHED_ATTACHMENT, AuditBlocked, read_bound_attachment
+        try:                                         # yayın dosyalarından önce: oku + doğrula
+            ek_bytes = read_bound_attachment(work, chk.manifest_bytes)  # kapıda doğrulanan manifestten
+        except AuditBlocked as exc:
+            print(f"Süreç eki doğrulanamadı; yayın yapılmadı: {exc}")
+            return 1
         out = next_report_dir(s.paths.reports / run["run_date"] / run["slug"])
-        out.mkdir(parents=True, exist_ok=True)  # next_report_dir rapor.md içeren klasörü asla döndürmez
-        shutil.copy2(work / "sentez.md", out / "rapor.md")
-        shutil.copy2(work / "denetim.md", out / "denetim.md")
-        for extra in ("kaynak_tablosu.md",):
-            if (work / extra).exists():
-                shutil.copy2(work / extra, out / extra)
+        try:
+            _stage_and_publish(s.paths.reports, out, work, ek_bytes, PUBLISHED_ATTACHMENT)
+        except OSError as exc:
+            print(f"Yayın dosyaları yazılamadı ({exc.__class__.__name__}: {exc}); yayın yapılmadı, "
+                  "aşama değişmedi.")
+            return 1
         db.complete_stage(c, run["id"], Stage.PUBLISHED, str(out))
     print(f"Rapor yayımlandı: {out}")
     return 0

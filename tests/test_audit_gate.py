@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 from ybs_asistan import cli
 from ybs_asistan.audit_export import export_audit
@@ -235,6 +236,199 @@ class AuditGateTest(unittest.TestCase):
         shutil.copyfile(ap.out_dir / "manifest.json", self.work / "denetim_manifest.json")
         ek.write_bytes(saved)
         self.assertEqual(self.cli("advance", "1", "audited")[0], 0)          # ek geri gelince bağ geçerli
+
+    # --- süreç eki yayını
+    def bind_with_attachment(self, body=b"# S\xc3\xbcre\xc3\xa7 eki\r\nA01 onay kayd\xc4\xb1.\n"):
+        ek = self.home / "surec_dogrulama.md"
+        ek.write_bytes(body)
+        (self.work / "denetim_manifest.json").unlink()
+        ap = export_audit(self.work, self.work / "sentez.md", self.home / "denetim_paketi_ek", surec_eki=ek)
+        shutil.copyfile(ap.out_dir / "manifest.json", self.work / "denetim_manifest.json")
+        self.audit(GOOD, pid=ap.manifest["paket_kimligi"])
+        return ek
+
+    def protected(self):
+        return {p: p.read_bytes() for p in (self.work / "sentez.md", self.work / "denetim.md",
+                                            self.work / "denetim_manifest.json")}
+
+    def test_publish_with_attachment_copies_verified_bytes(self):
+        ek = self.bind_with_attachment()
+        self.assertEqual(self.cli("advance", "1", "audited")[0], 0)
+        saved = self.protected()
+        code, out = self.cli("publish", "1")
+        self.assertEqual(code, 0, out)
+        [rapor] = list((self.home / "reports").rglob("rapor.md"))
+        self.assertEqual((rapor.parent / "surec_eki.md").read_bytes(), ek.read_bytes())
+        self.assertFalse((rapor.parent / ek.name).exists())                  # hedef ad sabit
+        self.assertEqual(saved, self.protected())                             # girdi dosyaları değişmedi
+
+    def test_publish_without_attachment_creates_no_attachment_file(self):
+        self.audit(GOOD)
+        self.assertEqual(self.cli("advance", "1", "audited")[0], 0)
+        saved = self.protected()
+        self.assertEqual(self.cli("publish", "1")[0], 0)
+        [rapor] = list((self.home / "reports").rglob("rapor.md"))
+        self.assertEqual(sorted(p.name for p in rapor.parent.iterdir()), ["denetim.md", "rapor.md"])
+        self.assertEqual(saved, self.protected())
+
+    def test_publish_rejected_when_attachment_changed_after_audit(self):
+        ek = self.bind_with_attachment()
+        self.assertEqual(self.cli("advance", "1", "audited")[0], 0)
+        ek.write_bytes(b"# S\xc3\xbcre\xc3\xa7 eki\nsonradan de\xc4\x9fi\xc5\x9fti\n")
+        before = self.state()
+        code, out = self.cli("publish", "1")
+        self.assertEqual(code, 1)
+        self.assertIn("süreç eki", out)
+        self.assertIn("yayın yapılmadı", out)
+        self.assertEqual(before, self.state())                                # SQLite + rapor klasörü aynı
+        self.assertFalse((self.home / "reports").exists())
+
+    def test_publish_rejected_when_attachment_missing(self):
+        ek = self.bind_with_attachment()
+        self.assertEqual(self.cli("advance", "1", "audited")[0], 0)
+        ek.unlink()
+        before = self.state()
+        code, out = self.cli("publish", "1")
+        self.assertEqual(code, 1)
+        self.assertIn("süreç eki", out)
+        self.assertEqual(before, self.state())
+        self.assertFalse((self.home / "reports").exists())
+
+    def test_read_bound_attachment_errors(self):
+        from ybs_asistan.audit_export import AuditBlocked, read_bound_attachment
+        mp = self.work / "denetim_manifest.json"
+        eksiz = mp.read_bytes()
+        self.assertIsNone(read_bound_attachment(self.work, eksiz))           # eksiz manifest
+        with self.assertRaisesRegex(AuditBlocked, "doğrulanmış manifest yok"):
+            read_bound_attachment(self.work, None)
+        ek = self.bind_with_attachment()
+        ekli = mp.read_bytes()
+        self.assertEqual(read_bound_attachment(self.work, ekli), ek.read_bytes())
+        with self.assertRaisesRegex(AuditBlocked, "kapısından sonra değişmiş"):
+            read_bound_attachment(self.work, eksiz)                          # diskteki manifest farklı
+        with mock.patch.object(Path, "read_bytes", self.unreadable(ek)):
+            with self.assertRaisesRegex(AuditBlocked, "okunamadı"):
+                read_bound_attachment(self.work, ekli)
+        ek.write_bytes(b"degisti")
+        with self.assertRaisesRegex(AuditBlocked, "SHA-256"):
+            read_bound_attachment(self.work, ekli)
+        ek.unlink()
+        with self.assertRaisesRegex(AuditBlocked, "bulunamadı"):
+            read_bound_attachment(self.work, ekli)
+
+    @staticmethod
+    def unreadable(target: Path):
+        """Yalnız target için PermissionError veren Path.read_bytes (dosya var ama okunamıyor)."""
+        orig = Path.read_bytes
+
+        def read_bytes(self):
+            if Path(self).resolve() == target.resolve():
+                raise PermissionError(13, "Erişim reddedildi", str(self))
+            return orig(self)
+        return read_bytes
+
+    def assert_publish_blocked(self, out_contains, patcher):
+        before = self.state()
+        with patcher:
+            code, out = self.cli("publish", "1")
+        self.assertEqual(code, 1, out)
+        self.assertIn("yayın yapılmadı", out)
+        self.assertIn(out_contains, out)
+        self.assertEqual(before, self.state())                                # SQLite aşaması ilerlemedi
+        self.assertFalse((self.home / "reports").exists())                    # rapor klasörü oluşmadı
+
+    def test_publish_rejected_when_attachment_exists_but_unreadable(self):
+        ek = self.bind_with_attachment()
+        self.assertEqual(self.cli("advance", "1", "audited")[0], 0)
+        self.assertTrue(ek.is_file())
+        self.assert_publish_blocked("okunamadı", mock.patch.object(Path, "read_bytes", self.unreadable(ek)))
+        self.assertEqual(self.cli("publish", "1")[0], 0)                     # okunur olunca yayın geçer
+
+    def test_publish_rejected_when_manifest_swapped_after_gate(self):
+        ek = self.bind_with_attachment()
+        self.assertEqual(self.cli("advance", "1", "audited")[0], 0)
+        bound = (self.work / "denetim_manifest.json").read_bytes()
+        other = self.home / "baska_ek.md"                                     # başka paketin (iç tutarlı) manifesti
+        other.write_bytes(b"# Ba\xc5\x9fka paketin eki\n")
+        ap = export_audit(self.work, self.work / "sentez.md", self.home / "denetim_paketi_baska", surec_eki=other)
+        swapped = (ap.out_dir / "manifest.json").read_bytes()
+        orig_gate = cli._audit_gate
+
+        def gate_then_swap(path):
+            chk = orig_gate(path)                                             # kapı geçerli manifestle geçer
+            (self.work / "denetim_manifest.json").write_bytes(swapped)        # ...sonra manifest değiştirilir
+            return chk
+        self.assert_publish_blocked("kapısından sonra değişmiş",
+                                    mock.patch.object(cli, "_audit_gate", gate_then_swap))
+        self.assertEqual((self.work / "denetim_manifest.json").read_bytes(), swapped)
+        (self.work / "denetim_manifest.json").write_bytes(bound)
+        self.assertEqual(self.cli("publish", "1")[0], 0)                     # geri alınınca doğru ek yayımlanır
+        [rapor] = list((self.home / "reports").rglob("rapor.md"))
+        self.assertEqual((rapor.parent / "surec_eki.md").read_bytes(), ek.read_bytes())
+
+    def run_stage(self):
+        c = sqlite3.connect(next(self.home.rglob("*.sqlite3")))
+        try:
+            return c.execute("SELECT stage FROM runs WHERE id=1").fetchone()[0]
+        finally:
+            c.close()
+
+    def test_publish_attachment_write_error_leaves_no_visible_report(self):
+        from ybs_asistan.audit_export import PUBLISHED_ATTACHMENT
+        from ybs_panel import archive
+        ek = self.bind_with_attachment()
+        self.assertEqual(self.cli("advance", "1", "audited")[0], 0)
+        orig_open = Path.open
+
+        def failing_open(path, *a, **kw):
+            if Path(path).name == PUBLISHED_ATTACHMENT:
+                raise PermissionError(13, "Erişim reddedildi", str(path))
+            return orig_open(path, *a, **kw)
+        before = self.state()
+        with mock.patch.object(Path, "open", failing_open):
+            code, out = self.cli("publish", "1")
+        self.assertEqual(code, 1, out)
+        self.assertIn("yayın yapılmadı", out)
+        self.assertIn("PermissionError", out)
+        self.assertEqual(self.run_stage(), "audited")                         # SQLite aşaması ilerlemedi
+        self.assertEqual(before, self.state())
+        reports = self.home / "reports"
+        leftovers = list(reports.rglob("*")) if reports.exists() else []
+        self.assertEqual(leftovers, [])                                       # yarım/geçici dosya kalmadı
+        self.assertFalse([g for g in archive.entries(self.home / "work", reports)
+                          if any(v["kaynak"] == "r" for v in g["surumler"])])  # panel yayın görmez
+        code, out = self.cli("publish", "1")                                   # yeniden deneme
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.run_stage(), "published")
+        first = reports / "2026-11-15" / self.work.name.split("_", 1)[1]
+        self.assertEqual([p.parent for p in reports.rglob("rapor.md")], [first])   # tek rapor, ilk konum
+        self.assertEqual(sorted(p.name for p in first.iterdir()), ["denetim.md", "rapor.md", "surec_eki.md"])
+        self.assertEqual((first / "rapor.md").read_bytes(), (self.work / "sentez.md").read_bytes())
+        self.assertEqual((first / "denetim.md").read_bytes(), (self.work / "denetim.md").read_bytes())
+        self.assertEqual((first / "surec_eki.md").read_bytes(), ek.read_bytes())
+        self.assertEqual([p.name for p in reports.iterdir()], ["2026-11-15"])  # geçici klasör kalmadı
+
+    def test_publish_rejected_when_attachment_fields_removed_after_gate(self):
+        ek = self.bind_with_attachment()
+        self.assertEqual(self.cli("advance", "1", "audited")[0], 0)
+        mp = self.work / "denetim_manifest.json"
+        bound = mp.read_bytes()
+        man = json.loads(bound.decode("utf-8"))
+        del man["surec_eki_sha256"], man["surec_eki_dosyasi"]               # paket_kimligi aynı kalıyor
+        stripped = json.dumps(man, ensure_ascii=False, indent=2).encode("utf-8")
+        orig_gate = cli._audit_gate
+
+        def gate_then_strip(path):
+            chk = orig_gate(path)                                             # kapı ekli manifestle geçer
+            mp.write_bytes(stripped)                                          # ...sonra ek alanları silinir
+            return chk
+        self.assert_publish_blocked("kapısından sonra değişmiş",
+                                    mock.patch.object(cli, "_audit_gate", gate_then_strip))
+        self.assertEqual(json.loads(mp.read_bytes())["paket_kimligi"], man["paket_kimligi"])
+        mp.write_bytes(bound)
+        self.assertEqual(self.cli("publish", "1")[0], 0)                     # geri alınınca ekli yayın
+        [rapor] = list((self.home / "reports").rglob("rapor.md"))
+        self.assertEqual((rapor.parent / "surec_eki.md").read_bytes(), ek.read_bytes())
 
     def test_binding_alone_is_not_semantic_pass(self):
         self.audit(CRITICAL)                                                  # bağlantı geçerli, rapor kritik

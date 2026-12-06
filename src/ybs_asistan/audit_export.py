@@ -244,8 +244,11 @@ def _diffs(man: dict, sentez_path: Path | None = None) -> list[str]:
         diffs.append("sentez")
     if "surec_eki_sha256" in man:
         e = Path(man["surec_eki_dosyasi"])
-        if not e.is_file() or _sha(e.read_bytes()) != man["surec_eki_sha256"]:
-            diffs.append("süreç eki")
+        try:
+            if not e.is_file() or _sha(e.read_bytes()) != man["surec_eki_sha256"]:
+                diffs.append("süreç eki")
+        except OSError as exc:                       # var ama okunamıyor (izin, kilit vb.)
+            diffs.append(f"süreç eki (okunamadı: {exc.__class__.__name__})")
     return diffs
 
 
@@ -258,22 +261,29 @@ def check_audit_binding(work_dir: Path, report_text: str) -> list[str]:
     work/<run>/denetim_manifest.json (audit-export manifesti) + rapordaki 'Denetlenen paket: <kimlik>' satırı;
     kimlik manifestle ve mevcut kaynaklar.json, metinler ve work/<run>/sentez.md hash'lerinden yeniden
     hesaplananla aynı olmalı. Yalnız bütünlük kontrolüdür; anlamsal denetim başarısı DEĞİLDİR."""
+    return verify_audit_binding(work_dir, report_text)[0]
+
+
+def verify_audit_binding(work_dir: Path, report_text: str) -> tuple[list[str], bytes | None]:
+    """check_audit_binding ile aynı kontrol; ek olarak kontrolün yapıldığı manifestin baytlarını döndürür.
+    Yayın, süreç eki kararını yalnız bu (kapıda doğrulanan) baytlardan verir."""
     work = Path(work_dir)
     mp = work / BOUND_MANIFEST
     try:
-        man = json.loads(mp.read_bytes().decode("utf-8"))
+        man_bytes = mp.read_bytes()
+        man = json.loads(man_bytes.decode("utf-8"))
         if man.get("surum") != 1 or man.get("tur") != "denetim_paketi":
-            return [f"{BOUND_MANIFEST} bir denetim paketi manifesti (surum 1) değil."]
+            return [f"{BOUND_MANIFEST} bir denetim paketi manifesti (surum 1) değil."], None
         metin_shas = {k: v["sha256"] for k, v in man["metinler"].items()}
         stored = man["paket_kimligi"]
         kj, sz = man["kaynaklar_json_sha256"], man["sentez_sha256"]
         ek = man.get("surec_eki_sha256")
         if "surec_eki_sha256" in man and (not isinstance(ek, str) or not isinstance(man.get("surec_eki_dosyasi"), str)):
-            return [f"{BOUND_MANIFEST} süreç eki alanları bozuk."]
+            return [f"{BOUND_MANIFEST} süreç eki alanları bozuk."], None
     except FileNotFoundError:
-        return [f"Denetim bağlantısı yok: {BOUND_MANIFEST} bulunamadı (audit-export manifesti gerekli)."]
+        return [f"Denetim bağlantısı yok: {BOUND_MANIFEST} bulunamadı (audit-export manifesti gerekli)."], None
     except (OSError, UnicodeDecodeError, ValueError, KeyError, TypeError, AttributeError) as exc:
-        return [f"{BOUND_MANIFEST} okunamadı/bozuk: {exc.__class__.__name__}"]
+        return [f"{BOUND_MANIFEST} okunamadı/bozuk: {exc.__class__.__name__}"], None
     errs = []
     ids = BOUND_RX.findall(report_text or "")
     if len(ids) != 1:
@@ -285,7 +295,58 @@ def check_audit_binding(work_dir: Path, report_text: str) -> list[str]:
     diffs = _diffs(man, work / "sentez.md")
     if diffs:
         errs.append("Denetimden sonra değişmiş girdi(ler): " + ", ".join(diffs) + ". Eski karar kullanılamaz.")
-    return errs
+    return errs, (man_bytes if not errs else None)
+
+
+PUBLISHED_ATTACHMENT = "surec_eki.md"
+
+
+def read_bound_attachment(work_dir: Path, verified_manifest: bytes) -> bytes | None:
+    """Yayın için süreç ekini okur ve doğrular. Ekin varlığı, yolu ve SHA-256 değeri yalnız
+    verified_manifest'ten (denetim kapısında 'gecti' raporuyla doğrulanan manifest baytları) alınır;
+    diskteki manifest yeniden yorumlanmaz. Diskteki manifest kapıdan sonra değiştiyse (alan silme,
+    başka paket, bozulma) yazmadan durmak için AuditBlocked.
+    Manifestte ek yoksa None. Döndürülen baytlar doğrulanmış baytlardır; yayın bunları yazmalıdır.
+    Ek yalnız manifestteki 'surec_eki_dosyasi' alanından seçilir (sentezdeki dosya adları kullanılmaz).
+    Eksik, okunamayan veya hash'i/paket kimliği uyuşmayan ek için AuditBlocked."""
+    if not isinstance(verified_manifest, bytes):
+        raise AuditBlocked("Denetim kapısında doğrulanmış manifest yok; yayın yapılamaz.")
+    try:
+        man = json.loads(verified_manifest.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise AuditBlocked(f"Doğrulanmış manifest okunamadı: {exc.__class__.__name__}") from None
+    if not isinstance(man, dict):
+        raise AuditBlocked("Doğrulanmış manifest bir nesne değil.")
+    mp = Path(work_dir) / BOUND_MANIFEST
+    try:
+        current = mp.read_bytes()
+    except OSError as exc:
+        raise AuditBlocked(f"{BOUND_MANIFEST} denetim kapısından sonra okunamıyor: {exc.__class__.__name__}") from None
+    if current != verified_manifest:
+        raise AuditBlocked(f"{BOUND_MANIFEST} denetim kapısından sonra değişmiş; 'gecti' kararında doğrulanan "
+                           "manifestle aynı değil.")
+    if "surec_eki_sha256" not in man:
+        return None
+    ek_path, ek_sha = man.get("surec_eki_dosyasi"), man.get("surec_eki_sha256")
+    if not isinstance(ek_path, str) or not isinstance(ek_sha, str):
+        raise AuditBlocked(f"{BOUND_MANIFEST} süreç eki alanları bozuk.")
+    try:
+        data = Path(ek_path).read_bytes()
+    except FileNotFoundError:
+        raise AuditBlocked(f"Süreç eki bulunamadı: {ek_path}") from None
+    except OSError as exc:
+        raise AuditBlocked(f"Süreç eki okunamadı ({exc.__class__.__name__}): {ek_path}") from None
+    sha = _sha(data)
+    if sha != ek_sha:
+        raise AuditBlocked(f"Süreç eki denetimden sonra değişmiş (SHA-256 uyuşmuyor): {ek_path}")
+    try:
+        pid = package_id(man["kaynaklar_json_sha256"], {k: v["sha256"] for k, v in man["metinler"].items()},
+                         man["sentez_sha256"], sha)
+    except (KeyError, TypeError, AttributeError) as exc:
+        raise AuditBlocked(f"{BOUND_MANIFEST} okunamadı/bozuk: {exc.__class__.__name__}") from None
+    if pid != man.get("paket_kimligi"):
+        raise AuditBlocked("Manifest iç tutarsız: paket kimliği süreç eki hash'iyle eşleşmiyor.")
+    return data
 
 
 @dataclass
@@ -293,6 +354,7 @@ class AuditReportCheck:
     verdict: str | None
     ok: bool
     errors: list[str] = field(default_factory=list)
+    manifest_bytes: bytes | None = None  # yalnız hash bağlantısı geçtiğinde: kapıda doğrulanan manifest baytları
 
 
 def check_audit_report(text: str) -> AuditReportCheck:
