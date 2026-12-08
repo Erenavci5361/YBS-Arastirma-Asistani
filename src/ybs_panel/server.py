@@ -50,6 +50,10 @@ STAGE_TR = {"planned": "Planlandı", "searched": "Tarandı", "screened": "Elendi
             "fetched": "Kaynaklar alındı", "extracted": "Metin çıkarıldı", "synthesized": "Sentezlendi",
             "audited": "Denetlendi", "published": "Yayımlandı", "wiki_ingested": "Wiki'ye işlendi"}
 STAGE_ORDER = list(STAGE_TR)
+STAGE_ACTION = {"planned": "Koşuyu planla", "searched": "Kaynakları tara", "screened": "Aday kaynakları ele",
+                "approved": "Kaynak listesini incele ve onayla", "fetched": "Onaylı kaynakları al",
+                "extracted": "Kaynak metinlerini çıkar", "synthesized": "Literatür sentezini hazırla",
+                "audited": "Bağımsız denetimi tamamla", "published": "Raporu yayımla", "wiki_ingested": "Raporu wiki’ye işle"}
 EVENT_TR = {"completed": "tamamlandı", "reopened": "geri açıldı", "failed": "başarısız",
             "revision_requested": "düzeltme istendi", "waiting_human": "onay bekliyor", "started": "başladı"}
 STATUS_TR = {"waiting_human": "İnsan onayı bekliyor", "done": "Tamamlandı", "failed": "Başarısız",
@@ -401,6 +405,41 @@ def _lst(xs) -> str:
     return ("<ul>" + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ul>") if xs else "<p class='empty'>Belirtilmedi.</p>"
 
 
+def research_status(st: Store, run, archive_entries: list[dict]) -> str:
+    next_stage = _next_stage(run["stage"])
+    status = run["status"]
+    label = "Tamamlanmadı" if status == "running" else STATUS_TR.get(status, status)
+    action = STAGE_ACTION.get(next_stage, "Sıradaki adım kayıtlı değil")
+    link = ""
+    if status == "done":
+        action = "Bekleyen işlem yok"
+        key = f"{run['run_date']}_{run['slug']}"
+        report = next((entry for entry in archive_entries if entry["anahtar"] == key
+                       and entry["tur"] == "tamamlanmis" and entry.get("guncel")), None)
+        if report:
+            link = f"<a class='btn primary' href='/rapor/{quote(key)}'>Yayımlanan raporu aç</a>"
+    elif status == "failed":
+        action = "Koşu kayıtlarındaki hatayı incele"
+    elif status == "waiting_human" and next_stage == "approved":
+        label = "Kaynak onayı bekleniyor"
+        work = st.work.resolve()
+        run_dir = Path(run["work_dir"])
+        if not run_dir.is_absolute():
+            run_dir = work / run_dir
+        for name in ("eleme_ozet.md", "eleme.md"):
+            path = (run_dir / name).resolve()
+            if path.is_relative_to(work) and path.is_file():
+                rel = quote(path.relative_to(work).as_posix())
+                link = f"<a class='btn primary' href='/w/{rel}'>Eleme özetini aç</a>"
+                break
+    stage = STAGE_TR.get(run["stage"], run["stage"] or "Henüz kayıtlı aşama yok")
+    return (f"<p class='title'>Koşu #{run['id']} · {esc(run['title'])}</p><p>{badge(label)}</p>"
+            f"<dl class='facts'><dt>Son tamamlanan aşama</dt><dd>{esc(stage)}</dd>"
+            f"<dt>Sonraki adım</dt><dd>{esc(action)}</dd>"
+            f"<dt>Son güncelleme</dt><dd>{local_time(run['updated_at'])}</dd></dl>"
+            + (f"<div class='actions'>{link}</div>" if link else ""))
+
+
 def view_home(st: Store, flash: str | None = None) -> bytes:
     ps = st.planstore
     cur = ps.current()
@@ -422,14 +461,14 @@ def view_home(st: Store, flash: str | None = None) -> bytes:
             k = cur["konular"][i]
             today = (f"<p class='small muted'>Gün {i + 1}</p><p><strong>{esc(k['baslik'])}</strong></p>"
                      "<p class='small'>Bu konu için kayıtlı rapor yok.</p>")
-    last_run = runs[0] if runs else None
+    selected_run = next((row for row in runs or () if row["status"] in ("waiting_human", "running", "pending")),
+                        runs[0] if runs else None)
     if runs is None:
-        work_html = "<p class='small muted'>Koşu kaydı okunamadı: veritabanı yok veya açılamadı.</p>"
-    elif not last_run:
-        work_html = "<p class='small muted'>Henüz kayıtlı koşu yok.</p>"
+        work_html = "<p class='empty'>Koşu kayıtları okunamadı, veritabanı yok veya açılamadı.</p>"
+    elif selected_run is None:
+        work_html = "<p class='empty'>Henüz kayıtlı koşu yok.</p>"
     else:
-        work_html = (f"<p class='small'>Son kayıtlı koşu: Koşu {last_run['id']}, son kayıtlı aşama "
-                     f"<strong>{esc(STAGE_TR.get(last_run['stage'], '—'))}</strong> ({local_time(last_run['updated_at'])}).</p>")
+        work_html = research_status(st, selected_run, arch)
     ev_html = ""
     if events:
         ev_html = "<h3>Son kayıtlı aşamalar</h3><ol class='timeline'>" + "".join(
@@ -437,10 +476,12 @@ def view_home(st: Store, flash: str | None = None) -> bytes:
             f"{esc(STAGE_TR.get(e['stage'], e['stage']))} {esc(EVENT_TR.get(e['event'], e['event']))}"
             + (f"<span class='n'>{esc((e['note'] or '')[:140])}</span>" if e["note"] else "") + "</div></li>" for e in events) + "</ol>"
     tech = ("<details class='tech'><summary>Kayıt ayrıntıları</summary>"
-            + (f"<h3>Koşu {last_run['id']}: {esc(last_run['title'])}</h3>{run_facts(last_run)}" if last_run else "")
-            + ev_html + "</details>") if (last_run or events) else ""
+            + (run_facts(selected_run) if selected_run else "")
+            + ev_html + "</details>") if (selected_run or events) else ""
+    research = ("<section class='raised section' aria-labelledby='h-arastirma'>"
+                f"<h2 id='h-arastirma'>Araştırma durumu</h2>{work_html}{tech}</section>")
     today_html = (f"<section class='section' aria-labelledby='h-bugun'><div class='section-head'><h2 id='h-bugun'>Bugünün konusu</h2></div>"
-                  f"<div class='lead-block'>{today}{work_html}</div>{tech}</section>")
+                  f"<div class='lead-block'>{today}</div></section>")
     latest = next((g for g in arch if g.get("guncel")), None)
     if latest:
         v = latest["guncel"]
@@ -464,8 +505,8 @@ def view_home(st: Store, flash: str | None = None) -> bytes:
               + f"<h3>Sonraki dönem</h3>{next_period_html(st, compact=True)}</section>")
     else:
         up = "<section><h2>Yaklaşan konular</h2><p class='empty'>Planda konu yok.</p></section>"
-    body = today_html + f"<div class='cols section'>{up}{rep}</div>"
-    return layout("Ana ekran", body, "home", "Bugünün konusu, en son rapor ve yaklaşan konular. Bilgiler yalnız diskteki "
+    body = research + today_html + f"<div class='cols section'>{up}{rep}</div>"
+    return layout("Ana ekran", body, "home", "Araştırma durumu, bugünün konusu ve en son rapor. Bilgiler yalnız diskteki "
                   "kayıtlardan okunur.", status, st, flash)
 
 

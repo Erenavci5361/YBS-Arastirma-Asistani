@@ -5,6 +5,7 @@ import shutil
 import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -88,6 +89,45 @@ class PanelTest(unittest.TestCase):
         self.assertIn("Doğrulanamıyor", body)
         self.assertIn("/rapor/2026-01-01_x?surum=v2", body)              # en son okunabilir rapor
         self.assertIn("Sürdürülebilirlik ve bilgi sistemleri", body)   # profil korunur
+
+    def test_home_prioritizes_source_approval_and_links_screening_summary(self):
+        run = self.root / "work/2026-01-01_x"
+        (run / "eleme_ozet.md").write_text("# Eleme özeti", encoding="utf-8")
+        with closing(sqlite3.connect(self.root / "state/ybs.sqlite3")) as con, con:
+            con.execute("UPDATE runs SET stage='screened', status='waiting_human', work_dir=?", (str(run),))
+            con.execute("INSERT INTO topics VALUES(2,'Yeni biten konu','y')")
+            con.execute(
+                "INSERT INTO runs VALUES(2,2,'2026-01-02','done','wiki_ingested','y','t','2026-01-02T10:00:00+00:00',NULL)"
+            )
+        body = call(self.root, "/")[2]
+        self.assertIn("Araştırma durumu", body)
+        self.assertLess(body.index("Araştırma durumu"), body.index("Bugünün konusu"))
+        self.assertIn("Kaynak onayı bekleniyor", body)
+        self.assertIn("Sonraki adım", body)
+        self.assertIn("Eleme özetini aç", body)
+        self.assertIn("/w/2026-01-01_x/eleme_ozet.md", body)
+        self.assertEqual(call(self.root, "/w/2026-01-01_x/eleme_ozet.md")[0], 200)
+
+    def test_home_completed_run_links_its_published_report(self):
+        with closing(sqlite3.connect(self.root / "state/ybs.sqlite3")) as con, con:
+            con.execute("UPDATE runs SET status='done', stage='wiki_ingested'")
+        report = self.root / "reports/2026-01-01/x/rapor.md"
+        report.parent.mkdir(parents=True)
+        report.write_text("# Yayımlanmış rapor", encoding="utf-8")
+        body = call(self.root, "/")[2]
+        self.assertIn("Wiki&#x27;ye işlendi", body)
+        self.assertIn("Bekleyen işlem yok", body)
+        self.assertIn("Yayımlanan raporu aç", body)
+
+    def test_home_status_with_no_runs_or_unreadable_database(self):
+        db_path = self.root / "state/ybs.sqlite3"
+        with closing(sqlite3.connect(db_path)) as con, con:
+            con.execute("DELETE FROM runs")
+        self.assertIn("Henüz kayıtlı koşu yok", call(self.root, "/")[2])
+        db_path.unlink()
+        body = call(self.root, "/")[2]
+        self.assertIn("Araştırma durumu", body)
+        self.assertIn("Koşu kayıtları okunamadı", body)
 
     def test_archive_versions_filters_and_unsafe_entries(self):
         body = call(self.root, "/arsiv")[2]
