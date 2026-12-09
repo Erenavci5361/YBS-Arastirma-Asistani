@@ -1,0 +1,9 @@
+baslik = "İş yerinde üretken yapay zekâ araçlarına güven ve çalışanların kullanım niyeti"
+slug = "uretken-yz-guven-kullanim-niyeti"
+tarih = "2026-11-29"
+anahtar_tr = "üretken yapay zekâ; güven; kullanım niyeti; çalışan"
+anahtar_en = "generative AI; trust; intention to use; employees"
+# Bu koşuya özgü daraltmalar (sözleşmeyi gevşetemez):
+yil_araligi = [2015, 2026]
+dahil_olcutleri = []
+haric_olcutleri = []

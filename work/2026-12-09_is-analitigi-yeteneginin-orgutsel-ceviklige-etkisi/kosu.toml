@@ -1,0 +1,14 @@
+baslik = "İş analitiği yeteneğinin örgütsel çevikliğe etkisi"
+slug = "is-analitigi-yeteneginin-orgutsel-ceviklige-etkisi"
+tarih = "2026-12-09"
+anahtar_tr = "iş analitiği yeteneği; örgütsel çeviklik; dinamik yetenekler"
+anahtar_en = "business analytics capability; organizational agility; dynamic capabilities"
+arastirma_sorusu = "Ampirik çalışmalara göre iş analitiği yeteneği örgütsel çevikliği hangi aracı mekanizmalar (ör. dinamik yetenekler, bilgi kalitesi) üzerinden etkiler?"
+# Konu seçim kaydı (new-run --secim): açılıştaki kaydın yolu, SHA-256'sı ve revizyonu.
+secim_kaydi = "plans/konu_secimleri/2026-12-09.json"
+secim_sha256 = "0995fe98eb59c769fa591ff3d3b2c3309bc6946a7c0930db3ee8011f829d63e0"
+secim_revizyon = 1
+# Bu koşuya özgü daraltmalar (sözleşmeyi gevşetemez):
+yil_araligi = [2015, 2026]
+dahil_olcutleri = ["Analitik yeteneği ile çeviklik ilişkisini ölçen nicel/nitel ampirik çalışmalar", "Bu ilişkiyi inceleyen sistematik derlemeler (ayrı etiketlenir)"]
+haric_olcutleri = ["Yalnız firma performansını ölçen ve çeviklik değişkeni olmayan çalışmalar", "Self-servis BI'ye özgü karar sonucu çalışmaları (pilot konusu)"]

@@ -1,0 +1,17 @@
+baslik = "YZ destekli karar vermede uygun güvenme"
+slug = "yz-destekli-karar-uygun-guvenme"
+tarih = "2026-12-02"
+anahtar_tr = "uygun güvenme; aşırı güvenme; YZ destekli karar verme; öneri alma; güven; uzmanlık; öz-güven"
+anahtar_en = "appropriate reliance; overreliance; underreliance; AI-assisted decision-making; advice taking; trust; expertise; self-confidence"
+# Bu koşuya özgü daraltmalar (sözleşmeyi gevşetemez):
+yil_araligi = [2015, 2026]
+dahil_olcutleri = []
+haric_olcutleri = []
+# Araştırma sorusu: kullanıcı onayıyla daraltıldı (2026-12-02, onay öncesi eleme v3 sonrası).
+# İlk soru (konu seçimi pilotu, 2026-12-02): "YZ destekli karar görevlerinde kullanıcıların YZ'ye güveni, alan
+# uzmanlığı ve kendi kararına güveni, doğru YZ önerilerini kabul etme ve hatalı önerileri reddetme davranışlarıyla
+# nasıl ilişkilidir?" Gerekçe: uzmanlık ve öz-güven için doğru/hatalı öneri ayrımlı kanıt tek çalışmaya (A28) dayanıyor.
+arastirma_sorusu = "YZ destekli karar görevlerinde kullanıcıların YZ'ye duyduğu güven, doğru önerileri kabul etme ve hatalı önerileri reddetme davranışlarıyla nasıl ilişkilidir?"
+ikincil_bulgular = ["alan uzmanlığı", "kişinin kendi kararına güveni"]
+alt_boyutlar = ["guven", "dogru_kabul", "hatali_ret", "uzmanlik (ikincil)", "oz_guven (ikincil)", "aciklama"]
+baslangic_adaylari = ["10.1080/12460125.2025.2593251", "10.1080/10447318.2024.2348216"]

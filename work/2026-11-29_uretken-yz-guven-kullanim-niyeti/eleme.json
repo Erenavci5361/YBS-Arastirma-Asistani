@@ -1,0 +1,5919 @@
+[
+ {
+  "aday_no": "A01",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A02",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Çalışanlar: GenAI'ye güven iş bağlılığı/performansa aracı (özete göre); kullanım niyeti sonuç değişkeni değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A03",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A04",
+  "karar": "haric",
+  "kural": "eleyici",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "risk",
+   "baglam"
+  ],
+  "gerekce": "Orta ölçekli örgütlerde çalışanların GenAI niyeti için kavramsal model: örgütsel/yönetişim koşulları → risk ve güven → niyet; 11 önerme (özete göre). Ampirik test yok.",
+  "gecmis": [],
+  "not": "Kural önerisi dahil (K5). Kavramsal model, ampirik test yok; çekirdek ampirik kanıt yeterli."
+ },
+ {
+  "aday_no": "A05",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A06",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A07",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "risk"
+  ],
+  "gerekce": "Lee ve See: otomasyona güven ve uygun dayanma; güven dayanmayı yönlendirir (özete göre). 2015 öncesi temel kaynak.",
+  "gecmis": [],
+  "rol": "tanim_kuram"
+ },
+ {
+  "aday_no": "A08",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A09",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "baglam"
+  ],
+  "gerekce": "Bir bölümde çalışanlarla nitel psikodrama: güvensizlik ve hayal kırıklığı, benimsemenin normatif baskıyla yürüdüğü (özete göre).",
+  "gecmis": [],
+  "not": "Kural önerisi dahil (K5). Nitel (psikodrama) çalışan çalışması; güvensizlik bulgusu ayrışan kanıt olarak değerli olabilir.",
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A10",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem tüketici/müşteri (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A11",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A12",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Çalışanların YZ kullanma niyeti: yararlılık, güven, algılanan örgütsel destek (başlık + özet). Üretken YZ değil; genel iş yeri YZ kanıtı.",
+  "gecmis": [],
+  "not": "Üretken olmayan iş yeri YZ'si (genel bağlam); hakem dayanağı bulunamadı (K6).",
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A13",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A14",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A15",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "risk"
+  ],
+  "gerekce": "Başlık: otomasyona dayanmada güvenin rolü (2003); özet yok. Temel kaynak adayı.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A16",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A17",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "risk"
+  ],
+  "gerekce": "Programcılar (bilgi çalışanı), 3 çalışma: GenAI tavsiyesine güven ve tavsiye alma davranışı (özete göre); niyet değil tavsiye kabulü ölçülmüş.",
+  "gecmis": [],
+  "rol": "destekleyici_ssbi"
+ },
+ {
+  "aday_no": "A18",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A19",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "risk"
+  ],
+  "gerekce": "214 örgüt üyesi, PLS: GenAI'ye güven kullanımı anlamlı etkilemedi; algılanan risk kullanımı ve güveni olumsuz etkiledi; alışkanlık belirleyici (özete göre). Ayrışan bulgu.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A20",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Otelcilik çalışanları: bilgi kalitesi × YZ uzmanı/insan uzman etkileşiminin güven ve niyete etkisi (özete göre). Üretken YZ'ye özgü olduğu özette belirtilmemiş.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A21",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A22",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A23",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A24",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Otomasyona güven üzerine deneme (2013) (özete göre); temel kaynak olarak A07/A33 seçildi.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A25",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A26",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A27",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A28",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A29",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken olmayan YZ; iş yeri güven–niyet ilişkisi özette ayrıca incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A30",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A31",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A32",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A33",
+  "karar": "haric",
+  "kural": "eleyici",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "risk"
+  ],
+  "gerekce": "Otomasyona güveni etkileyen etkenlerin sistematik incelemesi, üç katmanlı güven modeli (özete göre). Temel kaynak (2014).",
+  "gecmis": [],
+  "not": "Kural önerisi dahil (K5). Temel kaynak için A07 (Lee ve See, 2004) yeterli; 15 kaynak üst sınırı."
+ },
+ {
+  "aday_no": "A34",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A35",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "12 L&D uzmanı ile nitel görüşme; güven sorunları anılıyor (özete göre); güven–niyet ilişkisi incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A36",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem sağlık/hasta (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A37",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A38",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "baglam"
+  ],
+  "gerekce": "Başlık: iş yerinde üretken YZ kullanımı ve yönetim pratiği; özet yok, güven/niyet ölçümü bilinmiyor.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A39",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A40",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A41",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A42",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Otomasyona güven, 2015 öncesi; temel kaynak olarak A07 ve A33 seçildi.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A43",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A44",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A45",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A46",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A47",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Lojistik çalışanlarının (genel) YZ kullanım niyeti (özete göre); üretken YZ değil; güvenin rolü özette ikincil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A48",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A49",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A50",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A51",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Otomasyona güven, 2015 öncesi; temel kaynak olarak A07 ve A33 seçildi.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A52",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A53",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A54",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A55",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İK'da YZ kabulü (özete göre); üretken YZ değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A56",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A57",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "risk"
+  ],
+  "gerekce": "400 yanıtlayıcı, işletmelerde YZ benimseme niyeti: güven niyeti güçlü yordadı ve tam aracı (özete göre). Üretken YZ'ye özgü değil; örneklemin çalışan olduğu özette açık değil.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A58",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A59",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Otomasyona güven, 2015 öncesi; temel kaynak olarak A07 ve A33 seçildi.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A60",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A61",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A62",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A63",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "risk"
+  ],
+  "gerekce": "Yükseköğretim öğretmenleri (Hindistan), SEM: algılanan güven benimseme niyetini olumlu etkiliyor; risk güven→niyet ilişkisini olumsuz düzenliyor (özete göre). Eğitim sektörü çalışanı.",
+  "gecmis": [],
+  "not": "Kural önerisi dahil (K5). Kapsam kararı: öğretmen/öğretim üyesi örneklemi eğitim sektörü çalışanıdır; 'iş yerinde çalışan' kapsamına alınıp alınmayacağı insana bırakıldı.",
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A64",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "baglam"
+  ],
+  "gerekce": "Çalışan yetişkinler (LinkedIn, N=97): güven boyutlarından algılanan yetenek davranışsal niyeti yordadı; dönüşümcü liderlik/LMX ilişkiyi düzenledi (özete göre). Küçük örneklem.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A65",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A66",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A67",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A68",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Otomasyona güven, 2015 öncesi; temel kaynak olarak A07 ve A33 seçildi.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A69",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A70",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A71",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A72",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "YZ destekli işe alım sistemlerinin çalışan kabulü (özete göre); üretken YZ değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A73",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A74",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A75",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A76",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Otomasyona güven, 2015 öncesi; temel kaynak olarak A07 ve A33 seçildi.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A77",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "486 çalışan (Çin), karma yöntem: açıklanabilirlik boyutları güveni, güven kabulü (β=.518) yordadı; güven aracılık etti (özete göre). Kesitsel.",
+  "gecmis": [],
+  "not": "Uygunluk yüksek; hakem dayanağı bulunamadı (K6). Dahil için hakem kanıtı gerekir.",
+  "oncelik": 1
+ },
+ {
+  "aday_no": "A78",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A79",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A80",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A81",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A82",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim, sağlık/hasta (özete göre); çalışan değil. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A83",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A84",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Otomasyona güven, 2015 öncesi; temel kaynak olarak A07 ve A33 seçildi.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A85",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Profesyoneller (Bangladeş), UTAUT + güven: özette yalnız amaçlar var, bulgu belirtilmemiş.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A86",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Genel ChatGPT kullanıcılarında güvenin boyutları (özete göre); çalışan örneklemi değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A87",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem tüketici/müşteri (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A88",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A89",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Kamu ulaşım çalışanlarının YZ benimsemesi senaryo analizi (özete göre); üretken YZ değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A90",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A91",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A92",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A93",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Genel GenAI kullanıcıları (400), güven aracı (özete göre); iş bağlamı ayrıştırılmamış.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A94",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A95",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "BT çalışanları: güven kullanıcı algısı→örgütsel bağlılık ilişkisine aracı (özete göre); kullanım niyeti değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A96",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken olmayan YZ; iş yeri güven–niyet ilişkisi özette ayrıca incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A97",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A98",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A99",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A100",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A101",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A102",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A103",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A104",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Çalışanların YZ politikalarına niyet/direnci (özete göre); araca güven değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A105",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A106",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A107",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A108",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A109",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "29 hekim, LLM klinik karar desteği kabulü pilot (özete göre); güven özette modelde görünmüyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A110",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A111",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken olmayan YZ; iş yeri güven–niyet ilişkisi özette ayrıca incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A112",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A113",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A114",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A115",
+  "karar": "dahil",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "1.220 K-12 öğretmeni, ECM+TPACK+güven, SEM-ANN: devam niyeti (özete göre); güvenin etkisi özette kesik. Eğitim sektörü çalışanı.",
+  "gecmis": [
+   {
+    "tarih": "2026-11-30T11:30:49+00:00",
+    "eski_karar": "insana_sor",
+    "eski_gerekce": "Kural önerisi dahil (K5). Kapsam kararı: öğretmen/öğretim üyesi örneklemi eğitim sektörü çalışanıdır; 'iş yerinde çalışan' kapsamına alınıp alınmayacağı insana bırakıldı.",
+    "yeni_karar": "dahil",
+    "neden": "Kullanıcı kararı (2026-11-30): A234 yerine alındı."
+   }
+  ],
+  "not": "Kullanıcı onayıyla A234 yerine Dahil (2026-11-30). Eğitim sektörü çalışanı (K-12 öğretmeni, Çin); benimseme sonrası sürdürme niyeti, tam metin, hakem doğrulandı. Raporda sektör sınırı ayrıca belirtilecek.",
+  "rol": "destekleyici_ssbi"
+ },
+ {
+  "aday_no": "A116",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A117",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A118",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A119",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A120",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A121",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A122",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A123",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A124",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "baglam"
+  ],
+  "gerekce": "412 bilgi çalışanı, üç dalgalı: çift boyutlu güven (örgüt + araç) uygulama→verimlilik/iş biçimlendirme ilişkisine aracı (özete göre); kullanım niyeti sonuç değil.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A125",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A126",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken olmayan YZ; iş yeri güven–niyet ilişkisi özette ayrıca incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A127",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A128",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı). Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A129",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A130",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "GenAI destekli İK uygulamalarına güven → bağlılık/iyi oluş/performans/ayrılma (özete göre); araç kullanım niyeti değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A131",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "BK şirketleri 'örgütsel tüketici' olarak TAM + güven (özete göre); bulgu özette belirtilmemiş, örgüt düzeyi.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A132",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "risk"
+  ],
+  "gerekce": "10 ay, 6 dalga, 1.000+ ABD katılımcı: güven devretme/ifşa davranışını yordadı; mesleki yazımda devretme sabit (özete göre). Örneklem yalnız çalışan değil.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A133",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken olmayan YZ; iş yeri güven–niyet ilişkisi özette ayrıca incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A134",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A135",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A136",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken olmayan YZ; iş yeri güven–niyet ilişkisi özette ayrıca incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A137",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A138",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A139",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A140",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A141",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken olmayan YZ; iş yeri güven–niyet ilişkisi özette ayrıca incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A142",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A143",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A144",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A145",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A146",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A147",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "model"
+  ],
+  "gerekce": "513 meslek okulu öğretmeni (Tayland), UTAUT: güven niyeti yordadı (β=0,295) (özete göre). Eğitim sektörü çalışanı.",
+  "gecmis": [],
+  "not": "Kapsam kararı: öğretmen/öğretim üyesi örneklemi eğitim sektörü çalışanıdır; 'iş yerinde çalışan' kapsamına alınıp alınmayacağı insana bırakıldı.",
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A148",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A149",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken olmayan YZ; iş yeri güven–niyet ilişkisi özette ayrıca incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A150",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A151",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A152",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İlkokul öğretmenleri: niyeti yararlılık ve sosyal etki yordadı (özete göre); güven/güvenlik anlamlı değil. Eğitim edutech bağlamı.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A153",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Kavramsal (depo kaydı): dijital güven → çalışan uyumu/performans (özete göre); niyet değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A154",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A155",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A156",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken olmayan YZ; iş yeri güven–niyet ilişkisi özette ayrıca incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A157",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A158",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A159",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A160",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A161",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A162",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A163",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İK profesyonellerinin YZ tabanlı işe alımı benimsemesi (özete göre); üretken YZ değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A164",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A165",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A166",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A167",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "model"
+  ],
+  "gerekce": "101 öğretim üyesi (Libya), UTAUT + YZ güveni: kullanımı açıklayan yapılar arasında (özete göre); etki büyüklüğü belirtilmemiş. Eğitim sektörü çalışanı.",
+  "gecmis": [],
+  "not": "Kapsam kararı: öğretmen/öğretim üyesi örneklemi eğitim sektörü çalışanıdır; 'iş yerinde çalışan' kapsamına alınıp alınmayacağı insana bırakıldı.",
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A168",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "12 psikiyatrist vinyet: LLM önerisine dayanma ve doğruluk (özete göre); niyet değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A169",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken olmayan YZ; iş yeri güven–niyet ilişkisi özette ayrıca incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A170",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A171",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A172",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A173",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A174",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A175",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A176",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A177",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Copilot'a güven → iş bağlılığı/memnuniyet/yenilik (özete göre); niyet değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A178",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A179",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A180",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A181",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A182",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A183",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A184",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A185",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A186",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A187",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A188",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "risk"
+  ],
+  "gerekce": "Üniversite eğitimcileri, PLS: deneyim güveni ve benimseme kararını anlamlı etkilemiyor (özete göre); örneklem büyüklüğü belirtilmemiş. Eğitim sektörü çalışanı.",
+  "gecmis": [],
+  "not": "Kapsam kararı: öğretmen/öğretim üyesi örneklemi eğitim sektörü çalışanıdır; 'iş yerinde çalışan' kapsamına alınıp alınmayacağı insana bırakıldı.",
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A189",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A190",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A191",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A192",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim, sağlık/hasta (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A193",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A194",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Çin'de genel GenAI ürün kullanıcıları, UTAUT + güven (özete göre); çalışan örneklemi değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A195",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A196",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A197",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim, sağlık/hasta (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A198",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A199",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A200",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A201",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Psikoloji profesyonelleri, TAM + kimlik tehdidi (özete göre); güven modelde yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A202",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A203",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A204",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "risk"
+  ],
+  "gerekce": "414 meslek yüksekokulu öğretmeni, TAM+TPB: risk güveni olumsuz, güven tutumu olumlu etkiliyor; tutum niyeti yordadı (özete göre). Eğitim sektörü çalışanı.",
+  "gecmis": [],
+  "not": "Kapsam kararı: öğretmen/öğretim üyesi örneklemi eğitim sektörü çalışanıdır; 'iş yerinde çalışan' kapsamına alınıp alınmayacağı insana bırakıldı.",
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A205",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A206",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A207",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "risk"
+  ],
+  "gerekce": "209 çalışan (çoğu İK): güven benimseme niyetiyle iki değişkenli düzeyde ilişkili, ancak YZ okuryazarlığı/fayda/risk girince özgün katkısı yok (özete göre). Ayrışan bulgu.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A208",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A209",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A210",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A211",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "model"
+  ],
+  "gerekce": "1.214 yükseköğretim eğitimcisi, UTAUT: güven niyet→kullanım ilişkisini düzenliyor (özete göre). Eğitim sektörü çalışanı.",
+  "gecmis": [],
+  "not": "Kural önerisi dahil (K5). Kapsam kararı: öğretmen/öğretim üyesi örneklemi eğitim sektörü çalışanıdır; 'iş yerinde çalışan' kapsamına alınıp alınmayacağı insana bırakıldı.",
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A212",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A213",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem tüketici/müşteri (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A214",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A215",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A216",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "baglam"
+  ],
+  "gerekce": "128 deneyimli profesyonel, PLS-SEM: üst yönetim desteği güveni etkiler; güven fiili kullanıma köprü (aracı) (özete göre).",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A217",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem sağlık/hasta (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A218",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem tüketici/müşteri (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A219",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A220",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "model"
+  ],
+  "gerekce": "237 üniversite öğretim elemanı, TAM: algılanan güven aracı (özete göre). Eğitim sektörü çalışanı.",
+  "gecmis": [],
+  "not": "Kural önerisi dahil (K5). Kapsam kararı: öğretmen/öğretim üyesi örneklemi eğitim sektörü çalışanıdır; 'iş yerinde çalışan' kapsamına alınıp alınmayacağı insana bırakıldı.",
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A221",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem sağlık/hasta (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A222",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Genel ChatGPT kullanıcıları; güven ve kullanım (özete göre); çalışan örneklemi belirtilmemiş.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A223",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A224",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A225",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A226",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A227",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A228",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim, sağlık/hasta (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A229",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim, sağlık/hasta (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A230",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A231",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A232",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A233",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A234",
+  "karar": "haric",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "risk"
+  ],
+  "gerekce": "211 örgütsel kullanıcı, SEM: algılanan fayda/risk güveni, güven 'YZ takdiri'ni (öneri kabulü) yordadı (özete göre); niyet değil.",
+  "gecmis": [
+   {
+    "tarih": "2026-11-30T11:30:49+00:00",
+    "eski_karar": "dahil",
+    "eski_gerekce": "211 örgütsel kullanıcı, SEM: algılanan fayda/risk güveni, güven 'YZ takdiri'ni (öneri kabulü) yordadı (özete göre); niyet değil.",
+    "yeni_karar": "haric",
+    "neden": "Kullanıcı kararı (2026-11-30): yerine A115 alındı."
+   }
+  ],
+  "not": "Kullanıcı kararıyla Dahil'den çıkarıldı (2026-11-30): sonuç değişkeni kullanım niyeti/kullanım değil, 'YZ takdiri' (öneri kabulü); 15 kaynak sınırı nedeniyle yerine A115 alındı."
+ },
+ {
+  "aday_no": "A235",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A236",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A237",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A238",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A239",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A240",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A241",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim, sağlık/hasta (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A242",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A243",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "model",
+   "baglam"
+  ],
+  "gerekce": "607 tasarım profesyoneli (Çin/BK), UTAUT: güven BK'de önemli, Çin'de değil (özete göre). Ülke bağlamına göre ayrışma.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A244",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim, sağlık/hasta (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A245",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A246",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A247",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A248",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A249",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A250",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A251",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A252",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem tüketici/müşteri (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A253",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A254",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A255",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A256",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A257",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A258",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A259",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A260",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem tüketici/müşteri (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A261",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A262",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A263",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A264",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A265",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A266",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem tüketici/müşteri (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A267",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A268",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A269",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A270",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Psikoterapistlerle nitel güven/güvensizlik kalibrasyonu (özete göre); niyet ilişkisi yok; dar klinik bağlam.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A271",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A272",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A273",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A274",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem sağlık/hasta (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A275",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A276",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem sağlık/hasta (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A277",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A278",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A279",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A280",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A281",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A282",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A283",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A284",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A285",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A286",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A287",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A288",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A289",
+  "karar": "haric",
+  "kural": "eleyici",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "risk",
+   "baglam"
+  ],
+  "gerekce": "Tayvan KOBİ'leri (400, PLS + 6 vaka): güven kalibrasyonu örgütsel öğrenmeye aracı (özete göre). Örgüt düzeyi; kullanım niyeti değil.",
+  "gecmis": [],
+  "not": "Kural önerisi dahil (K5). Örgüt düzeyi güven kalibrasyonu → örgütsel öğrenme; kullanım niyeti sonuç değil."
+ },
+ {
+  "aday_no": "A290",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "47 doğruluk denetçisi (keşifsel anket, TAM): kullanıyorlar ama çıktıya güven sınırlı (özete göre); betimsel, küçük örneklem.",
+  "gecmis": [],
+  "rol": "destekleyici_ssbi"
+ },
+ {
+  "aday_no": "A291",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A292",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A293",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A294",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A295",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A296",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A297",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A298",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem tüketici/müşteri (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A299",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Yazılım şirketlerinde güvenilir LLM benimseme, literatür + görüşme (özete göre); bireysel güven–niyet ilişkisi değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A300",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A301",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A302",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A303",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A304",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A305",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A306",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A307",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A308",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A309",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A310",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A311",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A312",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A313",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "823 öğrenci, öğretmen ve araştırmacı karma: güven niyetin güçlü yordayıcısı, deneyime dayalı (özete göre). Örneklem kısmen çalışan; eğitim sektörü.",
+  "gecmis": [],
+  "not": "Kural önerisi dahil (K5). Kapsam kararı: öğretmen/öğretim üyesi örneklemi eğitim sektörü çalışanıdır; 'iş yerinde çalışan' kapsamına alınıp alınmayacağı insana bırakıldı.",
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A314",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A315",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A316",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A317",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A318",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A319",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A320",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem tüketici/müşteri (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A321",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "GenAI benimseme → verimlilik/memnuniyet/İK kararlarına güven (özete göre); güven sonuç değişkeni.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A322",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem sağlık/hasta (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A323",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Denetçilerin LLM'ye güveni → mesleki şüphecilik (özete göre); kullanım niyeti değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A324",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A325",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A326",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A327",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A328",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A329",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A330",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A331",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A332",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A333",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A334",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A335",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A336",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A337",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A338",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A339",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A340",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "294 öğretim üyesi, TAM+SCT (özete göre); güven yapısı özette görünmüyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A341",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A342",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A343",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A344",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A345",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A346",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A347",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A348",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A349",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "risk"
+  ],
+  "gerekce": "126 sağlık profesyoneli: çıktı doğruluğuna güven düzenli kullanımla ilişkili tutumlar arasında incelenmiş (özete göre); klinik belgeleme bağlamı.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A350",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A351",
+  "karar": "haric",
+  "kural": "eleyici",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "baglam"
+  ],
+  "gerekce": "Bilgi yoğun sektörlerde TOE tabanlı kavramsal çerçeve: güven kullanımın aracı etkinleştiricisi (özete göre). Örgüt düzeyi, ampirik değil.",
+  "gecmis": [],
+  "not": "Kural önerisi insana_sor (K6). Kavramsal; hakem dayanağı belirsiz (K6); kuram için A399 yeterli."
+ },
+ {
+  "aday_no": "A352",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A353",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A354",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem sağlık/hasta (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A355",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A356",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A357",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A358",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A359",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A360",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A361",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A362",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A363",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Fakülte için model önerisi; sonuçlar SENTETİK (uydurma örnek) veriyle gösterilmiş (özete göre). Ampirik kanıt değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A364",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "FinTech'te GenAI benimseme → inovasyon/performans, TOE (özete göre); güven yalnız paydaş güveni olarak anılıyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A365",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A366",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A367",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem sağlık/hasta, tüketici/müşteri (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A368",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A369",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A370",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A371",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A372",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A373",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem tüketici/müşteri (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A374",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A375",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "model"
+  ],
+  "gerekce": "500 dijital pazarlamacı (Bangladeş), TAM/UTAUT: algılanan güvenilirlik fiili kullanımın en güçlü yordayıcılarından (özete göre); güven 'güvenilirlik' olarak ölçülmüş.",
+  "gecmis": [],
+  "not": "Kural önerisi dahil (K5). Güven 'algılanan güvenilirlik' olarak ölçülmüş; 15 kaynak üst sınırı nedeniyle çekirdeğe alınmadı.",
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A376",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem sağlık/hasta (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A377",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A378",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "model"
+  ],
+  "gerekce": "470 BT çalışanı, UTAUT3/TTF/SOR: güven dahil yapılar benimseme niyetinin %12'sini açıklıyor (özete göre); güvenin tekil etkisi özette belirtilmemiş.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A379",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A380",
+  "karar": "insana_sor",
+  "kural": "K4",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "risk"
+  ],
+  "gerekce": "Klinisyenlerle vinyet deneyi: aynı tavsiye insana atfedilince daha güvenilir; güven ifadeleri güveni ve kullanma isteğini etkilemiyor (özete göre). Süren çalışma (bildiri).",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A381",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A382",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A383",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "model"
+  ],
+  "gerekce": "342 öğretim üyesi (Hindistan), PLS-SEM: algılanan güvenilirlik niyetin en güçlü yordayıcısı (özete göre). Eğitim sektörü çalışanı.",
+  "gecmis": [],
+  "not": "Kapsam kararı: öğretmen/öğretim üyesi örneklemi eğitim sektörü çalışanıdır; 'iş yerinde çalışan' kapsamına alınıp alınmayacağı insana bırakıldı.",
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A384",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem tüketici/müşteri (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A385",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A386",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A387",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A388",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A389",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A390",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A391",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem tüketici/müşteri (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A392",
+  "karar": "haric",
+  "kural": "eleyici",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Yükseköğretim eğitimcilerinin GenAI'ye güveni SLR (37 makale) ve kavramsal model (özete göre). Eğitim sektörü.",
+  "gecmis": [],
+  "not": "Kural önerisi dahil (K5). Eğitimcilere özgü SLR; öğretmen kapsamı insana bırakıldığı için bağlam olarak alınmadı."
+ },
+ {
+  "aday_no": "A393",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A394",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A395",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "203 lojistik profesyoneli, PLS-SEM: hazırbulunuşluk niyeti doğrudan değil güven üzerinden etkiliyor; güvenin niyete güçlü doğrudan etkisi (özete göre).",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A396",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A397",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A398",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A399",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "model"
+  ],
+  "gerekce": "LLM benimseme SLR + meta-analiz (154 çalışma, 88.886 katılımcı): güven etkili ama az temsil ediliyor; bağlamlar arası yüksek heterojenlik (özete göre). Eğitim/ticaret/sağlık ağırlıklı; iş yerine özgü değil.",
+  "gecmis": [],
+  "rol": "tanim_kuram"
+ },
+ {
+  "aday_no": "A400",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A401",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A402",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A403",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem tüketici/müşteri (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A404",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A405",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem tüketici/müşteri (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A406",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A407",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem tüketici/müşteri (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A408",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim, sağlık/hasta (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A409",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A410",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A411",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim, tüketici/müşteri (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A412",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A413",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A414",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A415",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A416",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A417",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "model"
+  ],
+  "gerekce": "382 tedarik zinciri profesyoneli, TTF+SOR: görev-teknoloji uyumu güveni artırıyor; güven ChatGPT benimseme niyetini olumlu etkiliyor (özete göre).",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A418",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A419",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A420",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A421",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A422",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A423",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A424",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem tüketici/müşteri (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A425",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A426",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A427",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A428",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A429",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A430",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analist ve bireysel yatırımcılar karma; güven/dayanma betimsel puan (özete göre); niyet ilişkisi yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A431",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A432",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A433",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A434",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A435",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A436",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A437",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim, sağlık/hasta (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A438",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A439",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A440",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A441",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ve güven geçiyor, ancak kullanım/benimseme niyeti özette incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A442",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem tüketici/müşteri (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A443",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özette güven kavramı geçmiyor. Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A444",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş, ancak örneklem öğrenci/eğitim (özete göre); çalışan değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A445",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A446",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A447",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A448",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A449",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A450",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "200 halkla ilişkiler profesyoneli (CEE), yenilik yayılımı: güven benimsemeyi anlamlı etkileyen sürücüler arasında (özete göre).",
+  "gecmis": [],
+  "not": "Kural önerisi dahil (K5). Betimsel profesyonel anketi; 15 kaynak üst sınırı nedeniyle insana bırakıldı.",
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A451",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "1.503 bilgi çalışanı (DE/ZA/UK), AIDUA: yetkinlik/dürüstlük/iyi niyet güveni farklı algıları etkiliyor → kullanma isteği ve yoğunluğu (özete göre).",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A452",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A453",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Enerji sektöründe GenAI engelleri, nitel (özete göre); güven–niyet ilişkisi yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A454",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A455",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "15 üniversite öğretim üyesi nitel (özete göre); güven etkenlerden biri, ayrıntı yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A456",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A457",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A458",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "model"
+  ],
+  "gerekce": "50 profesyonel yazılımcı ile görüşme (UTAUT): güven benimseme etkenlerinden (özete göre); nitel.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A459",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Öğretmenler TPACK-TAM (özete göre); güven modelde yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A460",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A461",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet incelenmiş; iş/çalışan bağlamı özette belirtilmemiş (genel kullanıcı). Özet yok; yalnız başlığa göre.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A462",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A463",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A464",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A465",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A466",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Sektör profesyonelleri: güven ile mezun yetkinlik açığı algısı (özete göre); kullanım niyeti değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A467",
+  "karar": "insana_sor",
+  "kural": "K3",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "300 yaratıcı profesyonel: güven derin kullanımı motive ediyor (özete göre); poster bildirisi.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A468",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A469",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A470",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A471",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "102 öğretim lideri/yönetici, DOI: güven benimsemenin en güçlü yordayıcısı (özete göre). Eğitim sektörü çalışanı; küçük örneklem.",
+  "gecmis": [],
+  "not": "Kural önerisi dahil (K5). Kapsam kararı: öğretmen/öğretim üyesi örneklemi eğitim sektörü çalışanıdır; 'iş yerinde çalışan' kapsamına alınıp alınmayacağı insana bırakıldı.",
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A472",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A473",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Çalışanların GenAI çıktısını doğrulama davranışı (özete göre); niyet değil, güven ölçümü özette belirsiz.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A474",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Hukuk profesyonelleri, TTF (özete göre); güven yapısı modelde yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A475",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş bağlamında üretken YZ, güven ve benimseme terimleri geçiyor; eleyici başlık ve özet başını taradı: çalışanın güveni–kullanım niyeti ilişkisi ana konu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A476",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A477",
+  "karar": "haric",
+  "kural": "eleyici",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "baglam"
+  ],
+  "gerekce": "Bilgi işinde YZ benimseme kapsam incelemesi (26 kaynak): güven, özerklik, teknostres, iyi oluş (özete göre). GenAI'ye özgü değil.",
+  "gecmis": [],
+  "not": "Kural önerisi dahil (K5). GenAI'ye özgü olmayan kapsam incelemesi; kuram için A399 yeterli."
+ },
+ {
+  "aday_no": "A478",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "model"
+  ],
+  "gerekce": "Körfez bölgesi çalışanları, Copilot için genişletilmiş TAM: güven→niyet doğrudan yolu zayıf; güven yararlılık üzerinden dolaylı (özete göre). Ayrışan bulgu.",
+  "gecmis": [],
+  "not": "Uygunluk yüksek; hakem dayanağı bulunamadı (K6). Dahil için hakem kanıtı gerekir.",
+  "oncelik": 1
+ },
+ {
+  "aday_no": "A479",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A480",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "80 İngilizce okutmanı, UTAUT2 (özete göre); güven modelde yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A481",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "risk"
+  ],
+  "gerekce": "286 KOBİ muhasebe çalışanı (Vietnam), PLS-SEM: güven benimsemeyi yordadı (β=0,182); güven aracı (özete göre).",
+  "gecmis": [],
+  "not": "Uygunluk yüksek; hakem dayanağı bulunamadı (K6). Dahil için hakem kanıtı gerekir.",
+  "oncelik": 1
+ },
+ {
+  "aday_no": "A482",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet"
+  ],
+  "gerekce": "Üretken YZ–güven–niyet; örneklem ağırlıkla öğrenci/eğitim (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A483",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "model"
+  ],
+  "gerekce": "302 kamu görevlisi (Vietnam), UTAUT+fsQCA: teknolojiye güven niyete doğrudan değil performans beklentisi üzerinden dolaylı (özete göre). Ayrışan bulgu.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A484",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Nitel: sosyal bulunuşluk, güven ve bilişsel tembellik (özete göre); niyet değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A485",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven_niyet",
+   "risk"
+  ],
+  "gerekce": "404 yanıt, yazılım geliştirme deneyimi karma (iş, eğitim, staj, kişisel) (özete göre); güven niyeti anlamlı yordamadı. Örneklem tamamen çalışan değil.",
+  "gecmis": [],
+  "not": "Kural önerisi dahil (K5). Örneklem tamamen çalışan değil (eğitim/staj/kişisel deneyim karma); güven anlamlı değil.",
+  "oncelik": 2
+ }
+]

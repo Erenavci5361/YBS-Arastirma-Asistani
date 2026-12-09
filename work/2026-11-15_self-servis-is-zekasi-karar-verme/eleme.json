@@ -1,32 +1,3234 @@
 [
-  {"aday_no": "A01", "karar": "haric", "gerekce": "Özete göre çıktı bir stok-tükenme panosu ve sipariş planı tasarımı; karar hızı/kalitesi veya kullanıcı özerkliği ölçümü özette belirtilmemiş. DOI yok, hakem kanıtı yok.", "alt_soru": []},
-  {"aday_no": "A02", "karar": "insana_sor", "oncelik": 3, "gerekce": "Konu doğrudan ilgili (yapay zekâ destekli SSBI, kullanıcı güçlendirme). Ancak OpenAlex yayın yeri vermiyor; Crossref aynı DOI'yi 'Educational Administration: Theory and Practice' dergisinde gösteriyor (konu-dergi uyumsuzluğu). Hakem kanıtı yok.", "not": "Dergi kimliği ve hakem süreci elle doğrulanmadan kullanılmamalı.", "alt_soru": ["ozerklik"]},
-  {"aday_no": "A03", "karar": "insana_sor", "oncelik": 2, "derleme": true, "gerekce": "Bütünleştirici literatür derlemesi (özete göre); SSBI, veri okuryazarlığı ve yönetişim ilişkisini doğrudan ele alıyor — düzenleyici değişkenler için bağlam. Derleme olduğu için birincil çalışma sayısına katılmaz. Hakem kanıtı (DOAJ/kayıt listesi) bulunamadı; IGI Global dergisi.", "not": "OpenAlex dil alanı 'ng' (hatalı etiket); OA bağlantısı yanıt vermedi.", "alt_soru": ["okuryazarlik", "yonetisim"]},
-  {"aday_no": "A04", "karar": "insana_sor", "oncelik": 2, "gerekce": "SSBI tanımı için sık atıf alan kavramsal kaynak (OpenAlex atıf: 150). Özet yok, açık erişim yok: yalnız künye düzeyinde. Tam metin kurumsal erişimle sağlanırsa tanım/çerçeve için kullanılabilir; bulgu dayanağı olamaz.", "not": "Dergi hakem kaydı dolaylı (Norveç/JUFO). Makale türü (ör. kavram yazısı) tam metinden teyit edilmeli.", "alt_soru": ["tanim"]},
-  {"aday_no": "A05", "karar": "dahil", "gerekce": "BI yeteneğinin karar verme hızı ve kapsamlılığı ile firma performansı ilişkisini inceliyor (özete göre); 'hız' alt sorusuna doğrudan katkı. SSBI'ye özgü değil, genel BI — genelleme sınırı raporda belirtilmeli. Dergi düzeyinde dolaylı hakem kanıtı.", "not": "Erişim yalnız özet; yöntem ayrıntıları özetten fazlasını gerektirir.", "alt_soru": ["hiz"]},
-  {"aday_no": "A06", "karar": "insana_sor", "oncelik": 2, "gerekce": "Türkçe; iş zekâsı sistemlerinde karar verme başarısını etkileyen etmenler (özete göre). TR literatüründe az sayıdaki ilgili çalışmadan biri; tam metin açık. Hakem kanıtı DOAJ/kayıt listelerinde bulunamadı.", "not": "Dergi sayfası veya TR Dizin kaydından hakem süreci elle kontrol edilmeli. Dergi adı farkı yalnız yazım ('&' / 'And').", "alt_soru": ["kalite"]},
-  {"aday_no": "A07", "karar": "dahil", "temel": true, "gerekce": "Temel kaynak (2013): SSBI'yi uzman olmayan kullanıcıların durumsal verilerle karar vermesi olarak tanımlıyor (özete göre). Yalnız tanım/kavramsal çerçeve için; etki bulgusu kaynağı değil. Dolaylı hakem kanıtı.", "not": "Crossref başlığı alt başlıksız ('Fusion Cubes'); yazar/yıl/dergi eşleşiyor.", "alt_soru": ["tanim", "ozerklik"]},
-  {"aday_no": "A08", "karar": "insana_sor", "oncelik": 3, "gerekce": "Power BI panolarının yönetsel karar hızı ve doğruluğuna etkisi için bir değerlendirme yöntemi önerdiğini belirtiyor (özete göre); ampirik veri özette belirtilmemiş. Hakem kanıtı yok.", "alt_soru": ["hiz", "kalite"]},
-  {"aday_no": "A09", "karar": "haric", "gerekce": "Yalnız künye: yayın yeri, DOI ve özet yok; hakemli dergi makalesi olduğu doğrulanamadı.", "alt_soru": []},
-  {"aday_no": "A10", "karar": "haric", "gerekce": "İsveççe özet; yayın yeri ve DOI yok, depo kaydı görünümünde (tez olasılığı). Hakemli dergi makalesi değil. Konu (SSBI veri yönetişimi) ilgili olsa da sözleşme kapsamı dışında.", "alt_soru": ["yonetisim"]},
-  {"aday_no": "A11", "karar": "dahil", "gerekce": "SSBI uygulamasında bilgi çalışanlarının/raporlama kullanıcılarının bakış açısını ve geliştirici-kullanıcı etkileşimini ele alan uygulama çalışması (özete göre); kullanıcı özerkliği alt sorusu. Dolaylı hakem kanıtı.", "not": "Yalnız özet erişimi.", "alt_soru": ["ozerklik"]},
-  {"aday_no": "A12", "karar": "dahil", "gerekce": "BI desteğiyle alınan kararların algılanan kalitesinin öncüllerine dair doğrulanmış araştırma modeli (özete göre); 'kalite' alt sorusuna doğrudan katkı. Genel BI, SSBI'ye özgü değil. Dolaylı hakem kanıtı.", "not": "Yalnız özet erişimi.", "alt_soru": ["kalite"]},
-  {"aday_no": "A13", "karar": "haric", "gerekce": "Açık kaynak iş zekâsı uygulamasının geliştirilmesi (özete göre); karar sonuçları veya kullanıcı özerkliği incelenmiyor.", "alt_soru": []},
-  {"aday_no": "A14", "karar": "insana_sor", "oncelik": 1, "gerekce": "Bulut tabanlı SSBI araçlarında iş bilişimi bilgisinin araç kullanımına ve karar verme performansına etkisini deneysel düzenle inceliyor (özete göre); veri okuryazarlığına yakın bir düzenleyici ve karar kalitesi için doğrudan ilgili. Hakem kanıtı (DOAJ/kayıt listesi) bulunamadı.", "not": "Yayıncı: Universal Wiser Publisher. Hakem süreci dergi sayfasından teyit edilirse Dahil'e alınmalı.", "alt_soru": ["kalite", "okuryazarlik"]},
-  {"aday_no": "A15", "karar": "haric", "gerekce": "RePEc depo kaydı (2014); dergi bilgisi ve DOI yok, hakemli dergi makalesi olduğu doğrulanamadı. Yükseköğretim KPI odaklı.", "alt_soru": []},
-  {"aday_no": "A16", "karar": "haric", "gerekce": "Üst veri tutarsız: başlık COVID-19 döneminde self-servis analitik, özet ise Filipinler analitik işgücü raporunu anlatıyor; hangi içeriğin doğru olduğu doğrulanamadı. Academia Letters için hakem kanıtı yok.", "alt_soru": []},
-  {"aday_no": "A17", "karar": "insana_sor", "oncelik": 3, "gerekce": "SSBI ve büyük veri döneminde veri yönetişimi üzerine öğretim vakası (başlığa göre; özet yok). Yönetişim tartışması için bağlam olabilir, ancak ampirik bulgu kaynağı değil. Yalnız künye.", "not": "Dergi düzeyinde dolaylı hakem kanıtı.", "alt_soru": ["yonetisim"]},
-  {"aday_no": "A18", "karar": "insana_sor", "oncelik": 1, "gerekce": "BI ve dinamik yeteneklerin yönetsel karar kalitesine etkisini, karar hızını aracı değişken alarak inceleyen nicel çalışma (özete göre); hız ve kalite alt sorularına doğrudan katkı. Genel BI. Hakem kanıtı bulunamadı; yeni (2026) ve henüz atıf almamış.", "not": "Tam metin açık erişimde; hakem süreci dergi sayfasından teyit edilmeli.", "alt_soru": ["hiz", "kalite"]},
-  {"aday_no": "A19", "karar": "haric", "gerekce": "Yükseköğretimde tedarik zinciri için iş zekâsı karar destek sistemi uygulaması geliştirme (özete göre); karar sonuçlarının ölçümü özette belirtilmemiş.", "alt_soru": []},
-  {"aday_no": "A20", "karar": "haric", "gerekce": "Teknik kitap/kılavuz (PowerPivot); hakemli makale değil.", "alt_soru": []},
-  {"aday_no": "A21", "karar": "insana_sor", "oncelik": 1, "gerekce": "SSBI kullanımının karar desteğindeki olası olumsuz etkileri: 70 öğrenci grubunda veri modelleme bilgisi ile sistemi uygulama yeteneği arasında ilişki ve veri küpü tutarsızlıklarından doğan ciddi hatalar (özete göre). Veri okuryazarlığı düzenleyicisi için doğrudan ilgili. Yayın yeri ve DOI yok; konferans bildirisi olabilir.", "not": "Yayın yeri ve hakem süreci elle belirlenmeli; hakemli bildiri ise ikincil kaynak türü olarak kabul edilebilir.", "alt_soru": ["okuryazarlik", "kalite"]},
-  {"aday_no": "A22", "karar": "haric", "gerekce": "Genel BI ve veriye dayalı karar verme tanıtımı; özette ampirik yöntem belirtilmemiş, SSBI'ye özgü değil. Hakem kanıtı yok.", "alt_soru": []},
-  {"aday_no": "A23", "karar": "haric", "gerekce": "Mimari referans modeli ve platform karşılaştırması (özette 'illustrative capability scores'); karar sonuçlarına dair ampirik veri belirtilmemiş. Hakem kanıtı yok. Yönetişim kontrolleri için yalnız ikincil bağlam olabilir.", "alt_soru": []},
-  {"aday_no": "A24", "karar": "dahil", "gerekce": "SSBI ve analitik uygulama senaryoları için taksonomi (özete göre); BT dışı kullanıcıların bağımsızlık düzeylerini ayırt etmek için kullanıcı özerkliği alt sorusuna kavramsal katkı. Dolaylı hakem kanıtı; tam metin açık erişim.", "alt_soru": ["ozerklik"]},
-  {"aday_no": "A25", "karar": "dahil", "gerekce": "Türkiye'deki STK'larda BI'nin karar kalitesi, örgütsel etkinlik ve performansa etkisi; veri kalitesinin rolü (özete göre). 'Kalite' alt sorusu ve Türkiye bağlamı. Hakem süreci DOAJ kaydıyla doğrulandı; tam metin açık erişim.", "alt_soru": ["kalite"]},
-  {"aday_no": "A26", "karar": "haric", "gerekce": "İş zekâsı yazılımı alternatiflerinin çok kriterli karar yöntemiyle seçimi (özete göre); BI'nin örgütsel karar süreçlerine etkisi incelenmiyor.", "alt_soru": []},
-  {"aday_no": "A27", "karar": "haric", "gerekce": "Teknik kitap (SQL Server 2014); hakemli makale değil.", "alt_soru": []},
-  {"aday_no": "A28", "karar": "haric", "gerekce": "OSTI depo kaydı; SSBI başarısızlık nedenleri ve merkezi yaklaşım önerisi (özete göre). Hakemli dergi makalesi olduğu doğrulanamadı. Yönetişim tartışması için yalnız gri literatür.", "alt_soru": ["yonetisim"]},
-  {"aday_no": "A29", "karar": "haric", "gerekce": "Yalnız künye: yayın yeri, DOI ve özet yok (tez olasılığı); hakemli dergi makalesi olduğu doğrulanamadı.", "alt_soru": ["yonetisim"]},
-  {"aday_no": "A30", "karar": "haric", "gerekce": "SSBI için veri hazırlama adımlarını tahmin eden teknik yöntem (özete göre); karar hızı/kalitesi veya örgütsel etki incelenmiyor.", "alt_soru": []}
+ {
+  "aday_no": "A01",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "SSBI ile stok-tükenme panosu ve sipariş planı tasarımı; karar hızı/kalitesi veya özerklik ölçümü özette belirtilmemiş. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "haric",
+    "eski_gerekce": "Özete göre çıktı bir stok-tükenme panosu ve sipariş planı tasarımı; karar hızı/kalitesi veya kullanıcı özerkliği ölçümü özette belirtilmemiş. DOI yok, hakem kanıtı yok.",
+    "yeni_karar": "haric",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ]
+ },
+ {
+  "aday_no": "A02",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "ozerklik"
+  ],
+  "gerekce": "Yapay zekâ destekli SSBI ve kullanıcı güçlendirme üzerine kavramsal inceleme (özete göre); ampirik yöntem özette belirtilmemiş. — Hakem dayanağı yalnız derginin kendi beyanı (dizin/yayıncı beyanı/makale izi yok); doğrulanabilirlik düşük.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "insana_sor",
+    "eski_gerekce": "Konu doğrudan ilgili (yapay zekâ destekli SSBI, kullanıcı güçlendirme). Ancak OpenAlex yayın yeri vermiyor; Crossref aynı DOI'yi 'Educational Administration: Theory and Practice' dergisinde gösteriyor (konu-dergi uyumsuzluğu). Hakem kanıtı yok.",
+    "yeni_karar": "insana_sor",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ],
+  "oncelik": 2,
+  "not": "Üst veri çözümü: OpenAlex yayın yeri boş; Crossref 'Educational Administration: Theory and Practice' (Green Publication). DOI 2024-10-23'te oluşturulmuş, yayın yılı 2021 (cilt 27, sayı 4 DOI'de). Dergi kapsamı eğitim yönetimi; makale BI. Önceki raporda 'tam metin (yasal OA)' yazılması hataydı: yalnız HTML açılış sayfası yanıt vermişti; indirilen PDF'te DOI/başlık bulunamadı. İki kaynağın alanları ayrı tutuldu."
+ },
+ {
+  "aday_no": "A03",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "okuryazarlik",
+   "yonetisim"
+  ],
+  "gerekce": "Veri demokratikleşmesi, SSBI ve veri okuryazarlığı/yönetişimi ilişkisini ele alan literatür derlemesi (özete göre); birincil bulgu kaynağı değil. — Dergi makalesi; hakem dayanağı bulunamadı veya politika sayfası erişim engeli verdi.",
+  "derleme": true,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "insana_sor",
+    "eski_gerekce": "Bütünleştirici literatür derlemesi (özete göre); SSBI, veri okuryazarlığı ve yönetişim ilişkisini doğrudan ele alıyor — düzenleyici değişkenler için bağlam. Derleme olduğu için birincil çalışma sayısına katılmaz. Hakem kanıtı (DOAJ/kayıt listesi) bulunamadı; IGI Global dergisi.",
+    "yeni_karar": "insana_sor",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A04",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "tanim"
+  ],
+  "gerekce": "Başlığa göre SSBI'nin kavramsal tanımı; özet yok, içerik kararı kesin değil. — Özet yok veya geçersiz; yalnız başlıkla kesin karar verilmedi.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "insana_sor",
+    "eski_gerekce": "SSBI tanımı için sık atıf alan kavramsal kaynak (OpenAlex atıf: 150). Özet yok, açık erişim yok: yalnız künye düzeyinde. Tam metin kurumsal erişimle sağlanırsa tanım/çerçeve için kullanılabilir; bulgu dayanağı olamaz.",
+    "yeni_karar": "insana_sor",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A05",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "hiz"
+  ],
+  "gerekce": "Genel BI yeteneği → karar hızı, kapsamlılığı ve firma performansı (özete göre). SSBI'ye özgü değil; yalnız bağlam. — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "dahil",
+    "eski_gerekce": "BI yeteneğinin karar verme hızı ve kapsamlılığı ile firma performansı ilişkisini inceliyor (özete göre); 'hız' alt sorusuna doğrudan katkı. SSBI'ye özgü değil, genel BI — genelleme sınırı raporda belirtilmeli. Dergi düzeyinde dolaylı hakem kanıtı.",
+    "yeni_karar": "dahil",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ],
+  "rol": "baglam_genel_bi"
+ },
+ {
+  "aday_no": "A06",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kalite"
+  ],
+  "gerekce": "Türkçe; iş zekâsı sistemlerinde karar verme başarısını etkileyen etmenler (özete göre). SSBI'ye özgü değil. — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "insana_sor",
+    "eski_gerekce": "Türkçe; iş zekâsı sistemlerinde karar verme başarısını etkileyen etmenler (özete göre). TR literatüründe az sayıdaki ilgili çalışmadan biri; tam metin açık. Hakem kanıtı DOAJ/kayıt listelerinde bulunamadı.",
+    "yeni_karar": "insana_sor",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ],
+  "oncelik": 2,
+  "not": "OpenAlex ve Crossref dergi adları yalnız '&' / 'And' farkıyla ayrışıyordu; aynı dergi (çelişki değil)."
+ },
+ {
+  "aday_no": "A07",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "tanim"
+  ],
+  "gerekce": "2013 temel kaynak: SSBI'yi uzman olmayan kullanıcıların karar sürecini durumsal veriyle zenginleştirmesi olarak tanımlıyor (özete göre). Etki bulgusu değil. — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": false,
+  "temel": true,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "dahil",
+    "eski_gerekce": "Temel kaynak (2013): SSBI'yi uzman olmayan kullanıcıların durumsal verilerle karar vermesi olarak tanımlıyor (özete göre). Yalnız tanım/kavramsal çerçeve için; etki bulgusu kaynağı değil. Dolaylı hakem kanıtı.",
+    "yeni_karar": "dahil",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ],
+  "rol": "tanim_kuram",
+  "not": "Kimlik notu: ilk keşif çalıştırmasında (Crossref ön filtresi eklenmeden önce, karar verilmeden) A07 kimliği sıra numarasıyla başka bir kayda ('Business Process Optimization, Cognitive Decision-Making Algorithms…', Journal of Self-Governance and Management) verilmişti; filtre sonrası havuz yeniden sıralanınca bu makaleye geçti. 'Konu dışı' görünümü o kayda aitti. Artık kimlikler kimlik_kaydi.json ile sabit."
+ },
+ {
+  "aday_no": "A08",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "hiz",
+   "kalite"
+  ],
+  "gerekce": "Power BI panolarının yönetsel karar hızı/doğruluğuna etkisi için değerlendirme yaklaşımı (özete göre); ampirik veri özette belirtilmemiş. — Hakem dayanağı yalnız derginin kendi beyanı (dizin/yayıncı beyanı/makale izi yok); doğrulanabilirlik düşük.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "insana_sor",
+    "eski_gerekce": "Power BI panolarının yönetsel karar hızı ve doğruluğuna etkisi için bir değerlendirme yöntemi önerdiğini belirtiyor (özete göre); ampirik veri özette belirtilmemiş. Hakem kanıtı yok.",
+    "yeni_karar": "insana_sor",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A09",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "hiz",
+   "kalite"
+  ],
+  "gerekce": "Başlık doğrudan ilgili (yönetsel karar verme ve SSBI araçları); özet ve yayın yeri yok, içerik kararı kesin değil. — Özet yok veya geçersiz; yalnız başlıkla kesin karar verilmedi.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "haric",
+    "eski_gerekce": "Yalnız künye: yayın yeri, DOI ve özet yok; hakemli dergi makalesi olduğu doğrulanamadı.",
+    "yeni_karar": "insana_sor",
+    "neden": "v2 yeniden eleme: Özet yok veya geçersiz; yalnız başlıkla kesin karar verilmedi."
+   }
+  ],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A10",
+  "karar": "haric",
+  "kural": "K3",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetisim"
+  ],
+  "gerekce": "SSBI veri yönetişimi yönergeleri (İsveççe özet). Bağlantı Lund Üniversitesi öğrenci çalışmaları arşivinde (student-papers): öğrenci tezi. — Hakemli dergi makalesi değil veya yayın türü doğrulanamadı.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "haric",
+    "eski_gerekce": "İsveççe özet; yayın yeri ve DOI yok, depo kaydı görünümünde (tez olasılığı). Hakemli dergi makalesi değil. Konu (SSBI veri yönetişimi) ilgili olsa da sözleşme kapsamı dışında.",
+    "yeni_karar": "haric",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ]
+ },
+ {
+  "aday_no": "A11",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "ozerklik"
+  ],
+  "gerekce": "SSBI uygulamasında bilgi çalışanı/raporlama kullanıcısı bakışı ve geliştirici-kullanıcı etkileşimi (özete göre). — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "dahil",
+    "eski_gerekce": "SSBI uygulamasında bilgi çalışanlarının/raporlama kullanıcılarının bakış açısını ve geliştirici-kullanıcı etkileşimini ele alan uygulama çalışması (özete göre); kullanıcı özerkliği alt sorusu. Dolaylı hakem kanıtı.",
+    "yeni_karar": "dahil",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ],
+  "rol": "destekleyici_ssbi"
+ },
+ {
+  "aday_no": "A12",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kalite"
+  ],
+  "gerekce": "BI desteğiyle alınan kararların algılanan kalitesinin öncülleri, sınanmış model (özete göre). Genel BI; SSBI'ye özgü değil. — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "dahil",
+    "eski_gerekce": "BI desteğiyle alınan kararların algılanan kalitesinin öncüllerine dair doğrulanmış araştırma modeli (özete göre); 'kalite' alt sorusuna doğrudan katkı. Genel BI, SSBI'ye özgü değil. Dolaylı hakem kanıtı.",
+    "yeni_karar": "dahil",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ],
+  "rol": "baglam_genel_bi"
+ },
+ {
+  "aday_no": "A13",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Açık kaynak iş zekâsı uygulaması geliştirme (özete göre); karar sonuçları incelenmiyor. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "haric",
+    "eski_gerekce": "Açık kaynak iş zekâsı uygulamasının geliştirilmesi (özete göre); karar sonuçları veya kullanıcı özerkliği incelenmiyor.",
+    "yeni_karar": "haric",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ]
+ },
+ {
+  "aday_no": "A14",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kalite",
+   "okuryazarlik"
+  ],
+  "gerekce": "Bulut tabanlı SSBI'de iş bilişimi bilgisinin araç kullanımı ve karar performansına etkisi, deneysel düzen (özete göre). — Dergi makalesi; hakem dayanağı bulunamadı veya politika sayfası erişim engeli verdi.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "insana_sor",
+    "eski_gerekce": "Bulut tabanlı SSBI araçlarında iş bilişimi bilgisinin araç kullanımına ve karar verme performansına etkisini deneysel düzenle inceliyor (özete göre); veri okuryazarlığına yakın bir düzenleyici ve karar kalitesi için doğrudan ilgili. Hakem kanıtı (DOAJ/kayıt listesi) bulunamadı.",
+    "yeni_karar": "insana_sor",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ],
+  "oncelik": 1
+ },
+ {
+  "aday_no": "A15",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Yükseköğretim yönetimi için SSBI ve KPI'lar (özete göre); karar sonucu ölçümü belirtilmemiş. Bağlantı ISBN'li konferans kitabı PDF'i (bildiri). — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "haric",
+    "eski_gerekce": "RePEc depo kaydı (2014); dergi bilgisi ve DOI yok, hakemli dergi makalesi olduğu doğrulanamadı. Yükseköğretim KPI odaklı.",
+    "yeni_karar": "haric",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ]
+ },
+ {
+  "aday_no": "A16",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "ozet_gecersiz",
+  "alt_soru": [],
+  "gerekce": "Başlık ilgili (COVID-19 döneminde self-servis analitik ve karar). OpenAlex özeti başka bir çalışmaya ait (Filipinler analitik işgücü raporu), Crossref'te özet yok: içerik başlık dışında değerlendirilemedi. — Özet yok veya geçersiz; yalnız başlıkla kesin karar verilmedi.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "haric",
+    "eski_gerekce": "Üst veri tutarsız: başlık COVID-19 döneminde self-servis analitik, özet ise Filipinler analitik işgücü raporunu anlatıyor; hangi içeriğin doğru olduğu doğrulanamadı. Academia Letters için hakem kanıtı yok.",
+    "yeni_karar": "insana_sor",
+    "neden": "v2 yeniden eleme: Özet yok veya geçersiz; yalnız başlıkla kesin karar verilmedi."
+   }
+  ],
+  "oncelik": 3,
+  "not": "Kimlik notu: ilk keşif çalıştırmasında A16 da başka bir Crossref kaydına ('Industrial Artificial Intelligence, Business Process Optimization…') verilmişti. Üst veri çözümü: künye (başlık, yazarlar, yıl, dergi) OpenAlex ve Crossref'te tutarlı; çelişki yalnız OpenAlex özetinde (başka bir rapora ait). Crossref'te özet yok. Özet geçersiz sayıldı, kayıtlar birleştirilmedi."
+ },
+ {
+  "aday_no": "A17",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "yonetisim"
+  ],
+  "gerekce": "Başlığa göre SSBI ve büyük veri döneminde veri yönetişimi öğretim vakası; özet yok. — Özet yok veya geçersiz; yalnız başlıkla kesin karar verilmedi.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "insana_sor",
+    "eski_gerekce": "SSBI ve büyük veri döneminde veri yönetişimi üzerine öğretim vakası (başlığa göre; özet yok). Yönetişim tartışması için bağlam olabilir, ancak ampirik bulgu kaynağı değil. Yalnız künye.",
+    "yeni_karar": "insana_sor",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A18",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "hiz",
+   "kalite"
+  ],
+  "gerekce": "BI ve dinamik yetenekler → yönetsel karar kalitesi, karar hızı aracı (özete göre). Genel BI. — Dergi makalesi; hakem dayanağı bulunamadı veya politika sayfası erişim engeli verdi.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "insana_sor",
+    "eski_gerekce": "BI ve dinamik yeteneklerin yönetsel karar kalitesine etkisini, karar hızını aracı değişken alarak inceleyen nicel çalışma (özete göre); hız ve kalite alt sorularına doğrudan katkı. Genel BI. Hakem kanıtı bulunamadı; yeni (2026) ve henüz atıf almamış.",
+    "yeni_karar": "insana_sor",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ],
+  "oncelik": 1
+ },
+ {
+  "aday_no": "A19",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Yükseköğretim tedarik zinciri için BI karar destek uygulaması geliştirme; karar sonucu ölçümü özette yok. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "haric",
+    "eski_gerekce": "Yükseköğretimde tedarik zinciri için iş zekâsı karar destek sistemi uygulaması geliştirme (özete göre); karar sonuçlarının ölçümü özette belirtilmemiş.",
+    "yeni_karar": "haric",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ]
+ },
+ {
+  "aday_no": "A20",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "PowerPivot teknik kitabı/kılavuzu; araştırma çalışması değil. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "haric",
+    "eski_gerekce": "Teknik kitap/kılavuz (PowerPivot); hakemli makale değil.",
+    "yeni_karar": "haric",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ]
+ },
+ {
+  "aday_no": "A21",
+  "karar": "insana_sor",
+  "kural": "K4",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "okuryazarlik",
+   "kalite"
+  ],
+  "gerekce": "SSBI'nin karar desteğindeki olumsuz etkileri: 70 öğrenci grubunda veri modelleme bilgisi ile uygulama yeteneği ilişkisi ve veri küpü kaynaklı hatalar (özete göre). Bağlantı NOKOBIT konferans bildirisi. — Konferans bildirisi: içerik ilgili, ancak sözleşme kapsamı hakemli dergi makalesi; kapsam kararı sizde.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "insana_sor",
+    "eski_gerekce": "SSBI kullanımının karar desteğindeki olası olumsuz etkileri: 70 öğrenci grubunda veri modelleme bilgisi ile sistemi uygulama yeteneği arasında ilişki ve veri küpü tutarsızlıklarından doğan ciddi hatalar (özete göre). Veri okuryazarlığı düzenleyicisi için doğrudan ilgili. Yayın yeri ve DOI yok; konferans bildirisi olabilir.",
+    "yeni_karar": "insana_sor",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ],
+  "oncelik": 1
+ },
+ {
+  "aday_no": "A22",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Genel BI ve veriye dayalı karar verme tanıtımı; ampirik yöntem özette belirtilmemiş. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "haric",
+    "eski_gerekce": "Genel BI ve veriye dayalı karar verme tanıtımı; özette ampirik yöntem belirtilmemiş, SSBI'ye özgü değil. Hakem kanıtı yok.",
+    "yeni_karar": "haric",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ]
+ },
+ {
+  "aday_no": "A23",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetisim"
+  ],
+  "gerekce": "SSBI mimari referans modeli ve platform karşılaştırması ('illustrative capability scores'); karar sonucu verisi yok. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "haric",
+    "eski_gerekce": "Mimari referans modeli ve platform karşılaştırması (özette 'illustrative capability scores'); karar sonuçlarına dair ampirik veri belirtilmemiş. Hakem kanıtı yok. Yönetişim kontrolleri için yalnız ikincil bağlam olabilir.",
+    "yeni_karar": "haric",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ]
+ },
+ {
+  "aday_no": "A24",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "ozerklik"
+  ],
+  "gerekce": "SSBI ve analitik uygulama senaryoları taksonomisi; kullanıcı bağımsızlık düzeylerini ayırt ediyor (özete göre). Kavramsal çerçeve. — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "dahil",
+    "eski_gerekce": "SSBI ve analitik uygulama senaryoları için taksonomi (özete göre); BT dışı kullanıcıların bağımsızlık düzeylerini ayırt etmek için kullanıcı özerkliği alt sorusuna kavramsal katkı. Dolaylı hakem kanıtı; tam metin açık erişim.",
+    "yeni_karar": "dahil",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ],
+  "rol": "tanim_kuram"
+ },
+ {
+  "aday_no": "A25",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kalite"
+  ],
+  "gerekce": "Türkiye'deki STK'larda BI → karar kalitesi, etkinlik ve performans; veri kalitesinin rolü (özete göre). Genel BI. — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "dahil",
+    "eski_gerekce": "Türkiye'deki STK'larda BI'nin karar kalitesi, örgütsel etkinlik ve performansa etkisi; veri kalitesinin rolü (özete göre). 'Kalite' alt sorusu ve Türkiye bağlamı. Hakem süreci DOAJ kaydıyla doğrulandı; tam metin açık erişim.",
+    "yeni_karar": "dahil",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ],
+  "rol": "baglam_genel_bi"
+ },
+ {
+  "aday_no": "A26",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş zekâsı yazılımı seçimi için çok kriterli karar yöntemi; BI'nin örgütsel karar sürecine etkisi incelenmiyor. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "haric",
+    "eski_gerekce": "İş zekâsı yazılımı alternatiflerinin çok kriterli karar yöntemiyle seçimi (özete göre); BI'nin örgütsel karar süreçlerine etkisi incelenmiyor.",
+    "yeni_karar": "haric",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ]
+ },
+ {
+  "aday_no": "A27",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "SQL Server 2014 teknik kitabı; araştırma değil. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "haric",
+    "eski_gerekce": "Teknik kitap (SQL Server 2014); hakemli makale değil.",
+    "yeni_karar": "haric",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ]
+ },
+ {
+  "aday_no": "A28",
+  "karar": "haric",
+  "kural": "K3",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetisim"
+  ],
+  "gerekce": "SSBI başarısızlık nedenleri ve merkezi yaklaşım önerisi (özete göre). OSTI rapor kaydı (gri literatür). — Hakemli dergi makalesi değil veya yayın türü doğrulanamadı.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "haric",
+    "eski_gerekce": "OSTI depo kaydı; SSBI başarısızlık nedenleri ve merkezi yaklaşım önerisi (özete göre). Hakemli dergi makalesi olduğu doğrulanamadı. Yönetişim tartışması için yalnız gri literatür.",
+    "yeni_karar": "haric",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ]
+ },
+ {
+  "aday_no": "A29",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "yonetisim"
+  ],
+  "gerekce": "Başlığa göre SSA yönetişimi vaka çalışması; özet ve yayın yeri yok, içerik kararı kesin değil. — Özet yok veya geçersiz; yalnız başlıkla kesin karar verilmedi.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "haric",
+    "eski_gerekce": "Yalnız künye: yayın yeri, DOI ve özet yok (tez olasılığı); hakemli dergi makalesi olduğu doğrulanamadı.",
+    "yeni_karar": "insana_sor",
+    "neden": "v2 yeniden eleme: Özet yok veya geçersiz; yalnız başlıkla kesin karar verilmedi."
+   }
+  ],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A30",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "SSBI için veri hazırlama adımlarını tahmin eden teknik yöntem; örgütsel karar sonucu incelenmiyor. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [
+   {
+    "tarih": "2026-11-15",
+    "eski_karar": "haric",
+    "eski_gerekce": "SSBI için veri hazırlama adımlarını tahmin eden teknik yöntem (özete göre); karar hızı/kalitesi veya örgütsel etki incelenmiyor.",
+    "yeni_karar": "haric",
+    "neden": "Karar değişmedi; gerekçe v2 ölçütleriyle yeniden yazıldı."
+   }
+  ]
+ },
+ {
+  "aday_no": "A31",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kalite"
+  ],
+  "gerekce": "Çevresel iş zekâsı → sürdürülebilir stratejik karar kalitesi, yeşil stratejik çeviklik (özete göre). Genel BI, özel alan. — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A32",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Kamu kurumunda iş zekâsı ve veri madenciliği ile personel memnuniyeti ölçümü uygulaması; karar sonucu incelenmiyor. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A33",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Sigortacılıkta müşteri desteği ve BI (2013); yayın yeri/tür belirtilmemiş, karar sonucu odakta değil. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A34",
+  "karar": "insana_sor",
+  "kural": "K4",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "ozerklik",
+   "okuryazarlik"
+  ],
+  "gerekce": "SSA'da kullanıcıların anlamlandırma süreçleri ve veriye dayalı karar; 21 uzman görüşmesi, süreç modeli (özete göre). Bağlantı ECIS 2026 bildirisi. — Konferans bildirisi: içerik ilgili, ancak sözleşme kapsamı hakemli dergi makalesi; kapsam kararı sizde.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 1
+ },
+ {
+  "aday_no": "A35",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "ozet_gecersiz",
+  "alt_soru": [
+   "yonetisim"
+  ],
+  "gerekce": "Başlık ilgili (SSBI federatif yönetişim). OpenAlex 'özeti' dergi anahtar kelime listesi (UGC-CARE...), makale özeti değil: içerik değerlendirilemedi. — Özet yok veya geçersiz; yalnız başlıkla kesin karar verilmedi.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A36",
+  "karar": "haric",
+  "kural": "K3",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "ozerklik"
+  ],
+  "gerekce": "SSBI'nin iş kullanıcıları ile BT arasındaki boşluğa etkisi, görüşmeler (özete göre). Bağlantı Lund Üniversitesi student-papers: öğrenci tezi. — Hakemli dergi makalesi değil veya yayın türü doğrulanamadı.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A37",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "kalite"
+  ],
+  "gerekce": "Başlığa göre BI yetenekleri ile karar kalitesi ilişkisi (Ürdün telekom); özet yok. — Özet yok veya geçersiz; yalnız başlıkla kesin karar verilmedi.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A38",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Muhasebede iş zekâsı çözümleri, kavramsal bakış; karar sonucu ampirik incelenmiyor. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A39",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analiz için kişiselleştirilmiş veri kümesi, veri erişim yönetimi (2010); araştırma sorusuyla ilgisiz. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A40",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "ozerklik",
+   "yonetisim",
+   "okuryazarlik"
+  ],
+  "gerekce": "SSBI kullanım niyetini etkileyen çalışan etmenleri, YEM ile anket: BI deneyimi, beklenen zaman tasarrufu, veri kalitesinin önemi; eğitimin gerekliliği (özete göre). — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A41",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tableau/Astrato/Power BI ile analitik mühendisliği derlemesi; karar sonucu ölçümü yok. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": true,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A42",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetisim"
+  ],
+  "gerekce": "Self-servis analitikte veri tüketicilerinin yönetişimi; gömülü kuram, değerlendirme matrisi (GOSSA) (özete göre). — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A43",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetisim",
+   "okuryazarlik"
+  ],
+  "gerekce": "SSBI&A'da sorumlulukların yönetişimi: sıradan kullanıcıların becerilerine göre self-servis sınırları, hatalı analiz riski (özete göre). — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A44",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Sağlıkta karar destek araçları (İZ, ML, YZ) genel değerlendirmesi; SSBI ve karar sonucu odakta değil. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A45",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlığa göre OLAP'ta özetlenebilirlik tespiti (teknik); özet yok, kesin değil. — Özet yok veya geçersiz; yalnız başlıkla kesin karar verilmedi.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A46",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "okuryazarlik"
+  ],
+  "gerekce": "Yönetim muhasebesinde SSBI uygulama başarı etmenleri; 28 makalelik sistematik derleme, kullanıcı yetkinliği vurgusu (özete göre). — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": true,
+  "temel": false,
+  "gecmis": [],
+  "rol": "destekleyici_ssbi"
+ },
+ {
+  "aday_no": "A47",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Bulut tabanlı BI çerçeveleri, genel tanıtım; ampirik yöntem belirtilmemiş. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A48",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Bulut tabanlı SSBI platformları 'kapsamlı derleme'; yöntem özette belirtilmemiş. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": true,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A49",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "hiz"
+  ],
+  "gerekce": "BI → karar verme hızı → firma performansı; insan-BI aracı uyumunun düzenleyici etkisi, 236 yanıt PLS-YEM (özete göre). Genel BI. — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "rol": "baglam_genel_bi"
+ },
+ {
+  "aday_no": "A50",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Kurumsal İZ raporlama ile performans analizi uygulaması; karar sonucu ölçümü yok. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A51",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "SpagoBI ile büyük veri ürün tanıtımı (2013). — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A52",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "ozerklik"
+  ],
+  "gerekce": "SSBI kullanıcıları (BT dışı) için pano tasarım ilkeleri (özete göre); karar sonucu ölçümü belirtilmemiş. — Hakem dayanağı yalnız derginin kendi beyanı (dizin/yayıncı beyanı/makale izi yok); doğrulanabilirlik düşük.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A53",
+  "karar": "insana_sor",
+  "kural": "K4",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "ozerklik"
+  ],
+  "gerekce": "SSA ve yapay zekâ sinerjisi ile veri demokratikleşmesi, kavramsal çerçeve; veri/analitiğe güven düzenleyici (özete göre). Bağlantı PACIS 2026 bildirisi. — Konferans bildirisi: içerik ilgili, ancak sözleşme kapsamı hakemli dergi makalesi; kapsam kararı sizde.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A54",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetisim"
+  ],
+  "gerekce": "BFSI'de Tableau/Power BI self-servis analitik yönetişimi, uygulama önerileri; Neliti depo kaydı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A55",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "ozerklik"
+  ],
+  "gerekce": "SSA benimseme niyeti: görev-teknoloji uyumu, uyumluluk ve kullanıcı güçlendirme; 211 iş kullanıcısı, YEM (özete göre). — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A56",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlığa göre BI olgunluğu ve hastane çevikliği; özet yok. — Özet yok veya geçersiz; yalnız başlıkla kesin karar verilmedi.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A57",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "tanim"
+  ],
+  "gerekce": "Türkçe karar destek sistemleri ve iş zekâsı literatür değerlendirmesi; kavramsal (TR tanımlar için). — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A58",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "tanim"
+  ],
+  "gerekce": "BI çevikliği göstergeleri sınıflaması (2013); SSBI'yi bir çeviklik önlemi olarak anıyor. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A59",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Bilişsel SSA mimarisi; genel/kavramsal, ampirik değerlendirme belirtilmemiş. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A60",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İşbirlikçi iş zekâsı yöntemleri; üniversite depo kaydı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A61",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Toplu taşımada İZ mimarisi, literatür incelemesi; karar sonucu yok. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A62",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Excel 2013 PowerPivot kitabı; araştırma değil. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A63",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "ozerklik",
+   "okuryazarlik"
+  ],
+  "gerekce": "SSBI uygulama zorlukları ve yönetimi; tek şirkette 6 görüşme, kullanıcı kaynaklı zorluklar modeli (özete göre). — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "rol": "destekleyici_ssbi"
+ },
+ {
+  "aday_no": "A64",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "SSBI platformlarında eğilimler, genel tanıtım; yöntem belirtilmemiş. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A65",
+  "karar": "insana_sor",
+  "kural": "K4",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "tanim",
+   "ozerklik"
+  ],
+  "gerekce": "SSBIA'nın durum değerlendirmesi: 60 makale, kullanıcı rolleri/uzmanlık/self-servis düzeyleri (özete göre). Derleme. Bağlantı ECIS 2020 bildirisi. — Konferans bildirisi: içerik ilgili, ancak sözleşme kapsamı hakemli dergi makalesi; kapsam kararı sizde.",
+  "derleme": true,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A66",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kalite"
+  ],
+  "gerekce": "BI 3.0 bağlamında karar süreci; kavramsal anlatım, ampirik yöntem belirtilmemiş. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A67",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Sağlık Bakanlığı'nda iş zekâsı algısı ile öğrenen örgüt ilişkisi; karar sonucu değişkeni değil. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A68",
+  "karar": "insana_sor",
+  "kural": "K3",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "okuryazarlik"
+  ],
+  "gerekce": "İsveççe; deneyimsiz kullanıcılar ve SSBI bilgi kullanımı (özete göre, kısa). Yayın yeri yok. — Hakemli dergi makalesi değil veya yayın türü doğrulanamadı.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 3,
+  "not": "Kayıt Q02'nin yeniden çalıştırmasında dönmedi (OpenAlex sonuç sayısı 75→73); önceki ham yanıttan korunuyor."
+ },
+ {
+  "aday_no": "A69",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "SSA planlama/uygulama kitabı (uygulayıcı kitabı); araştırma makalesi değil. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A70",
+  "karar": "insana_sor",
+  "kural": "K4",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "hiz",
+   "ozerklik"
+  ],
+  "gerekce": "SSBI'nin örgütsel çevikliğe katkısı (Finn.no, 12 görüşme): hızlı yanıt, veriye erişim (özete göre). Bağlantı PACIS 2017 bildirisi. — Konferans bildirisi: içerik ilgili, ancak sözleşme kapsamı hakemli dergi makalesi; kapsam kararı sizde.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A71",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Stratejik finans yönetimi için BI, genel anlatım. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A72",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Klinik mikrobiyolojide yapay zekâ; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A73",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Bir kuruluşun SSBI dönüşümü, uygulayıcı vaka anlatımı; yöntem belirtilmemiş. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A74",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetisim"
+  ],
+  "gerekce": "Büyük işletmelerde SSA yönetişim modelleri, genel öneriler; yöntem belirtilmemiş. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A75",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "ozerklik"
+  ],
+  "gerekce": "Rafineride zaman serisi verisiyle SSA kullanım örnekleri; karar sonucu ölçümü yok. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A76",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "BI benimseme için yapay zekâ olgunluk modeli; genel. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A77",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "YBS alanında ulusal yayın kaynaklarının değerlendirilmesi; konu dışı (bibliyometrik). — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A78",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlığa göre SSBI için yöntem ve model yönetim ambarı vaka çalışması (teknik); özet yok. — Özet yok veya geçersiz; yalnız başlıkla kesin karar verilmedi.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A79",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "okuryazarlik"
+  ],
+  "gerekce": "SSBI → müşteri memnuniyeti; BT dışı kullanıcıların düzenleyici etkisi, kullanıcı eğitimi, 325 yanıt (özete göre). Sonuç değişkeni karar değil. — Hakem dayanağı yalnız derginin kendi beyanı (dizin/yayıncı beyanı/makale izi yok); doğrulanabilirlik düşük.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A80",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tarım işletmelerinde BI ile pazarlama kararları çerçevesi; yayın yeri yok. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A81",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "ozerklik",
+   "okuryazarlik"
+  ],
+  "gerekce": "Üretim alanında SSBI, tasarım bilimi: verinin kullanıcı alan bilgisine göre sunulması gerekliliği (özete göre). — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "rol": "destekleyici_ssbi"
+ },
+ {
+  "aday_no": "A82",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ile SSBI aracı çerçevesi; teknik öneri. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A83",
+  "karar": "insana_sor",
+  "kural": "K4",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "ozerklik"
+  ],
+  "gerekce": "Kardiyolojide SSBI tasarım ilkeleri; 60 katılımcılı odak grupları (özete göre). Bağlantı AMCIS 2026 bildirisi. — Konferans bildirisi: içerik ilgili, ancak sözleşme kapsamı hakemli dergi makalesi; kapsam kararı sizde.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A84",
+  "karar": "insana_sor",
+  "kural": "K4",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetisim",
+   "ozerklik"
+  ],
+  "gerekce": "SSA iş sistemleriyle veri demokratikleşmesi; veri ve analitiğe güven (özete göre). Bağlantı ICIS 2025 bildirisi. — Konferans bildirisi: içerik ilgili, ancak sözleşme kapsamı hakemli dergi makalesi; kapsam kararı sizde.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A85",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kalite",
+   "okuryazarlik"
+  ],
+  "gerekce": "KOBİ'lerde BI → karar kalitesi ve sürdürülebilir performans; dijital okuryazarlık ve örgütsel hazırlık düzenleyici (karma yöntem, 200 KOBİ) (özete göre). Genel BI. — Dergi makalesi; hakem dayanağı bulunamadı veya politika sayfası erişim engeli verdi.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 1
+ },
+ {
+  "aday_no": "A86",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "SSBI'nin etkileri üzerine genel anlatım; yöntem belirtilmemiş. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A87",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "ozerklik"
+  ],
+  "gerekce": "SSBI ile veri demokratikleşmesi, genel anlatım; yöntem belirtilmemiş. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A88",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "KOBİ'lerde BI benimseme; dergi kapsamı (hukuk/çevre) konuyla uyumsuz görünüyor. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A89",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "hiz"
+  ],
+  "gerekce": "İspanyolca; BI'nin yöneticilere hızlı karar sağlaması, genel anlatım; yayın yeri yok. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A90",
+  "karar": "insana_sor",
+  "kural": "K4",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kalite"
+  ],
+  "gerekce": "ML destekli BI panoları → stratejik karar desteği; yarı deneysel, 400 profesyonel (özete göre). Yayın yeri belirtilmemiş. — Konferans bildirisi: içerik ilgili, ancak sözleşme kapsamı hakemli dergi makalesi; kapsam kararı sizde.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A91",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "hiz",
+   "kalite",
+   "ozerklik",
+   "okuryazarlik",
+   "yonetisim"
+  ],
+  "gerekce": "SSBI ile veri demokratikleşmesi, eylem araştırması (enerji şirketi): algılanan karar kalitesi, yanıt verebilirlik ve karar hızı arttı; eşitsiz veri okuryazarlığı ve yönetişim kısıtları sınırladı (özete göre). — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "rol": "cekirdek_ssbi",
+  "not": "Açık sürüm SSRN ön baskısı; dergi sürümü T&F'de (403). Ön baskıdan sayfa/ifade atfı yapılmamalı."
+ },
+ {
+  "aday_no": "A92",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "BI geliştirmede OLAP küpleri ve SSBI araçları değerlendirmesi; RePEc kaydı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A93",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "ozerklik"
+  ],
+  "gerekce": "Başlığa göre SSBI ile BT dışı kullanıcıların güçlendirilmesi; özet yok. — Özet yok veya geçersiz; yalnız başlıkla kesin karar verilmedi.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A94",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "kalite"
+  ],
+  "gerekce": "Başlığa göre karar süreçlerinde BI&A desteği, çoklu vaka (Decision Support Systems 2015); özet yok. — Özet yok veya geçersiz; yalnız başlıkla kesin karar verilmedi.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A95",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Power BI ile BI sistemi tasarımı ve uygulaması; karar sonucu ölçümü belirtilmemiş. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A96",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "okuryazarlik"
+  ],
+  "gerekce": "SSBI'yi topluluk temelli eğitimle ölçekleme; genel öneri, yöntem belirtilmemiş. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A97",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetisim"
+  ],
+  "gerekce": "Veri gölü üzerinde doğal dil arayüzlü SSA, üretim ortamı vaka anlatımı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A98",
+  "karar": "insana_sor",
+  "kural": "K4",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "tanim"
+  ],
+  "gerekce": "SSBI'nin BI tasarımcılarının tasarım durumunu nasıl değiştirdiği; satıcı görüşmeleri, PACT çerçevesi (özete göre). Yayın yeri yok (CiteSeerX). — Konferans bildirisi: içerik ilgili, ancak sözleşme kapsamı hakemli dergi makalesi; kapsam kararı sizde.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Kayıt Q02/Q04'ün yeniden çalıştırmasında dönmedi; önceki ham yanıttan korunuyor."
+ },
+ {
+  "aday_no": "A99",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Süreç otomasyonu ve BI bütünleştirmesi, genel. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A100",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "SSBI destekli BI mimarisi, tasarım bilimi; karar sonucu ölçümü yok. Bağlantı WI 2017 bildirisi. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A101",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "LLM ile SSA dönüşümü, genel anlatım. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A102",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tableau'nun MOORA ile değerlendirilmesi; araç seçimi. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A103",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Stratejik karar için BI ve veri analitiği, genel anlatım. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A104",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş ortağı gelir şeffaflığı için SSA portalları; karar sonucu odakta değil. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A105",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "LLM çoklu ajan çerçeveleri ve BI; genel. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A106",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ ile otomatik BI ve SSA; genel. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A107",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "BI'nin stratejik karar ve performansa rolü, genel anlatım. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A108",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "ozerklik",
+   "okuryazarlik",
+   "yonetisim"
+  ],
+  "gerekce": "SSBI zorlukları (veri erişimi, veri kalitesi, kullanıcı bağımsızlığı, eğitim) için başarı etmenleri; iki kuruluşta 24 görüşme (özete göre). — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A109",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Finansal risk izleme için YZ destekli BI çerçevesi; yayın yeri yok. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A110",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "ozerklik"
+  ],
+  "gerekce": "SSBI'de iş kullanıcıları için veri sorgulama öneri sistemi (DatAssistant), tasarım bilimi; teknik yapıt. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A111",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "SSA için çok kiracılı veri platformu mimarisi; genel. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A112",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Gömülü analitik ve büyük veri, genel anlatım. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A113",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Stratejik karar için veri analitiği ve BI, genel anlatım. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A114",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Halk bilimi (Yunus Emre); 'kendi kendine' ifadesiyle eşleşti. Q11/Q13 gürültüsü: arama terimi alakasız bağlamda eşleşti; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A115",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Türkiye'deki işletmelerde iş zekâsı kullanım düzeyi; 223 yönetici/son kullanıcı/geliştirici anketi (özete göre). Karar sonucu ölçümü özette belirtilmemiş; TR bağlamı. — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A116",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Matematik (Bi-univalent fonksiyonlar); 'Power BI' terimi alakasız eşleşti. Q11/Q13 gürültüsü: arama terimi alakasız bağlamda eşleşti; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A117",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Endonezce; perakendede Tableau ile SSBI pano prototipi; karar sonucu ölçülmemiş. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A118",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Endonezce; üretimde Power BI ile sıcaklık veri yönetimi (topluluk hizmeti dergisi); karar sonucu yok. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A119",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Kömürde kendiliğinden yanma; Q11/Q13 gürültüsü: arama terimi alakasız bağlamda eşleşti; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A120",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Rüzgâr türbini uzaktan izleme (IoT); konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A121",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Kadın sağlığı ('analitik-kesitsel' eşleşmesi). Q11/Q13 gürültüsü: arama terimi alakasız bağlamda eşleşti; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A122",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Türkçe; pazaryerinde Power BI ile örnek raporlama uygulaması; karar sonucu ölçülmemiş. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A123",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Ergenlerde yeme bozukluğu; Q11/Q13 gürültüsü: arama terimi alakasız bağlamda eşleşti; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A124",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "CBS tabanlı çatı tarımı karar analizi; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A125",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Mutfak şeflerinin dijital dönüşüm görüşü; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A126",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Siber güvenlik eğitim modülleri (Zenodo raporu); konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A127",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Pnömoni bibliyometrisi; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A128",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tip 1 diyabet; Q11/Q13 gürültüsü: arama terimi alakasız bağlamda eşleşti; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A129",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Yaşlılarda depresyon (başlığa göre); konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A130",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Probleme dayalı öğrenim; Q11/Q13 gürültüsü: arama terimi alakasız bağlamda eşleşti; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A131",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İstanbul trafik verisinin coğrafi görselleştirmesi; SSBI/karar sonucu değil. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A132",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Meme kanseri taraması; Q11/Q13 gürültüsü: arama terimi alakasız bağlamda eşleşti; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A133",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Gümrük verisinde robotik süreç otomasyonu ile stratejik içgörü; SSBI değil. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A134",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Felsefe (otodidakt); Q11/Q13 gürültüsü: arama terimi alakasız bağlamda eşleşti; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A135",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Uzaktan eğitim bibliyometrisi; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A136",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Permakültür CBS analizi; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A137",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Spor ekonomisi bibliyometrisi; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A138",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Sosyal yardım kuramı; Q11/Q13 gürültüsü: arama terimi alakasız bağlamda eşleşti; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A139",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Türkçe; otomotivde Power BI tabanlı akıllı raporlama karar destek sistemi tasarımı; karar sonucu ölçümü özette yok. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A140",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Özbekçe; İK sohbet botları; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A141",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Denetim firmalarında LinkedIn beceri analizi; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A142",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Hastanede yatış süresi; Q11/Q13 gürültüsü: arama terimi alakasız bağlamda eşleşti; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A143",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Akıllı telefon bağımlılığı tezleri; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A144",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Ebelik uygulaması; Q11/Q13 gürültüsü: arama terimi alakasız bağlamda eşleşti; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A145",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Somut olmayan kültürel miras; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A146",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Balkan restoran menüleri; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A147",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Türkiye'nin bilgisayar bilimi bilimsel üretkenliği (bibliyometri); konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A148",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Coğrafi işaretli gastronomik ürünler; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A149",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Türkçe; trafik kazalarının iş zekâsı aracıyla analizi; örgütsel karar sonucu değil. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A150",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetisim"
+  ],
+  "gerekce": "Türkiye sağlık açık veri kaynakları ve BI ile veri kalitesi analizi; SSBI karar sonucu değil. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A151",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "SQL enjeksiyonu savunması (başlığa göre); konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A152",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Power BI ile görselleştirme tabanlı karar destek sistemi; uygulama/tanıtım, karar sonucu ölçümü belirtilmemiş. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A153",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "okuryazarlik",
+   "ozerklik"
+  ],
+  "gerekce": "Oracle Analytics'te yapılandırılmış eğitimin BT dışı kullanıcıların self-servis görselleştirme yetkinliğine etkisi; 10 katılımcılı karma yöntem (özete göre). Küçük örneklem; karar sonucu ölçülmemiş. — Hakem dayanağı yalnız derginin kendi beyanı (dizin/yayıncı beyanı/makale izi yok); doğrulanabilirlik düşük.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A154",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık 'işbirlikçi BI ve self-servis haritalama'; özet A100'ün (WI 2017) özetiyle birebir aynı: olası kopya/üst veri sorunu. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "not": "Şüpheli: özeti A100'ün özetiyle birebir aynı (olası kopya)."
+ },
+ {
+  "aday_no": "A155",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetisim"
+  ],
+  "gerekce": "Sağlıkta analitik yönetişimi: Geisinger'de yönetişim yapısı, roller, veri yönetişimi (vaka) (özete göre). SSBI'ye özgü değil. — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A156",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kalite",
+   "okuryazarlik"
+  ],
+  "gerekce": "Konuşmalı iş analitiği (Text-to-SQL) ile son kullanıcı beceri açığı; YZ doğruluğu ve doğrulama etkinliğinin karar temeline etkisi, beklenen fayda modelleri (özete göre). Kuramsal model. — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "rol": "destekleyici_ssbi"
+ },
+ {
+  "aday_no": "A157",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "ozet_gecersiz",
+  "alt_soru": [],
+  "gerekce": "Başlık gömülü BI pazarı; özet A100'ün özetiyle birebir aynı ve başlıkla uyumsuz: içerik değerlendirilemedi, olası kopya. — Özet yok veya geçersiz; yalnız başlıkla kesin karar verilmedi.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 3,
+  "not": "Şüpheli: özeti A100'ün özetiyle birebir aynı ve başlıkla uyumsuz."
+ },
+ {
+  "aday_no": "A158",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "BI araçlarının evrimi, genel anlatım. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A159",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "ozet_gecersiz",
+  "alt_soru": [
+   "yonetisim"
+  ],
+  "gerekce": "Başlık veri yönetişimi ve veriye dayalı işletme; özet bozuk (Arapça dergi künyesi parçaları ve kesik metin): içerik değerlendirilemedi. — Özet yok veya geçersiz; yalnız başlıkla kesin karar verilmedi.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A160",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Auto-BI: BI modellerinin otomatik kurulması (teknik, VLDB); örgütsel karar sonucu değil. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A161",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "BI araçları ve iş büyümesi stratejileri, genel. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A162",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetisim"
+  ],
+  "gerekce": "Sağlıkta yönetişim odaklı federatif bulut analitiği; teknik mimari. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A163",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "tanim",
+   "ozerklik"
+  ],
+  "gerekce": "SSBI'nin yeni tanımı: iş kullanıcısının bilgi tüketicisinden bilgi yazarına dönüşümü; yüksek ortak üretim ve düşük bağımlılık ikiliği (özete göre). Kavramsal. — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "rol": "tanim_kuram"
+ },
+ {
+  "aday_no": "A164",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "BI ve analitik eğilimler (Zenodo); genel derleme. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": true,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A165",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetisim"
+  ],
+  "gerekce": "Google Analytics/Looker Studio raporlamada veri yönetişimi çerçeveleri; genel. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A166",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Veri siloları ve birleşik veri stratejisi; genel. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A167",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Veri bilimi genel tanıtımı; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A168",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Veri mühendisliği paradigmaları; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A169",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "ozerklik"
+  ],
+  "gerekce": "Endonezya vergi idaresinde 'son mil' analitik: son kullanıcıların kendi veri hatlarını kurması; uygulama araştırması (özete göre). Self-servis analitiğe yakın bağlam. — Dergi makalesi; hakem dayanağı bulunamadı veya politika sayfası erişim engeli verdi.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A170",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Power BI'ın YZ destekli otomatik içgörü özelliklerinin değerlendirilmesi; karar sonucu ölçümü belirtilmemiş. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A171",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetisim"
+  ],
+  "gerekce": "SAP verisiyle Power BI finans panolarında güvenilir raporlama kalıpları; uygulama önerisi. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A172",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlığa göre işbirlikçi çok boyutlu modelleme yöntemi (teknik); özet yok. — Özet yok veya geçersiz; yalnız başlıkla kesin karar verilmedi.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A173",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlığa göre doküman depolarında keşifsel OLAP (teknik); özet yok. — Özet yok veya geçersiz; yalnız başlıkla kesin karar verilmedi.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A174",
+  "karar": "insana_sor",
+  "kural": "K4",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "okuryazarlik",
+   "ozerklik"
+  ],
+  "gerekce": "Veri demokratikleşmesi: 8 şirkette çoklu vaka; etkinleştiriciler arasında self-servis analitik araçları ve veri/analitik becerileri (özete göre). Bağlantı ICIS 2021 bildirisi. — Konferans bildirisi: içerik ilgili, ancak sözleşme kapsamı hakemli dergi makalesi; kapsam kararı sizde.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A175",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Dijital dönüşümde iş analitiği, genel anlatım. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A176",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Excel, SSRS ve Power BI karşılaştırması (Zenodo); karar sonucu değil. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A177",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Bulut platformları karşılaştırması; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A178",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kalite",
+   "okuryazarlik"
+  ],
+  "gerekce": "Veri sunumu (örnek temelli) ile insan odaklı veri keşfi/sorgulama; iki laboratuvar deneyinde daha iyi görev sonucu (özete göre). Self-servis analitik ihtiyacıyla gerekçelendiriliyor ama SSBI aracını incelemiyor: bağlam. — Dergi makalesi; hakem dayanağı belgeli (dergi politikası veya dizin/yayıncı beyanı).",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A179",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "BFSI'de gerçek zamanlı artırılmış analitik ile müşteri deneyimi; genel. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A180",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretim şirketinde Power BI raporu tasarımı ve dağıtımı (uygulama); karar sonucu ölçümü yok. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A181",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetisim"
+  ],
+  "gerekce": "Bulut BI'da veri erişilebilirliği ve güvenlik dengesi; Neliti depo kaydı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A182",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Kurumsal finans veri mimarisi; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A183",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Almanca; başlığa göre self-servis veri madenciliği platformlarının uygunluğu (HMD); özet yok. — Özet yok veya geçersiz; yalnız başlıkla kesin karar verilmedi.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A184",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İK sistemlerinin dijital dönüşümü; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A185",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "KOBİ'lerde BI gereksinimlerini üretken YZ ile otomatikleştiren çerçeve; teknik öneri. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A186",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Power BI ve Oracle entegrasyonu; teknik. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A187",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "ozerklik"
+  ],
+  "gerekce": "İK'da 'son mil' sorunu: yöneticilerin insan verisine erişimi, self-servis analitik dahil müdahaleler; sentez makalesi, yöntem belirtilmemiş. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A188",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Yeni nesil BI&A genel derlemesi. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": true,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A189",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Ölçeklenebilir self-servis veri platformları mimarisi; aynı başlık ve özet A192'de başka dergide: olası mükerrer yayın. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "not": "Şüpheli: A192 ile aynı başlık ve özet, farklı dergi (olası mükerrer yayın)."
+ },
+ {
+  "aday_no": "A190",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Rusça; YZ için kurumsal veri yönetimi yöntemi; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A191",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Finansal raporlamada Power BI ve analitik araçlar 'sistematik derleme'; yayın yeri yok. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": true,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A192",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "A189 ile aynı başlık ve özet, farklı dergi: olası mükerrer yayın. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "not": "Şüpheli: A189 ile aynı başlık ve özet, farklı dergi (olası mükerrer yayın)."
+ },
+ {
+  "aday_no": "A193",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "SaaS veri modelleme ve raporlama; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A194",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Veritabanı için doğal dil arayüzleri; genel. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A195",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Data mesh ve sıfır ETL; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A196",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Rusya BI pazarında yerli çözümlere geçiş; pazar analizi. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A197",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "BI hizmetleri tanıtım metni (Zenodo); araştırma değil. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A198",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Veri hatları ve panolar; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A199",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Pazar araştırmasında veri hazırlama araçları; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A200",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "ML destekli veri katalogları; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A201",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Veri pazarı mimarisi (Zenodo); konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A202",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "FP&A dijital dönüşümü sistematik derlemesi (Zenodo); SSBI karar sonucu odakta değil. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": true,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A203",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Veri analitiği eğilimleri tanıtım metni (Zenodo). — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A204",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Lakehouse anti-kalıpları (Zenodo); konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A205",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Hücre tedavisi veri altyapısı (başlığa göre); konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A206",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Dört self-servis BI aracının sistemik kalite modeliyle değerlendirilmesi (araç seçimi); karar sonucu değil. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A207",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kalite",
+   "okuryazarlik"
+  ],
+  "gerekce": "Power BI dinamik raporlamanın karar kalitesine katkısı; kullanıcı yetkinliği ve eğitim değişkenleri, 208 profesyonel kesitsel (özete göre). Yayın yeri belirtilmemiş. — Dergi makalesi; hakem dayanağı bulunamadı veya politika sayfası erişim engeli verdi.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A208",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "SNOMED CT klinik tanımlar; konu dışı. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A209",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Ukraynaca; iş analizi yazılımları ve karar yöntemleri; genel. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A210",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Pazarlamada BI (Zenodo); genel anlatım. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ },
+ {
+  "aday_no": "A211",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Toplu taşıma güvenliği için BI çözümü tasarımı; karar aracı uygulaması, SSBI değil. — Araştırma sorusuna uygunluğu düşük/yok.",
+  "derleme": false,
+  "temel": false,
+  "gecmis": []
+ }
 ]

@@ -1,0 +1,115 @@
+# Koşu #2 (pilot) — sorgu planı (motor: python -m ybs_asistan discover 2)
+# Araştırma sorusu: İş yerinde üretken yapay zekâ araçlarına duyulan güven, çalışanların kullanım niyetiyle
+# nasıl ilişkilidir?
+# Kapsam:
+# - Çekirdek: üretken YZ (GenAI, ChatGPT, LLM tabanlı asistanlar) + güven + kullanım/benimseme niyeti + iş bağlamı.
+# - Alt boyutlar: (a) kabul modelleri (TAM/UTAUT) içinde güven, (b) güvenin bileşenleri / risk algısı,
+#   (c) çalışan/örgüt bağlamı. Öğrenci/eğitim ve tüketici bağlamı elemede ayrıca işaretlenir (genelleme sınırı).
+# - Bağlam: üretken olmayan "iş yerinde YZ"ye güven ve kullanım niyeti (genel YZ kanıtı, ayrı grup).
+# - Temel kaynak: otomasyona güven (2015 öncesi), ayrı işaretlenir.
+# Yıl: üretken YZ çekirdeği 2020–2026 (ChatGPT öncesi GenAI iş yeri çalışması beklenmez); bağlam 2015–2026.
+# Örnek araç adı (ChatGPT, Copilot) sorguyu daraltmamalı: genel terimlerle OR'lanır.
+
+[[sorgu]]
+id = "Q01"
+servis = "openalex"
+dil = "en"
+ifade = '("generative AI" OR "generative artificial intelligence" OR ChatGPT OR "large language model" OR "large language models") AND trust AND ("intention to use" OR "behavioral intention" OR "behavioural intention" OR "usage intention" OR "continuance intention" OR "adoption intention")'
+yil = [2020, 2026]
+adet = 100
+amac = "Çekirdek: üretken YZ + güven + kullanım niyeti (bağlamdan bağımsız; iş bağlamı elemede)"
+
+[[sorgu]]
+id = "Q02"
+servis = "openalex"
+dil = "en"
+ifade = '("generative AI" OR "generative artificial intelligence" OR ChatGPT OR "large language model" OR Copilot) AND trust AND (employee OR employees OR workplace OR "knowledge workers" OR organizational OR organisational OR professionals)'
+yil = [2020, 2026]
+adet = 100
+amac = "Alt boyut: iş/çalışan bağlamında üretken YZ'ye güven (niyet terimi olmadan)"
+
+[[sorgu]]
+id = "Q03"
+servis = "openalex"
+dil = "en"
+ifade = '("generative AI" OR ChatGPT OR "large language model") AND trust AND (UTAUT OR "technology acceptance model" OR "unified theory of acceptance")'
+yil = [2020, 2026]
+adet = 100
+amac = "Alt boyut: kabul modelleri (TAM/UTAUT) içinde güven"
+
+[[sorgu]]
+id = "Q04"
+servis = "openalex"
+dil = "en"
+ifade = '("generative AI" OR ChatGPT OR "large language model") AND (trust OR trustworthiness) AND ("perceived risk" OR "algorithm aversion" OR reliance OR overreliance)'
+yil = [2020, 2026]
+adet = 100
+amac = "Alt boyut: güven bileşenleri, risk algısı ve dayanma (reliance)"
+
+[[sorgu]]
+id = "Q05"
+servis = "openalex"
+dil = "en"
+ifade = '"artificial intelligence" AND trust AND ("intention to use" OR "behavioral intention" OR "behavioural intention") AND (employee OR employees OR workplace)'
+yil = [2015, 2026]
+adet = 100
+amac = "Bağlam: üretken olmayan iş yeri YZ'sine güven ve kullanım niyeti (genel YZ kanıtı)"
+
+[[sorgu]]
+id = "Q06"
+servis = "openalex"
+dil = "tr"
+ifade = '("üretken yapay zeka" OR "üretken yapay zekâ" OR ChatGPT OR "büyük dil modeli") AND (güven OR "kullanım niyeti" OR "davranışsal niyet")'
+yil = [2020, 2026]
+adet = 100
+amac = "Türkçe çekirdek"
+
+[[sorgu]]
+id = "Q07"
+servis = "openalex"
+dil = "tr"
+ifade = '"yapay zeka" AND güven AND (niyet OR "kullanım niyeti" OR "davranışsal niyet") AND (çalışan OR çalışanlar OR "iş yeri" OR örgüt)'
+yil = [2015, 2026]
+adet = 100
+amac = "Türkçe bağlam: iş yerinde YZ'ye güven ve niyet"
+
+[[sorgu]]
+id = "Q08"
+servis = "crossref"
+dil = "en"
+ifade = "trust generative artificial intelligence employees intention to use workplace"
+yil = [2020, 2026]
+adet = 20
+on_filtre = ["trust", "generative|chatgpt|large language|llm|copilot"]
+amac = "Crossref ile çapraz keşif (bibliyografik eşleşme; Boolean desteklemez)"
+
+[[sorgu]]
+id = "Q09"
+servis = "crossref"
+dil = "tr"
+ifade = "üretken yapay zeka güven kullanım niyeti çalışan"
+yil = [2020, 2026]
+adet = 20
+on_filtre = ["g[üu]ven|trust", "yapay zek|artificial intelligence|chatgpt|generative"]
+amac = "Crossref Türkçe (DergiPark DOI'leri dahil)"
+
+[[sorgu]]
+id = "Q10"
+servis = "openalex"
+dil = "en"
+ifade = '"trust in automation" AND (reliance OR use OR "appropriate reliance")'
+yil = [1995, 2014]
+adet = 10
+temel_kaynak = true
+amac = "2015 öncesi temel kaynak: otomasyona güven (ayrı işaretlenir)"
+
+# ---- Ek (2026-11-29): Q01 429 sonuçtan yalnız 100'ünü döndürdü (çağrı başı üst sınır). İş bağlamıyla
+# daraltılmış çekirdek, Q01'in kesilen kısmındaki iş yeri çalışmalarını yakalamak için.
+[[sorgu]]
+id = "Q11"
+servis = "openalex"
+dil = "en"
+ifade = '("generative AI" OR "generative artificial intelligence" OR ChatGPT OR "large language model" OR Copilot) AND trust AND ("intention to use" OR "behavioral intention" OR "behavioural intention" OR "usage intention" OR "continuance intention" OR "adoption intention" OR adoption) AND (employee OR employees OR workplace OR workers OR "knowledge workers" OR organizational OR organisational OR professionals OR firms)'
+yil = [2020, 2026]
+adet = 100
+amac = "Çekirdek + iş bağlamı (Q01 kesintisini telafi)"

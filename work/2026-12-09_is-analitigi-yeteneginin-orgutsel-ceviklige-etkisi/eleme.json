@@ -1,0 +1,2062 @@
+[
+ {
+  "aday_no": "A01",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "uyum_kosulu",
+   "ceviklik_boyutlari"
+  ],
+  "gerekce": "BDAC -> örgütsel çeviklik (pazar duyarlılığı / operasyonel uyum), BDAC-iş stratejisi uyumu düzenleyici; 161 kuruluşta eşleştirilmiş üst yönetici anketi (özete göre).",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A02",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Avrupa firmalarında BDA iş değeri; özet yok, çeviklikle ilişki başlıktan anlaşılmıyor. Başlıkla kesin karar verilmez.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A03",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A04",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "ceviklik_aracı_performans"
+  ],
+  "gerekce": "115 Malezya oteli; BDAC -> çeviklik ve performans, çeviklik aracı (özete göre). Analitik->çeviklik yolu var; çevikliğe giden aracı mekanizma sınanmıyor. Hakem durumu belirsiz (K6); Dahil önerilmez.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A05",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "bt_yetenegi"
+  ],
+  "gerekce": "BT yeteneği -> çeviklik; Hint bankacılığı (özete göre). Analitik değil BT yeteneği.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A06",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "ceviklik_aracı_performans"
+  ],
+  "gerekce": "202 ABD firması; BDA yeteneği -> çeviklik -> firma performansı (özete göre). Analitik->çeviklik yolu var; çevikliğe giden aracı mekanizma sınanmıyor. Hakem durumu belirsiz (K6); Dahil önerilmez.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A07",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Temel kaynak adayı: BT yetenekleri ve iş süreci çevikliği; özet yok. Başlıkla kesin karar verilmez.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A08",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aracı_mekanizma",
+   "yontem"
+  ],
+  "gerekce": "BDAC -> veri odaklı karar yeteneği -> çeviklik modeli; saha verisi yok, simülasyonla test edilebilirlik (özete göre). Ampirik kanıt değil.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A09",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "yonetisim"
+  ],
+  "gerekce": "Büyük veri yönetişimi -> BDAC -> örgütsel çeviklik -> yenilik performansı (seri aracılık); 152 KİK işletmesi (özete göre). BDAC çevikliğin öncülü olarak sınanmış.",
+  "gecmis": [],
+  "rol": "destekleyici_ssbi"
+ },
+ {
+  "aday_no": "A10",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "derleme",
+   "aracı_mekanizma"
+  ],
+  "gerekce": "Sistematik literatür taraması: BDA yetkinliği -> BS yetenekleri (aracı) -> örgütsel çeviklik bütünleştirici çerçevesi (özete göre). Ayrı etiketlenir: sistematik derleme. Hakem durumu belirsiz (K6); Dahil önerilmez.",
+  "gecmis": [],
+  "oncelik": 1
+ },
+ {
+  "aday_no": "A11",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "temel",
+   "kosul_cevre"
+  ],
+  "gerekce": "Temel kaynak: BT yetkinliklerinin çeviklik üzerindeki etkinleştirici ve kolaylaştırıcı rolü; çevresel dinamizm (özete göre). Analitik değil BT yetkinliği. Hakem durumu belirsiz (K6); Dahil önerilmez.",
+  "gecmis": [],
+  "not": "temel_kaynak (2015 öncesi)",
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A12",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aracı_mekanizma"
+  ],
+  "gerekce": "AISeL; BDA dinamik yetenekleri modeli önerisi, sınanmamış (özete göre). Konferans/kavramsal.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A13",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A14",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "veri_kulturu"
+  ],
+  "gerekce": "Veri odaklı kültür ve büyük veri görselleştirme BA öncülü; BA -> çeviklik -> rekabet avantajı; 173 Brezilyalı yönetici (özete göre). Çeviklik sonuç değil aracı.",
+  "gecmis": [],
+  "rol": "destekleyici_ssbi"
+ },
+ {
+  "aday_no": "A15",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Öngörücü BA için yöntem odaklı çerçeve (özete göre). Ampirik değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A16",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "temel"
+  ],
+  "gerekce": "Temel kaynak sorgusundan (C04); başlığa göre BT kabulü/dinamik yetenek/bilgi paylaşımı gibi komşu konu, analitik yeteneği yok; özet yok.",
+  "gecmis": [],
+  "not": "temel_kaynak (2015 öncesi)"
+ },
+ {
+  "aday_no": "A17",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "ceviklik_aracı_performans"
+  ],
+  "gerekce": "115 Malezya oteli; BDAC çevikliği ve yenilikleri artırıyor (A04 ile aynı örneklem olabilir) (özete göre). Analitik->çeviklik yolu var; çevikliğe giden aracı mekanizma sınanmıyor.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A18",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "ceviklik_aracı_performans"
+  ],
+  "gerekce": "410 Suudi yönetici; BDAC -> stratejik çeviklik -> sürdürülebilir performans, yaratıcılık düzenleyici (özete göre). Analitik->çeviklik yolu var; çevikliğe giden aracı mekanizma sınanmıyor. Hakem durumu belirsiz (K6); Dahil önerilmez.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A19",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A20",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "bt_yetenegi"
+  ],
+  "gerekce": "Stratejik BT-iş uyumu -> çeviklik -> performans; kırsal bankalar (özete göre). Analitik değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A21",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "ceviklik_aracı_performans"
+  ],
+  "gerekce": "485 bankacı; BDA kullanımı/yetenekleri -> finansal hizmet çevikliği (özete göre). Analitik->çeviklik yolu var; çevikliğe giden aracı mekanizma sınanmıyor. Hakem durumu belirsiz (K6); Dahil önerilmez.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A22",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "temel"
+  ],
+  "gerekce": "Temel kaynak sorgusundan (C04); başlığa göre BT kabulü/dinamik yetenek/bilgi paylaşımı gibi komşu konu, analitik yeteneği yok; özet yok.",
+  "gecmis": [],
+  "not": "temel_kaynak (2015 öncesi)"
+ },
+ {
+  "aday_no": "A23",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A24",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "ceviklik_aracı_performans"
+  ],
+  "gerekce": "186 Malezya özel yükseköğretim kurumu; BDA teknolojik yetenekleri -> stratejik çeviklik -> performans (özete göre). Analitik->çeviklik yolu var; çevikliğe giden aracı mekanizma sınanmıyor.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A25",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A26",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "ceviklik_aracı_performans"
+  ],
+  "gerekce": "387 Ürdün bankacısı; BI boyutları -> çeviklik -> performans; gerçek zamanlı panoların çeviklikle olumsuz ilişkisi (özete göre). Analitik->çeviklik yolu var; çevikliğe giden aracı mekanizma sınanmıyor.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A27",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "bt_altyapi"
+  ],
+  "gerekce": "BA/BI kullanımı ve BT altyapı esnekliği örgütsel çeviklikle ilişkili; etkileşim desteklenmedi (özete göre). Yetenek değil kullanım ölçülmüş. Hakem durumu belirsiz (K6); Dahil önerilmez.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A28",
+  "karar": "dahil",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aracı_mekanizma",
+   "orgutsel_ogrenme",
+   "kosul_cevre"
+  ],
+  "gerekce": "BDA yönetsel becerileri -> veri odaklı örgütsel öğrenme (kısmi aracı) -> örgütsel çeviklik; teknolojik ve pazar türbülansı DDOL->çeviklik yolunu ve aracı etkiyi olumlu düzenliyor; aracılık + düzenleyicili aracılık, tamamlayıcı fsQCA; Çinli halka açık firmalar (özete göre; Crossref özeti). Operatör onayıyla eklendi. Hakem: dergi düzeyinde, Emerald IMDS sayfası elle doğrulandı (Double anonymous peer review; elle_dogrulama.json); betik kaydı belirsiz (sayfa 403). YALNIZ ÖZET düzeyinde kullanılır: örneklem büyüklüğü, ölçüm, etki büyüklüğü ve sayfa numarası türetilmez.",
+  "gecmis": [
+   {
+    "tarih": "2026-12-08T17:25:12+00:00",
+    "eski_karar": "insana_sor",
+    "eski_kural": "K6",
+    "eski_oncelik": 1,
+    "eski_gerekce": "BDA yönetsel becerileri -> örgütsel çeviklik; veri odaklı örgütsel öğrenme kısmi aracı, teknolojik/pazar türbülansı düzenleyici; Çinli halka açık firmalar, aracılık + fsQCA (özete göre). Hakem durumu belirsiz (K6); Dahil önerilmez.",
+    "yeni_karar": "dahil",
+    "neden": "Operatör istemiyle yeniden değerlendirme (v2). Hakem: dergi ISSN 0263-5577, havuzdaki A94 kaydının OpenAlex kaynak kaydında JUFO 1 ve Norveç kanal kaydı 1 dizinlerinde; Dahil edilen 8 kaynakla aynı dolaylı (dizin) düzey. A28 yalnız Crossref üzerinden geldiği için assess bu dizin kaydını görmedi."
+   },
+   {
+    "tarih": "2026-12-08T17:26:40+00:00",
+    "eski_karar": "dahil",
+    "eski_kural": "eleyici",
+    "eski_gerekce": "BDA yönetsel becerileri -> veri odaklı örgütsel öğrenme (kısmi aracı) -> örgütsel çeviklik; teknolojik ve pazar türbülansı DDOL->çeviklik yolunu ve aracı etkiyi olumlu düzenliyor; aracılık + düzenleyicili aracılık analizi, tamamlayıcı fsQCA; Çinli halka açık firmalar (özete göre; Crossref özeti). Eleyici kararı (öneri insana_sor/K6): hakem dayanağı dergi düzeyinde dolaylı (dizin: JUFO 1, Norveç 1; A94 ile aynı ISSN 0263-5577). Erişim yalnızca özet (Emerald makale sayfası 403); örneklem büyüklüğü, ölçüm ve etki büyüklükleri özette yok, türetilmez.",
+    "yeni_karar": "insana_sor",
+    "neden": "Geri alındı: degerlendirme.json hakem durumu betikten \"belirsiz\" geliyor ve screen-papers kuralı belirsiz hakemli kaynağın Dahil edilmesini yasaklıyor; hakem alanı elle değiştirilmez. Eleyici önerisi EKLE olarak kullanıcı onayına bırakıldı."
+   },
+   {
+    "tarih": "2026-12-08T22:57:46+03:00",
+    "eski_karar": "insana_sor",
+    "eski_kural": "K6",
+    "eski_oncelik": 1,
+    "eski_gerekce": "BDA yönetsel becerileri -> veri odaklı örgütsel öğrenme (kısmi aracı) -> örgütsel çeviklik; teknolojik ve pazar türbülansı DDOL->çeviklik yolunu ve aracı etkiyi olumlu düzenliyor; aracılık + düzenleyicili aracılık, tamamlayıcı fsQCA; Çinli halka açık firmalar (özete göre; Crossref özeti). Hakem durumu betikte belirsiz (K6; kayıt yalnız Crossref kaynaklı, dizin bilgisi alınmamış). Eleyici notu: aynı ISSN 0263-5577 için A94 OpenAlex kaydında JUFO 1 ve Norveç 1 var (dergi düzeyi dolaylı kanıt). ELEYİCİ ÖNERİSİ: EKLE (çekirdek), kullanıcı onayıyla. Erişim yalnızca özet (makale sayfası 403).",
+    "yeni_karar": "dahil",
+    "neden": "Operatör kararı: A28 çekirdek olarak eklendi. Hakem kanıtı: Emerald IMDS resmî dergi sayfası (https://www.emerald.com/imds/), elle doğrulama (elle_dogrulama.json): Double anonymous peer review; ISSN 0263-5577 / 1758-5783 Crossref kaydıyla eşleşiyor. Betik kontrolü 403 aldı; degerlendirme.json hakem alanı betik çıktısı olarak belirsiz kalıyor."
+   }
+  ],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A29",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "temel",
+   "olcek",
+   "ceviklik_boyutlari"
+  ],
+  "gerekce": "Temel kaynak: BT yeteneği -> pazar fırsatını değerlendirme ve operasyonel uyum çevikliği; 128 kuruluş eşleştirilmiş anket (özete göre). Analitik değil BT yeteneği; çeviklik ölçeği kaynağı. Hakem durumu belirsiz (K6); Dahil önerilmez.",
+  "gecmis": [],
+  "not": "temel_kaynak (2015 öncesi)",
+  "oncelik": 1
+ },
+ {
+  "aday_no": "A30",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "tedarik_zinciri",
+   "kosul_cevre"
+  ],
+  "gerekce": "BDAC -> tedarik zinciri çevikliği (tedarikçi/operasyonel/müşteri) -> ikili yenilik; pazar oynaklığı düzenleyici; 204 Çin imalat firması (özete göre).",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A31",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "ceviklik_aracı_performans"
+  ],
+  "gerekce": "199 firma; BDA yönetim yetenekleri -> stratejik çeviklik -> yenilik performansı (özete göre). Analitik->çeviklik yolu var; çevikliğe giden aracı mekanizma sınanmıyor.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A32",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "derleme"
+  ],
+  "gerekce": "Örgütsel çeviklik alanının bibliyometrik evrimi (özete göre). Analitik yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A33",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "ceviklik_aracı_performans"
+  ],
+  "gerekce": "Irak kamu kurumları BS yöneticileri; BDAC -> çeviklik -> performans, kısmi aracılık (özete göre). Analitik->çeviklik yolu var; çevikliğe giden aracı mekanizma sınanmıyor.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A34",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "bt_yetenegi"
+  ],
+  "gerekce": "İnsan BT yeteneği -> algılama/tepki çevikliği (özete göre). Analitik değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A35",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "tedarik_zinciri"
+  ],
+  "gerekce": "BDAC -> tedarik zinciri çevikliği ve rekabet avantajı, örgütsel esneklik düzenleyici; 173 yanıt (özete göre). Örgütsel değil tedarik zinciri çevikliği. Hakem durumu belirsiz (K6); Dahil önerilmez.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A36",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "temel"
+  ],
+  "gerekce": "Temel kaynak sorgusundan (C04); başlığa göre BT kabulü/dinamik yetenek/bilgi paylaşımı gibi komşu konu, analitik yeteneği yok; özet yok.",
+  "gecmis": [],
+  "not": "temel_kaynak (2015 öncesi)"
+ },
+ {
+  "aday_no": "A37",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "derleme"
+  ],
+  "gerekce": "SLR (PRISMA, 42 makale, 2019-2025): BDAC, stratejik çeviklik, öğrenme ve performans (özete göre). Ayrı etiketlenir: derleme; yayın yeri düşük görünürlüklü.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A38",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "BA, bilgi temelli İKY ve çeviklik -> yenilik performansı (özete göre). Analitik->çeviklik yolu ayrı sınanmıyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A39",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "İK analitiği ve örgütsel çeviklik; özet yok. Başlıkla kesin karar verilmez.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A40",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "tedarik_zinciri"
+  ],
+  "gerekce": "BDA, örgütsel esneklik, tedarik zinciri çevikliği ve performans; perakende çalışanları (özete göre). BDA->çeviklik yolu özette açık değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A41",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "temel"
+  ],
+  "gerekce": "Temel kaynak sorgusundan (C04); başlığa göre BT kabulü/dinamik yetenek/bilgi paylaşımı gibi komşu konu, analitik yeteneği yok; özet yok.",
+  "gecmis": [],
+  "not": "temel_kaynak (2015 öncesi)"
+ },
+ {
+  "aday_no": "A42",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Zenodo kaydı; kültür/öğrenme -> çeviklik -> BDAC (ters yön) (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A43",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aracı_mekanizma",
+   "bilgi_kalitesi",
+   "yenilik_kapasitesi",
+   "kosul_cevre"
+  ],
+  "gerekce": "İş analitiği yetenekleri bilgi kalitesini ve yenilikçi kapasiteyi artırıyor, bunlar çevikliği etkiliyor; sektör dinamizmi düzenleyici; 192 Bangladeş firması, PLS-SEM (özete göre).",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A44",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Çeviklik ve dayanıklılık ile performans; başlıkta analitik yok; özet yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A45",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "veri_kulturu",
+   "bt_altyapi"
+  ],
+  "gerekce": "BT altyapı esnekliği -> BDAC -> imalat çevikliği -> operasyonel performans; veri odaklı kültür BDAC-çeviklik yolunu güçlendiriyor; 201 Suudi firma (özete göre). Hakem durumu belirsiz (K6); Dahil önerilmez.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A46",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "temel"
+  ],
+  "gerekce": "Temel kaynak sorgusundan (C04); başlığa göre BT kabulü/dinamik yetenek/bilgi paylaşımı gibi komşu konu, analitik yeteneği yok; özet yok.",
+  "gecmis": [],
+  "not": "temel_kaynak (2015 öncesi)"
+ },
+ {
+  "aday_no": "A47",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "yetenek_boyutlari"
+  ],
+  "gerekce": "Pazarlama odaklı veri analitiği yeteneği (altyapı, uzmanlık, BT-pazarlama sosyal sermayesi) çevikliği ve yenilik başarısını artırıyor; çeviklik kısmi aracı; Alman firmaları (özete göre).",
+  "gecmis": [],
+  "rol": "destekleyici_ssbi"
+ },
+ {
+  "aday_no": "A48",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "ceviklik_aracı_performans"
+  ],
+  "gerekce": "Suudi imalat; YZ destekli BDA -> stratejik çeviklik -> yenilik, pazar türbülansı düzenleyici (özete göre). Analitik->çeviklik yolu var; çevikliğe giden aracı mekanizma sınanmıyor. Hakem durumu belirsiz (K6); Dahil önerilmez.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A49",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "YZ destekli BA ve BT stratejisi; 300 BT uzmanı + 20 görüşme; çeviklik ölçümü özette açık değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A50",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "İK analitiği -> performans, çeviklik aracı; özet yok. Başlıkla kesin karar verilmez.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A51",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "temel"
+  ],
+  "gerekce": "Temel kaynak sorgusundan (C04); başlığa göre BT kabulü/dinamik yetenek/bilgi paylaşımı gibi komşu konu, analitik yeteneği yok; özet yok.",
+  "gecmis": [],
+  "not": "temel_kaynak (2015 öncesi)"
+ },
+ {
+  "aday_no": "A52",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "BA yetenekleri, kaynak düzenleme, örgütsel çeviklik ve ESG; özet yok. Başlıkla kesin karar verilmez.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A53",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A54",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "ceviklik_aracı_performans"
+  ],
+  "gerekce": "Çinli imalat KOBİ çalışanları; büyük veri yönetim yetenekleri -> çeviklik -> performans, COVID-19 (özete göre). Analitik->çeviklik yolu var; çevikliğe giden aracı mekanizma sınanmıyor.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A55",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "temel"
+  ],
+  "gerekce": "Temel kaynak sorgusundan (C04); başlığa göre BT kabulü/dinamik yetenek/bilgi paylaşımı gibi komşu konu, analitik yeteneği yok; özet yok.",
+  "gecmis": [],
+  "not": "temel_kaynak (2015 öncesi)"
+ },
+ {
+  "aday_no": "A56",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "ceviklik_aracı_performans"
+  ],
+  "gerekce": "1.031 Ürdün sanayi KOBİ; BA yetenekleri -> stratejik çeviklik -> rekabet gücü (özete göre). Analitik->çeviklik yolu var; çevikliğe giden aracı mekanizma sınanmıyor.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A57",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "BDA ve tedarik zinciri iki yönlülüğü (ambidexterity); başlıkta çeviklik yok; özet yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A58",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "BI -> bilgi yönetimi -> yenilik; çeviklik düzenleyici (özete göre). Analitik->çeviklik yolu yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A59",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "A33 ile aynı başlık ve dergi (TANMIYAT AL-RAFIDAIN); özet yok.",
+  "gecmis": [],
+  "not": "mukerrer_olasi: A33",
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A60",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "temel"
+  ],
+  "gerekce": "Temel kaynak sorgusundan (C04); başlığa göre BT kabulü/dinamik yetenek/bilgi paylaşımı gibi komşu konu, analitik yeteneği yok; özet yok.",
+  "gecmis": [],
+  "not": "temel_kaynak (2015 öncesi)"
+ },
+ {
+  "aday_no": "A61",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A62",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "BI olgunluğu ve hastane çevikliği; özet yok. Başlıkla kesin karar verilmez.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A63",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Dijital dönüşüm yönetimi -> çeviklik -> performans; analitik yeteneği yok (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A64",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "temel"
+  ],
+  "gerekce": "Temel kaynak sorgusundan (C04); başlığa göre BT kabulü/dinamik yetenek/bilgi paylaşımı gibi komşu konu, analitik yeteneği yok; özet yok.",
+  "gecmis": [],
+  "not": "temel_kaynak (2015 öncesi)"
+ },
+ {
+  "aday_no": "A65",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "bilgi_kalitesi",
+   "yenilik_kapasitesi"
+  ],
+  "gerekce": "BAC, bilgi kalitesi ve yenilik yeteneğinin çeviklik ve performansla ilişkisi; 350 Pakistan imalat yöneticisi (özete göre). A43/A72 modelinin tekrarı; aracılık testi özette açık değil. Hakem durumu belirsiz (K6); Dahil önerilmez.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A66",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "ceviklik_aracı_performans"
+  ],
+  "gerekce": "Türkiye, 297 yönetici/BT çalışanı; BDA uyarlaması -> çeviklik -> kurumsal sürdürülebilirlik, çevresel dinamizm düzenleyici (özete göre). Analitik->çeviklik yolu var; çevikliğe giden aracı mekanizma sınanmıyor.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A67",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A68",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kosul_cevre"
+  ],
+  "gerekce": "BDAC -> rekabetçi istihbarat -> örgütsel çıktılar; çeviklik düzenleyici, sonuç değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A69",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aracı_mekanizma"
+  ],
+  "gerekce": "YZ benimseme -> finansal analitik yeteneği ve çeviklik (paralel aracı) -> finansal karar (özete göre). Analitik->çeviklik yolu sınanmıyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A70",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "temel"
+  ],
+  "gerekce": "Temel kaynak sorgusundan (C04); başlığa göre BT kabulü/dinamik yetenek/bilgi paylaşımı gibi komşu konu, analitik yeteneği yok; özet yok.",
+  "gecmis": [],
+  "not": "temel_kaynak (2015 öncesi)"
+ },
+ {
+  "aday_no": "A71",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "kosul_cevre"
+  ],
+  "gerekce": "Ortak yenilik -> iş analitiği yeteneği (aracı) -> örgütsel çeviklik; YZ benimseme dış baskısı BAC-OA yolunu olumlu düzenliyor; 229 firma, SEM (özete göre). BAC burada aracı, çevikliğin öncülü olarak ölçülmüş.",
+  "gecmis": [],
+  "rol": "destekleyici_ssbi"
+ },
+ {
+  "aday_no": "A72",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aracı_mekanizma",
+   "bilgi_kalitesi",
+   "yenilik_kapasitesi"
+  ],
+  "gerekce": "İş analitiği yeteneği -> bilgi kalitesi ve yenilik yeteneği -> örgüt çevikliği -> performans; 76 Endonezya şirketi, PLS-SEM + IPMA (özete göre). Küçük örneklem. Tam metne göre aracılık biçimsel olarak test edilmemiş (yalnız a- ve b-yolları). Hakem durumu belirsiz (K6); Dahil önerilmez.",
+  "gecmis": [],
+  "oncelik": 1,
+  "not": "v2 yeniden değerlendirme (2026-12-08T17:25:12+00:00): tam metin okundu (raw/2026-12-09/d2cd1680726d_pdf_A72.pdf, s. 897-911). Model yalnız ardışık doğrudan yolları sınıyor: BAC->bilgi kalitesi (H1), BAC->yenilik yeteneği (H2), bilgi kalitesi->çeviklik (H3), yenilik yeteneği->çeviklik (H4), çeviklik->performans (H5) (s. 906, Tablo 4). BAC->çeviklik doğrudan yolu ve dolaylı etki (aracılık) testi raporlanmamış; aracılık biçimsel olarak sınanmamış. n = 76 şirket, üst yönetici öz-bildirimi (s. 901). Hakem: yalnız makale izi (Alındı 10.02.2021, Düzeltildi 05.04.2021, Kabul 15.04.2021; s. 897); DOAJ yok, JUFO/Norveç kaydı yok, DOI Crossref'ta 404. Öneri: İnsana Sor'da kalsın."
+ },
+ {
+  "aday_no": "A73",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "ceviklik_aracı_performans"
+  ],
+  "gerekce": "Çevrimiçi Arapça öğretim kurumları; BDA yeteneği -> stratejik çeviklik -> performans (özete göre). Analitik->çeviklik yolu var; çevikliğe giden aracı mekanizma sınanmıyor.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A74",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "ceviklik_aracı_performans"
+  ],
+  "gerekce": "51 Endonezya şirketi; BDAC -> iş süreci çevikliği -> performans; çok küçük örneklem (özete göre). Analitik->çeviklik yolu var; çevikliğe giden aracı mekanizma sınanmıyor. Hakem durumu belirsiz (K6); Dahil önerilmez.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A75",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "temel",
+   "uyum_kosulu"
+  ],
+  "gerekce": "Temel kaynak: stratejik BT uyumu -> çeviklik -> performans; BT altyapı esnekliği (özete göre). Analitik değil BT uyumu. Hakem durumu belirsiz (K6); Dahil önerilmez.",
+  "gecmis": [],
+  "not": "temel_kaynak (2015 öncesi)",
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A76",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A77",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "ik_analitigi"
+  ],
+  "gerekce": "Seminer makalesi; masa başı derleme, insan analitiği ve çeviklik (özete göre). Zenodo.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A78",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "temel"
+  ],
+  "gerekce": "Temel kaynak sorgusundan (C04); başlığa göre BT kabulü/dinamik yetenek/bilgi paylaşımı gibi komşu konu, analitik yeteneği yok; özet yok.",
+  "gecmis": [],
+  "not": "temel_kaynak (2015 öncesi)"
+ },
+ {
+  "aday_no": "A79",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A80",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A81",
+  "karar": "haric",
+  "kural": "K3",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "ceviklik_aracı_performans"
+  ],
+  "gerekce": "411 Pakistan banka çalışanı; ileri analitik -> veri kültürü ve çeviklik -> dijital dönüşüm (SPSS regresyon) (özete göre). Analitik->çeviklik yolu var; çevikliğe giden aracı mekanizma sınanmıyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A82",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "bireysel_duzey"
+  ],
+  "gerekce": "Çalışanların bütünleşik YZ-BA kullanım niyeti -> algılanan örgütsel çeviklik; UTAUT (özete göre). Yetenek değil bireysel niyet.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A83",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "ceviklik_aracı_performans"
+  ],
+  "gerekce": "463 Vietnam KOBİ yöneticisi; BDAC dahil dijital yetenekler -> çeviklik -> rekabet avantajı (özete göre). Analitik->çeviklik yolu var; çevikliğe giden aracı mekanizma sınanmıyor.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A84",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "derleme",
+   "meta_analiz",
+   "kosul_kultur"
+  ],
+  "gerekce": "Meta-analiz: 34 çalışma, 42 örneklem (2019-2024); BDA -> çeviklik ve performans, çeviklik kısmi aracı; ulusal kültür düzenleyici (özete göre). Ayrı etiketlenir: sistematik derleme/meta-analiz.",
+  "gecmis": [],
+  "rol": "tanim_kuram"
+ },
+ {
+  "aday_no": "A85",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "YZ-BI yeteneği -> karar etkililiği -> performans; çeviklik ölçülmüyor (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A86",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A87",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A88",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aracı_mekanizma",
+   "girisimci_yonelim"
+  ],
+  "gerekce": "BDA yetenekleri ile örgütsel çeviklik arasında girişimci yönelimin aracılığı; 104 Ürdün firması, PLS-SEM (özete göre). Mekanizmayı doğrudan soran çalışma.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A89",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Bilgi temelli İKY, BA ve çevikliğin yenilik performansına toplu etkisi; otel, fsQCA (özete göre). Analitik->çeviklik yolu yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A90",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "yetenek_boyutlari"
+  ],
+  "gerekce": "Analitik güçlendirme yeteneği -> stratejik acil hizmet çevikliği -> hizmet uyarlaması; 245 Avustralya hizmet yöneticisi (özete göre). Bağlama özgü çeviklik.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A91",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aracı_mekanizma"
+  ],
+  "gerekce": "BS entegrasyonu -> sistem kalitesi, çeviklik, BDAC (paralel aracı) -> karar hızı (özete göre). Analitik->çeviklik yolu yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A92",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A93",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Sosyal medya analitiği ve örgütsel çeviklik (reel opsiyon); özet yok. Başlıkla kesin karar verilmez.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A94",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "ceviklik_aracı_performans"
+  ],
+  "gerekce": "Kuzey Amerika 309 katılımcı; dijital dönüşüm stratejisi -> BA yeteneği ve çeviklik -> veri odaklı karar -> performans (özete göre). Analitik->çeviklik yolu var; çevikliğe giden aracı mekanizma sınanmıyor.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A95",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Hastane rekabet avantajı; dijital dönüşüm, BDA ve çeviklik öncül, hizmet kalitesi aracı (özete göre). Analitik->çeviklik yolu özette yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A96",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A97",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A98",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Dijitalleşme ve örgütsel çeviklik ilişkisi üzerine derleme/tartışma; özet yok. Başlıkla kesin karar verilmez.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A99",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A100",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A101",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A102",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Endüstri 4.0 teknolojileri ve stratejik çeviklik; 11 görüşme (özete göre). Analitik ayrı yetenek olarak incelenmiyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A103",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A104",
+  "karar": "haric",
+  "kural": "K3",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "ceviklik_aracı_performans"
+  ],
+  "gerekce": "Hindistan 400 çalışan; veri kalitesi, analitik yeteneği, veri yönetişimi -> stratejik çeviklik -> rekabet avantajı (özete göre). Analitik->çeviklik yolu var; çevikliğe giden aracı mekanizma sınanmıyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A105",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A106",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol",
+   "ik_analitigi"
+  ],
+  "gerekce": "İKBS ve İK büyük verisi -> İK analitiği -> örgütsel çeviklik ve operasyonel performans; 330 Hint inşaat İK yöneticisi (özete göre). İK analitiğine özgü.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A107",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A108",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A109",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A110",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A111",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A112",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A113",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "ik_analitigi"
+  ],
+  "gerekce": "İK analitiği SLR; çeviklik yalnız gerekçede (özete göre). Zenodo.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A114",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A115",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A116",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A117",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A118",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tedarik zincirinde dijital dönüşüm stratejisi -> stratejik çeviklik; veri analitiği yeteneği yalnız DT benimseme öncülü (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A119",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A120",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A121",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A122",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A123",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A124",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A125",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol"
+  ],
+  "gerekce": "Mısır gıda sanayii; BI -> stratejik çeviklik -> performans (aracılık); özet bulgu bildirmiyor (özete göre). Arapça makale. Hakem durumu belirsiz (K6); Dahil önerilmez.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A126",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A127",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A128",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogrudan_yol"
+  ],
+  "gerekce": "Zenodo kaydı; BDA yetenekleri -> performans, çeviklik aracı; karma yöntem (özete göre). Depo kaydı, yayın yeri belirsiz.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A129",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A130",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A131",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A132",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A133",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A134",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A135",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A136",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A137",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A138",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A139",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A140",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "ozet_gecersiz",
+  "alt_soru": [],
+  "gerekce": "Başlık YZ ve öğrenci performansı; özet başka çalışmaya ait (A38 özetinin aynısı).",
+  "gecmis": [],
+  "not": "ozet_kopya: A38"
+ },
+ {
+  "aday_no": "A141",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A142",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A143",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A144",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A145",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A146",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "BA ve yönetici çevikliği üzerine literatür sentezi çerçevesi (özete göre). Ampirik değil, yöntem belirsiz.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A147",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A148",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A149",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A150",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A151",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A152",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A153",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A154",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A155",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A156",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A157",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A158",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A159",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A160",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A161",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A162",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yeteneği ile örgütsel çeviklik ilişkisini ölçmüyor; genel dijital dönüşüm/YZ/BI/karar verme anlatısı, derleme veya kavramsal çerçeve (özete göre).",
+  "gecmis": []
+ }
+]

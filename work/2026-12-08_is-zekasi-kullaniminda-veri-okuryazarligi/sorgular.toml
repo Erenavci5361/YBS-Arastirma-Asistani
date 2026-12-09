@@ -1,0 +1,181 @@
+# Koşu #4 — sorgu planı (motor: python -m ybs_asistan discover 4)
+# Araştırma sorusu: Çalışanların veri okuryazarlığı, gösterge panolarını doğru yorumlamalarıyla nasıl ilişkilidir?
+# Kapsam (kosu.toml):
+# - Çekirdek: veri / grafik / görselleştirme okuryazarlığını ÖLÇEN ve pano veya grafik yorumlama doğruluğuyla
+#   İLİŞKİLENDİREN çalışmalar.
+# - Örneklem: çalışan / iş kullanıcısı öncelikli; öğrenci veya genel nüfus örneklemleri havuzda tutulur, elemede
+#   ayrı etiketlenir (genelleme sınırı).
+# - Ayrı sorgular: (a) veri okuryazarlığı + pano/BI, (b) grafik/görselleştirme okuryazarlığı ölçümü,
+#   (c) pano yorumlama doğruluğu + kullanıcı becerisi, (d) iş yeri / yönetici örneklemi, (e) TR kapsam denemesi.
+# - Hariç (elemede uygulanır): okuryazarlık ölçümü olmadan pano tasarımı karşılaştırması (K02), self-servis BI'nin
+#   karar hızı/kalitesine etkisi (koşu #1 konusu), yalnız eğitim programı tanıtımı.
+# - Temel kaynak: grafik okuryazarlığı / grafik kavrama ölçümü (2015 öncesi), ayrı işaretlenir.
+# Sıra notu: ücretsiz Crossref sorguları önce; OpenAlex sorguları önem sırasıyla sonda (bütçe eşiğinde durabilir;
+# çalışmayanlar aynı dosyayla yeniden çalıştırılır, tamamlananlar önbellekten gelir).
+
+# ---------- Crossref (ücretsiz; düz metin, ilgililik sıralı) ----------
+[[sorgu]]
+id = "C01"
+servis = "crossref"
+dil = "en"
+ifade = "data literacy dashboard interpretation accuracy"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["literac", "dashboard"]
+amac = "Çekirdek: veri okuryazarlığı ve pano yorumlama"
+
+[[sorgu]]
+id = "C02"
+servis = "crossref"
+dil = "en"
+ifade = "visualization literacy assessment test chart reading"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["literac"]
+amac = "Alt boyut (b): görselleştirme okuryazarlığı ölçümü"
+
+[[sorgu]]
+id = "C03"
+servis = "crossref"
+dil = "en"
+ifade = "graph literacy comprehension accuracy of graphs"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["graph literac", "literac"]
+amac = "Alt boyut (b): grafik okuryazarlığı ve grafik kavrama doğruluğu"
+
+[[sorgu]]
+id = "C04"
+servis = "crossref"
+dil = "en"
+ifade = "data literacy business intelligence users"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["literac"]
+amac = "Alt boyut (a): BI kullanıcılarında veri okuryazarlığı"
+
+[[sorgu]]
+id = "C05"
+servis = "crossref"
+dil = "en"
+ifade = "dashboard comprehension users interpretation errors"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["dashboard"]
+amac = "Alt boyut (c): pano yorumlama doğruluğu (tasarım-yalnız çalışmalar elemede K02 olarak ayrılır)"
+
+[[sorgu]]
+id = "C06"
+servis = "crossref"
+dil = "en"
+ifade = "data literacy employees workplace data-driven decision making"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["literac"]
+amac = "Alt boyut (d): iş yerinde / çalışanlarda veri okuryazarlığı"
+
+[[sorgu]]
+id = "C07"
+servis = "crossref"
+dil = "en"
+ifade = "numeracy graph literacy misinterpretation of charts"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["literac", "numera"]
+amac = "Komşu yapı: sayısal okuryazarlık + grafik okuryazarlığı ve yanlış yorum"
+
+[[sorgu]]
+id = "C08"
+servis = "crossref"
+dil = "en"
+ifade = "managers statistical literacy interpreting data visualizations"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["literac", "numera"]
+amac = "Alt boyut (d): yönetici örneklemi, istatistik okuryazarlığı"
+
+[[sorgu]]
+id = "C09"
+servis = "crossref"
+dil = "tr"
+ifade = "veri okuryazarlığı"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["okuryazar", "literac"]
+amac = "TR kapsam denemesi: veri okuryazarlığı (DergiPark bağlayıcısı yok; sınırlı)"
+
+[[sorgu]]
+id = "C10"
+servis = "crossref"
+dil = "tr"
+ifade = "gösterge paneli iş zekası kullanıcı yorumlama"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["gösterge", "dashboard", "okuryazar", "pano"]
+amac = "TR kapsam denemesi: gösterge paneli / iş zekâsı kullanıcıları"
+
+[[sorgu]]
+id = "C11"
+servis = "crossref"
+dil = "en"
+ifade = "graph literacy scale measurement graph comprehension"
+yil = [1995, 2014]
+adet = 20
+temel_kaynak = true
+on_filtre = ["literac", "graph comprehension", "graph reading"]
+amac = "Temel kaynak: grafik okuryazarlığı / grafik kavrama ölçümü (2015 öncesi)"
+
+# ---------- OpenAlex (önem sırasıyla; bütçe eşiğinde durabilir) ----------
+[[sorgu]]
+id = "O01"
+servis = "openalex"
+dil = "en"
+ifade = '("data literacy" OR "graph literacy" OR "visualization literacy" OR "visualisation literacy" OR "data visualization literacy" OR "chart literacy") AND (dashboard OR dashboards OR "business intelligence")'
+yil = [2015, 2026]
+adet = 100
+amac = "Çekirdek: okuryazarlık + pano / BI"
+
+[[sorgu]]
+id = "O02"
+servis = "openalex"
+dil = "en"
+ifade = '("data literacy" OR "graph literacy" OR "visualization literacy" OR "visualisation literacy" OR numeracy) AND (interpretation OR comprehension OR accuracy OR misinterpretation) AND (employees OR employee OR managers OR workplace OR organizational OR organisational OR "decision makers")'
+yil = [2015, 2026]
+adet = 100
+amac = "Çekirdek + (d): okuryazarlık × yorumlama doğruluğu × çalışan/yönetici"
+
+[[sorgu]]
+id = "O03"
+servis = "openalex"
+dil = "en"
+ifade = '(dashboard OR dashboards) AND (comprehension OR interpretation OR misinterpretation OR "decision accuracy") AND (literacy OR numeracy OR expertise OR skill OR skills)'
+yil = [2015, 2026]
+adet = 100
+amac = "Alt boyut (c): pano yorumlama + kullanıcı becerisi"
+
+[[sorgu]]
+id = "O04"
+servis = "openalex"
+dil = "en"
+ifade = '("visualization literacy" OR "visualisation literacy" OR "graph literacy" OR "chart literacy") AND (test OR assessment OR measure OR measurement OR scale OR instrument)'
+yil = [2015, 2026]
+adet = 100
+amac = "Alt boyut (b): okuryazarlık ölçüm araçları"
+
+[[sorgu]]
+id = "O05"
+servis = "openalex"
+dil = "en"
+ifade = '"data literacy" AND ("business intelligence" OR analytics OR "data-driven decision" OR "data-driven decision-making")'
+yil = [2015, 2026]
+adet = 100
+amac = "Alt boyut (a): veri okuryazarlığı + BI/analitik"
+
+[[sorgu]]
+id = "O06"
+servis = "openalex"
+dil = "tr"
+ifade = '"veri okuryazarlığı" OR "grafik okuryazarlığı" OR "istatistik okuryazarlığı"'
+yil = [2015, 2026]
+adet = 100
+amac = "TR kapsam denemesi (OpenAlex aksan duyarsız)"

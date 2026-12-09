@@ -1,0 +1,93 @@
+# Koşu #5 · K01 · İş analitiği yeteneği ve örgütsel çeviklik
+# Sorgu eşleşmesi yalnız adaylık sağlar. Ölçülen çeviklik ve aracı mekanizma elemede doğrulanır.
+
+[[sorgu]]
+id = "O01"
+servis = "openalex"
+dil = "en"
+ifade = '("business analytics capability" OR "business analytics capabilities" OR "big data analytics capability" OR "data analytics capability") AND ("organizational agility" OR "organisational agility" OR "enterprise agility" OR "operational agility")'
+alan = "search.title_and_abstract"
+yil = [2015, 2026]
+adet = 100
+amac = "Çekirdek: analitik yeteneği ve örgütsel çeviklik arasındaki ilişki"
+
+[[sorgu]]
+id = "O02"
+servis = "openalex"
+dil = "en"
+ifade = '("business analytics" OR "big data analytics" OR "data analytics") AND ("organizational agility" OR "organisational agility" OR "strategic agility") AND ("dynamic capabilities" OR "dynamic capability" OR "absorptive capacity" OR "sensing capability")'
+alan = "search.title_and_abstract"
+yil = [2015, 2026]
+adet = 100
+amac = "Aracı mekanizma adayı: dinamik yetenekler, algılama ve özümseme kapasitesi"
+
+[[sorgu]]
+id = "O03"
+servis = "openalex"
+dil = "en"
+ifade = '("business analytics" OR "business intelligence" OR "data analytics" OR "big data analytics") AND ("organizational agility" OR "organisational agility" OR "enterprise agility") AND ("information quality" OR "data quality" OR "decision quality" OR "knowledge management")'
+alan = "search.title_and_abstract"
+yil = [2015, 2026]
+adet = 100
+amac = "Aracı mekanizma adayı: bilgi kalitesi ve bilgi kullanımı"
+
+[[sorgu]]
+id = "O04"
+servis = "openalex"
+dil = "en"
+ifade = '("analytics capability" OR "analytics capabilities" OR "business intelligence capability") AND ("organizational agility" OR "organisational agility" OR "strategic agility" OR "operational agility") AND (mediation OR mediator OR mediating OR "indirect effect" OR "systematic review")'
+alan = "search.title_and_abstract"
+yil = [2015, 2026]
+adet = 100
+amac = "Aracılığı açıkça sınayan çalışmalar ve ayrı etiketlenecek sistematik derlemeler"
+
+[[sorgu]]
+id = "O05"
+servis = "openalex"
+dil = "tr"
+ifade = '("iş analitiği" OR "veri analitiği" OR "büyük veri analitiği" OR "iş zekâsı") AND ("örgütsel çeviklik" OR "organizasyonel çeviklik" OR "stratejik çeviklik")'
+alan = "search.title_and_abstract"
+yil = [2015, 2026]
+adet = 100
+amac = "Türkçe terimlerle çekirdek ilişki"
+
+[[sorgu]]
+id = "C01"
+servis = "crossref"
+dil = "en"
+ifade = "business analytics capability organizational agility empirical"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["agil"]
+amac = "Çekirdek ilişkide Crossref alternatif keşif"
+
+[[sorgu]]
+id = "C02"
+servis = "crossref"
+dil = "en"
+ifade = "big data analytics capability dynamic capabilities organizational agility mediation information quality"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["agil"]
+amac = "İki aracı mekanizma için alternatif keşif"
+
+[[sorgu]]
+id = "C03"
+servis = "crossref"
+dil = "tr"
+ifade = "iş analitiği büyük veri analitiği örgütsel çeviklik dinamik yetenekler"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["çevik", "cevik", "agil"]
+amac = "Türkçe kapsam için Crossref taraması"
+
+[[sorgu]]
+id = "C04"
+servis = "crossref"
+dil = "en"
+ifade = "organizational agility dynamic capabilities information technology sensing responding"
+yil = [1995, 2014]
+adet = 20
+on_filtre = ["agil", "dynamic capabilit"]
+temel_kaynak = true
+amac = "Temel kavram ve ölçekler. Ana ampirik kanıttan ayrı değerlendirilir."

@@ -5,10 +5,11 @@
 # Alan: OpenAlex search.title_and_abstract (tam metin araması yanlış pozitifi artırdığı için kullanılmadı).
 # OpenAlex tür filtresi: article|review. Crossref tür filtresi: journal-article.
 
-max_aday = 30
+# max_aday kaldırıldı (v2): tüm tekil kayıtlar havuzda tutulur ve değerlendirilir.
 
 [[sorgu]]
 id = "Q01"
+adet = 100  # v2: ilk 25 sonuçla sınırlıydı; tüm sonuçlar (çağrı başı maliyet aynı)
 servis = "openalex"
 dil = "en"
 ifade = '"self-service business intelligence" AND (decision OR "decision-making" OR "decision making")'
@@ -17,6 +18,7 @@ amac = "SSBI ve karar verme (çekirdek)"
 
 [[sorgu]]
 id = "Q02"
+adet = 100  # v2: ilk 25 sonuçla sınırlıydı; tüm sonuçlar (çağrı başı maliyet aynı)
 servis = "openalex"
 dil = "en"
 ifade = '("self-service analytics" OR "self-service BI") AND (decision OR "decision-making" OR "decision making")'
@@ -25,6 +27,7 @@ amac = "Eş anlamlı terimlerle karar verme"
 
 [[sorgu]]
 id = "Q03"
+adet = 100  # v2: ilk 25 sonuçla sınırlıydı; tüm sonuçlar (çağrı başı maliyet aynı)
 servis = "openalex"
 dil = "en"
 ifade = '("self-service business intelligence" OR "self-service BI" OR "self-service analytics") AND ("data literacy" OR governance)'
@@ -33,6 +36,7 @@ amac = "Düzenleyici değişkenler: veri okuryazarlığı / yönetişim"
 
 [[sorgu]]
 id = "Q04"
+adet = 100  # v2: ilk 25 sonuçla sınırlıydı; tüm sonuçlar (çağrı başı maliyet aynı)
 servis = "openalex"
 dil = "en"
 ifade = '("self-service business intelligence" OR "self-service BI" OR "self-service analytics") AND (autonomy OR empowerment OR "end user" OR "end-user")'
@@ -92,3 +96,32 @@ yil = [2005, 2014]
 adet = 10
 temel_kaynak = true
 amac = "2015 öncesi temel kaynak adayları (ayrı işaretlenir)"
+
+# ---- v2 (2026-11-15): yalnız eksik kapsam. Türkçe terim varyasyonları ve Türkiye adresli SSBI çalışmaları.
+[[sorgu]]
+id = "Q11"
+servis = "openalex"
+dil = "tr"
+ifade = '("self servis" OR "self-servis" OR "selfservis" OR "öz hizmet" OR "kendi kendine" OR "self-service") AND ("iş zekası" OR "iş zekâsı" OR "analitik" OR "raporlama")'
+yil = [2015, 2026]
+adet = 50
+amac = "Türkçe SSBI terim varyasyonları (Q06'nın 0 sonucu sonrası)"
+
+[[sorgu]]
+id = "Q12"
+servis = "openalex"
+dil = "tr"
+ifade = '("iş zekası" OR "iş zekâsı" OR "iş analitiği" OR "Power BI") AND ("veri okuryazarlığı" OR "veri yönetişimi" OR "son kullanıcı" OR "karar kalitesi" OR "karar hızı")'
+yil = [2015, 2026]
+adet = 50
+amac = "Türkçe BI + okuryazarlık/yönetişim/karar sonucu"
+
+[[sorgu]]
+id = "Q13"
+servis = "openalex"
+dil = "en"
+ifade = '"self-service business intelligence" OR "self-service analytics" OR "self-service BI" OR "Power BI"'
+yil = [2015, 2026]
+ek_filtre = "authorships.institutions.country_code:TR"
+adet = 50
+amac = "Türkiye adresli yazarların İngilizce SSBI/Power BI çalışmaları"

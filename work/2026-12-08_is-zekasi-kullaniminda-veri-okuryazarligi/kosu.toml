@@ -1,0 +1,14 @@
+baslik = "İş zekâsı kullanımında veri okuryazarlığı"
+slug = "is-zekasi-kullaniminda-veri-okuryazarligi"
+tarih = "2026-12-08"
+anahtar_tr = "veri okuryazarlığı; gösterge paneli yorumlama; grafik okuryazarlığı; iş zekâsı kullanıcıları"
+anahtar_en = "data literacy; dashboard interpretation; graph literacy; visualization literacy; business intelligence users"
+arastirma_sorusu = "Çalışanların veri okuryazarlığı, gösterge panolarını doğru yorumlamalarıyla nasıl ilişkilidir?"
+# Konu seçim kaydı (new-run --secim): açılıştaki kaydın yolu, SHA-256'sı ve revizyonu.
+secim_kaydi = "plans/konu_secimleri/2026-12-08.json"
+secim_sha256 = "9fc7fc02c36becaa5b766773a8cbece4dc14e163023f30f9a03e14d6060c8794"
+secim_revizyon = 1
+# Bu koşuya özgü daraltmalar (sözleşmeyi gevşetemez):
+yil_araligi = [2015, 2026]
+dahil_olcutleri = ["Veri/grafik/görselleştirme okuryazarlığını ölçen ve pano veya grafik yorumlama doğruluğuyla ilişkilendiren çalışmalar", "Çalışan veya iş kullanıcısı örneklemi; öğrenci örneklemleri ayrı etiketlenir"]
+haric_olcutleri = ["Okuryazarlık ölçümü olmadan pano tasarım değişkenlerini karşılaştıran çalışmalar (K02)", "Self-servis BI'nin karar hızı/kalitesine etkisi (pilot konusu)", "Yalnız eğitim programı tanıtımı"]

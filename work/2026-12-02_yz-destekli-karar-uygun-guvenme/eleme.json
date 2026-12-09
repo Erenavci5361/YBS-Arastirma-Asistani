@@ -1,0 +1,4146 @@
+[
+ {
+  "aday_no": "A01",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kavram",
+   "guven",
+   "uzmanlik"
+  ],
+  "gerekce": "29 çekirdek çalışmalı anlatı derlemesi; uygun/aşırı/yetersiz güvenmeyi biçimlendiren sistem, kullanıcı, görev koşulları (özete göre).",
+  "gecmis": [],
+  "rol": "tanim_kuram"
+ },
+ {
+  "aday_no": "A02",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kavram"
+  ],
+  "gerekce": "Aşırı güvenme müdahalelerine kuramsal eleştiri (özete göre); ampirik değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A03",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "'The end of algorithm aversion' (AI & Society); özet yok; görüş yazısı olabilir.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A04",
+  "karar": "dahil",
+  "kural": "eleyici",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aciklama",
+   "dogru_kabul",
+   "hatali_ret"
+  ],
+  "gerekce": "Cilt kanseri tarama görevi; belirsizlik sunumu, kullanıcının ilk kararı ve demografiler (yaş, olasılık/istatistik aşinalığı) uygun güvenmeyle ilişkili (özete göre). Kullanıcı etmeni olarak istatistik aşinalığı uzmanlığa yakın ama aynı değil.",
+  "gecmis": [
+   {
+    "tarih": "2026-12-02T10:37:02+00:00",
+    "eski_karar": "dahil",
+    "eski_gerekce": "rol=cekirdek_ssbi, grup=dogrudan_ssbi, öncelik=None",
+    "yeni_karar": "dahil",
+    "neden": "Soru daraltıldı (YZ'ye güven ana etmen): rol=cekirdek_ssbi, grup=dogrudan_ssbi, öncelik=None -> rol=destekleyici_ssbi, grup=genel_bi, öncelik=None. YZ'ye güven etmen değil; belirsizlik sunumu, ilk karar ve istatistik aşinalığı -> destekleyici."
+   }
+  ],
+  "rol": "destekleyici_ssbi",
+  "not": "Kullanıcı etmeni istatistik aşinalığı ve demografiler; çekirdek-orta. | Gözden geçirme v2: Lisans CC BY 4.0 (VoR); ACM DL tarayıcıda açılamadı (erişim reddi). Dayanak ÖZET. | v4 rol: YZ'ye güven etmen değil; belirsizlik sunumu, ilk karar ve istatistik aşinalığı -> destekleyici."
+ },
+ {
+  "aday_no": "A05",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Yöneticiler, deney; insan/algoritma danışman, gerekçe ve hesap verebilirlik öneri almayı etkiliyor (özete göre). Genel öneri alma; doğru/hatalı ayrımı ve sorudaki etmenler yok.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A06",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kavram"
+  ],
+  "gerekce": "Güven ile güvenme ayrımına felsefi yaklaşım (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A07",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A08",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Kalibre güvenme metriği (RCE), kıyaslama veri setleri (35.670 etkileşim) (özete göre). Kullanıcı etmeni yok; yöntemsel.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A09",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "uzmanlik",
+   "aciklama"
+  ],
+  "gerekce": "Yedi terapist ve on sıradan kişiyle klinik karar deneyi; karşı-olgusal açıklamaların güven ve YZ'ye güvenmeye etkisi (özete göre). Uzman/acemi karşılaştırması var, örneklem çok küçük.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A10",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Otomasyon yanlılığı ve hekimler (NEJM AI); özet yok; görüş yazısı olabilir.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A11",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A12",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kavram"
+  ],
+  "gerekce": "Parasuraman ve Riley (1997): otomasyonun kullanımı, kötüye kullanımı (aşırı güvenme) ve kullanılmaması; güvenin rolü (özete göre). Temel kaynak.",
+  "gecmis": [],
+  "oncelik": 1,
+  "not": "Kural İnsana Sor (K6, hakem dayanağı bulunamadı). Parasuraman ve Riley (1997) aşırı/yetersiz güvenme kavramının temel kaynağı."
+ },
+ {
+  "aday_no": "A13",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Radyoloji eğitiminde uygun güvenme; özet yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A14",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kavram"
+  ],
+  "gerekce": "YZ destekli kararda tamamlayıcılık, güvenme ve açıklama zorlukları üzerine kuramsal değerlendirme (özete göre).",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Kural Dahil (K5). 15 kaynak üst sınırı: kuramsal çerçeve A01, A241 ve A309 ile karşılanıyor; ek kuramsal kaynak kullanıcı kararına bırakıldı."
+ },
+ {
+  "aday_no": "A15",
+  "karar": "dahil",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven",
+   "uzmanlik",
+   "oz_guven",
+   "dogru_kabul"
+  ],
+  "gerekce": "529 satranç oyuncusu, YZ tabanlı KDS; uzmanlık, güven ve öz-güvenin uygun güvenmeyle ilişkisi YEM ile. Güven doğru YZ önerilerine dayanmayla, öz-güven kendi doğru kararına dayanmayla ilişkili; uzmanlık güvenle olumsuz, öz-güvenle olumlu; aşırı güvenme gözlenmemiş (özete göre). Doğru öneriyi kabul ölçülmüş; hatalı öneriyi reddetme özette ayrı raporlanmamış. Bağlam satranç: iş yerine aktarılabilirlik sınırlı.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi",
+  "not": "Başlangıç adayı (ön tarama DOI 10.1080/12460125.2025.2593251): Crossref künyesi doğrulandı. Örneklem satranç oyuncuları; iş yerine aktarılabilirlik sınırlı. Hatalı öneriyi reddetme özette ayrı raporlanmamış. | Gözden geçirme v2: Başlangıç adayı; Crossref künyesi doğrulandı. Lisans CC BY-NC-ND 4.0 (VoR) ama T&F Cloudflare doğrulaması nedeniyle açılamadı. Dayanak ÖZET. Örneklem satranç oyuncuları (529); A28/A64 ile örneklem örtüşmesi yok, ortak yazar Krämer. | v4 rol: Güven -> doğru YZ önerisine güvenme (özet); hatalı ret özette yok. Uzmanlık/öz-güven ikincil."
+ },
+ {
+  "aday_no": "A16",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Örgütsel kararlarda YZ'nin karanlık yüzü (özete göre); kavramsal.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A17",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "İşçilerin YZ önerilerine uyumu (AoM Proceedings, özet bildiri); özet yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A18",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Uzamsal akıl yürütme; göz izleme ile YZ önerisine uyum arasında güçlü ilişki; görev zorluğu ve YZ performansı (özete göre). Kullanıcı etmeni yok.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A19",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A20",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Açıklanabilirlik-güven kalibrasyonu psikolojik modeli (özete göre); anket ağırlıklı.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A21",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A22",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık açıklamaların atölye çizelgelemede güven ve güvenmeye etkisini anıyor; özet yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A23",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Meme YZ'sinde otomasyon yanlılığı (Radiology); özet yok; kısa yazı olabilir.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A24",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A25",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A26",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kavram"
+  ],
+  "gerekce": "Sağlıkta YZ için uygun güvenme tasarımı görüşü (özete göre).",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Kural Dahil (K5). Görüş/perspektif yazısı; kuramsal çerçeve A01, A241, A309 ile karşılanıyor (üst sınır)."
+ },
+ {
+  "aday_no": "A27",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "olcum",
+   "guven"
+  ],
+  "gerekce": "YZ destekli kararda güveni ölçen deneysel yöntemlerin taraması (özete göre).",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Kural Dahil (K5). Güven ölçüm yöntemleri taraması; sentezde ölçüm sınırı için yararlı olabilir; üst sınır nedeniyle kullanıcıya bırakıldı."
+ },
+ {
+  "aday_no": "A28",
+  "karar": "dahil",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven",
+   "uzmanlik",
+   "oz_guven",
+   "dogru_kabul",
+   "hatali_ret"
+  ],
+  "gerekce": "223 dermatolog, lezyon sınıflandırma görevi; doğru öneriye güvenme hatalı öneriden yüksek; göreli YZ güvenmesi %10,04, göreli kendine güvenme %85,6; teknolojiye güvenme eğilimi güven üzerinden YZ'ye güvenmeyi etkiliyor; tıbbi deneyim ve karar güveni ölçülmüş (özete göre). Mesleki bağlam; doğru/hatalı öneri ayrımı var.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi",
+  "not": "Gözden geçirme v2: TAM METİN doğrulandı (jmir.org, CC BY 4.0, 2026-12-02; tarayıcıda okundu, raw/'a alınmadı). Ölçüm: WoA; RAIR (YZ doğruyken YZ'ye geçme = doğru öneriyi kabul) ve RSR (YZ yanlışken kendi doğru kararında kalma = hatalı öneriyi reddetme). Bulgular (tam metne göre): güven RAIR'i artırıyor, RSR'yi azaltıyor; güvenme eğilimi güven üzerinden aynı yönde (dolaylı); tıbbi deneyim güven üzerinden RAIR'i azaltıp RSR'yi artırıyor (dolaylı etkiler çok küçük, ≈0,001); karar güveni güven-güvenme ilişkisini düzenlemiyor (H3 desteklenmedi). OSF ön kaydı var; analizde ön kayıttan sapmalar belirtilmiş. Not: RSR katsayısı metinde 'β=0.07; t=−3.2' olarak işaret tutarsızlığıyla verilmiş. | Gözden geçirme v3 (RSR işaret kontrolü): Makalede H2 için regresyon/model tablosu YOK; katsayılar yalnız Sonuçlar metninde (Hypothesis 2 paragrafı). Orada güven→RSR 'significant negative influence on RSR (β=0.07; t222=−3.2; P=.002)' olarak verilmiş: β işareti olumlu, t olumsuz. Tablo 2 (hipotez özeti) yalnız 'Supported' diyor, katsayı vermiyor. Tartışma bölümü yönü iki yerde olumsuz anlatıyor (düşük güven daha çok RSR; güvenin RSR'ye olumsuz etkisi). Korelasyon tablosu Multimedia Appendix 1 (PDF) içinde; indirilmedi. Sonuç: tutarsızlık katsayı düzeyinde ÇÖZÜLEMEDİ; güven→RSR yönü 'metne göre olumsuz, katsayı işareti tutarsız' olarak kaydedilir, kesin yazılmaz. Ek gözlem: güven→RAIR değerleri (β=0.05; t=3.7) genel güvenme regresyonuyla birebir aynı verilmiş. Proje dayanağı: degerlendirme.json erişim 'yalnizca_ozet' (betik tam metni alamadı: PDF bağlantısı HTML döndü); tam metin yalnız tarayıcıda okundu, raw/'a alınmadı. Belgelenmiş yol onay sonrası fetch-extract'tir (yerel PDF ile). | Gözden geçirme v3b (2026-12-02T10:31:51+00:00): Multimedia Appendix 1 indirildi (jmir_v27i1e58660_app1.pdf, 3 sayfa, SHA-256 9b7ad75505abbca2e9954ca264d406640b8f892b92ff75405235bad399726aef; scratchpad, raw/ dışında; kullanıcı izniyle). Ek Tablo 1 (Pearson r, iki yönlü P; PDF s. 1-2): Trust-RSR r=-0.2, P=.002; Trust-RAIR r=0.2, P<.001. Tek yordayıcılı regresyonun P değeri (.002) ve t işareti (-3.2) korelasyonla uyumlu: güven->RSR YÖNÜ OLUMSUZ olarak doğrulandı; metindeki β=0.07 değeri ve işareti doğrulanamadı (yazım hatası olası; katsayı büyüklüğü aktarılmamalı). Ek bulgular (iki değişkenli, PDF s. 1-2): Confidence in initial decision-RSR r=0.2, P=.005; -RAIR r=0, P=.60; -Weight of incorrect advice r=-0.1, P=.08. Medical experience-RSR r=0.2, P=.003; -RAIR r=-0.1, P=.14; -Weight of incorrect advice r=-0.2, P=.002. Trust-Weight of correct advice r=0.2, P=.001; -Weight of incorrect advice r=0.2, P=.01. Bunlar korelasyondur; nedensellik veya kontrol edilmiş etki değildir. | v4 rol: Ana kanıt: güven -> RAIR ve RSR ayrı (tam metin + Ek Tablo 1). Uzmanlık/öz-güven ikincil bulgu buradan."
+ },
+ {
+  "aday_no": "A29",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Etik kararlar, insan/YZ danışman kimliği (özete göre); sorudaki etmenler yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A30",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "SSRN ön baskısı; hakemsiz.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A31",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A32",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A33",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A34",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A35",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A36",
+  "karar": "haric",
+  "kural": "eleyici",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "kavram"
+  ],
+  "gerekce": "Lee ve See (2004). Crossref: A108 ile aynı başlık, yazarlar, cilt 46(1), s. 50-80; eski DOI 10.1518/hfes.46.1.50.30392 (extenza). Mükerrer kayıt.",
+  "gecmis": [
+   {
+    "tarih": "2026-12-02T10:05:16+00:00",
+    "eski_karar": "insana_sor",
+    "eski_gerekce": "Kural İnsana Sor (K2, özet yok). Lee ve See (2004) temel kaynak; A108 ile aynı çalışma, DOI yazımı farklı (…50.30392 / …50_30392). Koşu #2'de bağlam olarak kullanıldı.",
+    "yeni_karar": "haric",
+    "neden": "Mükerrer: A108 ile aynı yayın (Crossref künyesi aynı; farklı/eski DOI). Tek kayıt A108'de tutuldu."
+   }
+  ],
+  "not": "Mükerrer: A108 ile aynı yayın (Crossref künyesi aynı; farklı/eski DOI). Tek kayıt A108'de tutuldu."
+ },
+ {
+  "aday_no": "A37",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A38",
+  "karar": "dahil",
+  "kural": "eleyici",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aciklama",
+   "hatali_ret"
+  ],
+  "gerekce": "Bilişsel zorlama müdahaleleri hatalı YZ önerisini kabulü (aşırı güvenme) azaltıyor; açıklamalar azaltmıyor (özete göre). Tasarım müdahalesi; kullanıcı etmeni özette yok.",
+  "gecmis": [],
+  "rol": "destekleyici_ssbi",
+  "not": "Kural Dahil (K5, genel bağlam yüksek). Kullanıcı etmeni yok, ancak hatalı öneriyi kabul (aşırı güvenme) davranışını doğrudan ölçen ve sık atıflanan deneysel çalışma; destekleyici rolde. | v4 rol: Aşırı güvenme (hatalı öneriyi kabul) davranışı; etmen tasarım. Değişmedi."
+ },
+ {
+  "aday_no": "A39",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A40",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Çok ajanlı tartışma ile aşırı güvenmeyi azaltma (özete göre); tasarım odaklı.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A41",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Tıbbi bakımda algoritma deneyimi ve kaçınma (AoM Proceedings); özet yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A42",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven"
+  ],
+  "gerekce": "Güven ve güvenmenin Markov modeli (AAAI bildirisi) (özete göre).",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A43",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "hatali_ret"
+  ],
+  "gerekce": "İş tahmini görevi, iki çevrim içi deney; performans geri bildirimi göreli kötü algoritmik önerinin kullanımını da artırıyor (özete göre). Hatalı öneri kullanımı; kullanıcı etmeni yok.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A44",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık gösterilen güvenin doğru/hatalı YZ yargılarına güvenmeyi artırdığını anıyor; özet yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A45",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A46",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "oz_guven"
+  ],
+  "gerekce": "342 lisans öğrencisi, ChatGPT destekli akıl yürütme; ilk/son cevap ve güven raporlanmış; algılanan güvenme ile önerinin son karara etkisi karşılaştırılmış (özete göre). Öğrenci örneklemi; öz-güven ölçümü var.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Kural Dahil (K5). Çekirdek-orta: öğrenci örneklemi, öz-güven ve öneri benimseme var; iş yeri önceliği ve üst sınır nedeniyle kullanıcıya bırakıldı."
+ },
+ {
+  "aday_no": "A47",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aciklama",
+   "guven"
+  ],
+  "gerekce": "2x2 deney, ceza süresi tahmini; model doğruluğu ve açıklama türünün ardışık etkileşimde güven ve güvenmeye etkisi (özete göre). Güven bağımlı değişken; etmen olarak değil.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A48",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A49",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A50",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Otomasyon hata türü ve güven (2004 bildiri) (özete göre); YZ öncesi.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A51",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "hatali_ret"
+  ],
+  "gerekce": "Teşvikli davranış deneyi; önerinin YZ'den geldiğini bilmek bağlam bilgisi ve kendi değerlendirmesiyle çelişse de öneriye uymaya yol açıyor (özete göre). Aşırı güvenme kanıtı; kullanıcı etmeni ölçülmemiş (YZ okuryazarlığı yalnız öneri).",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A52",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Bilişsel modelleme ile örtük güvenme stratejileri; bağımsız karar sonrası öneri paradigmasının etkisi (özete göre). Yöntemsel destek.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A53",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "'AI advice and human metacognition' (Decision Support Systems, 2026). Özet havuzda, Crossref'te ve Semantic Scholar'da yok; lisans CC BY-NC-ND (hibrit OA) ama ScienceDirect robot doğrulaması nedeniyle açılamadı. Dayanak yalnız künye.",
+  "gecmis": [
+   {
+    "tarih": "2026-12-02T10:30:04+00:00",
+    "eski_karar": "insana_sor",
+    "eski_gerekce": "öncelik 1",
+    "yeni_karar": "insana_sor",
+    "neden": "öncelik 1 -> 3: Yalnız künye: özet hiçbir ücretsiz kaynakta yok, tam metin robot doğrulaması arkasında. Öncelik 1 -> 3; elle açılmadan karar verilemez."
+   }
+  ],
+  "oncelik": 3,
+  "not": "Kural İnsana Sor (K2, özet yok). Başlık YZ önerisi ve üst-biliş (öz-güven) ilişkisini anıyor. | Gözden geçirme v2: Lisans CC BY-NC-ND 4.0 (VoR) ama havuzda ve Crossref'te özet yok; ScienceDirect robot doğrulaması. Dayanak yalnız KÜNYE; elle açılmalı. | Gözden geçirme v3: Yalnız künye: özet hiçbir ücretsiz kaynakta yok, tam metin robot doğrulaması arkasında. Öncelik 1 -> 3; elle açılmadan karar verilemez."
+ },
+ {
+  "aday_no": "A54",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık YZ destekli danışma sistemlerinde yönetsel aşırı güvenmeyi anıyor (iş yeri); özet yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A55",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A56",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Sezgisel karar ve güvenme derlemesi (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A57",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İnsan önerisinin sayısal kesinliği (özete göre); YZ değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A58",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Kuramsal beklenen fayda modeli (özete göre); ampirik değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A59",
+  "karar": "haric",
+  "kural": "eleyici",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Yayıncı sayfası (nature.com, 2026-12-02): makale türü 'World View' (görüş yazısı), tek yazar; ampirik veri yok. Uzmanlık gelişimine ilişkin görüş; soruya kanıt sunmuyor.",
+  "gecmis": [
+   {
+    "tarih": "2026-12-02T10:05:16+00:00",
+    "eski_karar": "insana_sor",
+    "eski_gerekce": "Kural İnsana Sor (K2, özet yok). Başlık uzmanlık ile YZ etkisini anıyor (Nature Human Behaviour).",
+    "yeni_karar": "haric",
+    "neden": "Yayın türü doğrulandı: Nature Human Behaviour 'World View' görüş yazısı; ampirik değil."
+   }
+  ],
+  "not": "Yayın türü doğrulandı: Nature Human Behaviour 'World View' görüş yazısı; ampirik değil."
+ },
+ {
+  "aday_no": "A60",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aciklama"
+  ],
+  "gerekce": "İnsan merkezli açıklamaların güvene etkisi; öznel ve davranışsal güven ölçümlerinin farklılığına dikkat çekiyor (özete göre). Kullanıcı etmeni yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A61",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kavram",
+   "hatali_ret"
+  ],
+  "gerekce": "YZ ile insan iş birliğinde otomasyon yanlılığı derlemesi (özete göre).",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Kural Dahil (K5). Otomasyon yanlılığı derlemesi; A01 ile örtüşüyor (üst sınır)."
+ },
+ {
+  "aday_no": "A62",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A63",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "hatali_ret"
+  ],
+  "gerekce": "Denetimli kontrol görevi; sistem deneyimi ve otomasyon hatası deneyiminin rahatlık (complacency) ve otomasyon yanlılığına etkisi (özete göre). YZ öncesi otomasyon; deneyim etmeni.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A64",
+  "karar": "dahil",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven",
+   "dogru_kabul",
+   "hatali_ret"
+  ],
+  "gerekce": "N = 250 deneysel karma yöntem, sınıflandırma görevleri; güvenme eğilimi, teknolojiyle etkileşim yakınlığı ve kontrol inançları güveni yordar, güven de YZ önerisine güvenmeyi etkiler; uygun güvenme çerçevesi (özete göre). Örneklem/meslek özette belirtilmemiş; doğru/hatalı öneri ayrımının nasıl ölçüldüğü özette yok.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi",
+  "not": "Başlangıç adayı (ön tarama DOI 10.1080/10447318.2024.2348216): Crossref künyesi doğrulandı. Örneklem ve görev bağlamı özette belirtilmemiş. | Gözden geçirme v2: Başlangıç adayı; Crossref künyesi doğrulandı. Lisans CC BY 4.0 (VoR), T&F Cloudflare nedeniyle açılamadı. Dayanak ÖZET. A28 tam metni bu çalışmayı (Küper ve Krämer, 2024) sanat görsellerini dönemlere sınıflandıran, uzman olmayan katılımcılarla düşük riskli görev olarak tanımlıyor: A28'in dermatolog örnekleminden ayrı veri. Aynı ekip ve büyük olasılıkla aynı ölçüm paradigması (A64 için doğrulanmadı). | v4 rol: Güvenme eğilimi -> güven -> güvenme (özet); doğru/hatalı ayrımının nasıl raporlandığı özette yok."
+ },
+ {
+  "aday_no": "A65",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aciklama"
+  ],
+  "gerekce": "Üç randomize deney; açıklama yöntemlerinin anlama, belirsizliği tanıma ve kalibre güvene etkisi (özete göre). Tasarım; kullanıcı etmeni yok.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A66",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A67",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Sosyal zekâ algısının epistemik güvene yayılması (özete göre); kullanıcı etmeni soru dışı.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A68",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık öneri doğruluğunun algoritmik öneriye güvene etkisini anıyor; özet yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A69",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Kalibre güven ve güvenme için uyarlanabilir mekanizmalar (özete göre); robotik/otomasyon.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A70",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A71",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A72",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A73",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A74",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "hatali_ret"
+  ],
+  "gerekce": "Süreç kontrolü; otomasyon kaçırmalarının rahatlık ve otomasyon yanlılığına etkisi (özete göre). YZ öncesi; kullanıcı etmeni yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A75",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A76",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A77",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A78",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Halkın YZ risk hesaplayıcısına güveni ve kabulü (özete göre); karar önerisi tutumu.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A79",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven",
+   "oz_guven",
+   "hatali_ret"
+  ],
+  "gerekce": "10.227 incelenmiş vakalık insan-döngüde veri seti; güven, güven duygusu, algoritmik bağımlılık ve geçersiz kılma davranışları (özete göre). Gözlemsel veri; yayın yeri ve ölçüm ayrıntısı belirsiz.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A80",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A81",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A82",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Bireysel yatırımcılarda üretken YZ güvenmesi ve algılanan karar kalitesi anketi (özete göre); öz-bildirim.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A83",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A84",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A85",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Otomasyon geri bildirimi (2002, öğrenciler) (özete göre); YZ öncesi, kullanıcı etmeni yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A86",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A87",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A88",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık kimlik avı araçlarına güvenmede insan etmenlerini anıyor; özet yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A89",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A90",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "A278'in SSRN ön baskısı gibi görünüyor; hakemsiz ön baskı, mükerrer.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A91",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A92",
+  "karar": "dahil",
+  "kural": "eleyici",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "uzmanlik"
+  ],
+  "gerekce": "530 işe alım uzmanı (psikolog, İK, yönetici) ve acemi; kendi algoritmalarından öneri; acemiler uzmanlardan biraz daha doğru, iki grup da öneriyi sık iskonto ediyor (özete göre). Uzmanlık-öneri kullanımı ilişkisi; doğru/hatalı öneri ayrımı özette yok (öneri kullanımı ve doğruluk).",
+  "gecmis": [
+   {
+    "tarih": "2026-12-02T10:37:02+00:00",
+    "eski_karar": "dahil",
+    "eski_gerekce": "rol=cekirdek_ssbi, grup=dogrudan_ssbi, öncelik=None",
+    "yeni_karar": "dahil",
+    "neden": "Soru daraltıldı (YZ'ye güven ana etmen): rol=cekirdek_ssbi, grup=dogrudan_ssbi, öncelik=None -> rol=destekleyici_ssbi, grup=genel_bi, öncelik=None. YZ'ye güven ölçülmüyor; uzmanlık (uzman/acemi) ve öneri iskontosu -> ikincil bulgu (uzmanlık)."
+   }
+  ],
+  "rol": "destekleyici_ssbi",
+  "not": "Doğru/hatalı öneri ayrımı yok; uzmanlık-öneri kullanımı ve doğruluk. | Gözden geçirme v2: Lisans CC BY 4.0 (VoR); Wiley sayfası 403, elle açılmalı. Dayanak ÖZET. | v4 rol: YZ'ye güven ölçülmüyor; uzmanlık (uzman/acemi) ve öneri iskontosu -> ikincil bulgu (uzmanlık)."
+ },
+ {
+  "aday_no": "A93",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık YZ açıklamalarının klinisyen güveni ve tanı doğruluğuna etkisini anıyor; özet yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A94",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Otomasyon yanlılığı ve yardımcı YZ (JAMA); özet yok; görüş yazısı olabilir.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A95",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A96",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Otomasyon güvenilirliği ve güvenme (2008) (özete göre); YZ öncesi.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A97",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A98",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A99",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Analitik yapılandırma ve öz-bildirim güven düzenlemesi (özete göre); öz-bildirim.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A100",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A101",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Ek materyal (supplemental material) kaydı; makale değil (A180'in eki).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A102",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Klinik KDS'de hatalı öneriyi reddetme derlemesi ve güvenlik çerçevesi (özete göre); ampirik değil, yayın yeri belirsiz.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A103",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A104",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık bilgi boşlukları, açıklama tasarımı ve kullanıcı karar güvenini anıyor; özet yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A105",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A106",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A107",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A108",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "kavram"
+  ],
+  "gerekce": "Lee ve See (2004) 'Trust in Automation: Designing for Appropriate Reliance', Human Factors 46(1), 50-80; DOI 10.1518/hfes.46.1.50_30392 (SAGE; koşu #2'de kullanılan DOI ile aynı). Havuz kaydında özet yok.",
+  "gecmis": [],
+  "not": "Lee ve See (2004) için tek kayıt. Temel kavram kaynağı; havuzda özet yok ve hakem dayanağı betikle bulunamadı (K2/K6), bu yüzden Dahil yerine öncelik-1 İnsana Sor. Kuram rolüyle eklenirse 15 üst sınırı için bir kuramsal kaynak (ör. A241) çıkarılmalı.",
+  "oncelik": 1
+ },
+ {
+  "aday_no": "A109",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A110",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogru_kabul",
+   "hatali_ret"
+  ],
+  "gerekce": "Üç ön-kayıtlı deney; ikinci görüş aşırı güvenmeyi azaltırken yetersiz güvenmeyi artırıyor (özete göre). Aşırı ve yetersiz güvenme ayrı; kullanıcı etmeni yok.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A111",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aciklama",
+   "hatali_ret"
+  ],
+  "gerekce": "Açıklamalar bazı koşullarda aşırı güvenmeyi azaltabilir; kişiler açıklamayla uğraşıp uğraşmamayı stratejik seçer (özete göre). Tasarım/maliyet; kullanıcı etmeni yok.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A112",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A113",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A114",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık geçmiş algoritma performansı ve karar öneminin öneri kabulüne etkisini anıyor; özet yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A115",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A116",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A117",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Kariyer önerisine güvenme, vinyet; özet yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A118",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A119",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Görüntülemede otomasyon yanlılığı, erken kariyer görüşü; özet yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A120",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "guven",
+   "kavram"
+  ],
+  "gerekce": "Dzindolet vd. (2003) 'The role of trust in automation reliance' başlığı soruyla doğrudan ilgili; özet yok.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Kural İnsana Sor (K2, özet yok). Dzindolet vd. (2003) güvenin otomasyona güvenmedeki rolü; temel kaynak."
+ },
+ {
+  "aday_no": "A121",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A122",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aciklama",
+   "hatali_ret"
+  ],
+  "gerekce": "İki deney (N = 264, 210); kısmi açıklamalar aşırı güvenmeyi azaltıyor (özete göre). Tasarım; laboratuvar görevleri.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A123",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A124",
+  "karar": "dahil",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven",
+   "dogru_kabul",
+   "hatali_ret"
+  ],
+  "gerekce": "100 tıp öğrencisi, simülasyonla klinik karar; yüksek güven hatalı öneriyi kabulün artması, doğru öneriyi reddetmenin azalmasıyla ilişkili; güven-güvenilirlik uyumsuzluğu düşük doğrulukla ilişkili (özete göre). İki davranış ayrı ölçülmüş; örneklem öğrenci (mesleğe hazırlık).",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi",
+  "not": "Gözden geçirme v2: Erişim: Crossref lisansı CC BY 4.0 (VoR) ama ScienceDirect robot doğrulaması nedeniyle tam metin otomatik/tarayıcıyla açılamadı; elle açılmalı. Dayanak ÖZET: yüksek güven hatalı öneriyi kabulü artırıyor, doğru öneriyi reddetmeyi azaltıyor (iki davranış ayrı); güven-güvenilirlik uyumsuzluğu düşük doğrulukla ilişkili. Tek yazarlı. | Gözden geçirme v3 (özgün uçlar, özetten aynen): 'greater acceptance of incorrect recommendations' (hatalı öneriyi kabul, güven yüksekken artıyor) ve 'lower odds of rejecting correct recommendations' (doğru öneriyi ret, güven yüksekken azalıyor). Raporlanan uçlar hata davranışlarıdır; 'hatalı öneriyi reddetme' ve 'doğru öneriyi kabul' bunların tümleyeni olarak yorumlanabilir ama özet bunu ayrıca vermez. Dayanak özet. | v4 rol: Ana kanıt: güven -> hatalı öneriyi kabul ve doğru öneriyi ret ayrı (özet)."
+ },
+ {
+  "aday_no": "A125",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A126",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A127",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A128",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aciklama",
+   "guven"
+  ],
+  "gerekce": "Anomali teşhisi; açıklama ve doğruluk düzeyinin performans, güven, iş yükü ve güvene etkisi (özete göre). Operatör bağlamı; kullanıcı etmeni değil.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A129",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Otomatik karar yardımlarının kötüye kullanımı, eğitim deneyimi (2008); özet yok; YZ öncesi.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A130",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A131",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aciklama",
+   "hatali_ret"
+  ],
+  "gerekce": "Hatalı YZ önerisi ve hatalı açıklamaların karar vermeye etkisi; özette 'insan etmenleri'nin de etkisinden söz ediliyor, hangi etmenler olduğu ilk kısımda belirtilmemiş (özete göre).",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A132",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A133",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A134",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık yönetsel kararlarda ML önerisinin kullanımını anıyor (iş yeri); özet yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A135",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Üretken YZ sağlık önerisine kalibre güvenme görüş yazısı (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A136",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Hekim güvenmesinin kalibrasyonu (özete göre); kavramsal.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A137",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık kaynak şeffaflığı ve doğruluk uyarılarının üretken YZ yanıtlarına seçici güvenmeyi desteklediğini anıyor (randomize); özet yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A138",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A139",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A140",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A141",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A142",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "uzmanlik",
+   "oz_guven"
+  ],
+  "gerekce": "Özet havuzda yok; Semantic Scholar kaydından okundu (2026-12-02). Yargıç-danışman randomize deney, 403 katılımcı; öneri kaynağı (YZ/insan uzman) WoA'yı değiştirmiyor; YZ teknolojisi bilgisi ve iyimser YZ algısı daha yüksek WoA ve karar güveniyle ilişkili (özete göre). Yalnız genel öneri kullanımı (WoA); doğru/hatalı ayrımı yok. Etmen YZ teknoloji bilgisi (alan uzmanlığı değil); karar güveni sonuç değişkeni, yordayıcı değil.",
+  "gecmis": [
+   {
+    "tarih": "2026-12-02T10:30:04+00:00",
+    "eski_karar": "insana_sor",
+    "eski_gerekce": "öncelik 1",
+    "yeni_karar": "insana_sor",
+    "neden": "öncelik 1 -> 2: Özet doğrulandı: yalnız genel öneri kullanımı (WoA); etmen YZ teknoloji bilgisi. Öncelik 1 -> 2 (destekleyici)."
+   }
+  ],
+  "oncelik": 2,
+  "not": "Kural İnsana Sor (K2, özet yok). Başlık teknoloji bilgisi ve öneri kaynağını anıyor (uzmanlık etmeni olabilir). | Gözden geçirme v2: Lisans CC BY 4.0 (VoR) ama havuzda ve Crossref'te özet yok; T&F Cloudflare. Dayanak yalnız KÜNYE; elle açılmalı. | Gözden geçirme v3: Özet doğrulandı: yalnız genel öneri kullanımı (WoA); etmen YZ teknoloji bilgisi. Öncelik 1 -> 2 (destekleyici)."
+ },
+ {
+  "aday_no": "A143",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A144",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A145",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Bakım teknisyenlerinin bilgisi ile akıllı KDS ilişkisi (özete göre); davranışsal güvenme ölçümü belirsiz.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A146",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Öğrencilerde öz-yeterlik ve YZ kullanımı boylamsal (özete göre); güvenme öz-bildirim kullanım; karar önerisi değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A147",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Otomasyona ve tasarımcılarına güven (2013); özet yok; kavramsal.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A148",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A149",
+  "karar": "dahil",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven",
+   "oz_guven",
+   "dogru_kabul"
+  ],
+  "gerekce": "Tasarımcılarla bilişsel çalışma; YZ'ye güven ve öz-güven YZ önerisini kabul olasılığını zıt yönlerde etkiliyor; YZ performansı değişince öz-güven düşüyor (özete göre). Mesleki tasarım görevi; örneklem büyüklüğü özette yok.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi",
+  "not": "Gözden geçirme v2: Lisans ASME yayıncı koşulları; OpenAlex açık erişim yok. Yasal tam metin bulunamadı. Dayanak ÖZET. | v4 rol: YZ'ye güven ve öz-güven kabul olasılığını zıt yönde etkiliyor (özet); genel kabul."
+ },
+ {
+  "aday_no": "A150",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A151",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Algoritma kaçınması/takdiri çerçeveleme (özete göre); genel tercih.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A152",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A153",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Jeopolitik tahmin; insan/algoritma tercih beyanı önerinin kullanımını yordamıyor (özete göre). Tutum ile davranış ayrımına destek; doğru/hatalı ayrımı yok.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A154",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "guven"
+  ],
+  "gerekce": "Başlık örgüt-YZ uyumsuzluğunun dürüstlük temelli güveni ve YZ'ye güvenmeyi aşındırdığını anıyor (JMIS); özet yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A155",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Kamu istihdam hizmetlerinde alan uzmanlarının açıklama ve güveni; özet yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A156",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven",
+   "oz_guven"
+  ],
+  "gerekce": "Özet havuzda yok; Semantic Scholar meta veri kaydından okundu (2026-12-02, DOI ile). Bilişsel çalışma + nicel model; olumlu/olumsuz deneyimlerin YZ'ye güven ve öz-güveni nasıl değiştirdiği; YZ önerisini kabul/ret kararını YZ'ye güven değil öz-güven yönlendiriyor; kişiler kötü performanslı YZ'ye güvenmeyi sürdüren bir döngüye girebiliyor (özete göre). Genel kabul/ret ölçülüyor; doğru ve hatalı öneri ayrı raporlanmıyor. A149 ile aynı ekip (Chong, Goucher-Lambert); A149 özeti 'tasarım dışı benzer bir çalışma' ile karşılaştırma yaptığını söylüyor, büyük olasılıkla bu çalışma: ayrı veri, ortak paradigma (doğrulanmadı).",
+  "gecmis": [
+   {
+    "tarih": "2026-12-02T10:37:02+00:00",
+    "eski_karar": "insana_sor",
+    "eski_gerekce": "rol=None, grup=dogrudan_ssbi, öncelik=1",
+    "yeni_karar": "insana_sor",
+    "neden": "Soru daraltıldı (YZ'ye güven ana etmen): rol=None, grup=dogrudan_ssbi, öncelik=1 -> rol=None, grup=dogrudan_ssbi, öncelik=2. Öz-güven ikincil bulgu oldu; YZ'ye güven bu çalışmada kabul/reddi yönlendirmiyor (özet) -> ana soru için ayrışan kanıt olarak değerli. Öncelik 1 -> 2."
+   }
+  ],
+  "oncelik": 2,
+  "not": "Kural İnsana Sor (K2, özet yok). Başlık YZ'ye güven ve öz-güvenin benimsemeye etkisini anıyor; A149 ile aynı izlek olabilir. Özet/tam metin elle açılmalı. | Gözden geçirme v2: Lisans CC BY-NC-ND 4.0 (VoR) ama havuzda ve Crossref'te özet yok; ScienceDirect robot doğrulaması. Dayanak yalnız KÜNYE; elle açılmalı. | Gözden geçirme v3: Özet doğrulandı: öz-güven YZ önerisini kabul/ret kararını yönlendiriyor (genel kabul/ret; doğru/hatalı ayrımı yok). Öz-güven için setteki en doğrudan kanıt. Hakem dayanağı betikle bulunamadı (K6), bu yüzden kural gereği Dahil değil; kullanıcı Dahil'e alırsa 15 üst sınırı için bir kaynak çıkmalı (öneri: A241 veya A04). | v4 rol: Öz-güven ikincil bulgu oldu; YZ'ye güven bu çalışmada kabul/reddi yönlendirmiyor (özet) -> ana soru için ayrışan kanıt olarak değerli. Öncelik 1 -> 2."
+ },
+ {
+  "aday_no": "A157",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A158",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogru_kabul",
+   "hatali_ret"
+  ],
+  "gerekce": "İHA simülasyonu; yanlış alarm uyumu, kaçırma güvenmeyi azaltır (reliance-compliance) (özete göre). Kavramsal ayrım için yararlı, YZ değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A159",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A160",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "oz_guven"
+  ],
+  "gerekce": "Algısal görev, sanal (YZ olmayan) danışmanlar; kişinin karar güveni danışman doğruluğunu öğrenmede sinyal (özete göre). Öz-güven mekanizması için destek; YZ önerisi değil.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A161",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "HASC matrisi (HFES bildirisi) (özete göre); kavramsal.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A162",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A163",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A164",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A165",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A166",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A167",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Otomasyon düzeyi ve durum farkındalığı (özete göre); YZ öncesi.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A168",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "oz_guven"
+  ],
+  "gerekce": "Büyük ölçekli insan deneyi, çevrim içi kart oyunu; YZ güven değerleri ile kişinin kendi tahminine güveninin uyumu YZ destekli karar faydasıyla olumlu ilişkili (özete göre). Öz-güven etmeni dolaylı; görev yapay.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Kural Dahil (K5). Çekirdek-orta: öz-güven uyumu; görev çevrim içi kart oyunu, aktarılabilirlik düşük; üst sınır."
+ },
+ {
+  "aday_no": "A169",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aciklama",
+   "dogru_kabul",
+   "hatali_ret"
+  ],
+  "gerekce": "Hekimlerle deney (Management Science); YZ önerisinin zamanlaması tanı doğruluğunu etkiliyor; sonradan öneri alanlar doğru ve hatalı öneriyi daha iyi ayırt ediyor (özete göre). Mesleki bağlam ve iki davranış; etmen süreç tasarımı, kullanıcı etmeni değil.",
+  "gecmis": [
+   {
+    "tarih": "2026-12-02T10:37:02+00:00",
+    "eski_karar": "insana_sor",
+    "eski_gerekce": "rol=None, grup=genel_bi, öncelik=1",
+    "yeni_karar": "insana_sor",
+    "neden": "Soru daraltıldı (YZ'ye güven ana etmen): rol=None, grup=genel_bi, öncelik=1 -> rol=None, grup=genel_bi, öncelik=2. Etmen süreç tasarımı; YZ'ye güven etmen değil. Doğru/hatalı ayrımı var, destekleyici. Öncelik 1 -> 2."
+   }
+  ],
+  "oncelik": 2,
+  "not": "Kural İnsana Sor (K6, hakem dayanağı bulunamadı). Hekimlerle deney; doğru/hatalı öneriyi ayırt etme ölçülmüş; kullanıcı etmeni değil süreç tasarımı. Mesleki bağlam için güçlü destekleyici aday. | Gözden geçirme v2: Crossref'te lisans yok; OpenAlex açık erişim yok; yasal tam metin bulunamadı. Hakem dayanağı betikle bulunamadı (K6). Dayanak ÖZET. | v4 rol: Etmen süreç tasarımı; YZ'ye güven etmen değil. Doğru/hatalı ayrımı var, destekleyici. Öncelik 1 -> 2."
+ },
+ {
+  "aday_no": "A170",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A171",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A172",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A173",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Uzmanların öneri arama/verme hataları (Current Opinion); özet yok; insan danışmanlar.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A174",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A175",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A176",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A177",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Şeffaflık düzeyinin güvene etkisi (HFES bildirisi) (özete göre); güven anketi odaklı.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A178",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A179",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A180",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık hibrit insan-algoritma önerisi ve maliyetin öneri isteme/inanç güncellemeye etkisini anıyor; özet yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A181",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Alan bilgisinin üretken YZ'ye uyuma etkisi (AoM Proceedings, özet bildiri); özet yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A182",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aciklama",
+   "guven"
+  ],
+  "gerekce": "50 lisanslı hekim, simüle klinik KDS; metinsel ve kural tabanlı açıklamaların güven kalibrasyonuna etkisi (özete göre). Mesleki örneklem; etmen açıklama biçimi.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A183",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "hatali_ret"
+  ],
+  "gerekce": "Süreç kontrolü; rahatlık, otomasyon yanlılığı ve eğitim müdahaleleri (özete göre). YZ öncesi.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A184",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A185",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A186",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Finansal tahminde insan/YZ önerisine güven (özete göre); yapısal kırılmalar, kullanıcı etmeni yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A187",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A188",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık çoklu karar bağlamında yönetsel YZ güvenmesini anıyor; özet yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A189",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A190",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A191",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Yanlış alarm/kaçırma eğilimli otomasyon (2010) (özete göre); YZ öncesi.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A192",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A193",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A194",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A195",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A196",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A197",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A198",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A199",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A200",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A201",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A202",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A203",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A204",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Güven ölçüm yöntemlerinin duyarlılığı (AISeL) (özete göre); yöntemsel.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A205",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven"
+  ],
+  "gerekce": "Güven anketinin sonraki YZ'ye güvenme davranışını etkileyip etkilemediği (soru-davranış etkisi) (özete göre). Ölçüm yöntemine ilişkin destek.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A206",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A207",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A208",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A209",
+  "karar": "dahil",
+  "kural": "eleyici",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "uzmanlik",
+   "hatali_ret"
+  ],
+  "gerekce": "Ruh sağlığı uzmanları ve psikoloji öğrencileri, vinyet; YZ önerisi ilk tanıyla uyumluysa kabul artıyor (doğrulama yanlılığı); kendini daha uzman beyan edenler YZ yargısından saptığında daha kuşkucu (özete göre). Uzmanlık öz-beyan; öneri doğruluğu ayrımı özette açık değil.",
+  "gecmis": [
+   {
+    "tarih": "2026-12-02T10:37:02+00:00",
+    "eski_karar": "dahil",
+    "eski_gerekce": "rol=cekirdek_ssbi, grup=dogrudan_ssbi, öncelik=None",
+    "yeni_karar": "dahil",
+    "neden": "Soru daraltıldı (YZ'ye güven ana etmen): rol=cekirdek_ssbi, grup=dogrudan_ssbi, öncelik=None -> rol=destekleyici_ssbi, grup=genel_bi, öncelik=None. YZ'ye güven etmen olarak ölçülmüyor (özette); öz-beyan uzmanlık ve uyumsuz öneriye kuşku -> ikincil bulgu (uzmanlık)."
+   }
+  ],
+  "rol": "destekleyici_ssbi",
+  "not": "Uzmanlık öz-beyan; örneklem uzman + öğrenci karışık. | Gözden geçirme v2: Lisans CC BY-NC-ND 4.0 (VoR); ScienceDirect robot doğrulaması. Dayanak ÖZET. | v4 rol: YZ'ye güven etmen olarak ölçülmüyor (özette); öz-beyan uzmanlık ve uyumsuz öneriye kuşku -> ikincil bulgu (uzmanlık)."
+ },
+ {
+  "aday_no": "A210",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Sohbet botu yardım biçimleri ve zaman içinde güvenme (özete göre); akıl yürütme testleri, kullanıcı etmeni yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A211",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A212",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Yatırımcılarda tehdit ve güvenin yeniden dağılımı (özete göre); kullanıcı etmeni soru dışı.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A213",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A214",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "YZ hata riskinin iletilmesinin güven algısına etkisi (özete göre); algı ölçümü.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A215",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A216",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Öğrencilerde YZ okuryazarlığı ve güven anketi (özete göre); davranış değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A217",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A218",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aciklama"
+  ],
+  "gerekce": "LLM'nin sözel belirsizlik ifadesinin güven, memnuniyet ve performansa etkisi (özete göre). Tasarım.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A219",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A220",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A221",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A222",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kavram"
+  ],
+  "gerekce": "Güven, gözetim ve hesap verebilirlik üzerine sistematik derleme; kullanıcı etmenleri dahil (özete göre).",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Kural Dahil (K5). Sistematik derleme; A01 ile örtüşüyor (üst sınır)."
+ },
+ {
+  "aday_no": "A223",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A224",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A225",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A226",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "hatali_ret"
+  ],
+  "gerekce": "1.445 kitle işçisi, dört çalışma; hatalı YZ önerilerine uyum; normatif baskı kısmi aracı (özete göre). Etmen normatif baskı, sorudaki etmenler değil.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A227",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A228",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Açıklanabilir YZ ve uygun güvenme, emlak değerleme (AISeL); özet yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A229",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A230",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Öğrencilerde öz-düzenleme ve aşırı YZ kullanımı anketi (özete göre); karar önerisi değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A231",
+  "karar": "dahil",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven",
+   "uzmanlik",
+   "dogru_kabul",
+   "hatali_ret"
+  ],
+  "gerekce": "İki deney, ChatGPT önerisi; YZ'ye güven öneri arama ve uygulamayı yordar; algılanan kendi uzmanlığı YZ'ye güvenmeyi azaltır; düşük kaliteli öneriyi uygulamak performansı düşürür (özete göre). Öz-algılanan uzmanlık; örneklem özette belirtilmemiş.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi",
+  "not": "Gözden geçirme v2: Lisans CC BY-NC-ND 4.0 (VoR); ScienceDirect robot doğrulaması. Dayanak ÖZET. | v4 rol: Güven -> öneri arama/uygulama; düşük kaliteli öneriyi uygulama zararlı (özet). Genel uygulama; doğru/hatalı kısmi."
+ },
+ {
+  "aday_no": "A232",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A233",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A234",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A235",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Veri etiketlemede toplu etiketleme ve aşırı güvenme (özete göre); kullanıcı etmeni yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A236",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A237",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A238",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A239",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A240",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Üst-bilişsel yeterlik ve YZ destekli karar (Philosophy & Technology); özet yok; kuramsal.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A241",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kavram",
+   "guven"
+  ],
+  "gerekce": "Güven, güvensizlik ve uygun güvenme kavramlarının ayrıştırılması ve ölçümlerinin taraması (özete göre).",
+  "gecmis": [],
+  "rol": "tanim_kuram"
+ },
+ {
+  "aday_no": "A242",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A243",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A244",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A245",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Hemşirelerin aşırı güvenme ve geçersiz kılma deneyimleri (nitel); özet yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A246",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "hatali_ret"
+  ],
+  "gerekce": "İki deney (n = 281, 373); yanlı YZ önerileri kararları yanlı yapıyor; bilişsel zorlama etkisiz; biliş ihtiyacı yüksek olanlar daha az etkileniyor (özete göre). Kullanıcı etmeni biliş ihtiyacı (soru dışı).",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A247",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A248",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "dogru_kabul",
+   "hatali_ret"
+  ],
+  "gerekce": "Mühendislik tasarım kararları, iki deney (N = 90); doğru öneriler beklenenden az izleniyor (yetersiz güvenme); açıklama etkisiz (özete göre). Kullanıcı etmeni yok.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A249",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A250",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A251",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A252",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A253",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A254",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A255",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A256",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A257",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Önerilen (yapılmamış) deney tasarımı (AISeL) (özete göre); bulgu yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A258",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Yargıç-danışman paradigması; kaynak (insan/YZ), güvenilirlik ve risk düzeyinin güvenmeye etkisi (özete göre). Kullanıcı etmeni yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A259",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A260",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A261",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Açıklanabilir YZ ve estetik değerlendirmede öneri alma; özet yok; tasarım odaklı.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A262",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A263",
+  "karar": "dahil",
+  "kural": "eleyici",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "uzmanlik",
+   "aciklama",
+   "hatali_ret"
+  ],
+  "gerekce": "Sesli düşünme, karma yöntem; ön bilgi ve deneyime dayalı sezginin YZ tahminini geçersiz kılma kararına etkisi; özellik tabanlı açıklama aşırı güvenmeyi artırmış (özete göre). Etmen alan bilgisi/sezgi; nicel ölçüm sınırlı.",
+  "gecmis": [
+   {
+    "tarih": "2026-12-02T10:37:02+00:00",
+    "eski_karar": "dahil",
+    "eski_gerekce": "rol=cekirdek_ssbi, grup=dogrudan_ssbi, öncelik=None",
+    "yeni_karar": "dahil",
+    "neden": "Soru daraltıldı (YZ'ye güven ana etmen): rol=cekirdek_ssbi, grup=dogrudan_ssbi, öncelik=None -> rol=destekleyici_ssbi, grup=genel_bi, öncelik=None. YZ'ye güven etmen değil; ön bilgiye dayalı sezgi ve YZ'yi geçersiz kılma -> ikincil bulgu (uzmanlık/sezgi)."
+   }
+  ],
+  "rol": "destekleyici_ssbi",
+  "not": "Etmen alan bilgisine dayalı sezgi; nitel ağırlıklı. | Gözden geçirme v2: Lisans CC BY 4.0 (VoR); ACM DL tarayıcıda açılamadı. Dayanak ÖZET. | v4 rol: YZ'ye güven etmen değil; ön bilgiye dayalı sezgi ve YZ'yi geçersiz kılma -> ikincil bulgu (uzmanlık/sezgi)."
+ },
+ {
+  "aday_no": "A264",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A265",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A266",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A267",
+  "karar": "dahil",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven",
+   "uzmanlik",
+   "dogru_kabul",
+   "hatali_ret"
+  ],
+  "gerekce": "1.208 işe alım uzmanı, deneysel; öneri kaynağı (insan/algoritma) ve doğruluğu manipüle; güven öneri kullanımını yordar, ancak güven-güvenme paradoksu (algoritmaya düşük güven, yüksek etki); hatalı öneri karar kalitesini doğru önerinin iyileştirdiğinden çok bozar (keşifsel) (özete göre). Mesleki bağlam; uzmanlık örneklem özelliği, değişken olarak değil.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi",
+  "not": "Gözden geçirme v2: Lisans: Wiley kullanım koşulları (CC değil); OpenAlex 'bronze' (ücretsiz okunur) ama yayıncı sayfası 403. Dayanak ÖZET. | v4 rol: Güven -> öneri kullanımı; doğru/hatalı öneri manipüle; güven-güvenme paradoksu (özet)."
+ },
+ {
+  "aday_no": "A268",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A269",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A270",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A271",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A272",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A273",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A274",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A275",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A276",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A277",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A278",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "hatali_ret"
+  ],
+  "gerekce": "Hollanda, üç deney (N = 605, 904, 1.345; biri kamu çalışanları); otomasyon yanlılığı bulunmamış, kalıp yargıyla uyumlu öneriye seçici uyum (özete göre). Mesleki örneklem; kullanıcı etmeni yok.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A279",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aciklama"
+  ],
+  "gerekce": "Sağlık çalışanlarıyla kullanıcı çalışması; iki XAI yönteminin klinik KDS önerisini almaya etkisi (özete göre). Mesleki örneklem; kullanıcı etmeni yok.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A280",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A281",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A282",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A283",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A284",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A285",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Etkileşimli açıklamaların uygun güvenmeye etkisi (AISeL bildirisi) (özete göre); tasarım odaklı.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A286",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A287",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Kusurlu açıklanabilir YZ'nin uygun güvenmeye etkisi (özete göre); tasarım odaklı, kullanıcı etmeni özette yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A288",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A289",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A290",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A291",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven"
+  ],
+  "gerekce": "Glikson ve Woolley (2020): YZ'ye güvenin belirleyicilerine ilişkin ampirik derleme (özete göre).",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Kural Dahil (K5). YZ'ye güven derlemesi (2020); güvenin belirleyicileri bağlamı; üst sınır nedeniyle kullanıcıya bırakıldı."
+ },
+ {
+  "aday_no": "A292",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Danışman güveni ve insan-YZ kararı (German Neuroinformatics Node); özet yok; tür belirsiz.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A293",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A294",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven"
+  ],
+  "gerekce": "400 kurum çalışanı, kesitsel anket; YZ-KDS'ye güven güvenme NİYETİ ve öz-bildirim yargı zayıflamasıyla ilişkili; yazarlar davranış değil algı olduğunu belirtiyor (özete göre). Davranışsal güvenme ölçümü değil.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A295",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Açıklama ve bilişsel zorlama (özete göre); tasarım odaklı, kullanıcı etmeni özette yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A296",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A297",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "İkili danışman paradigması; özet yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A298",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A299",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Anket (1.000 kişi): YZ meşruiyeti, güven ve güvenme niyeti (özete göre); niyet, davranış değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A300",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A301",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "A287'nin depo (KITopen) kopyası; mükerrer.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A302",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A303",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A304",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A305",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A306",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A307",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Kurumsal ortamda güven ve risk eğilimi (nicel anket) (özete göre); davranışsal güvenme ölçümü belirsiz.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A308",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A309",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kavram",
+   "dogru_kabul",
+   "hatali_ret"
+  ],
+  "gerekce": "Güvenme davranışı ile karar kalitesini ayırıp biçimselleştiriyor; doğru öneriye uyma/hatalı öneriyi geçersiz kılma ayrımı (özete göre).",
+  "gecmis": [],
+  "rol": "tanim_kuram"
+ },
+ {
+  "aday_no": "A310",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A311",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A312",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A313",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven"
+  ],
+  "gerekce": "Tam metne göre: GenAI önerisini genel benimseme oranı; YZ'ye güven (uç gruplar) benimsemeyi ve doğruluk etkisini değiştirmiyor; doğru/hatalı öneri ayrı ölçülmüyor (PDF s. 3-5). 53 lisans öğrencisi.",
+  "gecmis": [
+   {
+    "tarih": "2026-12-02T10:37:17+00:00",
+    "eski_karar": "insana_sor",
+    "eski_gerekce": "öncelik 2",
+    "yeni_karar": "insana_sor",
+    "neden": "Soru daraltıldı: özellik düzeyi YZ güveni öneri benimsemeyi etkilemiyor (boş bulgu, özet) -> ana soru için ayrışan kanıt. Öncelik 2 -> 1. Hakem dayanağı bulunamadı (K6); 53 lisans öğrencisi."
+   },
+   {
+    "tarih": "2026-12-02T10:41:48+00:00",
+    "eski_karar": "insana_sor",
+    "eski_gerekce": "öncelik 1, grup dogrudan_ssbi",
+    "yeni_karar": "insana_sor",
+    "neden": "Tam metin: yalnız genel öneri benimseme; doğru/hatalı ayrımı yok. Öncelik 1 -> 2, grup -> genel_bi (destekleyici/ayrışan)."
+   }
+  ],
+  "oncelik": 2,
+  "not": "v4: ayrışan kanıt (güven etkisiz), öncelik 1. | v5: TAM METİN incelendi (raw/2026-12-02/d830192910c2_pdf_A313.pdf; check-pages ile indirildi; SHA-256 d8301929…a9b5a2; CC BY-NC 4.0, PDF s. 1; makale Çince, İngilizce özet PDF s. 7). Kimlik: betik kararı 'belirsiz' (Çince başlık), elle: DOI 10.35534/pc.0806150 PDF s. 1 ve sayfa başlıklarında, İngilizce başlık PDF s. 7 Crossref başlığıyla aynı. Künye farkı: havuz kaydında yazar 'Yuchen Jiangcheng Liaosiyu Ji' (bozuk); PDF: Ji Yuchen, Jiang Cheng, Liao Siyu, Tan Mengge; Psychology of China 8(6), 1018-1024 (PDF s. 1). Ölçülen davranış: GENEL ÖNERİ BENİMSEME (her denemede benimse/benimseme ikili seçimi; benimseme oranı; PDF s. 3, 2.1.3). 'AI doğruluğu' koşulu, öneriyle birlikte gösterilen YZ doğruluk oranıdır (yüksek/düşük); 40 karar ikilemi senaryosu, deneme düzeyinde doğru/hatalı öneri ayrımı ve yer gerçeği raporlanmıyor (PDF s. 3). Bu nedenle doğru öneriyi kabul ve hatalı öneriyi ret AYRI ölçülmüyor. Güven: kendi geliştirdikleri GenAI Güven-Bağımlılık Ölçeği; 120 kişilik taramadan uç %27 gruplar (yüksek 27, düşük 26; n=53; PDF s. 3). Bulgular: güven grubu x doğruluk etkileşimi anlamsız F(1,51)=2.029, p=.160; güven grubu x risk F=1.241, p=.271; üçlü etkileşim F=1.042, p=.312 (PDF s. 4-5). Tablo 1 (PDF s. 4): güven toplam puanı ile toplam benimseme r=0.114 (ns); yalnız yüksek risk x yüksek doğruluk koşulunda r=0.277 (p<.05); düşük doğruluk koşullarında r=-0.049 ve -0.113 (ns). Yazarlar güvenin önemsiz olduğunu değil, anlık performans bilgisinin genel tutumdan güçlü olabileceğini ve kısa etkileşimi tartışıyor (PDF s. 5). Hakem dayanağı betikle bulunamadı (K6). Karar: Dahil ÖNERİLMEZ (genel benimseme; deneme düzeyinde doğru/hatalı ayrımı yok; 53 öğrenci; kendi geliştirilen ölçek; hakem dayanağı yok). Ayrışan kanıt olarak İnsana Sor öncelik 2."
+ },
+ {
+  "aday_no": "A314",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A315",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A316",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A317",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A318",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A319",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A320",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A321",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A322",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A323",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A324",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A325",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A326",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "ChatGPT'nin yeteneğine bahis (özete göre); aşırı tahmin, karar önerisi değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A327",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A328",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A329",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A330",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A331",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A332",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A333",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A334",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A335",
+  "karar": "insana_sor",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "guven",
+   "hatali_ret"
+  ],
+  "gerekce": "N = 295, yüz gerçekliği yargısı; rehberlik yarı yarıya hatalı; YZ'ye olumlu tutum daha düşük ayırt etme ile ilişkili (özete göre). Etmen genel YZ tutumu (güvene yakın); görev laboratuvar.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Kural Dahil (K5). Çekirdek-orta: etmen genel YZ tutumu (güvene yakın, aynı değil); laboratuvar görevi; üst sınır."
+ },
+ {
+  "aday_no": "A336",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Etkileşimli açıklama ve ikna bilgisi (AISeL) (özete göre); tasarım odaklı.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A337",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A338",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A339",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A340",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A341",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A342",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A343",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Başlık/özete göre YZ önerisine davranışsal tepki ile sorudaki kullanıcı etmenleri incelenmiyor (eğitimde aşırı YZ kullanımı, genel YZ uygulaması/etiği, insan danışman, uzmanlık dışı alan veya konu dışı).",
+  "gecmis": []
+ }
+]

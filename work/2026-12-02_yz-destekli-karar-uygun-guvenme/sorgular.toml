@@ -1,0 +1,180 @@
+# Koşu #3 — sorgu planı (motor: python -m ybs_asistan discover 3)
+# Araştırma sorusu: YZ destekli karar görevlerinde kullanıcıların YZ'ye güveni, alan uzmanlığı ve kendi kararına
+# güveni, doğru YZ önerilerini kabul etme ve hatalı önerileri reddetme davranışlarıyla nasıl ilişkilidir?
+# Kapsam:
+# - Çekirdek: YZ önerisine davranışsal tepki (uygun/aşırı/yetersiz güvenme, öneri alma) + en az bir kullanıcı etmeni.
+# - Ayrı sorgular: (a) güven, (b) alan uzmanlığı, (c) kendi kararına güven (öz-güven).
+# - Açıklama tasarımı yalnız kullanıcı etmeni-davranış ilişkisine kanıt sunuyorsa çekirdek; elemede işaretlenir.
+# - Temel kaynak: otomasyona güven / otomasyon yanlılığı (2015 öncesi), ayrı işaretlenir.
+# Sıra notu (2026-12-02): OpenAlex günlük ücretsiz bütçesi proje eşiğine (0,02 $) yakın. Motor eşik altına
+# inildiğinde SONRAKİ TÜM sorguları durdurduğu için ücretsiz Crossref sorguları önce, OpenAlex sorguları
+# önem sırasıyla sonda. Çalışmayan OpenAlex sorguları bütçe yenilenince aynı dosyayla yeniden çalıştırılır;
+# tamamlananlar önbellekten gelir (tam tarama yeniden başlatılmaz).
+
+# ---------- Crossref (ücretsiz; düz metin, ilgililik sıralı) ----------
+[[sorgu]]
+id = "C01"
+servis = "crossref"
+dil = "en"
+ifade = "appropriate reliance on AI decision support systems"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["relian", "rely", "advice", "trust"]
+amac = "Çekirdek: uygun güvenme (appropriate reliance)"
+
+[[sorgu]]
+id = "C02"
+servis = "crossref"
+dil = "en"
+ifade = "overreliance on AI advice decision making experiment"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["relian", "rely", "advice"]
+amac = "Çekirdek: aşırı güvenme (overreliance)"
+
+[[sorgu]]
+id = "C03"
+servis = "crossref"
+dil = "en"
+ifade = "underreliance algorithm aversion AI recommendations"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["relian", "rely", "advice", "aversion", "recommend"]
+amac = "Çekirdek: yetersiz güvenme (underreliance) / algoritma kaçınması"
+
+[[sorgu]]
+id = "C04"
+servis = "crossref"
+dil = "en"
+ifade = "AI-assisted decision-making human reliance user study"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["relian", "rely", "advice", "AI-assisted", "human-AI"]
+amac = "Çekirdek: YZ destekli karar verme"
+
+[[sorgu]]
+id = "C05"
+servis = "crossref"
+dil = "en"
+ifade = "advice taking algorithmic advice human decision makers"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["advice", "relian", "algorithm"]
+amac = "Çekirdek: öneri alma (advice taking)"
+
+[[sorgu]]
+id = "C06"
+servis = "crossref"
+dil = "en"
+ifade = "trust in AI reliance on correct and incorrect AI advice"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["relian", "rely", "advice", "trust"]
+amac = "Etmen (a): YZ'ye güven ve doğru/hatalı öneriye güvenme"
+
+[[sorgu]]
+id = "C07"
+servis = "crossref"
+dil = "en"
+ifade = "domain expertise reliance on AI advice experts novices"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["relian", "rely", "advice", "expert"]
+amac = "Etmen (b): alan uzmanlığı"
+
+[[sorgu]]
+id = "C08"
+servis = "crossref"
+dil = "en"
+ifade = "self-confidence reliance on AI advice human-AI decision"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["relian", "rely", "advice", "confiden"]
+amac = "Etmen (c): kendi kararına güven (öz-güven)"
+
+[[sorgu]]
+id = "C09"
+servis = "crossref"
+dil = "en"
+ifade = "explanations AI reliance trust decision accuracy experiment"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["relian", "rely", "advice", "explana"]
+amac = "Açıklama tasarımı (yalnız kullanıcı etmeni-davranış ilişkisi varsa çekirdek)"
+
+[[sorgu]]
+id = "C10"
+servis = "crossref"
+dil = "en"
+ifade = "automation bias AI recommendations professionals clinicians"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["automation bias", "relian", "rely", "advice"]
+amac = "Mesleki bağlam: otomasyon yanlılığı"
+
+[[sorgu]]
+id = "C11"
+servis = "crossref"
+dil = "tr"
+ifade = "yapay zeka öneri güven karar verme"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ["güven", "öneri", "tavsiye", "relian", "advice"]
+amac = "TR kapsam denemesi (DergiPark bağlayıcısı yok; sınırlı)"
+
+[[sorgu]]
+id = "C12"
+servis = "crossref"
+dil = "en"
+ifade = "trust in automation reliance automation bias misuse disuse"
+yil = [1995, 2014]
+adet = 20
+temel_kaynak = true
+on_filtre = ["relian", "rely", "automation", "trust"]
+amac = "Temel kaynak: otomasyona güven / otomasyon yanlılığı (2015 öncesi)"
+
+# ---------- OpenAlex (önem sırasıyla; bütçe eşiğinde durabilir) ----------
+[[sorgu]]
+id = "O01"
+servis = "openalex"
+dil = "en"
+ifade = '("appropriate reliance" OR overreliance OR "over-reliance" OR underreliance OR "under-reliance") AND ("artificial intelligence" OR AI OR algorithm OR algorithmic)'
+yil = [2015, 2026]
+adet = 100
+amac = "Çekirdek: uygun/aşırı/yetersiz güvenme"
+
+[[sorgu]]
+id = "O02"
+servis = "openalex"
+dil = "en"
+ifade = '("AI-assisted decision-making" OR "AI-assisted decision making" OR "human-AI decision" OR "advice taking" OR "advice-taking") AND (reliance OR trust OR expertise OR "self-confidence")'
+yil = [2015, 2026]
+adet = 100
+amac = "Çekirdek: YZ destekli karar / öneri alma + etmenler"
+
+[[sorgu]]
+id = "O05"
+servis = "openalex"
+dil = "en"
+ifade = '(reliance OR "advice taking") AND (AI OR "artificial intelligence" OR algorithmic) AND trust AND (correct OR incorrect OR erroneous OR accuracy)'
+yil = [2015, 2026]
+adet = 100
+amac = "Etmen (a): güven + doğru/hatalı öneri — daralan ana soru için öncelikli (2026-12-02; yalnız sıra değişti, girdi aynı)"
+
+[[sorgu]]
+id = "O03"
+servis = "openalex"
+dil = "en"
+ifade = '(reliance OR "advice taking") AND (AI OR "artificial intelligence" OR algorithmic) AND (expertise OR expert OR experts OR novice)'
+yil = [2015, 2026]
+adet = 100
+amac = "Etmen (b): alan uzmanlığı"
+
+[[sorgu]]
+id = "O04"
+servis = "openalex"
+dil = "en"
+ifade = '(reliance OR "advice taking") AND (AI OR "artificial intelligence" OR algorithmic) AND ("self-confidence" OR confidence)'
+yil = [2015, 2026]
+adet = 100
+amac = "Etmen (c): kendi kararına güven"

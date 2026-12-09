@@ -55,3 +55,5 @@ Her gün tek konu → hakemli literatür taraması → Türkçe, APA 7, 3–4 sa
 
 ## Öğrenen kurallar
 <!-- Operatör düzeltmeleri buraya numaralı eklenir. -->
+1. Dağıtım — Her zaman önce yerel sürümü tamamla ve VPS çalışmasına ancak operatör ayrıca karar verdiğinde başla, çünkü öncelik yerel akışın uçtan uca çalışmasıdır.
+2. İş bölümü — Her zaman uygulamayı (komut çalıştırma, dosya üretme, aşama kaydı) Claude Code yürütsün; süreci yönlendirme ve çıktıları doğrulama Codex'te kalsın, çünkü operatörün çalışma düzeni yürütme ile denetim/yönlendirmeyi ayrı ajanlarda tutar.
