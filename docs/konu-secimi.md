@@ -1,6 +1,6 @@
 # Ertesi gün konu seçimi (ilk dilim)
 
-Kapsam: yalnız **konu seçimi ve kaydı**. Tarama, koşu açma ve zamanlama bu dilimde yoktur; zamanlanmış
+Kapsam: **konu seçimi, kaydı** ve seçimden koşu açma (`new-run --secim`). Tarama ve zamanlama yoktur; zamanlanmış
 görev kullanıcı açıkça istemeden kurulmaz. Ağ, model veya ücretli API çağrısı yapılmaz (`manual` sağlayıcı).
 
 ```
@@ -55,13 +55,32 @@ bağlantısı) `erisilemeyen_kaynaklar` listesine ve çıktıya yazılır. Talim
 - Kullanıcının seçtiği plan konusu ve başlığı diğer tarihlerin otomatik seçiminde "önceki konu" sayılır.
 - Kullanıcı konusunun önceki konularla örtüşmesi yalnız **uyarıdır**; seçimi engellemez.
 
-## Tasarım noktası 1 — `new-run` ile bağlantı (sonraki dilim)
-Bu dilimde `cli.py` değiştirilmedi. Bağlantı şöyle planlandı:
-- `new-run --secim <YYYY-MM-DD>`: başlık, slug, `--kw-tr/--kw-en` ve tarih seçim kaydından alınır; `--date`
-  seçim tarihine eşitlenir. `kosu.toml` içine `arastirma_sorusu`, `secim_kaydi` yolu ve kaydın SHA-256'sı yazılır.
-- Koşu açılınca seçim kaydına `kosu = {run_id, work_dir, kayit_sha256}` eklenir; kayıt o andan sonra donmuştur.
-- Şimdilik elle: `python -m ybs_asistan new-run --title "<secim.baslik>" --kw-tr "<anahtar_tr ; ile>"
-  --kw-en "<anahtar_en>" --date <tarih>`.
+## Tasarım noktası 1 — `new-run --secim` bağlantısı (uygulandı, 2026-12-08)
+```
+python -m ybs_asistan new-run --secim YYYY-MM-DD
+```
+- Başlık, slug (`slugify(başlık)`), tarih, TR/EN anahtar sözcükler (`; ` ile), araştırma sorusu ve
+  dahil/hariç ölçütleri seçim kaydından alınır. `--title/--slug/--kw-tr/--kw-en` ile birlikte verilemez;
+  `--date` verilirse seçim tarihine eşit olmalı. Manuel `new-run --title ...` aynen çalışır.
+- `kosu.toml` ek alanları: `arastirma_sorusu`, `secim_kaydi` (göreli yol), `secim_sha256` (açılış anındaki
+  JSON baytlarının SHA-256'sı), `secim_revizyon`. Dizgiler TOML kaçışlıdır (tırnaklı başlık güvenli).
+- Koşu açılınca seçim kaydına `kosu = {run_id, work_dir, kayit_sha256, kayit_revizyon, acilis}` eklenir,
+  revizyon bir artar, `gecmis`e `kosu_acildi` yazılır. Bu andan sonra `belirle` reddedilir (DB silinse bile).
+- Tüm iş tarih kilidi altında ve şu sırayla yürür: `kosu.toml` → DB koşusu (`planned`) → kayıt bağı.
+  Seçim kaydına yalnız `konu_secimi.kosu_ac` yazar; `cli.py` yalnız `kosu.toml` + DB adımını sağlar.
+- Çıkış kodları: 0 açıldı / zaten bağlı · 1 hiçbir şey açılmadı (kayıt yok, soru yok, geçersiz girdi, DB/disk
+  hatası, bağlı koşu DB'de yok) · 2 çakışma veya bağ JSON'a yazıldı ama `.md` yazılamadı.
+
+| Durum | Davranış |
+|---|---|
+| Yeniden deneme / eşzamanlı çağrı | Kayıt bağlıysa "ikinci koşu açılmadı" (0); kilit sırayla işletir, tek koşu. |
+| Seçim kaydı yok | Çıkış 1; klasör, DB ve kayıt oluşmaz. |
+| Aynı tarihte farklı başlıklı koşu | **ÇAKIŞMA**, çıkış 2; hiçbir şey yazılmaz. |
+| Aynı başlıkla elle açılmış koşu | `kosu.toml` seçime bağlı değil → çıkış 2; elle bağlanmaz. |
+| Slug başka başlıklı konuya ait | Çıkış 2; hiçbir şey yazılmaz. |
+| `kosu.toml` yazıldı, DB adımı kesildi | Çıkış 1; aynı komut `kosu.toml`'u (aynı SHA) yeniden kullanır. Bu arada seçim `belirle` ile değiştiyse ve DB'de koşu yoksa `kosu.toml` yeni kayıttan yenilenir. |
+| DB koşusu açıldı, kayıt bağı yazılamadı | Çıkış 1; yeniden deneme aynı koşu kimliğini bulur ve yalnız bağı yazar. |
+| `.md` yazılamadı | Bağ JSON'da; çıkış 2; `goster` görünümü JSON'dan yeniler. |
 
 ## Tasarım noktası 2 — araştırma başladıktan sonra konu değişikliği
 - O tarih için DB'de koşu varsa (`new-run` aşama `planned`ı hemen tamamlar) `belirle` **reddedilir**; kayıt

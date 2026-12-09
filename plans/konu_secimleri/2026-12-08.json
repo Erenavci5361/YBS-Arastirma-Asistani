@@ -1,0 +1,122 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-08",
+ "saat_dilimi": "Europe/Istanbul",
+ "olusturma": "2026-12-08T15:37:49+00:00",
+ "dayanaklar": [
+  {
+   "tur": "plan_donemi",
+   "yol": "plans/donemler/D01.json",
+   "not": "D01 · durum: taslak · revizyon 7"
+  },
+  {
+   "tur": "veritabani",
+   "yol": "state/ybs.sqlite3",
+   "not": "3 konu/koşu kaydı (salt okunur)"
+  },
+  {
+   "tur": "wiki_dizini",
+   "yol": "wiki/index.md",
+   "not": "yayımlanmış raporlar"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-11-15/self-servis-is-zekasi-karar-verme/rapor.md",
+   "not": "Self-servis iş zekâsı, karar verme ve kullanıcı özerkliği: Koşu #1 literatür sentezi (taslak) · açık soru/boşluk: 4"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-11-29/uretken-yz-guven-kullanim-niyeti/rapor.md",
+   "not": "İş yerinde üretken yapay zekâya güven ve çalışanların kullanım niyeti: Kaynaklı literatür sentezi · açık soru/boşluk: 3"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-12-02/yz-destekli-karar-uygun-guvenme/rapor.md",
+   "not": "YZ destekli karar görevlerinde güven ile doğru/hatalı öneriye tepki: Kaynaklı literatür sentezi · açık soru/boşluk: 1"
+  },
+  {
+   "tur": "not",
+   "yol": "C:\\Users\\W11'\\Desktop\\IkinciBeyin\\notes\\ybs-arastirma-asistani.md",
+   "not": "Beyin kasası: proje notu · okunan bölümler: Amaç, İlgili çalışmalar"
+  }
+ ],
+ "erisilemeyen_kaynaklar": [],
+ "supheli": [],
+ "gecmis": [
+  {
+   "zaman": "2026-12-08T15:37:49+00:00",
+   "olay": "kullanici_secimi",
+   "onceki": null,
+   "yeni": "İş zekâsı kullanımında veri okuryazarlığı",
+   "gerekce": "Operatör 4. koşu için K12 konusunu onayladı. Konu, ilk koşuda açık kalan veri okuryazarlığı boyutunu ele alır."
+  },
+  {
+   "zaman": "2026-12-08T15:37:53+00:00",
+   "olay": "kosu_acildi",
+   "onceki": "İş zekâsı kullanımında veri okuryazarlığı",
+   "yeni": "koşu #4 (kilitli)"
+  }
+ ],
+ "revizyon": 2,
+ "secim": {
+  "kaynak": "kullanici",
+  "konu_id": "K12-veri-okuryazarligi-pano-yorumu",
+  "baslik": "İş zekâsı kullanımında veri okuryazarlığı",
+  "arastirma_sorusu": "Çalışanların veri okuryazarlığı, gösterge panolarını doğru yorumlamalarıyla nasıl ilişkilidir?",
+  "alan": "İş zekâsı ve analitik; Power BI ve self-servis iş zekâsı",
+  "anahtar_tr": [
+   "veri okuryazarlığı",
+   "gösterge paneli yorumlama",
+   "grafik okuryazarlığı",
+   "iş zekâsı kullanıcıları"
+  ],
+  "anahtar_en": [
+   "data literacy",
+   "dashboard interpretation",
+   "graph literacy",
+   "visualization literacy",
+   "business intelligence users"
+  ],
+  "dahil": [
+   "Veri/grafik/görselleştirme okuryazarlığını ölçen ve pano veya grafik yorumlama doğruluğuyla ilişkilendiren çalışmalar",
+   "Çalışan veya iş kullanıcısı örneklemi; öğrenci örneklemleri ayrı etiketlenir"
+  ],
+  "haric": [
+   "Okuryazarlık ölçümü olmadan pano tasarım değişkenlerini karşılaştıran çalışmalar (K02)",
+   "Self-servis BI'nin karar hızı/kalitesine etkisi (pilot konusu)",
+   "Yalnız eğitim programı tanıtımı"
+  ],
+  "gerekce": "Operatör 4. koşu için K12 konusunu onayladı. Konu, ilk koşuda açık kalan veri okuryazarlığı boyutunu ele alır."
+ },
+ "kullanici_kilidi": true,
+ "tekrar_kontrolu": [
+  {
+   "onceki": "Self-servis iş zekâsının örgütsel karar verme süreçlerine etkisi",
+   "kaynak": "koşu #1 (2026-11-15, done)",
+   "benzerlik": 0.29,
+   "neden": "kısmi örtüşme"
+  },
+  {
+   "onceki": "Self-servis iş zekâsı, karar verme ve kullanıcı özerkliği: Koşu #1 literatür sentezi (taslak)",
+   "kaynak": "reports/2026-11-15/self-servis-is-zekasi-karar-verme/rapor.md",
+   "benzerlik": 0.15,
+   "neden": "kısmi örtüşme"
+  }
+ ],
+ "acik_sorular": [
+  {
+   "rapor": "reports/2026-11-15/self-servis-is-zekasi-karar-verme/rapor.md",
+   "metin": "**Veri okuryazarlığı doğrudan ölçülmemiştir.** Pakette beceri düzeyi, iş bilişimi arka planı ve eğitim önerileri vardır. Veri okuryazarlığını ölçen ya da onun düzenleyici (moderatör) etkisini sınayan bir SSBI çalışması bulunamadı.",
+   "ifadeler": [
+    "veri okuryazarlığı"
+   ]
+  }
+ ],
+ "kosu": {
+  "run_id": 4,
+  "work_dir": "work/2026-12-08_is-zekasi-kullaniminda-veri-okuryazarligi",
+  "kayit_sha256": "9fc7fc02c36becaa5b766773a8cbece4dc14e163023f30f9a03e14d6060c8794",
+  "kayit_revizyon": 1,
+  "acilis": "2026-12-08T15:37:53+00:00"
+ }
+}

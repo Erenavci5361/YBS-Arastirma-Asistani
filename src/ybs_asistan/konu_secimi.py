@@ -16,6 +16,7 @@ Kurallar (ayrıntı: docs/konu-secimi.md):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -54,6 +55,11 @@ class SecimHatasi(Exception):
 
 class KosuAcik(SecimHatasi):
     """O tarih için new-run ile koşu açılmış; otomatik seçim kaydedilmez (hata değil, bilgi)."""
+
+
+class KosuCakismasi(SecimHatasi):
+    """Seçimden koşu açılamaz: aynı tarihte farklı konulu koşu, seçime bağlı olmayan klasör/konu vb. Hiçbir şey
+    yazılmaz; hangisinin geçerli olduğuna kullanıcı karar verir (CLI çıkış 2)."""
 
 
 class GorunumHatasi(SecimHatasi):
@@ -497,6 +503,11 @@ def md_gorunum(k: dict) -> str:
          f"- **Gerekçe:** {s['gerekce']}"]
     if s.get("konu_id"):
         L.append(f"- **Plan konusu:** `{s['konu_id']}`")
+    if k.get("kosu"):
+        x = k["kosu"]
+        L += ["", "## Açılan koşu (kayıt kilitli)", "",
+              f"- Koşu #{x['run_id']} · `{x['work_dir']}` · açılış {x['acilis']}",
+              f"- Açılıştaki kayıt: revizyon {x['kayit_revizyon']} · SHA-256 `{x['kayit_sha256']}`"]
     L += ["", "## Dayanak kayıtları", ""] + [f"- `{d['yol']}` — {d['not']}" for d in k["dayanaklar"]]
     L += ["", "## Tekrar kontrolü", ""]
     L += [f"- {c['neden']}: {c['onceki']} ({c['kaynak']}) · benzerlik {c['benzerlik']}" for c in k["tekrar_kontrolu"]] \
@@ -616,6 +627,10 @@ def _kullanici_belirle(s, tarih, baslik, soru, gerekce, konu_id, kw_tr, kw_en) -
         raise SecimHatasi(f"{tarih} için araştırma başladı ({'; '.join(acik)}). Konu bu kayıtta değiştirilmez; "
                           "set-title yalnız DB başlığını değiştirir ve konu değişikliği sayılmaz. "
                           "Bkz. docs/konu-secimi.md → 'Araştırma başladıktan sonra konu değişikliği'.")
+    bagli = kayit_oku(s, tarih)
+    if bagli is not None and bagli.get("kosu"):
+        raise SecimHatasi(f"{tarih} seçimi koşu #{bagli['kosu'].get('run_id')} ile açıldı ve kilitlendi; konu bu "
+                          "kayıtta değiştirilmez (bkz. docs/konu-secimi.md → Tasarım noktası 2).")
     b = baglam_kur(s, tarih)
     plan = None
     if konu_id:
@@ -655,6 +670,59 @@ def _kullanici_belirle(s, tarih, baslik, soru, gerekce, konu_id, kw_tr, kw_en) -
     return kayit
 
 
+# ---------------------------------------------------------------- seçimden koşu açma (new-run --secim)
+def kosu_ac(s, tarih: str, ac) -> tuple[dict, dict, bool]:
+    """Kaydedilmiş seçimden koşu açar ve kaydı o koşuya bağlayıp kilitler. Döner: (kayıt, koşu bağı, yeni_mi).
+
+    `ac(plan) -> (run_id, work_dir)` kosu.toml'u ve DB koşusunu oluşturur (cli.py); bu fonksiyon tarih kilidini
+    tutar ve seçim kaydına yalnız kendisi yazar. Sıra: kosu.toml → DB → kayıt bağı. Yarıda kesilirse yeniden
+    çalıştırma aynı koşuyu bulur (DB benzersizliği + kosu.toml'daki SHA-256) ve yalnız eksik bağı tamamlar.
+    Kayıt zaten bağlıysa hiçbir şey yazılmaz (yeniden deneme / eşzamanlı çağrı ikinci koşu açmaz)."""
+    with tarih_kilidi(s, tarih):
+        p = kayit_yolu(s, tarih)
+        try:
+            ham = p.read_bytes()
+        except FileNotFoundError:
+            raise SecimHatasi(f"{tarih} için seçim kaydı yok; koşu açılmadı. Önce konu seçin: "
+                              "'python -m ybs_asistan.konu_secimi belirle --tarih ...' (veya 'sec').") from None
+        try:
+            kayit = json.loads(ham.decode("utf-8"))
+            secim = kayit["secim"]
+        except (UnicodeDecodeError, json.JSONDecodeError, KeyError, TypeError) as exc:
+            raise SecimHatasi(f"{p.name} bozuk; elle incelenmeli, koşu açılmadı ({type(exc).__name__}).") from exc
+        if kayit.get("tarih") != tarih:
+            raise SecimHatasi(f"{p.name} içindeki tarih ({kayit.get('tarih')!r}) dosya adıyla uyuşmuyor; koşu açılmadı.")
+        if kayit.get("kosu"):
+            return kayit, kayit["kosu"], False
+        baslik = (secim.get("baslik") or "").strip()
+        soru = (secim.get("arastirma_sorusu") or "").strip()
+        if not baslik or "\n" in baslik or len(baslik) > 300:
+            raise SecimHatasi("Seçim kaydında geçerli başlık yok; koşu açılmadı.")
+        if not soru:
+            raise SecimHatasi("Seçim kaydında araştırma sorusu yok (belirtilmemiş); koşu açılmadı. "
+                              "'belirle --soru ...' ile soruyu ekleyin.")
+        _, cakisan = kosu_cakismalari(s, tarih, kayit)
+        if cakisan:
+            raise KosuCakismasi(
+                f"ÇAKIŞMA: {tarih} seçimi '{baslik}', ancak aynı tarihte farklı konulu koşu açık ("
+                + "; ".join(f"koşu #{x['id']}: {x['baslik']}" for x in cakisan)
+                + "). Koşu açılmadı, kayıt değişmedi; hangisinin geçerli olduğuna kullanıcı karar vermeli.")
+        revizyon = kayit.get("revizyon", 1)
+        plan = {"tarih": tarih, "baslik": baslik, "slug": slugify(baslik), "arastirma_sorusu": soru,
+                "anahtar_tr": _liste(secim.get("anahtar_tr")), "anahtar_en": _liste(secim.get("anahtar_en")),
+                "dahil": _liste(secim.get("dahil")), "haric": _liste(secim.get("haric")),
+                "secim_kaydi": _goreli(p, s.root), "secim_sha256": hashlib.sha256(ham).hexdigest(),
+                "secim_revizyon": revizyon}
+        run_id, work = ac(plan)
+        bag = {"run_id": run_id, "work_dir": _goreli(Path(work), s.root), "kayit_sha256": plan["secim_sha256"],
+               "kayit_revizyon": revizyon, "acilis": _zaman()}
+        yeni = dict(kayit, kosu=bag, revizyon=revizyon + 1)
+        yeni["gecmis"] = list(kayit.get("gecmis", [])) + [
+            {"zaman": bag["acilis"], "olay": "kosu_acildi", "onceki": baslik, "yeni": f"koşu #{run_id} (kilitli)"}]
+        _yaz(p, yeni, yeni=False)
+        return yeni, bag, True
+
+
 # ---------------------------------------------------------------- komut satırı
 def _ozet_yaz(k: dict, yeni: bool | None = None) -> None:
     s = k["secim"]
@@ -672,6 +740,8 @@ def _ozet_yaz(k: dict, yeni: bool | None = None) -> None:
         print(f"Erişilemedi: {e['ad']} — {e['yol']} ({e['neden']})")
     for x in k.get("supheli", []):
         print(f"Şüpheli   : {x['yol']} ({x['ad']}) — kullanılmadı, insana bildirildi")
+    if k.get("kosu"):
+        print(f"Koşu      : #{k['kosu']['run_id']} ({k['kosu']['work_dir']}); kayıt kilitli")
     print(f"Revizyon  : {k.get('revizyon', 1)}")
 
 
