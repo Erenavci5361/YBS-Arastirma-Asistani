@@ -73,3 +73,5 @@ catchup_max_runs_per_start = 1
 [panel]
 host = "127.0.0.1"
 port = 8765
+# Kişisel makale notları (panelin yazdığı tek araştırma-dışı alan); raw/, work/, reports/, wiki/, state/ ile çakışamaz.
+notes = "panel_notlari"

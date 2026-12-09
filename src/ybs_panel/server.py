@@ -1,10 +1,13 @@
 """Yerel araştırma paneli (yalnız standart kütüphane).
 
-Görünümler: ana ekran (/), konu planı ve dönemler (/plan), rapor arşivi (/arsiv), rapor okuyucu (/rapor/<kayıt>),
+Görünümler: ana ekran (/), bugün (/bugun), kaynaklar (/kaynaklar/<koşu>), makale okuyucu ve kişisel not
+(/kaynaklar/<koşu>/<aday>), konu planı ve dönemler (/plan), rapor arşivi (/arsiv), rapor okuyucu (/rapor/<kayıt>),
 dosya gezgini (/w/, /p/, /r/).
 
 Yazma: yalnız plans/donemler/ altındaki dönem dosyaları (konu ekleme, başlamamış konuyu düzenleme ve sıralama,
-taslak dönem oluşturma ve onaylama). Silme ve araştırma başlatma yoktur; kaydetme araştırma başlatmaz.
+taslak dönem oluşturma ve onaylama) ve panel_notlari/ altındaki kişisel makale notları. Silme ve araştırma başlatma
+yoktur; kaydetme araştırma başlatmaz. SQLite yalnız salt okunur açılır; raw/, reports/, wiki/ ve work/ yazılmaz.
+Yerel PDF yalnız kaynak kaydıyla doğrulanmış tek dosya olarak sunulur (sources.py); raw/ gezilemez.
 
 Güvenlik:
 - Yalnız yerel arayüze bağlanır (127.0.0.1, ::1 veya localhost); port özel bağlanır (Windows'ta SO_EXCLUSIVEADDRUSE).
@@ -19,6 +22,7 @@ import hashlib
 import hmac
 import html
 import ipaddress
+import json
 import os
 import re
 import secrets
@@ -32,7 +36,9 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote, unquote, urlparse
 
 from . import archive
+from . import sources as srcmod
 from .markdown import render_markdown
+from .notestore import NoteError, NoteStore
 from .planstore import PlanStore, StoreError
 
 try:
@@ -41,10 +47,13 @@ try:
 except Exception:  # tzdata yoksa UTC gösterilir
     TZ = None
 
-PANEL_VERSION = "4"
+PANEL_VERSION = "5"
 STARTED = datetime.now(timezone.utc)
 CSRF_SECRET = secrets.token_bytes(32)
 MAX_BODY = 64 * 1024
+# Makale okuyucu yalnız aynı kökenden PDF çerçevesi yükleyebilir; betik yine kapalı.
+READER_CSP = ("default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; "
+              "base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
 
 STAGE_TR = {"planned": "Planlandı", "searched": "Tarandı", "screened": "Elendi", "approved": "Onaylandı",
             "fetched": "Kaynaklar alındı", "extracted": "Metin çıkarıldı", "synthesized": "Sentezlendi",
@@ -247,6 +256,49 @@ pre{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);
 ul.files{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m)}
 ul.files li+li{border-top:1px solid var(--line-2)}ul.files a{display:flex;align-items:center;min-height:var(--tap);padding:0 var(--s4);overflow-wrap:anywhere}
 footer{color:var(--ink-2);font-size:var(--t-xs);margin-top:var(--s7);padding-top:var(--s3);border-top:1px solid var(--line-2)}
+::selection{background:var(--petrol-wash);color:var(--ink)}
+nav.crumbs ol{display:flex;flex-wrap:wrap;gap:var(--s2);list-style:none;margin:0 0 var(--s3);padding:0;font-size:var(--t-sm)}
+nav.crumbs li+li::before{content:"/";margin-right:var(--s2);color:var(--ink-2)}
+nav.crumbs a{display:inline-flex;align-items:center;min-height:2rem}
+.topic-q{font-size:1.06rem;line-height:1.6;margin:var(--s2) 0 var(--s3);max-width:var(--measure)}
+.past{border:1px solid var(--line);border-radius:var(--r-m);padding:var(--s4) var(--s5);background:var(--paper)}
+.past .title{font-weight:600;margin:0 0 var(--s2)}
+ol.sources{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:var(--shadow-1)}
+ol.sources>li{display:grid;grid-template-columns:3.5rem minmax(0,1fr);gap:var(--s1) var(--s3);padding:var(--s3) var(--s4);border-top:1px solid var(--line-2)}
+ol.sources>li:first-child{border-top:0}
+ol.sources .code{font:600 var(--t-sm)/1.6 var(--ui);color:var(--ink-2);font-variant-numeric:tabular-nums}
+ol.sources h2{font:600 1.02rem/1.4 var(--ui);margin:0;overflow-wrap:anywhere}
+ol.sources h2 a{color:var(--ink);text-decoration:none}ol.sources h2 a:hover{color:var(--petrol-ink);text-decoration:underline}
+ol.sources .by{display:block;font-size:var(--t-sm);color:var(--ink-2);margin:var(--s1) 0 var(--s2);overflow-wrap:anywhere}
+ol.sources .flags{display:flex;flex-wrap:wrap;gap:var(--s2)}
+ol.sources .actions{grid-column:2;margin-top:var(--s2)}
+@media (min-width:900px){ol.sources>li{grid-template-columns:3.5rem minmax(0,1fr) auto;align-items:start}
+ol.sources .actions{grid-column:3;grid-row:1;margin-top:0;justify-content:flex-end}}
+@media (max-width:520px){ol.sources>li{grid-template-columns:minmax(0,1fr);padding:var(--s3)}ol.sources .actions{grid-column:1}}
+.filters.wide{max-width:60rem}@media (min-width:640px){.filters.wide{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto auto}}
+.study{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1fr);align-items:start}
+@media (min-width:1100px){.study{grid-template-columns:minmax(0,1.7fr) minmax(19rem,1fr)}
+.study>.notes{position:sticky;top:var(--s5);max-height:calc(100vh - 2*var(--s5));overflow-y:auto}}
+.paper{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:var(--shadow-1);padding:var(--s4) clamp(var(--s4),3vw,var(--s6)) var(--s5);min-width:0}
+.paper h2{margin-top:var(--s5)}.paper h2:first-child{margin-top:0}
+.paper .abstract{font-size:1.0625rem;line-height:1.7;max-width:var(--measure);margin:0 0 var(--s4)}
+.access{border:1px solid var(--line);background:var(--neutral-wash);border-radius:var(--r-m);padding:var(--s3) var(--s4);margin:0 0 var(--s4);max-width:var(--measure)}
+.access p{margin:0}.access p+p{margin-top:var(--s2)}
+.access.ok{background:var(--petrol-wash);border-color:transparent}.access.warn{background:var(--amber-wash);border-color:transparent}
+.access.warn strong{color:var(--amber)}
+.pdf-frame{display:block;width:100%;height:min(82vh,62rem);border:1px solid var(--line);border-radius:var(--r-m);background:var(--paper)}
+@media (max-width:640px){.pdf-frame{height:70vh}}
+pre.extract{max-height:32rem;overflow:auto;font-size:var(--t-sm);line-height:1.55}
+.notes{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:var(--shadow-1);padding:var(--s4) var(--s5)}
+.notes h2{margin-bottom:var(--s1)}
+.notes form{display:grid;gap:var(--s3)}
+.notes textarea{width:100%;min-height:16rem;font:var(--t-md)/1.6 var(--ui);color:var(--ink);background:var(--paper-top);border:1px solid var(--line);
+border-radius:var(--r-m);padding:var(--s3);resize:vertical}
+@media (min-width:1100px){.notes textarea{min-height:clamp(16rem,46vh,32rem)}}
+.notes textarea[aria-invalid=true]{border-color:var(--danger);border-width:2px}
+.save-state{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;font-size:var(--t-sm);color:var(--ink-2);margin:0 0 var(--s3)}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s3);margin-top:var(--s5);padding-top:var(--s3);border-top:1px solid var(--line-2)}
+@media (prefers-reduced-motion:no-preference){.btn,.nav a,ol.sources h2 a{transition:background-color .15s ease-out,color .15s ease-out,border-color .15s ease-out}}
 """
 
 
@@ -289,9 +341,32 @@ def csrf_field() -> str:
 
 
 class Store:
-    def __init__(self, reports: Path, work: Path, plans: Path, db: Path):
+    def __init__(self, reports: Path, work: Path, plans: Path, db: Path, raw: Path | None = None, notes: Path | None = None):
         self.reports, self.work, self.plans, self.db = reports, work, plans, db
+        self.raw = raw or work.parent / "raw"
+        self.notes = NoteStore(notes or work.parent / "panel_notlari")
         self.planstore = PlanStore(plans)
+
+    def run(self, run_id: int):
+        rows = self.query("SELECT r.*, t.title, t.slug FROM runs r JOIN topics t ON t.id=r.topic_id WHERE r.id=?", (run_id,))
+        return rows[0] if rows else None
+
+    def run_dir(self, run) -> Path | None:
+        """Koşu klasörü; yalnız work/ içindeyse döner."""
+        work = self.work.resolve()
+        d = Path(run["work_dir"] or "")
+        d = (d if d.is_absolute() else work / d).resolve()
+        if not d.is_relative_to(work):
+            d = (work / d.name).resolve()
+        return d if d.is_relative_to(work) and d != work and d.is_dir() else None
+
+    def selection(self, day: date) -> dict | None:
+        f = self.plans / "konu_secimleri" / f"{day.isoformat()}.json"
+        try:
+            data = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else None
+        except (OSError, ValueError):
+            return {"hata": f"plans/konu_secimleri/{f.name} okunamadı."}
+        return data if isinstance(data, dict) else None
 
     def query(self, sql: str, args=()) -> list[sqlite3.Row] | None:
         if not self.db.exists():
@@ -323,8 +398,8 @@ class Store:
         return archive.entries(self.work, self.reports)
 
 
-NAV = (("/", "Ana ekran", "home"), ("/plan", "Konu planı", "plan"), ("/arsiv", "Rapor arşivi", "arsiv"),
-       ("/w/", "Çalışma dosyaları", "files"))
+NAV = (("/", "Ana ekran", "home"), ("/bugun", "Bugün", "bugun"), ("/kaynaklar", "Kaynaklar", "kaynaklar"),
+       ("/plan", "Konu planı", "plan"), ("/arsiv", "Rapor arşivi", "arsiv"), ("/w/", "Çalışma dosyaları", "files"))
 
 
 def badge(text: str, kind: str = "") -> str:
@@ -350,7 +425,7 @@ def layout(title: str, body: str, active: str = "", desc: str = "", status: list
             f"<nav class='nav' aria-label='Ana gezinme (mobil)'>{nav}</nav>{prof}</div></details></div>"
             f"<aside class='side'>{brand}<nav class='nav' aria-label='Ana gezinme'>{nav}</nav>{prof}</aside>"
             f"<main id='icerik' tabindex='-1'>{head}{fl}{body}"
-            f"<footer>Yerel panel. Yalnız konu planını kaydeder; araştırma başlatmaz, veri silmez. Panel sürümü {PANEL_VERSION}, "
+            f"<footer>Yerel panel. Yalnız konu planını ve kişisel makale notlarını kaydeder; araştırma başlatmaz, veri silmez. Panel sürümü {PANEL_VERSION}, "
             f"sunucu başlangıcı {local_time(STARTED)}.</footer></main></div></body></html>").encode("utf-8")
 
 
@@ -461,6 +536,11 @@ def view_home(st: Store, flash: str | None = None) -> bytes:
             k = cur["konular"][i]
             today = (f"<p class='small muted'>Gün {i + 1}</p><p><strong>{esc(k['baslik'])}</strong></p>"
                      "<p class='small'>Bu konu için kayıtlı rapor yok.</p>")
+    sel = st.selection(today_ist())
+    if sel and "hata" not in sel:
+        trun = _today_run(runs, sel, today_ist())
+        today = (selection_html(sel) + "<div class='actions'><a class='btn' href='/bugun'>Bugün ekranını aç</a>"
+                 + (f"<a class='link-more' href='/kaynaklar/{trun['id']}'>Kaynak listesi</a>" if trun else "") + "</div>")
     selected_run = next((row for row in runs or () if row["status"] in ("waiting_human", "running", "pending")),
                         runs[0] if runs else None)
     if runs is None:
@@ -508,6 +588,316 @@ def view_home(st: Store, flash: str | None = None) -> bytes:
     body = research + today_html + f"<div class='cols section'>{up}{rep}</div>"
     return layout("Ana ekran", body, "home", "Araştırma durumu, bugünün konusu ve en son rapor. Bilgiler yalnız diskteki "
                   "kayıtlardan okunur.", status, st, flash)
+
+
+# ------------------------------------------------------------------ bugün
+AYLAR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
+GUNLER = ("Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar")
+
+
+def today_ist() -> date:
+    """İstanbul saatine göre bugün (tzdata yoksa yerel saat)."""
+    return datetime.now(TZ).date() if TZ else date.today()
+
+
+def tr_date(d: date | str, weekday: bool = False) -> str:
+    try:
+        d = d if isinstance(d, date) else date.fromisoformat(str(d)[:10])
+    except ValueError:
+        return esc(d)
+    return f"{d.day} {AYLAR[d.month - 1]} {d.year}" + (f", {GUNLER[d.weekday()]}" if weekday else "")
+
+
+def operator_decision(run) -> str:
+    """Kayıtlı duruma göre operatörden beklenen karar (çıkarım değil; yalnız durum alanından)."""
+    nxt = _next_stage(run["stage"])
+    if run["status"] == "waiting_human":
+        if nxt == "approved":
+            return "Kaynak listesini inceleyip onaylamanız bekleniyor."
+        return f"Kayıtlı insan onayı bekleniyor: {STAGE_ACTION.get(nxt, 'sıradaki aşama')}."
+    if run["status"] == "failed":
+        return "Koşu başarısız kaydedildi; hatayı inceleyip nasıl sürdürüleceğine karar vermeniz gerekiyor."
+    if run["status"] == "done":
+        return "Bekleyen karar yok."
+    return "Kayıtlı bekleyen karar yok. Sıradaki aşama komutla çalıştırılır; panel aşama başlatmaz."
+
+
+def _today_run(runs, sel: dict | None, today: date):
+    rid = ((sel or {}).get("kosu") or {}).get("run_id")
+    return next((r for r in runs or () if (rid and r["id"] == rid) or r["run_date"] == today.isoformat()), None)
+
+
+def selection_html(sel: dict) -> str:
+    s = sel.get("secim") or {}
+    src = {"otomatik": "Otomatik seçim", "kullanici": "Kullanıcı seçimi"}.get(s.get("kaynak"), s.get("kaynak") or "Kaynak belirtilmemiş")
+    flags = [badge(src)]
+    if sel.get("kullanici_kilidi"):
+        flags.append(badge("Kullanıcı kararı kilitli", "ok"))
+    if sel.get("kosu"):
+        flags.append(badge(f"Koşu #{sel['kosu'].get('run_id')} açıldı", "ok"))
+    else:
+        flags.append(badge("Koşu henüz açılmadı"))
+    return (f"<p class='title'><strong>{esc(s.get('baslik') or 'Başlık kayıtlı değil')}</strong></p>"
+            f"<p class='topic-q'>{esc(s.get('arastirma_sorusu') or 'Araştırma sorusu kayıtlı değil.')}</p>"
+            f"<div class='status'>{''.join(flags)}</div>"
+            + (f"<p class='small muted' style='margin-top:var(--s2)'>{esc(s.get('alan'))}</p>" if s.get("alan") else ""))
+
+
+def view_today(st: Store, today: date | None = None) -> bytes:
+    today = today or today_ist()
+    sel = st.selection(today)
+    runs = st.runs()
+    run = _today_run(runs, sel if sel and "hata" not in sel else None, today)
+    status = [badge(tr_date(today, True))]
+    # Konu
+    if sel and "hata" in sel:
+        topic = f"<div class='note err' role='alert'><p><strong>Konu seçim kaydı okunamadı.</strong> {esc(sel['hata'])}</p></div>"
+    elif sel:
+        topic = selection_html(sel)
+        status.append(badge("Konu seçildi", "ok"))
+    else:
+        topic = (f"<p><strong>Bugün ({esc(tr_date(today))}) için kayıtlı konu seçimi yok.</strong></p>"
+                 "<p class='small muted'>Seçim <code>plans/konu_secimleri/</code> altında tarih başına bir kayıt olarak tutulur. "
+                 "Panel konu seçmez ve araştırma başlatmaz.</p>")
+        status.append(badge("Konu seçimi yok"))
+        cur = st.planstore.current()
+        i = _day_index(cur) if cur else None
+        if i is not None:
+            k = cur["konular"][i]
+            topic += (f"<p class='small'>Onaylı plana göre gün {i + 1}: <strong>{esc(k['baslik'])}</strong> "
+                      "(seçim kaydı olmadığı için yalnız plan sırası).</p>")
+    topic_sec = (f"<section class='section' aria-labelledby='h-konu'><div class='section-head'><h2 id='h-konu'>Bugünün konusu</h2></div>"
+                 f"<div class='lead-block'>{topic}</div></section>")
+    # Koşu
+    if runs is None:
+        run_html = "<p class='empty'>Koşu kayıtları okunamadı, veritabanı yok veya açılamadı.</p>"
+    elif run is None:
+        run_html = (f"<p><strong>Bugüne ait koşu yok.</strong></p><p class='small muted'>{esc(tr_date(today))} tarihli koşu kaydı "
+                    "bulunmadı. Koşu motor komutuyla açılır; panel koşu açmaz.</p>")
+        status.append(badge("Bugüne ait koşu yok"))
+    else:
+        run_html = (research_status(st, run, st.archive())
+                    + f"<dl class='facts'><dt>Operatörden beklenen karar</dt><dd>{esc(operator_decision(run))}</dd></dl>"
+                    f"<div class='actions'><a class='btn primary' href='/kaynaklar/{run['id']}'>Bugünün kaynaklarını aç</a></div>")
+        status.append(badge(f"Koşu #{run['id']}", "ok"))
+    run_sec = (f"<section class='raised section' aria-labelledby='h-kosu'><h2 id='h-kosu'>Bugünün koşusu</h2>{run_html}</section>")
+    prev = next((r for r in runs or () if r["run_date"] < today.isoformat() and (run is None or r["id"] != run["id"])), None)
+    if prev:
+        prev_sec = (f"<section class='section' aria-labelledby='h-onceki'><div class='section-head'><h2 id='h-onceki'>Önceki koşu</h2>"
+                    f"{badge('Tarih: ' + tr_date(prev['run_date']))}</div><div class='past'>{research_status(st, prev, st.archive())}"
+                    f"<div class='actions'><a class='link-more' href='/kaynaklar/{prev['id']}'>Bu koşunun kaynakları</a></div></div></section>")
+    else:
+        prev_sec = ""
+    return layout("Bugün", topic_sec + run_sec + prev_sec, "bugun",
+                  "İstanbul tarihine göre bugünün konusu, koşusu ve sizden beklenen karar. Bilgiler yalnız diskteki kayıtlardan okunur.",
+                  status, st)
+
+
+# ------------------------------------------------------------------ kaynaklar
+def _karar_badge(r: dict) -> str:
+    k = r.get("karar")
+    out = badge("Eleme: " + srcmod.KARAR_TR[k], {"dahil": "ok", "insana_sor": "warn"}.get(k, "")) if k in srcmod.KARAR_TR \
+        else badge("Eleme kararı yok")
+    if r.get("onay") == "kullanildi":
+        out += badge("Onaylandı", "ok")
+    elif r.get("onay"):
+        out += badge(srcmod.ONAY_TR.get(r["onay"], r["onay"]))
+    return out
+
+
+def _erisim_badge(r: dict) -> str:
+    e = r.get("erisim")
+    if e == "tam_metin":
+        if r["pdf"].get("uygun"):
+            return badge("Tam metin: yerel PDF doğrulandı", "ok")
+        if r.get("kaynak_kaydi"):
+            return badge("Tam metin kaydı: yerel PDF doğrulanamadı", "warn")
+        return badge("Tam metin bağlantısı (yerel dosya yok)")
+    return badge(srcmod.ERISIM_TR.get(e, "Erişim düzeyi belirtilmemiş"))
+
+
+def _hakem_badge(r: dict) -> str:
+    h = r.get("hakem_durum")
+    return badge(srcmod.HAKEM_TR.get(h, "Hakemlik belirtilmemiş"), {"dogrulandi": "ok", "belirsiz": "warn", "hayir": "warn"}.get(h, ""))
+
+
+def _authors(r: dict, n: int = 3) -> str:
+    a = r.get("yazarlar") or []
+    return (", ".join(a[:n]) + (" vd." if len(a) > n else "")) if a else "Yazar belirtilmemiş"
+
+
+def _run_or_404(st: Store, run_id: int):
+    run = st.run(run_id)
+    d = st.run_dir(run) if run else None
+    return run, d
+
+
+def _run_tabs(st: Store, current: int) -> str:
+    runs = st.runs() or []
+    return ("<nav class='periods' aria-label='Koşular'>" + "".join(
+        f"<a href='/kaynaklar/{r['id']}'" + (" aria-current='page'" if r["id"] == current else "")
+        + f">Koşu #{r['id']}<span>{esc(tr_date(r['run_date']))}</span></a>" for r in runs) + "</nav>")
+
+
+def view_sources(st: Store, run_id: int, q: str = "", karar: str = "", erisim: str = "") -> tuple[int, bytes]:
+    run, d = _run_or_404(st, run_id)
+    if not run or not d:
+        return 404, layout("Kaynaklar", "<p class='empty'>Bu koşu veya koşu klasörü bulunamadı.</p>"
+                                        "<p><a href='/kaynaklar'>Kaynaklara dön</a></p>", "kaynaklar", st=st)
+    data = srcmod.load(d, st.raw)
+    recs = data["kayitlar"]
+    shown = srcmod.filtered(recs, q, karar, erisim)
+    noted = st.notes.has(run_id)
+    k_opts = "".join(f"<option value='{k}'" + (" selected" if k == karar else "") + f">{v}</option>"
+                     for k, v in (("onayli", "Onaylananlar"), *srcmod.KARAR_TR.items()))
+    e_opts = "".join(f"<option value='{k}'" + (" selected" if k == erisim else "") + f">{v}</option>"
+                     for k, v in (*srcmod.ERISIM_TR.items(), ("yerel_pdf", "Yerel PDF açılabilir")))
+    filters = (f"<form class='filters wide' method='get' action='/kaynaklar/{run_id}' role='search' aria-label='Kaynakları filtrele'>"
+               f"<div><label for='q'>Ara</label><input type='text' id='q' name='q' value='{esc(q)}' maxlength='100' "
+               "placeholder='Başlık, yazar, dergi, DOI veya A01'></div>"
+               f"<div><label for='karar'>Eleme kararı</label><select id='karar' name='karar'><option value=''>Tümü</option>{k_opts}</select></div>"
+               f"<div><label for='erisim'>Erişim</label><select id='erisim' name='erisim'><option value=''>Tümü</option>{e_opts}</select></div>"
+               "<div><button class='btn' type='submit'>Filtrele</button></div>"
+               + (f"<div><a class='link-more' href='/kaynaklar/{run_id}'>Filtreyi temizle</a></div>" if q or karar or erisim else "")
+               + "</form>")
+    items = []
+    for r in shown:
+        link = f"/kaynaklar/{run_id}/{r['aday_no']}"
+        acts = [f"<a class='btn' href='{link}'>Oku ve not al</a>"]
+        if r["pdf"].get("uygun"):
+            acts.append(f"<a class='btn' href='{link}/pdf' target='_blank' rel='noopener' "
+                        f"aria-label='{r['aday_no']} PDF dosyasını yeni sekmede aç'>PDF</a>")
+        flags = _karar_badge(r) + _erisim_badge(r) + _hakem_badge(r) + (badge("Notunuz var", "ok") if r["aday_no"] in noted else "")
+        items.append(f"<li><span class='code'>{r['aday_no']}</span><div><h2><a href='{link}'>{esc(r['baslik'])}</a></h2>"
+                     f"<span class='by'>{esc(_authors(r))} ({esc(r['yil'] or 't.y.')}). {esc(r['dergi'] or 'Yayın yeri belirtilmemiş')}</span>"
+                     f"<span class='flags'>{flags}</span></div><div class='actions'>{''.join(acts)}</div></li>")
+    if not recs:
+        lst = ("<p class='empty'>Bu koşuda okunabilir aday kaydı yok. Kaynak listesi tarama ve eleme sonrasında "
+               "<code>adaylar.json</code>, <code>eleme.json</code> ve <code>kaynaklar.json</code> dosyalarından oluşur.</p>")
+    elif not shown:
+        lst = (f"<p class='empty'>Filtreye uyan kaynak yok. <a href='/kaynaklar/{run_id}'>Filtreyi temizleyip tüm "
+               f"{len(recs)} kaynağı gösterin.</a></p>")
+    else:
+        lst = f"<ol class='sources' aria-label='Kaynaklar'>{''.join(items)}</ol>"
+    warn = ""
+    if data["eksik"]:
+        warn = ("<div class='note warn'><p><strong>Bazı kaynak dosyaları okunamadı:</strong> "
+                + esc(", ".join(data["eksik"])) + ". Liste eksik olabilir.</p></div>")
+    n_app = sum(1 for r in recs if r["onay"] == "kullanildi")
+    n_pdf = sum(1 for r in recs if r["pdf"].get("uygun"))
+    status = [badge(f"{len(recs)} aday"), badge(f"{n_app} onaylı", "ok" if n_app else ""), badge(f"{n_pdf} yerel PDF")]
+    body = (_run_tabs(st, run_id) + warn + filters
+            + f"<p class='small muted' role='status'>{len(shown)} kaynak gösteriliyor. Onaylananlar önce listelenir.</p>" + lst)
+    return 200, layout("Kaynaklar", body, "kaynaklar",
+                       f"Koşu #{run_id}: {esc(run['title'])} ({esc(tr_date(run['run_date']))}). Kararlar eleme ve onay kayıtlarından "
+                       "okunur; panel kaynak onaylamaz.", status, st)
+
+
+def _doi_url(doi: str) -> str | None:
+    return f"https://doi.org/{quote(doi, safe='/:;()._-<>')}" if re.fullmatch(r"10\.\d{4,9}/\S{1,200}", doi or "") else None
+
+
+def note_panel(run_id: int, r: dict, note: dict | None, text: str | None = None, error: str = "", saved: bool = False) -> str:
+    rev = int((note or {}).get("revizyon", 0))
+    value = text if text is not None else (note or {}).get("metin", "")
+    if error:
+        state = (f"<div class='note err' role='alert' id='not-durum'><p><strong>Not kaydedilemedi.</strong> {esc(error)} "
+                 "Metniniz aşağıda duruyor.</p></div>")
+    elif saved and note:
+        state = (f"<p class='save-state' role='status' id='not-durum'>{badge('Kaydedildi', 'ok')}"
+                 f"<span>{local_time(note.get('guncelleme'))}, revizyon {rev}</span></p>")
+    elif note:
+        state = (f"<p class='save-state' role='status' id='not-durum'>{badge('Kayıtlı not')}"
+                 f"<span>Son kayıt {local_time(note.get('guncelleme'))}</span></p>")
+    else:
+        state = f"<p class='save-state' role='status' id='not-durum'>{badge('Henüz not yok')}</p>"
+    inv = " aria-invalid='true'" if error else ""
+    return (f"<aside class='notes' id='not' aria-labelledby='h-not'><h2 id='h-not'>Kişisel not</h2>{state}"
+            f"<form method='post' action='/kaynaklar/{run_id}/{r['aday_no']}/not'>{csrf_field()}"
+            f"<input type='hidden' name='rev' value='{rev}'>"
+            f"<label class='small muted' for='not-metin'>{esc(r['aday_no'])} için notunuz. Kaydetmeden sayfadan çıkarsanız metin kaybolur.</label>"
+            f"<textarea id='not-metin' name='metin' maxlength='{20000}' aria-describedby='not-durum not-yer'{inv}>{esc(value)}</textarea>"
+            "<div class='actions' style='margin:0'><button class='btn primary' type='submit'>Notu kaydet</button></div>"
+            f"<p class='small muted' id='not-yer'>Yalnız bu bilgisayarda <code>panel_notlari/kosu-{run_id}/{esc(r['aday_no'])}.json</code> "
+            "dosyasına yazılır. Araştırma kayıtlarını, raporları ve wiki’yi değiştirmez.</p></form></aside>")
+
+
+def view_source(st: Store, run_id: int, aday: str, text: str | None = None, error: str = "", saved: bool = False) -> tuple[int, bytes]:
+    run, d = _run_or_404(st, run_id)
+    recs = srcmod.load(d, st.raw)["kayitlar"] if d else []
+    i = next((n for n, x in enumerate(recs) if x["aday_no"] == aday), None)
+    if not run or i is None:
+        return 404, layout("Kaynak bulunamadı", "<p class='empty'>Bu koşuda bu aday kimliği yok.</p>"
+                                                f"<p><a href='/kaynaklar/{run_id}'>Kaynak listesine dön</a></p>", "kaynaklar", st=st)
+    r = recs[i]
+    try:
+        note = st.notes.get(run_id, aday)
+    except NoteError as exc:
+        note, error = None, error or str(exc)
+    base = f"/kaynaklar/{run_id}/{aday}"
+    pdf = r["pdf"]
+    doi_url = _doi_url(r["doi"])
+    pub = doi_url or r.get("landing")
+    pub_link = (f"<a class='btn' href='{esc(pub)}' target='_blank' rel='noopener noreferrer'>Yayıncı sayfasını aç (yeni sekme)</a>") if pub else ""
+    # Erişim
+    if pdf.get("uygun"):
+        access = ("<div class='access ok'><p><strong>Tam metin: yerel açık erişim PDF'si.</strong> Dosyanın SHA-256'sı kaynak kaydıyla "
+                  "eşleşiyor ve PDF kimliği doğrulandı" + (f"; lisans <code>{esc(pdf.get('lisans'))}</code>" if pdf.get("lisans") else "")
+                  + ".</p>" + (f"<p class='small'>Sürüm: {esc(r['surum'])}</p>" if r.get("surum") else "")
+                  + "<p class='small'>Sayfa etiketleri PDF sırasıdır; basılı sayfa numarası değildir.</p></div>"
+                  f"<div class='actions' style='margin:0 0 var(--s4)'><a class='btn primary' href='{base}/pdf' target='_blank' rel='noopener'>"
+                  f"PDF'yi yeni sekmede aç</a><a class='btn' href='{base}/pdf?indir=1'>PDF'yi indir</a>{pub_link}</div>"
+                  f"<iframe class='pdf-frame' src='{base}/pdf' title='{esc(aday)} tam metin PDF'></iframe>"
+                  "<p class='small muted'>PDF burada görünmüyorsa yukarıdaki bağlantıyla yeni sekmede açın.</p>")
+    elif r["erisim"] == "tam_metin":
+        why = pdf.get("neden") if r.get("kaynak_kaydi") else "Bu aday onaylı kaynak listesinde değil; yerel dosya alınmadı."
+        access = (f"<div class='access warn'><p><strong>Tam metin kaydı var, yerel PDF panelde açılmıyor.</strong> {esc(why)}</p>"
+                  "<p class='small'>Tam metin iddiası bu panelde doğrulanmış sayılmaz.</p></div>"
+                  + (f"<div class='actions' style='margin:0 0 var(--s4)'>{pub_link}</div>" if pub_link else ""))
+    elif r["erisim"] == "yalnizca_ozet":
+        access = ("<div class='access'><p><strong>Yalnız özet erişimi.</strong> Tam metin okunmadı; yöntem ayrıntısı ve sayfa numarası "
+                  "bu kayıttan türetilemez.</p>" + (f"<p class='small'>{esc(r['erisim_not'])}</p>" if r.get("erisim_not") else "")
+                  + "</div>" + (f"<div class='actions' style='margin:0 0 var(--s4)'>{pub_link}</div>" if pub_link else ""))
+    else:
+        access = ("<div class='access'><p><strong>" + esc(srcmod.ERISIM_TR.get(r["erisim"], "Erişim düzeyi belirtilmemiş"))
+                  + ".</strong> Özet veya tam metin kayıtlı değil.</p></div>"
+                  + (f"<div class='actions' style='margin:0 0 var(--s4)'>{pub_link}</div>" if pub_link else ""))
+    abstract = (f"<h2>Özet</h2><p class='abstract'>{esc(r['ozet'])}</p>" if r.get("ozet")
+                else "<h2>Özet</h2><p class='empty'>Özet kayıtlı değil.</p>")
+    extract = ""
+    tp = srcmod.text_path(d, r) if pdf.get("uygun") else None
+    if tp:
+        extract = ("<details class='tech'><summary>PDF'den çıkarılmış metin</summary>"
+                   f"<pre class='extract' tabindex='0'>{esc(tp.read_text(encoding='utf-8', errors='replace'))}</pre></details>")
+    cite = ", ".join(x for x in (f"{r['dergi']}" if r["dergi"] else "", f"cilt {r['cilt']}" if r.get("cilt") else "",
+                                  f"sayı {r['sayi']}" if r.get("sayi") else "", f"s. {r['sayfa']}" if r.get("sayfa") else "") if x)
+    doi_html = (f"<a href='{esc(doi_url)}' target='_blank' rel='noopener noreferrer'>{esc(r['doi'])}</a>" if doi_url
+                else esc(r["doi"] or "Yok"))
+    facts = (f"<dl class='facts'><dt>Yazarlar</dt><dd>{esc(', '.join(r['yazarlar']) or 'Belirtilmemiş')}</dd>"
+             f"<dt>Yıl</dt><dd>{esc(r['yil'] or 'Belirtilmemiş')}</dd><dt>Yayın</dt><dd>{esc(cite or 'Belirtilmemiş')}</dd>"
+             f"<dt>DOI</dt><dd>{doi_html}</dd></dl>")
+    hakem = ("<h2>Hakemlik dayanağı</h2>" + f"<p>{_hakem_badge(r)}</p>"
+             + ("<ul class='small'>" + "".join(f"<li>{esc(x)}</li>" for x in r["hakem_dayanak"]) + "</ul>" if r["hakem_dayanak"]
+                else "<p class='small'>Kayıtlı dayanak bulunamadı.</p>")
+             + (f"<p class='small muted'>{esc(r['hakem_belirsizlik'])}</p>" if r.get("hakem_belirsizlik") else ""))
+    screening = ("<h2>Eleme</h2>" + f"<p>{_karar_badge(r)}</p>"
+                 + (f"<p class='small'>{esc(r['gerekce'])}</p>" if r.get("gerekce") else "<p class='small'>Gerekçe kayıtlı değil.</p>")
+                 + (f"<p class='small muted'>Kural {esc(r['kural'])}</p>" if r.get("kural") else ""))
+    prev_r, next_r = (recs[i - 1] if i > 0 else None), (recs[i + 1] if i + 1 < len(recs) else None)
+    pager = ("<nav class='pager' aria-label='Kaynaklar arasında gezin'>"
+             + (f"<a class='link-more' href='/kaynaklar/{run_id}/{prev_r['aday_no']}'>Önceki: {prev_r['aday_no']}</a>" if prev_r else "<span></span>")
+             + (f"<a class='link-more' href='/kaynaklar/{run_id}/{next_r['aday_no']}'>Sonraki: {next_r['aday_no']}</a>" if next_r else "")
+             + "</nav>")
+    crumbs = (f"<nav class='crumbs' aria-label='Konum'><ol><li><a href='/kaynaklar/{run_id}'>Koşu #{run_id} kaynakları</a></li>"
+              f"<li aria-current='page'>{esc(aday)}</li></ol></nav>")
+    article = (f"<article class='paper' aria-labelledby='h-erisim'><h2 id='h-erisim'>Metne erişim</h2>{access}{abstract}{extract}"
+               f"<h2>Künye</h2>{facts}{hakem}{screening}{pager}</article>")
+    body = (crumbs + "<p style='margin:0 0 var(--s4)'><a class='link-more' href='#not-metin'>Not alanına geç</a></p>"
+            + f"<div class='study'>{article}{note_panel(run_id, r, note, text, error, saved)}</div>")
+    status = [badge(aday)] + [_erisim_badge(r)] + ([badge("Onaylandı", "ok")] if r["onay"] == "kullanildi" else [])
+    desc = f"{esc(_authors(r))} ({esc(r['yil'] or 't.y.')}). {esc(r['dergi'] or '')}"
+    code = 200 if not error else (409 if "değişti" in error else 400)
+    return code, layout(r["baslik"], body, "kaynaklar", desc, status, st, None)
 
 
 def new_period_form(value: str = "", error: str = "") -> str:
@@ -753,18 +1143,21 @@ class Handler(BaseHTTPRequestHandler):
     work: Path
     plans: Path
     db_path: Path
+    raw: Path | None = None
+    notes: Path | None = None
     port: int = 8765
 
     @property
     def store(self) -> Store:
-        return Store(self.reports, self.work, self.plans, self.db_path)
+        return Store(self.reports, self.work, self.plans, self.db_path, self.raw, self.notes)
 
-    def _send(self, code: int, content: bytes, ctype: str = "text/html; charset=utf-8", extra: dict | None = None) -> None:
+    def _send(self, code: int, content: bytes, ctype: str = "text/html; charset=utf-8", extra: dict | None = None,
+              csp: str | None = None) -> None:
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(content)))
-        self.send_header("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; "
-                                                    "base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+        self.send_header("Content-Security-Policy", csp or ("default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; "
+                                                           "base-uri 'none'; form-action 'self'; frame-ancestors 'none'"))
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "same-origin")
         self.send_header("Cache-Control", "no-store")
@@ -792,6 +1185,24 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if path == "/":
                 return self._send(200, view_home(st, flash))
+            if path in ("/bugun", "/bugun/"):
+                return self._send(200, view_today(st))
+            if path in ("/kaynaklar", "/kaynaklar/"):
+                return self._sources_index(st)
+            m = re.fullmatch(r"/kaynaklar/(\d{1,6})/?", path)
+            if m:
+                k = one("karar")
+                e = one("erisim")
+                return self._send(*view_sources(st, int(m.group(1)), one("q"),
+                                                k if k in (*srcmod.KARAR_TR, "onayli") else "",
+                                                e if e in (*srcmod.ERISIM_TR, "yerel_pdf") else ""))
+            m = re.fullmatch(r"/kaynaklar/(\d{1,6})/(A\d{1,4})", path)
+            if m:
+                code, page = view_source(st, int(m.group(1)), m.group(2), saved=one("not") == "kaydedildi")
+                return self._send(code, page, csp=READER_CSP)
+            m = re.fullmatch(r"/kaynaklar/(\d{1,6})/(A\d{1,4})/pdf", path)
+            if m:
+                return self._pdf(st, int(m.group(1)), m.group(2), one("indir") == "1")
             if path in ("/plan", "/plan/"):
                 return self._send(200, view_plan(st, one("donem") or None, flash))
             if path in ("/arsiv", "/arsiv/"):
@@ -841,6 +1252,52 @@ class Handler(BaseHTTPRequestHandler):
                           "Sayfayı yenileyip yeniden deneyin.")
         return form, None
 
+    def _sources_index(self, st: Store) -> None:
+        runs = st.runs()
+        if runs:
+            sel = st.selection(today_ist())
+            run = _today_run(runs, sel if sel and "hata" not in sel else None, today_ist()) or runs[0]
+            return self._redirect(f"/kaynaklar/{run['id']}")
+        msg = ("Koşu kayıtları okunamadı, veritabanı yok veya açılamadı." if runs is None
+               else "Henüz kayıtlı koşu yok. Kaynak listesi bir koşu tarandıktan sonra burada görünür.")
+        return self._send(200, layout("Kaynaklar", f"<p class='empty'>{msg}</p>", "kaynaklar", st=st))
+
+    def _pdf(self, st: Store, run_id: int, aday: str, download: bool) -> None:
+        """Yalnız sources.pdf_status ile doğrulanmış tek PDF; yol URL'den değil kaynak kaydından gelir."""
+        run, d = _run_or_404(st, run_id)
+        rec = next((r for r in srcmod.load(d, st.raw)["kayitlar"] if r["aday_no"] == aday), None) if d else None
+        pdf = (rec or {}).get("pdf") or {}
+        if not pdf.get("uygun") or not pdf.get("yol"):
+            reason = pdf.get("neden") or "Bu koşuda bu aday yok."
+            return self._send(404, layout("PDF açılamıyor", f"<div class='note err' role='alert'><p><strong>PDF açılamıyor.</strong> "
+                                                            f"{esc(reason)}</p></div><p><a href='/kaynaklar/{run_id}/{esc(aday)}'>"
+                                                            "Makale sayfasına dön</a></p>", "kaynaklar", st=st))
+        data = pdf["yol"].read_bytes()
+        doi = re.sub(r"[^A-Za-z0-9._-]+", "_", rec.get("doi") or "")[:60]
+        name = f"kosu{run_id}_{aday}" + (f"_{doi}" if doi else "") + ".pdf"
+        disp = ("attachment" if download else "inline") + f"; filename=\"{name}\""
+        self._send(200, data, "application/pdf", {"Content-Disposition": disp, "X-Frame-Options": "SAMEORIGIN"},
+                   csp="default-src 'none'; frame-ancestors 'self'")
+
+    def _post_note(self, st: Store, run_id: int, aday: str, form: dict) -> None:
+        run, d = _run_or_404(st, run_id)
+        rec = next((r for r in srcmod.load(d, st.raw, check_pdf=False)["kayitlar"] if r["aday_no"] == aday), None) if d else None
+        if not run or not rec:
+            return self._send(404, layout("Kaynak bulunamadı", "<p class='empty'>Bu koşuda bu aday kimliği yok; not kaydedilmedi.</p>",
+                                          "kaynaklar", st=st))
+        text = form.get("metin", "")
+        try:
+            rev = int(form.get("rev", "-1"))
+        except ValueError:
+            rev = -1
+        try:
+            st.notes.save(run_id, aday, text, rev, rec["baslik"])
+        except (NoteError, OSError) as exc:
+            msg = str(exc) if isinstance(exc, NoteError) else f"Dosya yazılamadı ({exc.__class__.__name__})."
+            code, page = view_source(st, run_id, aday, text=text, error=msg)
+            return self._send(code if isinstance(exc, NoteError) else 500, page, csp=READER_CSP)
+        return self._redirect(f"/kaynaklar/{run_id}/{aday}?not=kaydedildi#not")
+
     def do_POST(self) -> None:  # noqa: N802
         path = unquote(urlparse(self.path).path)
         form, err = self._check_post()
@@ -848,6 +1305,9 @@ class Handler(BaseHTTPRequestHandler):
         if err:
             return self._send(403, layout("İstek reddedildi", f"<div class='note err' role='alert'><p><strong>{esc(err)}</strong></p></div>"
                                                               "<p><a href='/plan'>Konu planına dön</a></p>", st=st))
+        m = re.fullmatch(r"/kaynaklar/(\d{1,6})/(A\d{1,4})/not", path)
+        if m:
+            return self._post_note(st, int(m.group(1)), m.group(2), form)
         areas = st.profile_areas()
         ps = st.planstore
         try:
@@ -963,6 +1423,13 @@ def main(argv: list[str] | None = None) -> int:
     Handler.work = root / paths.get("work", "work")
     Handler.plans = root / paths.get("plans", "plans")
     Handler.db_path = root / paths.get("state_db", "state/ybs.sqlite3")
+    Handler.raw = root / paths.get("raw", "raw")
+    Handler.notes = root / panel.get("notes", "panel_notlari")
+    protected = [Handler.raw, Handler.reports, Handler.work, root / paths.get("wiki", "wiki"), Handler.db_path.parent]
+    if any(Handler.notes.resolve().is_relative_to(p.resolve()) or p.resolve().is_relative_to(Handler.notes.resolve())
+           for p in protected):
+        print(f"Not klasörü araştırma klasörleriyle çakışıyor: {Handler.notes}. [panel] notes ayarını değiştirin.")
+        return 2
     Handler.port = args.port
     try:
         srv = ExclusiveServer((args.host, args.port), Handler)

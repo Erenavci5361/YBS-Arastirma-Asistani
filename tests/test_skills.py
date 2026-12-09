@@ -7,7 +7,7 @@ from ybs_asistan.cli import COMMANDS
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / ".claude" / "skills"
-EXPECTED = {"academic-search", "screen-papers", "resume-research"}
+EXPECTED = {"academic-search", "screen-papers", "resume-research", "panel-tasarimi"}
 THIRD_PARTY = {"frontend-design"}   # dış kaynaktan değiştirilmeden alındı; KAYNAK.md + LICENSE.txt zorunlu
 
 

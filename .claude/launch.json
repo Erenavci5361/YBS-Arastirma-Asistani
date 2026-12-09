@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ybs-panel",
+      "url": "http://127.0.0.1:8765",
+      "port": 8765
+    },
+    {
+      "name": "ybs-panel-baslat",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "ybs_panel"],
+      "port": 8765,
+      "url": "http://127.0.0.1:8765"
+    }
+  ]
+}

@@ -19,6 +19,7 @@ def call(root: Path, path: str, method: str = "GET", form: dict | None = None, h
     h = S.Handler.__new__(S.Handler)
     S.Handler.reports, S.Handler.work, S.Handler.plans = root / "reports", root / "work", root / "plans"
     S.Handler.db_path = root / "state" / "ybs.sqlite3"
+    S.Handler.raw, S.Handler.notes = root / "raw", root / "panel_notlari"
     S.Handler.port = PORT
     body = urlencode(form or {}).encode()
     hdr = {"Host": f"127.0.0.1:{PORT}", "Origin": f"http://127.0.0.1:{PORT}",
