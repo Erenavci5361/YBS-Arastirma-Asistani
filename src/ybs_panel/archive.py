@@ -2,6 +2,10 @@
 
 Hiçbir kayıt üretilmez veya değiştirilmez; yalnız diskteki dosyalar okunur. Kaydı olmayan ama sentez.md içeren
 koşu klasörleri "kayıtsız taslak" olarak listelenir. Okuyucu ve indirme yalnız bu listedeki dosyalara izin verir.
+
+Güncel sürüm: koşunun yayımlanmış (reports/) sürümü varsa en yeni yayın; yoksa kayıttaki `guncel` işaretli sürüm,
+o da yoksa en yeni sürüm. Taslaklar sürüm listesinde kalır. Kayıt eksikliği gibi teknik notlar `teknik_not` alanındadır
+(kullanıcıya dönük `aciklama` değildir).
 """
 from __future__ import annotations
 
@@ -51,9 +55,9 @@ def entries(work: Path, reports: Path) -> list[dict]:
             elif (run / "sentez.md").exists():
                 f = run / "sentez.md"
                 groups[run.name] = {"anahtar": run.name, "baslik": _first_h1(f) or run.name, "tarih": run.name[:10],
-                                    "tur": "taslak", "aciklama": "Sürüm kaydı yok (rapor_kaydi.json eksik).",
+                                    "tur": "taslak", "teknik_not": "Sürüm kaydı yok (rapor_kaydi.json eksik).",
                                     "surumler": [{"surum": "v1", "dosya": "sentez.md", "kaynak": "w", "var": True,
-                                                  "yol": f"{run.name}/sentez.md", "durum": "kayıtsız taslak", "guncel": True}]}
+                                                  "yol": f"{run.name}/sentez.md", "durum": "kayıtsız taslak"}]}
     if reports.exists():
         for f in sorted(reports.glob("*/*/rapor.md")) + sorted(reports.glob("*/*/surum-*/rapor.md")):
             rel = f.relative_to(reports).as_posix()
@@ -71,7 +75,8 @@ def entries(work: Path, reports: Path) -> list[dict]:
                                reverse=True)
     out = list(groups.values())
     for g in out:
-        cur = next((v for v in g["surumler"] if v.get("guncel")), None) or (g["surumler"][0] if g["surumler"] else None)
+        published = [v for v in g["surumler"] if v.get("yayin") and v.get("var")]   # sıralı: en yeni yayın önce
+        cur = (published[0] if published else None)             or next((v for v in g["surumler"] if v.get("guncel")), None) or (g["surumler"][0] if g["surumler"] else None)
         g["guncel"] = cur
     out.sort(key=lambda g: (g["tarih"], g["anahtar"]), reverse=True)
     return out

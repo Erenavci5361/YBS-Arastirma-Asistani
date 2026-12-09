@@ -86,27 +86,25 @@ class PanelTest(unittest.TestCase):
         body = call(self.root, "/")[2]
         for word in ("Çalışıyor", "Devam eden"):
             self.assertNotIn(word, body)
-        self.assertIn("Bugün için planlanmış araştırma yok", body)
-        self.assertIn("Doğrulanamıyor", body)
-        self.assertIn("/rapor/2026-01-01_x?surum=v2", body)              # en son okunabilir rapor
+        self.assertIn("Bugün için kayıtlı konu yok", body)
+        self.assertIn("<a class='btn primary' href='/plan'>Konu planını aç</a>", body)
+        self.assertIn("Önceki koşular", body)
+        self.assertIn("1 Ocak 2026", body)
         self.assertIn("Sürdürülebilirlik ve bilgi sistemleri", body)   # profil korunur
+        nav = body.split("aria-label='Ana gezinme'>", 1)[1].split("</nav>", 1)[0]
+        self.assertEqual(nav.count(">Bugün<"), 1)                       # menüde tek günlük öğe
+        self.assertNotIn("Ana ekran", nav)
+        code, hdr, _ = call(self.root, "/bugun")                         # eski bağlantı çalışır
+        self.assertEqual((code, hdr["Location"]), (303, "/"))
 
     def test_home_prioritizes_source_approval_and_links_screening_summary(self):
         run = self.root / "work/2026-01-01_x"
         (run / "eleme_ozet.md").write_text("# Eleme özeti", encoding="utf-8")
         with closing(sqlite3.connect(self.root / "state/ybs.sqlite3")) as con, con:
             con.execute("UPDATE runs SET stage='screened', status='waiting_human', work_dir=?", (str(run),))
-            con.execute("INSERT INTO topics VALUES(2,'Yeni biten konu','y')")
-            con.execute(
-                "INSERT INTO runs VALUES(2,2,'2026-01-02','done','wiki_ingested','y','t','2026-01-02T10:00:00+00:00',NULL)"
-            )
         body = call(self.root, "/")[2]
-        self.assertIn("Araştırma durumu", body)
-        self.assertLess(body.index("Araştırma durumu"), body.index("Bugünün konusu"))
-        self.assertIn("Kaynak onayı bekleniyor", body)
-        self.assertIn("Sonraki adım", body)
-        self.assertIn("Eleme özetini aç", body)
-        self.assertIn("/w/2026-01-01_x/eleme_ozet.md", body)
+        self.assertIn("Kaynak onayı bekliyor", body)
+        self.assertIn("href='/w/2026-01-01_x/eleme_ozet.md'>Eleme özetini incele", body)
         self.assertEqual(call(self.root, "/w/2026-01-01_x/eleme_ozet.md")[0], 200)
 
     def test_home_completed_run_links_its_published_report(self):
@@ -116,9 +114,9 @@ class PanelTest(unittest.TestCase):
         report.parent.mkdir(parents=True)
         report.write_text("# Yayımlanmış rapor", encoding="utf-8")
         body = call(self.root, "/")[2]
-        self.assertIn("Wiki&#x27;ye işlendi", body)
-        self.assertIn("Bekleyen işlem yok", body)
-        self.assertIn("Yayımlanan raporu aç", body)
+        self.assertIn("Tamamlandı", body)
+        self.assertIn("href='/rapor/2026-01-01_x'>Raporu oku", body)
+        self.assertIn("Yayımlanmış rapor", call(self.root, "/rapor/2026-01-01_x")[2])
 
     def test_home_status_with_no_runs_or_unreadable_database(self):
         db_path = self.root / "state/ybs.sqlite3"
@@ -127,8 +125,8 @@ class PanelTest(unittest.TestCase):
         self.assertIn("Henüz kayıtlı koşu yok", call(self.root, "/")[2])
         db_path.unlink()
         body = call(self.root, "/")[2]
-        self.assertIn("Araştırma durumu", body)
         self.assertIn("Koşu kayıtları okunamadı", body)
+        self.assertIn("role='alert'", body)
 
     def test_archive_versions_filters_and_unsafe_entries(self):
         body = call(self.root, "/arsiv")[2]
@@ -139,6 +137,30 @@ class PanelTest(unittest.TestCase):
         self.assertIn("Filtreye uyan rapor yok", call(self.root, "/arsiv?q=bulunmayan")[2])
         self.assertIn("Filtreye uyan rapor yok", call(self.root, "/arsiv?tur=tamamlanmis")[2])
         self.assertIn("v2 sürümünü oku", call(self.root, "/arsiv?tur=pilot&q=pilot")[2])
+
+    def test_archive_prefers_latest_publication_over_drafts(self):
+        run = self.root / "work/2026-02-01_y"
+        run.mkdir(parents=True)
+        (run / "sentez.md").write_text("# Taslak sentez\n\nTaslak metni.", encoding="utf-8")
+        for sub in ("", "surum-2/"):
+            f = self.root / f"reports/2026-02-01/y/{sub}rapor.md"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(f"# Yayın {sub or 'ilk'}\n\nYayın metni {sub}.", encoding="utf-8")
+        body = call(self.root, "/arsiv")[2]
+        self.assertIn("<a class='btn primary' href='/rapor/2026-02-01_y?surum=yay%C4%B1n-2'", body)
+        self.assertIn("v1 sürümünü oku", body)                            # taslak sürüm geçmişinde kalır
+        self.assertNotIn("rapor_kaydi.json eksik", body)                  # teknik not üst listede yok
+        page = call(self.root, "/rapor/2026-02-01_y")[2]                   # varsayılan bağlantı
+        self.assertIn("Yayın metni surum-2/", page)
+        self.assertIn("Güncel sürüm", page)
+        self.assertNotIn("Eski sürüm", page)
+        self.assertIn("rapor_kaydi.json eksik", page.split("Dosya ayrıntıları", 1)[1])   # teknik not dosya ayrıntılarında
+        draft = call(self.root, "/rapor/2026-02-01_y?surum=v1")[2]
+        self.assertIn("Taslak metni.", draft)
+        self.assertIn("Taslak; güncel sürüm yayımlanmış rapordur", draft)
+        # yayını olmayan pilot: kayıttaki güncel sürüm seçimi korunur
+        self.assertIn("<a class='btn primary' href='/rapor/2026-01-01_x?surum=v2'", body)
+        self.assertIn("Güncel sürüm", call(self.root, "/rapor/2026-01-01_x")[2])
 
     def test_reader_escapes_and_shows_status(self):
         body = call(self.root, "/rapor/2026-01-01_x?surum=v1")[2]
@@ -205,9 +227,9 @@ class PanelTest(unittest.TestCase):
         for d in ("reports", "work", "plans"):
             (empty / d).mkdir(parents=True)
         body = call(empty, "/")[2]
-        self.assertIn("Konu planı yok", body)
-        self.assertIn("veritabanı yok", body)
-        self.assertIn("Henüz okunabilir rapor yok", body)
+        self.assertIn("Bugün için kayıtlı konu yok", body)
+        self.assertIn("Koşu kayıtları okunamadı", body)
+        self.assertIn("Kaynaklar", call(empty, "/kaynaklar")[2])
         self.assertIn("Henüz rapor yok", call(empty, "/arsiv")[2])
 
 

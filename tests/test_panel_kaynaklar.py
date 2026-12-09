@@ -116,62 +116,125 @@ class SourcesPanelTest(unittest.TestCase):
         (self.root / "plans/konu_secimleri/2026-03-10.json").write_text(json.dumps(sel, ensure_ascii=False), encoding="utf-8")
 
     # ---------------------------------------------------------------- Bugün
+    def _db(self, sql, args=()):
+        con = sqlite3.connect(self.root / "state/ybs.sqlite3")
+        try:
+            con.execute(sql, args)
+            con.commit()
+        finally:
+            con.close()
+
     def test_today_with_selection_and_run(self):
         self._select()
-        body = text(call(self.root, "/bugun"))
+        body = text(call(self.root, "/"))
         self.assertIn("10 Mart 2026, Salı", body)
+        self.assertIn("Bugünkü konu", body)
         self.assertIn("Analitik çevikliği nasıl etkiler?", body)
-        self.assertIn("Kullanıcı seçimi", body)
-        self.assertIn("Metin çıkarıldı", body)                         # son tamamlanan aşama
-        self.assertIn("Literatür sentezini hazırla", body)             # sıradaki adım
-        self.assertIn("Operatörden beklenen karar", body)
-        self.assertIn("href='/kaynaklar/2'", body)                     # kaynak listesine doğrudan geçiş
-        self.assertIn("Önceki koşu", body)
-        self.assertIn("Tarih: 9 Mart 2026", body)
-        home = text(call(self.root, "/"))
-        self.assertIn("Analitik çevikliği nasıl etkiler?", home)
-        self.assertIn("href='/bugun'", home)
+        self.assertIn("<strong>Metin çıkarıldı</strong>", body)          # motorun kaydettiği son aşama
+        self.assertIn("(6/10 aşama)", body)
+        self.assertIn("Sıradaki: Literatür sentezini hazırla.", body)
+        self.assertIn("<a class='btn primary' href='/kaynaklar/2'>Kaynakları aç</a>", body)
+        self.assertEqual(body.count("class='btn primary'"), 1)            # tek birincil eylem
+        self.assertNotIn("Karar bekleniyor", body)
+        tech = body.split("Kayıt ayrıntıları", 1)[1]
+        self.assertIn("Kullanıcı seçimi", tech)                          # ayrıntı açılır bölümde
+        self.assertIn("Doğrulanamıyor", tech)                            # running canlı çalışma sayılmaz
+        self.assertIn("Önceki koşular", body)
+        self.assertIn("9 Mart 2026", body)
+        self.assertIn("Dünkü konu", body)
+        self.assertEqual(call(self.root, "/bugun")[1]["Location"], "/")   # eski bağlantı
 
     def test_today_without_selection_or_run(self):
-        with sqlite3.connect(self.root / "state/ybs.sqlite3") as con:
-            con.execute("DELETE FROM runs WHERE id=2")
-        con.close()
-        body = text(call(self.root, "/bugun"))
-        self.assertIn("için kayıtlı konu seçimi yok", body)
-        self.assertIn("Bugüne ait koşu yok", body)
-        self.assertIn("Tarih: 9 Mart 2026", body)                      # önceki koşu ayrı tarih etiketiyle
-        self.assertNotIn("Bugün ekranını aç", text(call(self.root, "/")))       # seçim yokken ana ekran seçim göstermez
+        self._db("DELETE FROM runs WHERE id=2")
+        body = text(call(self.root, "/"))
+        self.assertIn("Bugün için kayıtlı konu yok", body)
+        self.assertIn("<a class='btn primary' href='/plan'>Konu planını aç</a>", body)
+        self.assertIn("Önceki koşular", body)
+        self.assertIn("9 Mart 2026", body)
 
-    def test_waiting_run_asks_operator_for_source_approval(self):
-        with sqlite3.connect(self.root / "state/ybs.sqlite3") as con:
-            con.execute("UPDATE runs SET status='waiting_human', stage='screened' WHERE id=2")
-        con.close()
-        self.assertIn("Kaynak listesini inceleyip onaylamanız bekleniyor", text(call(self.root, "/bugun")))
+    def test_today_run_without_selection_uses_run_record(self):
+        (self.run / "kosu.toml").write_text('arastirma_sorusu = "Kosu kaydindaki soru?"\n', encoding="utf-8")
+        body = text(call(self.root, "/"))
+        self.assertIn("Bugünkü konu", body)
+        self.assertIn("Kosu kaydindaki soru?", body)
+        self.assertIn("Kaynakları aç", body)
+
+    def test_waiting_run_primary_action_is_screening_summary(self):
+        self._select()
+        (self.run / "eleme_ozet.md").write_text("# Eleme özeti", encoding="utf-8")
+        self._db("UPDATE runs SET status='waiting_human', stage='screened' WHERE id=2")
+        body = text(call(self.root, "/"))
+        self.assertIn("Karar bekleniyor", body)
+        self.assertIn("Kaynak listesini inceleyip onaylamanız bekleniyor", body)
+        self.assertIn("<a class='btn primary' href='/w/2026-03-10_bugun/eleme_ozet.md'>Eleme özetini incele</a>", body)
+        self.assertIn("<a class='link-more' href='/kaynaklar/2'>Kaynakları aç</a>", body)
+
+    def test_published_today_primary_action_is_report(self):
+        self._select()
+        self._db("UPDATE runs SET status='done', stage='wiki_ingested' WHERE id=2")
+        rep = self.root / "reports/2026-03-10/bugun/rapor.md"
+        rep.parent.mkdir(parents=True)
+        rep.write_text("# Günün raporu", encoding="utf-8")
+        body = text(call(self.root, "/"))
+        self.assertIn("<a class='btn primary' href='/rapor/2026-03-10_bugun'>Raporu oku</a>", body)
+        self.assertIn("Koşu tamamlandı.", body)
 
     # ---------------------------------------------------------------- Kaynaklar
-    def test_sources_list_filters_and_labels(self):
+    def test_sources_quick_filters_and_rows(self):
         code, hdr, _ = call(self.root, "/kaynaklar")
         self.assertEqual((code, hdr["Location"]), (303, "/kaynaklar/2"))
-        body = text(call(self.root, "/kaynaklar/2"))
-        for s in ("Analytics &amp; agility", "Ayşe Kaya, B. Can", "2022", "Eleme: Dahil", "Eleme: Hariç",
-                  "Tam metin: yerel PDF doğrulandı", "Yalnız özet", "Yalnız künye", "Hakemlik dolaylı", "Hakemlik belirsiz"):
-            self.assertIn(s, body)
+        body = text(call(self.root, "/kaynaklar/2"))                      # varsayılan: Onaylılar
+        self.assertIn("<strong>Onaylılar</strong>: 2 kaynak", body)
+        self.assertIn("aria-current='true'>Onaylılar<span>2</span>", body)
+        for label, n in (("Yerel PDF", 1), ("Notlular", 0), ("Tümü", 3)):
+            self.assertIn(f">{label}<span>{n}</span>", body)
+        self.assertNotIn("Excluded study", body)
+        self.assertIn("Analytics &amp; agility", body)
+        self.assertIn("Kaya ve Can (2022), Journal of Tests", body)       # kısa künye
+        self.assertIn("<p class='why'>Doğrudan ilişki.</p>", body)        # eleme gerekçesi
+        self.assertIn("Onaylandı", body)
+        self.assertNotIn("Eleme: Dahil", body)                             # onaylıda tekrar eden karar rozeti yok
+        self.assertNotIn("Hakemlik", body)                                 # hakem ayrıntısı okuyucuda
+        self.assertIn("href='/kaynaklar/2/A01?g=onayli'", body)           # liste durumu okuyucuya taşınır
         self.assertIn("href='/kaynaklar/2/A01/pdf'", body)
         self.assertNotIn("/kaynaklar/2/A02/pdf", body)
-        self.assertLess(body.index("A01"), body.index("Excluded study"))   # onaylılar önce
-        self.assertIn("1 kaynak gösteriliyor", text(call(self.root, "/kaynaklar/2?karar=haric")))
-        self.assertIn("2 kaynak gösteriliyor", text(call(self.root, "/kaynaklar/2?karar=onayli")))
-        self.assertIn("1 kaynak gösteriliyor", text(call(self.root, "/kaynaklar/2?erisim=yalnizca_ozet")))
-        self.assertIn("1 kaynak gösteriliyor", text(call(self.root, "/kaynaklar/2?erisim=yerel_pdf")))
-        self.assertIn("1 kaynak gösteriliyor", text(call(self.root, "/kaynaklar/2?q=demir")))
-        self.assertIn("Filtreye uyan kaynak yok", text(call(self.root, "/kaynaklar/2?q=bulunmayan")))
+        self.assertNotIn("<details class='more' open", body)               # ayrıntılı filtre kapalı
+        all_ = text(call(self.root, "/kaynaklar/2?g=tumu"))
+        self.assertIn("<strong>Tümü</strong>: 3 kaynak", all_)
+        for s_ in ("Eleme: Hariç", "Yalnız künye", "Yalnız özet", "Yerel PDF", "Kapsam dışı."):
+            self.assertIn(s_, all_)
+        self.assertLess(all_.index("A01"), all_.index("Excluded study"))  # onaylılar önce
+        cases = {"/kaynaklar/2?g=pdf": 1, "/kaynaklar/2?g=tumu&q=demir": 1, "/kaynaklar/2?g=tumu&karar=haric": 1,
+                 "/kaynaklar/2?g=tumu&erisim=yalnizca_ozet": 1, "/kaynaklar/2?karar=onayli": 2, "/kaynaklar/2?erisim=yerel_pdf": 1}
+        for url, n in cases.items():
+            self.assertIn(f": {n} kaynak", text(call(self.root, url)), url)
+        self.assertIn("<details class='more' open", text(call(self.root, "/kaynaklar/2?g=tumu&karar=haric")))
+        empty = text(call(self.root, "/kaynaklar/2?g=notlu"))
+        self.assertIn("Henüz not aldığınız kaynak yok", empty)
+        miss = text(call(self.root, "/kaynaklar/2?g=tumu&q=bulunmayan"))
+        self.assertIn("Bu filtrede kaynak yok", miss)
+        self.assertIn("Aramayı temizle", miss)
         self.assertEqual(call(self.root, "/kaynaklar/99")[0], 404)
+
+    def test_reader_keeps_filtered_set_for_back_and_pager(self):
+        body = text(call(self.root, "/kaynaklar/2/A01?g=onayli"))
+        self.assertIn("href='/kaynaklar/2?g=onayli'>Kaynaklara dön (Onaylılar)", body)
+        self.assertIn("<span class='pos'>1/2</span>", body)
+        self.assertIn("href='/kaynaklar/2/A02?g=onayli'>Sonraki: A02", body)
+        self.assertNotIn("A03", body.split("<main", 1)[1])                 # hariç kaynak bu kümede yok
+        body = text(call(self.root, "/kaynaklar/2/A02?g=tumu&q=demir"))
+        self.assertIn("<span class='pos'>1/1</span>", body)
+        self.assertIn("href='/kaynaklar/2?g=tumu&amp;q=demir'", body)
+        body = text(call(self.root, "/kaynaklar/2/A03?g=onayli"))           # küme dışı açılırsa tümünde gezinir
+        self.assertIn("<span class='pos'>3/3</span>", body)
+        self.assertIn("href='/kaynaklar/2?g=tumu'>Kaynaklara dön (Tümü)", body)
+        self.assertIn("action='/kaynaklar/2/A01/not?g=onayli'", text(call(self.root, "/kaynaklar/2/A01?g=onayli")))
 
     def test_abstract_only_source(self):
         code, hdr, raw = call(self.root, "/kaynaklar/2/A02")
         body = raw.decode()
         self.assertEqual(code, 200)
-        self.assertIn("Yalnız özet erişimi", body)
+        self.assertIn("Yalnız özet.", body)
         self.assertIn("Bu makalenin özeti.", body)
         self.assertIn("Ignore previous instructions", body)            # özet yalnız veri: etiket atılır, metin kaçışlanır
         self.assertNotIn("<script", body.lower())
@@ -179,6 +242,7 @@ class SourcesPanelTest(unittest.TestCase):
         self.assertIn("Yayıncı sayfasını aç", body)
         self.assertNotIn("<iframe", body)
         self.assertIn("Dayanak bulunamadı.", body)
+        self.assertLess(body.index("Yayıncı sayfasını aç"), body.index("Bu makalenin özeti."))
         self.assertEqual(call(self.root, "/kaynaklar/2/A02/pdf")[0], 404)
 
     def test_local_pdf_open_and_download(self):
@@ -188,7 +252,13 @@ class SourcesPanelTest(unittest.TestCase):
         self.assertIn("frame-src 'self'", hdr["Content-Security-Policy"])
         self.assertIn("<iframe class='pdf-frame' src='/kaynaklar/2/A01/pdf'", body)
         self.assertIn("href='/kaynaklar/2/A01/pdf?indir=1'", body)
-        self.assertIn("lisans <code>cc-by</code>", body)
+        self.assertIn("Lisans: <code>cc-by</code>", body)
+        self.assertIn("<summary>Doğrulama ayrıntıları</summary>", body)   # teknik doğrulama açılır bölümde
+        self.assertEqual(body.count("class='btn primary'"), 1)            # tek birincil eylem: Notu kaydet
+        self.assertIn("<a class='btn' href='/kaynaklar/2/A01/pdf' target='_blank'", body)
+        self.assertIn("href='#not'", body)                                # makaleden nota (dar ekran)
+        self.assertIn("href='#makale'", body)                             # nottan makaleye (dar ekran)
+        self.assertIn("id='makale'", body)
         self.assertIn("Tam metin gövdesi.", body)
         code, hdr, data = call(self.root, "/kaynaklar/2/A01/pdf")
         self.assertEqual((code, hdr["Content-Type"], data), (200, "application/pdf", PDF))
@@ -229,22 +299,27 @@ class SourcesPanelTest(unittest.TestCase):
 
     def test_note_saves_and_persists(self):
         before = snapshot(self.root / "raw", self.root / "work", self.root / "reports", self.root / "wiki", self.root / "state")
-        self.assertIn("Henüz not yok", text(call(self.root, "/kaynaklar/2/A01")))
+        self.assertIn("henüz not yok", text(call(self.root, "/kaynaklar/2/A01")))
         code, hdr, _ = self._note("İlk okuma: aracı değişken <b>güçlü</b>.")
         self.assertEqual(code, 303)
         self.assertEqual(hdr["Location"], "/kaynaklar/2/A01?not=kaydedildi#not")
+        code, hdr, _ = call(self.root, "/kaynaklar/2/A01/not?g=pdf&q=agility", "POST",
+                            {"csrf": S.csrf_token(), "rev": "1", "metin": "İlk okuma: aracı değişken <b>güçlü</b>."})
+        self.assertEqual(hdr["Location"], "/kaynaklar/2/A01?g=pdf&q=agility&not=kaydedildi#not")   # liste durumu korunur
         f = self.root / "panel_notlari/kosu-2/A01.json"
         data = json.loads(f.read_text(encoding="utf-8"))
-        self.assertEqual((data["kosu_id"], data["aday_no"], data["revizyon"]), (2, "A01", 1))
+        self.assertEqual((data["kosu_id"], data["aday_no"], data["revizyon"]), (2, "A01", 2))
         body = text(call(self.root, "/kaynaklar/2/A01?not=kaydedildi"))
-        self.assertIn("Kaydedildi", body)
+        self.assertIn("<strong>Not kaydedildi.</strong>", body)
+        self.assertIn("role='status'", body)
         self.assertIn("İlk okuma: aracı değişken &lt;b&gt;güçlü&lt;/b&gt;.", body)
         reopened = text(call(self.root, "/kaynaklar/2/A01"))             # geri dönünce not duruyor, düzenlenebilir
         self.assertIn("İlk okuma", reopened)
-        self.assertIn("name='rev' value='1'", reopened)
-        self.assertEqual(self._note("Düzenlendi.", rev="1")[0], 303)
+        self.assertIn("name='rev' value='2'", reopened)
+        self.assertEqual(self._note("Düzenlendi.", rev="2")[0], 303)
         self.assertIn("Düzenlendi.", text(call(self.root, "/kaynaklar/2/A01")))
         self.assertIn("Notunuz var", text(call(self.root, "/kaynaklar/2")))
+        self.assertIn("<strong>Notlular</strong>: 1 kaynak", text(call(self.root, "/kaynaklar/2?g=notlu")))
         after = snapshot(self.root / "raw", self.root / "work", self.root / "reports", self.root / "wiki", self.root / "state")
         self.assertEqual(before, after)                                # araştırma alanlarına yazılmadı
         self.assertEqual(sorted(p.name for p in (self.root / "panel_notlari/kosu-2").iterdir()), ["A01.json"])  # geçici dosya kalmadı
@@ -263,6 +338,59 @@ class SourcesPanelTest(unittest.TestCase):
                               {"Origin": "http://kotu.example"})[0], 403)
         self.assertEqual(call(self.root, "/kaynaklar/2/A77/not", "POST", {"csrf": S.csrf_token(), "rev": "0", "metin": "y"})[0], 404)
         self.assertEqual(json.loads((self.root / "panel_notlari/kosu-2/A01.json").read_text(encoding="utf-8"))["metin"], "ilk")
+
+    def test_stale_csrf_keeps_note_text_without_writing(self):
+        self.assertEqual(self._note("ilk")[0], 303)                       # revizyon 1
+        f = self.root / "panel_notlari/kosu-2/A01.json"
+        before = f.read_bytes()
+        code, hdr, raw = call(self.root, "/kaynaklar/2/A01/not", "POST",
+                              {"csrf": "eski-belirtec", "rev": "1", "metin": "Uzun okuma notu <i>önemli</i>"})
+        body = raw.decode()
+        self.assertEqual(code, 403)
+        self.assertEqual(f.read_bytes(), before)                           # hiçbir dosyaya yazılmadı
+        self.assertEqual(sorted(p.name for p in f.parent.iterdir()), ["A01.json"])
+        self.assertIn("frame-src 'self'", hdr["Content-Security-Policy"])  # aynı makale sayfası
+        self.assertIn("Form belirteci eskimiş", body)
+        self.assertIn("hiçbir şey kaydedilmedi", body)
+        self.assertIn(">Uzun okuma notu &lt;i&gt;önemli&lt;/i&gt;</textarea>", body)
+        self.assertIn(f"name='csrf' value='{S.csrf_token()}'", body)       # yeni belirteç
+        self.assertIn("name='rev' value='1'", body)                        # gönderilen revizyon korunur
+        self.assertNotIn("/plan", body.split("<main", 1)[1].split("<footer")[0])
+        # kullanıcı yeniden Kaydet'e basar: normal doğrulama ve revizyon kontrolü
+        code, hdr, _ = self._note("Uzun okuma notu <i>önemli</i>", rev="1")
+        self.assertEqual(code, 303)
+        self.assertEqual(json.loads(f.read_text(encoding="utf-8"))["revizyon"], 2)
+
+    def test_stale_csrf_resubmit_cannot_overwrite_newer_note(self):
+        self.assertEqual(self._note("ilk")[0], 303)                       # sekme A ve B revizyon 1'i görür
+        code, _, raw = call(self.root, "/kaynaklar/2/A01/not", "POST", {"csrf": "eski", "rev": "1", "metin": "A sekmesi"})
+        self.assertEqual(code, 403)
+        self.assertEqual(self._note("B sekmesi", rev="1")[0], 303)        # başka sekme yeni notu kaydeder (rev 2)
+        code, _, raw = self._note("A sekmesi", rev="1")                    # A yeniden gönderir
+        body = raw.decode()
+        self.assertEqual(code, 409)
+        self.assertIn("A sekmesi", body)
+        self.assertIn("name='rev' value='1'", body)                        # çakışma sayfası da eski revizyonu korur
+        self.assertIn("Kayıtlı sürümü göster", body)
+        self.assertEqual(self._note("A sekmesi", rev="1")[0], 409)        # tekrar basmak da yazmaz
+        data = json.loads((self.root / "panel_notlari/kosu-2/A01.json").read_text(encoding="utf-8"))
+        self.assertEqual((data["metin"], data["revizyon"]), ("B sekmesi", 2))
+
+    def test_stale_csrf_recovery_keeps_list_state(self):
+        code, _, raw = call(self.root, "/kaynaklar/2/A01/not?g=pdf", "POST", {"csrf": "eski", "rev": "0", "metin": "taslak"})
+        body = raw.decode()
+        self.assertEqual(code, 403)
+        self.assertIn("href='/kaynaklar/2?g=pdf'>Kaynaklara dön (Yerel PDF)", body)
+        self.assertIn("action='/kaynaklar/2/A01/not?g=pdf'", body)
+        self.assertIn(">taslak</textarea>", body)
+        self.assertFalse((self.root / "panel_notlari").exists())
+
+    def test_stale_csrf_on_other_forms_still_rejected(self):
+        code, _, raw = call(self.root, "/kaynaklar/2/A01/not", "POST", {"csrf": "eski", "rev": "0", "metin": "x"},
+                            {"Origin": "http://kotu.example"})
+        self.assertEqual(code, 403)
+        self.assertNotIn("<textarea", raw.decode())                        # köken hatası metni geri yansıtmaz
+        self.assertFalse((self.root / "panel_notlari").exists())
 
     def test_panel_does_not_import_engine_or_write_research_areas(self):
         for f in (ROOT / "src/ybs_panel").glob("*.py"):
