@@ -271,19 +271,30 @@ def verify_audit_binding(work_dir: Path, report_text: str) -> tuple[list[str], b
     mp = work / BOUND_MANIFEST
     try:
         man_bytes = mp.read_bytes()
+    except FileNotFoundError:
+        return [f"Denetim bağlantısı yok: {BOUND_MANIFEST} bulunamadı (audit-export manifesti gerekli)."], None
+    except OSError as exc:
+        return [f"{BOUND_MANIFEST} okunamadı/bozuk: {exc.__class__.__name__}"], None
+    return binding_errors(man_bytes, report_text, work / "sentez.md", BOUND_MANIFEST)
+
+
+def binding_errors(man_bytes: bytes, report_text: str, sentez_path: Path,
+                   label: str = BOUND_MANIFEST) -> tuple[list[str], bytes | None]:
+    """Verilen manifest baytları için denetim bağı kontrolü (verify_audit_binding'in dosyadan bağımsız çekirdeği):
+    rapordaki tek 'Denetlenen paket' satırı = manifest kimliği = hash'lerden yeniden hesaplanan kimlik ve
+    manifestteki girdiler (sentez için sentez_path) bugün de aynı SHA-256 değerinde. Boş liste = bağlı."""
+    try:
         man = json.loads(man_bytes.decode("utf-8"))
         if man.get("surum") != 1 or man.get("tur") != "denetim_paketi":
-            return [f"{BOUND_MANIFEST} bir denetim paketi manifesti (surum 1) değil."], None
+            return [f"{label} bir denetim paketi manifesti (surum 1) değil."], None
         metin_shas = {k: v["sha256"] for k, v in man["metinler"].items()}
         stored = man["paket_kimligi"]
         kj, sz = man["kaynaklar_json_sha256"], man["sentez_sha256"]
         ek = man.get("surec_eki_sha256")
         if "surec_eki_sha256" in man and (not isinstance(ek, str) or not isinstance(man.get("surec_eki_dosyasi"), str)):
-            return [f"{BOUND_MANIFEST} süreç eki alanları bozuk."], None
-    except FileNotFoundError:
-        return [f"Denetim bağlantısı yok: {BOUND_MANIFEST} bulunamadı (audit-export manifesti gerekli)."], None
-    except (OSError, UnicodeDecodeError, ValueError, KeyError, TypeError, AttributeError) as exc:
-        return [f"{BOUND_MANIFEST} okunamadı/bozuk: {exc.__class__.__name__}"], None
+            return [f"{label} süreç eki alanları bozuk."], None
+    except (UnicodeDecodeError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        return [f"{label} okunamadı/bozuk: {exc.__class__.__name__}"], None
     errs = []
     ids = BOUND_RX.findall(report_text or "")
     if len(ids) != 1:
@@ -292,7 +303,7 @@ def verify_audit_binding(work_dir: Path, report_text: str) -> tuple[list[str], b
         errs.append("Rapordaki paket kimliği manifestle eşleşmiyor (rapor başka bir paket için verilmiş).")
     if package_id(kj, metin_shas, sz, ek) != stored:
         errs.append("Manifest iç tutarsız: paket kimliği hash'lerle eşleşmiyor.")
-    diffs = _diffs(man, work / "sentez.md")
+    diffs = _diffs(man, sentez_path)
     if diffs:
         errs.append("Denetimden sonra değişmiş girdi(ler): " + ", ".join(diffs) + ". Eski karar kullanılamaz.")
     return errs, (man_bytes if not errs else None)

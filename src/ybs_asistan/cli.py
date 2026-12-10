@@ -460,7 +460,31 @@ def cmd_ingest(s, args) -> int:
             db.complete_stage(c, run["id"], Stage.WIKI_INGESTED, str(res.entry))
             print(f"Koşu #{args.run_id}: 'wiki_ingested' tamamlandı.")
         else:
+            if res.entry_changed or res.index_changed:   # revizyonun wiki'ye bağlanması motor kaydına işlenir
+                from .revision import INGEST_EVENT
+                db.log_stage(c, run["id"], Stage.WIKI_INGESTED, INGEST_EVENT, f"{res.entry} -> {res.report}")
+                print(f"Koşu #{args.run_id}: wiki kaydı en yeni yayına bağlandı (kayıt: {INGEST_EVENT}).")
             print(f"Koşu #{args.run_id} zaten 'wiki_ingested'; aşama değiştirilmedi.")
+    return 0
+
+
+def cmd_publish_revision(s, args) -> int:
+    """Tamamlanmış koşuya denetimli yeni rapor sürümü (reports/<tarih>/<slug>/surum-N/). Koşu yeniden açılmaz."""
+    from .revision import RevisionError, publish_revision
+    with db.session(s.paths.state_db) as c:
+        run = _run_row(c, args.run_id)
+        try:
+            res = publish_revision(conn=c, settings=s, run=run, draft=Path(args.taslak), packet=Path(args.denetim))
+        except RevisionError as exc:
+            print(f"Revizyon yayımlanmadı: {exc}")
+            return 1
+        for line in res.checks:
+            print(f"  ✓ {line}")
+    if res.created or res.adopted:
+        print(f"Revizyon yayımlandı (sürüm {res.surum}): {res.out}")
+        print(f"Sonraki adım: python -m ybs_asistan ingest {args.run_id}")
+    else:
+        print(f"Değişmedi: paket zaten sürüm {res.surum} olarak yayımlı ({res.out}); yeni sürüm üretilmedi.")
     return 0
 
 
@@ -844,6 +868,11 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--note")
     pb = sub.add_parser("publish", help="denetimden geçen raporu reports/ altına yayımla")
     pb.add_argument("run_id", type=int)
+    pr = sub.add_parser("publish-revision", help="tamamlanmış koşuya bağımsız denetimden 'gecti' almış yeni rapor "
+                                                 "sürümü ekle (surum-N; ilk yayın ve denetim geçmişi korunur)")
+    pr.add_argument("run_id", type=int)
+    pr.add_argument("--taslak", required=True, help="work/<koşu>/ altındaki düzeltilmiş taslak klasörü (sentez.md)")
+    pr.add_argument("--denetim", required=True, help="audit-export paketi: manifest.json + denetçinin denetim.md'si")
     ig = sub.add_parser("ingest", help="yayımlanan raporu denetim bağını doğrulayarak wiki/ dizinine bağla (ağsız)")
     ig.add_argument("run_id", type=int)
     for name, hlp in (("discover", "OpenAlex+Crossref ile aday topla (ağ erişimi)"),
@@ -908,7 +937,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 COMMANDS = {
     "doctor": cmd_doctor, "init": cmd_init, "new-run": cmd_new_run, "status": cmd_status,
-    "resume": cmd_resume, "advance": cmd_advance, "approve": cmd_approve, "publish": cmd_publish, "ingest": cmd_ingest,
+    "resume": cmd_resume, "advance": cmd_advance, "approve": cmd_approve, "publish": cmd_publish, "publish-revision": cmd_publish_revision, "ingest": cmd_ingest,
     "reopen": cmd_reopen, "set-title": cmd_set_title, "assess": cmd_assess, "check-pages": cmd_check_pages, "discover": cmd_discover, "enrich": cmd_enrich, "render": cmd_render, "verify-raw": cmd_verify_raw, "budget": cmd_budget,
     "fetch-extract": cmd_fetch_extract, "audit-export": cmd_audit_export, "run-pipeline": cmd_run_pipeline, "synthesis-preview": cmd_synthesis_preview, "synthesis-export": cmd_synthesis_export,
     "synthesis-check": cmd_synthesis_check, "synthesis-run": cmd_synthesis_run,

@@ -76,12 +76,20 @@ def entry_name(run_date: str, slug: str) -> str:
     return f"{run_date}_{slug}.md"
 
 
-def index_line(title: str, rel_entry: str, run_date: str, run_id: int) -> str:
-    return f"- [{_md_text(title)}]({rel_entry}) — {run_date} · koşu #{run_id} · denetim: gecti"
+def index_line(title: str, rel_entry: str, run_date: str, run_id: int, surum: int | None = None) -> str:
+    ver = f" · sürüm {surum}" if surum else ""
+    return f"- [{_md_text(title)}]({rel_entry}) — {run_date} · koşu #{run_id}{ver} · denetim: gecti"
 
 
 def build_entry(*, title: str, run_id: int, run_date: str, slug: str, published_at: str, report_rel: str,
-                audit_rel: str, report_sha: str, audit_sha: str, package_id: str) -> str:
+                audit_rel: str, report_sha: str, audit_sha: str, package_id: str,
+                surum: int | None = None, previous: list[tuple[str, str]] | None = None) -> str:
+    """surum/previous yalnız revizyon yayınında verilir; verilmezse çıktı ilk yayınla aynı kalır."""
+    rev = []
+    if surum:
+        rev.append(f"- Sürüm: {surum} (denetimli revizyon; güncel yayın)")
+    if previous:
+        rev.append("- Önceki sürümler: " + " · ".join(f"[{_md_text(lbl)}]({rel})" for lbl, rel in previous))
     return "\n".join([
         f"# {title}",
         "",
@@ -90,6 +98,7 @@ def build_entry(*, title: str, run_id: int, run_date: str, slug: str, published_
         f"- Rapor: [rapor.md]({report_rel})",
         f"- Denetim raporu: [denetim.md]({audit_rel}) · karar: gecti",
         f"- Koşu: #{run_id} · tarih: {run_date} · konu kimliği: `{slug}`",
+        *rev,
         f"- Yayın kaydı: {published_at}",
         f"- Denetlenen paket: `{package_id}`",
         f"- rapor.md SHA-256: `{report_sha}`",
@@ -141,6 +150,13 @@ def ingest(*, conn, settings, run) -> IngestResult:
     if not last or last["verdict"] != "gecti":
         raise IngestError("Son denetim kararı 'gecti' değil; wiki'ye işlenmez.")
     work = Path(run["work_dir"])
+    from .revision import RevisionError, recorded
+    try:
+        revs = recorded(conn, run["id"])
+    except RevisionError as exc:
+        raise IngestError(str(exc)) from None
+    if revs:
+        return _ingest_revision(conn=conn, settings=settings, run=run, rev=revs[-1], checks=checks)
     gate = _audit_gate(work / "denetim.md")
     if not gate.ok or gate.verdict != "gecti":
         raise IngestError("Denetim bağı/raporu geçersiz: " + "; ".join(gate.errors or [f"karar: {gate.verdict}"]))
@@ -171,17 +187,26 @@ def ingest(*, conn, settings, run) -> IngestResult:
     except (OSError, ValueError, KeyError) as exc:
         raise IngestError(f"denetim_manifest.json okunamadı: {exc.__class__.__name__}") from None
 
+    title = _title(report_md, run["title"])
+    return _write_wiki(settings=settings, run=run, title=title, published_at=pub["at"], report_md=report_md,
+                       report_audit=report_audit, package_id=package_id, checks=checks)
+
+
+def _write_wiki(*, settings, run, title: str, published_at: str, report_md: Path, report_audit: Path,
+                package_id: str, checks: list[str], surum: int | None = None,
+                previous: list[tuple[str, Path]] | None = None) -> IngestResult:
+    """Wiki kaydını ve dizin satırını (atomik, idempotent) yazar; son doğrulamayı yapar."""
     wiki = settings.paths.wiki.resolve()
     entry = wiki / ENTRY_DIR / entry_name(run["run_date"], run["slug"])
     index = wiki / "index.md"
-    title = _title(report_md, run["title"])
+    prev_rel = [(lbl, _rel(p, entry.parent)) for lbl, p in (previous or [])]
     text = build_entry(title=title, run_id=run["id"], run_date=run["run_date"], slug=run["slug"],
-                       published_at=pub["at"], report_rel=_rel(report_md, entry.parent),
+                       published_at=published_at, report_rel=_rel(report_md, entry.parent),
                        audit_rel=_rel(report_audit, entry.parent), report_sha=_sha(report_md),
-                       audit_sha=_sha(report_audit), package_id=package_id)
+                       audit_sha=_sha(report_audit), package_id=package_id, surum=surum, previous=prev_rel)
     rel_entry = _rel(entry, wiki)
     old_index = index.read_text(encoding="utf-8") if index.exists() else "# Wiki dizini\n"
-    new_index = update_index(old_index, rel_entry, index_line(title, rel_entry, run["run_date"], run["id"]))
+    new_index = update_index(old_index, rel_entry, index_line(title, rel_entry, run["run_date"], run["id"], surum))
 
     entry_changed = not entry.exists() or entry.read_text(encoding="utf-8") != text
     if entry_changed:
@@ -203,3 +228,31 @@ def ingest(*, conn, settings, run) -> IngestResult:
         raise IngestError("Rapor bağlantısı yayımlanan rapor.md dosyasına çözülmüyor.")
     checks.append(f"Wiki kaydı ve dizin doğrulandı: {entry} (dizinde 1 satır; bağlantılar açılıyor).")
     return IngestResult(entry, index, entry_changed, index_changed, report_md, checks)
+
+
+def _ingest_revision(*, conn, settings, run, rev: dict, checks: list[str]) -> IngestResult:
+    """En yeni kayıtlı revizyon yayınını bağlar: revizyon kapısı yeniden uygulanır (karar, paket kimliği, girdi
+    hash'leri, koşu aidiyeti) ve yayımlanan klasör doğrulanan baytlarla birebir olmalıdır."""
+    from .revision import RECORD, RevisionError, _matches, verify_revision
+    try:
+        gate = verify_revision(run=run, draft=Path(rev["taslak_klasoru"]), packet=Path(rev["denetim_klasoru"]))
+    except (RevisionError, KeyError) as exc:
+        raise IngestError(f"Revizyon denetim kapısı geçmedi: {exc}") from None
+    checks.extend(gate.checks)
+    if str(rev.get("paket_kimligi", "")).lower() != gate.package_id.lower():
+        raise IngestError("Revizyon kaydındaki paket kimliği denetim paketiyle eşleşmiyor.")
+    reports_root = settings.paths.reports.resolve()
+    report_dir = Path(rev["klasor"]).resolve()
+    if not report_dir.is_relative_to(reports_root):
+        raise IngestError(f"Yayın klasörü reports/ dışında: {report_dir}")
+    if not _matches(report_dir, gate):
+        raise IngestError(f"Yayımlanan revizyon klasörü doğrulanan dosyalarla aynı değil: {report_dir}")
+    checks.append(f"Yayımlanan revizyon ({RECORD} + tüm dosyalar) doğrulanan baytlarla aynı: {report_dir}")
+    base = reports_root / run["run_date"] / run["slug"]
+    previous = [("ilk yayın", base / "rapor.md")] + [
+        (f"sürüm {n}", base / f"surum-{n}" / "rapor.md") for n in range(2, int(rev["surum"]))
+        if (base / f"surum-{n}" / "rapor.md").is_file()]
+    report_md = report_dir / "rapor.md"
+    return _write_wiki(settings=settings, run=run, title=_title(report_md, run["title"]), published_at=rev["at"],
+                       report_md=report_md, report_audit=report_dir / "denetim.md", package_id=gate.package_id,
+                       checks=checks, surum=int(rev["surum"]), previous=previous)

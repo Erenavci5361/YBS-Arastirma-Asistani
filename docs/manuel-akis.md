@@ -23,6 +23,24 @@ Konu seçimi (koşudan önce, isteğe bağlı): `python -m ybs_asistan.konu_seci
 | 9 | published | Motor | `gecti` ise → `reports/<tarih>/<slug>/` | `publish <id>` |
 | 10 | wiki_ingested | Arşivci (betik) | yayımlanan rapor (denetim bağı yeniden doğrulanır) → `wiki/raporlar/<tarih>_<slug>.md` + `wiki/index.md` "Raporlar" satırı; içerik kopyalanmaz, rapora göreli bağlantı | `ingest <id>` (tekrar çalıştırma idempotent) |
 
+## Yayımlanmış rapora denetimli revizyon (`publish-revision`)
+Tamamlanmış koşuda düzeltme gerekirse koşu yeniden açılmaz; ilk yayın ve denetim geçmişi korunur.
+1. Düzeltilmiş taslak `work/<koşu>/<duzeltme-adı>/` altına yazılır (`sentez.md`, isteğe bağlı `kaynak_tablosu.md`,
+   süreç eki). `work/<koşu>/sentez.md` ve `denetim.md` ilk yayının bağlı girdileridir; değiştirilmez.
+2. `audit-export <kaynak paketi> <taslak>/sentez.md --out <yeni dizin> [--surec-eki ...]` → temiz oturumda bağımsız
+   denetim → aynı dizine `denetim.md` (`Denetlenen paket:` satırı ve `Karar: gecti`).
+3. `publish-revision <id> --taslak <taslak klasörü> --denetim <denetim dizini>`. Yayından önce: karar `gecti`,
+   rapor/manifest/yeniden hesaplanan paket kimliği aynı, bütün girdilerin SHA-256 değeri eşleşiyor, paket bu koşuya
+   ait (taslak ve süreç eki koşu klasöründe, `kosu_klasoru` eşleşiyor, kaynak kümesi ve erişim düzeyleri ilk yayınla
+   aynı), ilk yayının paketi değil. Bir koşul tutmazsa hiçbir şey yazılmaz.
+   Çıktı `reports/<tarih>/<slug>/surum-N/` (rapor, denetim, manifest, süreç eki, kaynak tablosu, `yayin_kaydi.json`).
+   Kayıt motor üzerinden: `audits` yeni tur + `stage_log` `revision_audited` / `revision_published`; aşama değişmez.
+   Aynı paket tekrar çağrılırsa yeni sürüm açılmaz; kayıt yazılmadan kesilen yayın klasörü yeniden denemede
+   doğrulanıp benimsenir.
+4. `ingest <id>`: arşivci revizyon kapısını yeniden uygular ve wiki kaydını en yeni sürüme bağlar (önceki sürümler
+   kayıtta bağlantı olarak kalır; `revision_ingested`). Panel varsayılan olarak en yeni yayını açar; önceki yayın
+   arşivde `yayın-1` olarak açılır.
+
 `duzeltme` kararı: oturum A yalnız işaretli maddeleri düzeltir → oturum B (yine temiz) yeniden denetler.
 En fazla 2 tur; sonra koşu `failed` olur ve size döner.
 
