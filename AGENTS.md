@@ -50,7 +50,8 @@ Her gün tek konu → hakemli literatür taraması → Türkçe, APA 7, 3–4 sa
 - Zamanlanmış akışların ilk adımı: "işlenecek gerçek iş var mı?" kontrolü.
 - İlk aşamada çoklu ajan, MCP veya mesajlaşma entegrasyonu ekleme.
 - Testler: `.venv\Scripts\python -m unittest discover -s tests` (Linux: `.venv/bin/python`).
-- Tekrarlı prosedürler proje skill'lerinde: `.claude/skills/` (academic-search, screen-papers, resume-research).
+- Tekrarlı prosedürler proje skill'lerinde: `.claude/skills/` (academic-search, screen-papers, resume-research,
+  gunluk-kosu-baslatma, yayin-revizyon-denetimi).
   Yalnız ilgili skill'i yükle; rehber ve büyük dosyalarda önce grep, sonra ilgili kesit.
 
 ## Öğrenen kurallar
