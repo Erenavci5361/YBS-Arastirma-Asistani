@@ -11,3 +11,4 @@ Yalnız denetimden geçmiş (`Karar: gecti`) bilgiler işlenir. Yazan: arşivci 
 - [İş yerinde üretken yapay zekâya güven ve çalışanların kullanım niyeti: Kaynaklı literatür sentezi](raporlar/2026-11-29_uretken-yz-guven-kullanim-niyeti.md) — 2026-11-29 · koşu #2 · denetim: gecti
 - [YZ destekli karar görevlerinde güven ile doğru/hatalı öneriye tepki: Kaynaklı literatür sentezi](raporlar/2026-12-02_yz-destekli-karar-uygun-guvenme.md) — 2026-12-02 · koşu #3 · denetim: gecti
 - [Veri okuryazarlığı ve gösterge panolarını yorumlama](raporlar/2026-12-08_is-zekasi-kullaniminda-veri-okuryazarligi.md) — 2026-12-08 · koşu #4 · denetim: gecti
+- [İş analitiği yeteneğinin örgütsel çevikliğe etkisi: aracı mekanizmalar](raporlar/2026-12-09_is-analitigi-yeteneginin-orgutsel-ceviklige-etkisi.md) — 2026-12-09 · koşu #5 · sürüm 2 · denetim: gecti

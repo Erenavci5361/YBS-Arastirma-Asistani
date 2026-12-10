@@ -1,0 +1,112 @@
+{
+  "surum": 1,
+  "tur": "denetim_paketi",
+  "olusturma_utc": "2026-12-09T11:58:35+00:00",
+  "denetim_durumu": "hazirlandi_denetlenmedi",
+  "not": "Paket hazırlığı denetim DEĞİLDİR. API çağrısı yapılmadı. Yapısal atıf kontrolü geçti; anlamsal denetim bekleniyor. Denetçi YENİ ve TEMİZ bağlamda çalışmalı.",
+  "kaynaklar": [
+    {
+      "id": "A01",
+      "erisim": "tam_metin",
+      "durum": "kullanildi",
+      "rol": null
+    },
+    {
+      "id": "A09",
+      "erisim": "yalnizca_ozet",
+      "durum": "kullanildi",
+      "rol": null
+    },
+    {
+      "id": "A14",
+      "erisim": "yalnizca_ozet",
+      "durum": "kullanildi",
+      "rol": null
+    },
+    {
+      "id": "A28",
+      "erisim": "yalnizca_ozet",
+      "durum": "kullanildi",
+      "rol": null
+    },
+    {
+      "id": "A43",
+      "erisim": "yalnizca_ozet",
+      "durum": "kullanildi",
+      "rol": null
+    },
+    {
+      "id": "A47",
+      "erisim": "yalnizca_ozet",
+      "durum": "kullanildi",
+      "rol": null
+    },
+    {
+      "id": "A71",
+      "erisim": "yalnizca_ozet",
+      "durum": "kullanildi",
+      "rol": null
+    },
+    {
+      "id": "A84",
+      "erisim": "yalnizca_ozet",
+      "durum": "kullanildi",
+      "rol": null
+    },
+    {
+      "id": "A88",
+      "erisim": "yalnizca_ozet",
+      "durum": "kullanildi",
+      "rol": null
+    }
+  ],
+  "dislanan": [],
+  "paket_klasoru": "C:\\Users\\W11'\\Desktop\\YBS-Arastirma-Asistani\\work\\paketler\\2026-12-09_kosu5_onay-v1_fetch-extract_v3",
+  "kaynaklar_json_sha256": "be34baaf1a77d588972c0a3578cbb49fa2090a83a4f43f9dca298aec0dabedcd",
+  "metinler": {
+    "A01": {
+      "yol": "metin/A01.txt",
+      "sha256": "32261413dcb207558a96689c5ed74c7b6a0d917187e9828c46a378195250e3bf"
+    },
+    "A09": {
+      "yol": "metin/A09.txt",
+      "sha256": "ebf553d368799cbc8902705bdd8f34d45d1063e72c9ab797f8db58a5e123fe2e"
+    },
+    "A14": {
+      "yol": "metin/A14.txt",
+      "sha256": "9df2d4bc8b68bb99d784002c01d8fbbb46470ea04afa4adb7cbd5287c32a8637"
+    },
+    "A28": {
+      "yol": "metin/A28.txt",
+      "sha256": "9c3998a0398dbcc42f9c35550f7014a616b025dc5bde2aa0eb6367cc479ac855"
+    },
+    "A43": {
+      "yol": "metin/A43.txt",
+      "sha256": "964b793a8b355cca67a4b32959b7e9df0010e09e53846a004417484cc6d6620e"
+    },
+    "A47": {
+      "yol": "metin/A47.txt",
+      "sha256": "57833b6a8a8ca898e7d6d19d06639e554d5fe08bef61fdeb2ab427423c999c37"
+    },
+    "A71": {
+      "yol": "metin/A71.txt",
+      "sha256": "8c8a123ad46f20b26be22f4320568a113c664748fe89325045a63f95d34793ea"
+    },
+    "A84": {
+      "yol": "metin/A84.txt",
+      "sha256": "358e8db456cf8283a14e947cc3b1abb0e494aa8f5dc64d9f8b29ea3eec310047"
+    },
+    "A88": {
+      "yol": "metin/A88.txt",
+      "sha256": "eb7d1506ff8a1ddb95746f5d82566bafff01cb53e3a5367e7060e3fa4d2f170c"
+    }
+  },
+  "sentez_dosyasi": "C:\\Users\\W11'\\Desktop\\YBS-Arastirma-Asistani\\work\\2026-12-09_is-analitigi-yeteneginin-orgutsel-ceviklige-etkisi\\duzeltme-1_yayin-yili\\sentez.md",
+  "sentez_sha256": "d922e59afddbb640d922e18e933dc8f3e88e86c3af51c01f48f0a302d0affb9f",
+  "surec_eki_dosyasi": "C:\\Users\\W11'\\Desktop\\YBS-Arastirma-Asistani\\work\\2026-12-09_is-analitigi-yeteneginin-orgutsel-ceviklige-etkisi\\duzeltme-1_yayin-yili\\surec_eki.md",
+  "surec_eki_sha256": "60911d17c426fff11347ef97436648eae5da33f14b89ed7c88e3a46fa25fb70f",
+  "paket_kimligi": "34e70084d8869ba62ea3fa7ce44bac28f33fa24ea99fce525e6112f40c391f5c",
+  "sistem_sha256": "64801920bc79d55839a58ec72376faef87a78737a23a80e2b1b0127512c86724",
+  "kullanici_sha256": "f47b6de3b2040f5a59ab0c14dc7043ea0d2e4e2601569fe2f35d5578012aa730",
+  "soru": "Ampirik çalışmalara göre iş analitiği yeteneği örgütsel çevikliği hangi aracı mekanizmalar (ör. dinamik yetenekler, bilgi kalitesi) üzerinden etkiler?"
+}

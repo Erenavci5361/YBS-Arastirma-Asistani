@@ -1,0 +1,18 @@
+{
+  "tur": "rapor_revizyonu",
+  "surum": 2,
+  "paket_kimligi": "34e70084d8869ba62ea3fa7ce44bac28f33fa24ea99fce525e6112f40c391f5c",
+  "taslak_klasoru": "C:\\Users\\W11'\\Desktop\\YBS-Arastirma-Asistani\\work\\2026-12-09_is-analitigi-yeteneginin-orgutsel-ceviklige-etkisi\\duzeltme-1_yayin-yili",
+  "denetim_klasoru": "C:\\Users\\W11'\\Desktop\\YBS-Arastirma-Asistani\\work\\paketler\\2026-12-09_kosu5_duzeltme-1_denetim-v1",
+  "onceki_surumler": [
+    "C:\\Users\\W11'\\Desktop\\YBS-Arastirma-Asistani\\reports\\2026-12-09\\is-analitigi-yeteneginin-orgutsel-ceviklige-etkisi"
+  ],
+  "karar": "gecti",
+  "dosyalar": {
+    "denetim.md": "d9be707d48f82535108d4763db7756368253f244a3004793bb5acbddc80fe379",
+    "denetim_manifest.json": "28dc280b65634d90dafd9a6d672317d7e3b3a80ac30ce00fa82de1440f63eb7b",
+    "kaynak_tablosu.md": "15064294c7d3bd7aa5a6b0dd95cc7041c875fb8c4f7b3d610aef4293cca86f8f",
+    "rapor.md": "d922e59afddbb640d922e18e933dc8f3e88e86c3af51c01f48f0a302d0affb9f",
+    "surec_eki.md": "60911d17c426fff11347ef97436648eae5da33f14b89ed7c88e3a46fa25fb70f"
+  }
+}
