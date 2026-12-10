@@ -179,6 +179,121 @@ class SourcesPanelTest(unittest.TestCase):
         self.assertIn("<a class='btn primary' href='/rapor/2026-03-10_bugun'>Raporu oku</a>", body)
         self.assertIn("Koşu tamamlandı.", body)
 
+    def test_today_audit_waiting_and_revision_rounds(self):
+        self._select()
+        self._db("UPDATE runs SET status='running', stage='synthesized' WHERE id=2")
+        body0 = text(call(self.root, "/"))
+        self.assertIn("<strong>Sentezlendi</strong>", body0)
+        self.assertIn("(7/10 aşama)", body0)
+        self.assertIn("<span class='badge '>Denetim bekliyor</span>", body0)
+        self.assertNotIn("Düzeltme turu", body0)
+        self.assertEqual(body0.count("class='btn primary'"), 1)
+        self._db("INSERT INTO stage_log VALUES(1,2,'audited','revision_requested','tur 1','2026-03-10T09:00:00+00:00')")
+        body1 = text(call(self.root, "/"))
+        self.assertIn("<span class='badge '>Düzeltme turu 1/2 (en fazla 2)</span>", body1)
+        self._db("INSERT INTO stage_log VALUES(2,2,'audited','revision_requested','tur 2','2026-03-10T09:30:00+00:00')")
+        body2 = text(call(self.root, "/"))
+        self.assertIn("<span class='badge '>Denetim bekliyor</span>", body2)
+        self.assertIn("<span class='badge warn'>Düzeltme turu 2/2 (en fazla 2)</span>", body2)
+        self.assertIn("2/2 düzeltme turu kaydedildi; en fazla 2", body2)
+        self.assertIn("<dt>Düzeltme turu</dt><dd>2/2 (en fazla 2)</dd>", body2)
+        self.assertEqual(body2.count("class='btn primary'"), 1)
+
+    def test_today_studio_shows_latest_ready_day_plain_cards_and_doi_panel(self):
+        # Koşu 1 (dün) yayımlanmış, Koşu 2 (bugün) henüz denetim bekliyor -> açılışta günler şeridi + 1. Gün stüdyosu
+        self._select()
+        self._db("UPDATE runs SET status='done', stage='wiki_ingested' WHERE id=1")
+        self._db("UPDATE runs SET status='running', stage='synthesized' WHERE id=2")
+        rep = self.root / "reports/2026-03-09/dun/rapor.md"
+        rep.parent.mkdir(parents=True)
+        rep.write_text(
+            "# Dünkü sentez başlığı\n\n"
+            "## Kısa özet\n\nAnalitik çevikliği destekler (Kaya & Can, 2022) [A01, s. 2].\n\n"
+            "## Yalın anlatım\n\n**Araştırma neyi soruyor?** Şirketler veriyi nasıl çevikliğe dönüştürür?\n\n"
+            "## Kaynakça\n\nKaya, A., & Can, B. (2022). Analytics & agility. *Journal of Tests*. https://doi.org/10.1000/test-1\n",
+            encoding="utf-8",
+        )
+        body = text(call(self.root, "/"))
+        self.assertEqual(body.count("class='btn primary'"), 1)             # tek birincil eylem korunur
+        self.assertIn("class='day-strip'", body)                           # günler arası geçiş şeridi
+        self.assertIn("1. Gün", body)
+        self.assertIn("2. Gün", body)
+        self.assertIn("Dünkü sentez başlığı", body)                        # en son hazır gün doğrudan açılır
+        self.assertIn("id='yalin-anlatim'", body)                          # yalın anlatım bloğu
+        self.assertIn("Kısa bilgi kartları", body)                         # eğitici bilgi kartları
+        self.assertIn("Araştırma neyi soruyor?", body)
+        self.assertIn("id='kaynakca'", body)                               # sağ kaynakça & DOI paneli
+        self.assertIn("DOI doğrula (yeni sekme)", body)
+        self.assertIn("https://doi.org/10.1000/test-1", body)
+        # ?gun=1 ile doğrudan 1. gün seçilebiliyor
+        body_g1 = text(call(self.root, "/?gun=1"))
+        self.assertIn("Dünkü sentez başlığı", body_g1)
+        self.assertIn("aria-current='page'", body_g1)
+        # Derin özümseme blokları: kavram/kanıt haritası, kendini sına ve Feynman özeti
+        self.assertIn("id='kavram-haritasi'", body)
+        self.assertIn("id='kendini-sina'", body)
+        self.assertIn("id='feynman-ozet'", body)
+
+    def test_palette_switch_cookie_and_feynman_summary_save(self):
+        # Renk paleti seçimi: yalnız bilinen palet ve yerel geri dönüş yolu kabul edilir
+        code, hdr, _ = call(self.root, "/tema?palet=parsomen&geri=/arsiv")
+        self.assertEqual(code, 303)
+        self.assertEqual(hdr["Location"], "/arsiv")
+        self.assertIn("ybs_tema=parsomen", hdr["Set-Cookie"])
+        # Dış yönlendirme reddedilir, "/"ye düşer
+        code2, hdr2, _ = call(self.root, "/tema?palet=adacayi&geri=//evil.example")
+        self.assertEqual((code2, hdr2["Location"]), (303, "/"))
+        # Çerez ile gelen palet html data-palette özniteliğine yansır
+        _, _, raw = call(self.root, "/", headers={"Cookie": "ybs_tema=parsomen"})
+        self.assertIn("data-palette='parsomen'", raw.decode("utf-8"))
+        # Feynman kişisel özeti CSRF ile panel_notlari/kosu-2/OZET.json'a kaydedilir
+        code_p, hdr_p, _ = call(self.root, "/ozet/2", "POST",
+                                {"csrf": S.csrf_token(), "rev": "0", "geri": "/", "metin": "Kendi cümlemle özet."})
+        self.assertEqual(code_p, 303)
+        self.assertEqual(hdr_p["Location"], "/?ozet=kaydedildi#feynman-ozet")
+        ozet_file = self.root / "panel_notlari/kosu-2/OZET.json"
+        self.assertTrue(ozet_file.is_file())
+        self.assertIn("Kendi cümlemle özet.", ozet_file.read_text(encoding="utf-8"))
+
+    def test_progress_toggle_notebook_and_old_report_cards(self):
+        # Eski rapor (Yalın anlatım yok, Bulgular ### alt başlığı var) + kompakt üst şerit
+        self._select()
+        self._db("UPDATE runs SET status='done', stage='wiki_ingested' WHERE id=1")
+        self._db("UPDATE runs SET status='running', stage='synthesized' WHERE id=2")
+        rep = self.root / "reports/2026-03-09/dun/rapor.md"
+        rep.parent.mkdir(parents=True)
+        rep.write_text(
+            "# Eski gün raporu\n\n"
+            "## Giriş ve kapsam\n\n**Veri okuryazarlığı** veriyi okuyup yorumlama yeteneğidir.\n\n"
+            "## Bulgular\n\n### Pano tasarımı ve karar kalitesi\n\nPano sadeleştikçe karar doğruluğu artıyor.\n",
+            encoding="utf-8",
+        )
+        body = text(call(self.root, "/"))
+        self.assertIn("compact-strip", body)                               # kompakt süren koşu şeridi
+        self.assertIn("Pano tasarımı ve karar kalitesi: literatür bu başlıkta ne gösteriyor?", body)
+        self.assertIn("Veri okuryazarlığı", body)                          # temel kavramlar çubuğu
+        self.assertEqual(body.count("class='btn primary'"), 1)
+        # Boş Çalışma Defterim
+        nb_empty = text(call(self.root, "/defter"))
+        self.assertIn("Henüz kişisel Feynman özeti", nb_empty)
+        self.assertEqual(nb_empty.count("class='btn primary'"), 1)
+        # Öğrenme durumu: Okudum + Feynman özeti kaydet -> Günler şeridinde ve /defter'de görünür
+        c1, h1, _ = call(self.root, "/durum/1", "POST",
+                         {"csrf": S.csrf_token(), "rev": "0", "geri": "/", "durum": "okudum"})
+        self.assertEqual((c1, h1["Location"]), (303, "/"))
+        call(self.root, "/ozet/1", "POST",
+             {"csrf": S.csrf_token(), "rev": "0", "geri": "/", "metin": "1. gün Feynman özetim."})
+        body_after = text(call(self.root, "/"))
+        self.assertIn("✓ Okundu", body_after)
+        self.assertIn("<strong>1/1 gün okundu</strong>", body_after)
+        nb = text(call(self.root, "/defter"))
+        self.assertIn("1. gün Feynman özetim.", nb)
+        self.assertIn("✓ Okundu", nb)
+        self.assertEqual(nb.count("class='btn primary'"), 1)
+        # Tekrar filtresi boş, ozet filtresi 1 gün
+        self.assertIn("<strong>1</strong> gün gösteriliyor", text(call(self.root, "/defter?f=ozet")))
+        self.assertIn("<strong>0</strong> gün gösteriliyor", text(call(self.root, "/defter?f=tekrar")))
+
     # ---------------------------------------------------------------- Kaynaklar
     def test_sources_quick_filters_and_rows(self):
         code, hdr, _ = call(self.root, "/kaynaklar")
