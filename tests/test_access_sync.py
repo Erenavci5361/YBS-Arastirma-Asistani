@@ -137,6 +137,15 @@ class SyncFunctionTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             db.synthesis_package_path(self.work)
 
+    def test_unreadable_package_or_manifest_dir_is_value_error(self):
+        (self.work / "kaynaklar.json").mkdir()
+        with self.assertRaises(ValueError) as cm:
+            db.sync_synthesis_access(self.conn, self.rid, self.work / "kaynaklar.json")
+        self.assertNotIsInstance(cm.exception, db.PackageFormatError)
+        (self.work / "denetim_manifest.json").mkdir()                                     # köke düşülmez
+        with self.assertRaises(ValueError):
+            db.synthesis_package_path(self.work)
+
     def test_non_string_durum_is_value_error(self):
         path = write_pkg(self.work, [{"aday_no": "A01", "durum": [], "erisim_duzeyi": "tam_metin"}])
         with self.assertRaises(ValueError):
@@ -239,6 +248,14 @@ class CliTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("atlandı", out)
         self.assertEqual(self.run_cli("sync-access", "9")[0], 1)
+
+    def test_backfill_continues_after_unreadable_package(self):
+        work = self.open_run()
+        (work / "kaynaklar.json").mkdir()
+        code, out = self.run_cli("sync-access")
+        self.assertEqual(code, 1)
+        self.assertIn("HATA", out)
+        self.assertIn("Toplam değişiklik: 0", out)
 
     def test_dry_run_on_v3_db_keeps_schema_then_write_migrates(self):
         work = self.open_run()

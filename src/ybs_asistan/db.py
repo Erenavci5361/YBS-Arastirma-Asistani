@@ -250,7 +250,7 @@ def synthesis_package_path(work_dir: Path) -> tuple[Path, str | None, str]:
     import json as _json
     work = Path(work_dir)
     man_path = work / "denetim_manifest.json"
-    if not man_path.is_file():
+    if not man_path.exists():
         return work / "kaynaklar.json", None, "koşu kaynaklar.json"
     try:
         man = _json.loads(man_path.read_bytes().decode("utf-8"))
@@ -278,6 +278,8 @@ def read_package_access(path: Path, expected_sha256: str | None = None) -> dict[
         if expected_sha256 is not None:
             raise ValueError(f"{path} yok (denetim manifestindeki paket).") from None
         raise PackageFormatError(f"{path} yok.") from None
+    except OSError as exc:                               # dizin, izin vb.: koşu bazında hata, toplu işi kesmez
+        raise ValueError(f"{path} okunamadı: {exc.__class__.__name__}") from None
     if expected_sha256 is not None and hashlib.sha256(body).hexdigest() != expected_sha256.lower():
         raise ValueError(f"{path}: SHA-256 denetim manifestiyle eşleşmiyor; denetlenen paket değişmiş.")
     try:
