@@ -264,7 +264,10 @@ def synthesis_package_path(work_dir: Path) -> tuple[Path, str | None, str]:
         report = (work / "denetim.md").read_bytes().decode("utf-8")
     except (OSError, UnicodeDecodeError) as exc:
         raise ValueError(f"denetim.md okunamadı ({exc.__class__.__name__}); manifest koşuya bağlanamaz.") from None
-    errors, man_bytes = verify_audit_binding(work, report)
+    try:
+        errors, man_bytes = verify_audit_binding(work, report)
+    except OSError as exc:                               # paket/metin okunamadı: koşu bazında hata
+        raise ValueError(f"denetim bağı doğrulanamadı: {exc.__class__.__name__}: {exc}") from None
     if errors:
         raise ValueError("denetim manifesti koşunun denetim raporuna bağlı değil: " + "; ".join(errors))
     man = _json.loads(man_bytes.decode("utf-8"))         # bağ kontrolü bu baytları zaten ayrıştırdı

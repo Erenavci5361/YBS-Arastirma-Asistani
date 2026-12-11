@@ -476,7 +476,13 @@ def _stage_and_publish(reports: Path, out: Path, work: Path, ek_bytes: bytes | N
 
 
 def cmd_publish(s, args) -> int:
+    import sqlite3
     with db.session(s.paths.state_db) as c:
+        try:                                         # yayınlar sıralanır: aşama kontrolü yazma kilidi altında
+            c.execute("BEGIN IMMEDIATE")
+        except sqlite3.OperationalError as exc:
+            print(f"Veritabanı meşgul ({exc}); başka bir yazma/yayın sürüyor olabilir. Yayın yapılmadı.")
+            return 1
         run = _run_row(c, args.run_id)
         if run["stage"] != Stage.AUDITED:
             print(f"Yayın için son aşama 'audited' olmalı (şu an: {run['stage']}).")

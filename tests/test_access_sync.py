@@ -161,6 +161,20 @@ class SyncFunctionTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             db.synthesis_package_path(self.work)
 
+    def test_binding_read_error_is_value_error(self):
+        from unittest import mock
+        pkt = self.work / "paket"
+        pkt.mkdir()
+        self.bind_audit(pkt, "tam_metin")
+        real = Path.read_bytes
+        def guarded(path):
+            if path.name == "A01.txt":
+                raise PermissionError("izin")
+            return real(path)
+        with mock.patch.object(Path, "read_bytes", guarded):
+            with self.assertRaises(ValueError):
+                db.synthesis_package_path(self.work)
+
     def test_manifest_permission_error_does_not_fall_back(self):
         from unittest import mock
         (self.work / "denetim_manifest.json").write_text("{}", encoding="utf-8")
