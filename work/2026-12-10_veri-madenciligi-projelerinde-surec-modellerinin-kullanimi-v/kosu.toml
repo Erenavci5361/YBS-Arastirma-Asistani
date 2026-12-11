@@ -1,0 +1,14 @@
+baslik = "Veri madenciliği projelerinde süreç modellerinin kullanımı ve proje başarısı"
+slug = "veri-madenciligi-projelerinde-surec-modellerinin-kullanimi-v"
+tarih = "2026-12-10"
+anahtar_tr = "veri madenciliği süreç modeli; CRISP-DM; proje başarısı"
+anahtar_en = "data mining process model; CRISP-DM; data science project success"
+arastirma_sorusu = "Örgütlerde veri madenciliği/veri bilimi projelerinde CRISP-DM ve benzeri süreç modelleri nasıl uyarlanmaktadır ve literatür bu uyarlamaları hangi başarı etmenleriyle ilişkilendirir?"
+# Konu seçim kaydı (new-run --secim): açılıştaki kaydın yolu, SHA-256'sı ve revizyonu.
+secim_kaydi = "plans/konu_secimleri/2026-12-10.json"
+secim_sha256 = "86280e123d869ecd66d7c5d4bfe0250d00877e40cf342ba68cc97fca4394a21f"
+secim_revizyon = 1
+# Bu koşuya özgü daraltmalar (sözleşmeyi gevşetemez):
+yil_araligi = [2015, 2026]
+dahil_olcutleri = ["Süreç modeli kullanımını örgüt/proje düzeyinde inceleyen ampirik çalışmalar ve derlemeler"]
+haric_olcutleri = ["Yalnız tek bir algoritmanın doğruluk karşılaştırması", "Proje yönetimi boyutu olmayan teknik uygulamalar"]

@@ -1,0 +1,138 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-10",
+ "saat_dilimi": "Europe/Istanbul",
+ "olusturma": "2026-12-10T08:28:15+00:00",
+ "dayanaklar": [
+  {
+   "tur": "plan_donemi",
+   "yol": "plans/donemler/D01.json",
+   "not": "D01 · durum: taslak · revizyon 7"
+  },
+  {
+   "tur": "veritabani",
+   "yol": "state/ybs.sqlite3",
+   "not": "5 konu/koşu kaydı (salt okunur)"
+  },
+  {
+   "tur": "wiki_dizini",
+   "yol": "wiki/index.md",
+   "not": "yayımlanmış raporlar"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-11-15/self-servis-is-zekasi-karar-verme/rapor.md",
+   "not": "Self-servis iş zekâsı, karar verme ve kullanıcı özerkliği: Koşu #1 literatür sentezi (taslak) · açık soru/boşluk: 4"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-11-29/uretken-yz-guven-kullanim-niyeti/rapor.md",
+   "not": "İş yerinde üretken yapay zekâya güven ve çalışanların kullanım niyeti: Kaynaklı literatür sentezi · açık soru/boşluk: 3"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-12-02/yz-destekli-karar-uygun-guvenme/rapor.md",
+   "not": "YZ destekli karar görevlerinde güven ile doğru/hatalı öneriye tepki: Kaynaklı literatür sentezi · açık soru/boşluk: 1"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-12-08/is-zekasi-kullaniminda-veri-okuryazarligi/rapor.md",
+   "not": "Veri okuryazarlığı ve gösterge panolarını yorumlama · açık soru/boşluk: 0"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-12-09/is-analitigi-yeteneginin-orgutsel-ceviklige-etkisi/surum-2/rapor.md",
+   "not": "İş analitiği yeteneğinin örgütsel çevikliğe etkisi: aracı mekanizmalar · açık soru/boşluk: 0"
+  },
+  {
+   "tur": "not",
+   "yol": "C:\\Users\\W11'\\Desktop\\IkinciBeyin\\notes\\ybs-arastirma-asistani.md",
+   "not": "Beyin kasası: proje notu · okunan bölümler: Amaç, İlgili çalışmalar"
+  }
+ ],
+ "erisilemeyen_kaynaklar": [],
+ "supheli": [],
+ "gecmis": [
+  {
+   "zaman": "2026-12-10T08:28:15+00:00",
+   "olay": "otomatik_secim",
+   "yeni": "Veri madenciliği projelerinde süreç modellerinin kullanımı ve proje başarısı"
+  },
+  {
+   "zaman": "2026-12-10T08:30:22+00:00",
+   "olay": "kosu_acildi",
+   "onceki": "Veri madenciliği projelerinde süreç modellerinin kullanımı ve proje başarısı",
+   "yeni": "koşu #6 (kilitli)"
+  }
+ ],
+ "secim": {
+  "kaynak": "otomatik",
+  "konu_id": "K03-vm-surec-modeli",
+  "baslik": "Veri madenciliği projelerinde süreç modellerinin kullanımı ve proje başarısı",
+  "arastirma_sorusu": "Örgütlerde veri madenciliği/veri bilimi projelerinde CRISP-DM ve benzeri süreç modelleri nasıl uyarlanmaktadır ve literatür bu uyarlamaları hangi başarı etmenleriyle ilişkilendirir?",
+  "alan": "Veri madenciliği",
+  "anahtar_tr": [
+   "veri madenciliği süreç modeli",
+   "CRISP-DM",
+   "proje başarısı"
+  ],
+  "anahtar_en": [
+   "data mining process model",
+   "CRISP-DM",
+   "data science project success"
+  ],
+  "dahil": [
+   "Süreç modeli kullanımını örgüt/proje düzeyinde inceleyen ampirik çalışmalar ve derlemeler"
+  ],
+  "haric": [
+   "Yalnız tek bir algoritmanın doğruluk karşılaştırması",
+   "Proje yönetimi boyutu olmayan teknik uygulamalar"
+  ],
+  "gerekce": "D01 dönemindeki bekleyen 15 konudan biri (K03-vm-surec-modeli). Önceki konu ve koşularla anlamlı örtüşme bulunmadı. Ek öncelik işareti yok; plan sırasına göre seçildi.",
+  "plan_kaynagi": "plans/donemler/D01.json",
+  "puan": -0.02
+ },
+ "kullanici_kilidi": false,
+ "tekrar_kontrolu": [],
+ "acik_sorular": [],
+ "elenen_tekrarlar": [
+  {
+   "konu_id": "K01-ba-yetenek-ceviklik",
+   "baslik": "İş analitiği yeteneğinin örgütsel çevikliğe etkisi",
+   "cakisma": {
+    "onceki": "İş analitiği yeteneğinin örgütsel çevikliğe etkisi",
+    "kaynak": "koşu #5 (2026-12-09, done)",
+    "benzerlik": 1.0,
+    "neden": "tekrar"
+   }
+  },
+  {
+   "konu_id": "K10-tkm-uretken-yz",
+   "baslik": "Üretken yapay zekâ araçlarının kabulünde genişletilmiş TKM",
+   "cakisma": {
+    "onceki": "İş yerinde üretken yapay zekâ araçlarına güven ve çalışanların kullanım niyeti",
+    "kaynak": "koşu #2 (2026-11-29, done)",
+    "benzerlik": 0.43,
+    "neden": "tekrar"
+   }
+  },
+  {
+   "konu_id": "K12-veri-okuryazarligi-pano-yorumu",
+   "baslik": "İş zekâsı kullanımında veri okuryazarlığı",
+   "cakisma": {
+    "onceki": "İş zekâsı kullanımında veri okuryazarlığı",
+    "kaynak": "koşu #4 (2026-12-08, done)",
+    "benzerlik": 1.0,
+    "neden": "tekrar"
+   }
+  }
+ ],
+ "revizyon": 2,
+ "kosu": {
+  "run_id": 6,
+  "work_dir": "work/2026-12-10_veri-madenciligi-projelerinde-surec-modellerinin-kullanimi-v",
+  "kayit_sha256": "86280e123d869ecd66d7c5d4bfe0250d00877e40cf342ba68cc97fca4394a21f",
+  "kayit_revizyon": 1,
+  "acilis": "2026-12-10T08:30:22+00:00"
+ }
+}

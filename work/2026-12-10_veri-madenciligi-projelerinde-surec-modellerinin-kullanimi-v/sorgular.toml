@@ -1,0 +1,113 @@
+# Koşu #6 — K03 — CRISP-DM uyarlamaları ve proje başarısı
+
+[[sorgu]]
+id = "O01"
+servis = "openalex"
+dil = "en"
+ifade = '("CRISP-DM" OR "CRISP DM" OR "cross-industry standard process for data mining") AND ("data mining project" OR "data mining projects" OR "data science project" OR "data science projects" OR "analytics project" OR "analytics projects" OR "project management")'
+alan = "search.title_and_abstract"
+yil = [2015, 2026]
+adet = 100
+amac = "Örgüt ve proje bağlamında CRISP-DM kullanımını inceleyen çalışmalar"
+
+[[sorgu]]
+id = "O02"
+servis = "openalex"
+dil = "en"
+ifade = '("CRISP-DM" OR "CRISP DM" OR "cross-industry standard process for data mining") AND (adaptation OR adapting OR tailoring OR customization OR customisation OR extension OR extensions OR adoption OR "organizational context" OR "organisational context" OR "industrial practice" OR "case study" OR "case studies")'
+alan = "search.title_and_abstract"
+yil = [2015, 2026]
+adet = 100
+amac = "CRISP-DM’nin örgüt veya proje düzeyinde benimsenmesi ve uyarlanması"
+
+[[sorgu]]
+id = "O03"
+servis = "openalex"
+dil = "en"
+ifade = '("CRISP-DM" OR "CRISP DM" OR "cross-industry standard process for data mining") AND ("project success" OR "project outcomes" OR "project performance" OR "project failure" OR "success factors" OR "failure factors" OR "success criteria" OR "lessons learned" OR "business value" OR "stakeholder involvement" OR "team collaboration")'
+alan = "search.title_and_abstract"
+yil = [2015, 2026]
+adet = 100
+amac = "Proje başarısı ölçütleri, proje sonuçları ve bildirilen başarı etmenleri"
+
+[[sorgu]]
+id = "O04"
+servis = "openalex"
+dil = "en"
+ifade = '("CRISP-DM" OR "CRISP DM" OR "cross-industry standard process for data mining") AND (KDD OR "knowledge discovery in databases" OR SEMMA OR TDSP OR "team data science process" OR "ASUM-DM" OR "ASUM DM" OR "analytics solutions unified method")'
+alan = "search.title_and_abstract"
+yil = [2015, 2026]
+adet = 100
+amac = "KDD, SEMMA, TDSP ve ASUM-DM ile doğrudan karşılaştırma adayları"
+
+[[sorgu]]
+id = "O05"
+servis = "openalex"
+dil = "en"
+ifade = '("CRISP-DM" OR "CRISP DM" OR "cross-industry standard process for data mining") AND (Agile OR Scrum) AND ("data science" OR "data mining" OR analytics)'
+alan = "search.title_and_abstract"
+yil = [2015, 2026]
+adet = 100
+amac = "Agile veya Scrum tabanlı veri bilimi süreçleriyle doğrudan karşılaştırma adayları"
+
+[[sorgu]]
+id = "O06"
+servis = "openalex"
+dil = "tr"
+ifade = '("CRISP-DM" OR "CRISP DM") AND ("veri madenciliği" OR "veri bilimi" OR "süreç modeli" OR "proje yönetimi" OR "proje başarısı" OR "başarı etmenleri" OR "başarı faktörleri" OR uyarlama OR "örgütsel bağlam" OR "organizasyonel bağlam")'
+alan = "search.title_and_abstract"
+yil = [2015, 2026]
+adet = 100
+amac = "Türkçe literatürde CRISP-DM kullanımı, uyarlaması ve proje başarısı"
+
+[[sorgu]]
+id = "C01"
+servis = "crossref"
+dil = "en"
+ifade = "CRISP-DM data mining data science projects process model adaptation tailoring organizational case study"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ['\bcrisp[\s\-–—]*dm\b', 'cross[\s\-–—]*industry standard process for data mining']
+amac = "Örgüt ve proje düzeyindeki uyarlamalar için alternatif keşif"
+
+[[sorgu]]
+id = "C02"
+servis = "crossref"
+dil = "en"
+ifade = "CRISP-DM data mining data science project management project success critical success factors outcomes"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ['\bcrisp[\s\-–—]*dm\b', 'cross[\s\-–—]*industry standard process for data mining']
+amac = "Proje başarısı ve başarı etmenleri için alternatif keşif"
+
+[[sorgu]]
+id = "C03"
+servis = "crossref"
+dil = "tr"
+ifade = "CRISP-DM veri madenciliği veri bilimi süreç modeli uyarlama proje başarısı başarı faktörleri"
+yil = [2015, 2026]
+adet = 20
+on_filtre = ['\bcrisp[\s\-–—]*dm\b', 'cross[\s\-–—]*industry standard process for data mining']
+amac = "Türkçe çalışmalar için alternatif keşif"
+
+[[sorgu]]
+id = "O07"
+servis = "openalex"
+dil = "en"
+ifade = '("CRISP-DM" OR "CRISP DM" OR "cross-industry standard process for data mining") AND ("standard process model" OR "process model for data mining" OR "step-by-step data mining guide" OR "process methodology")'
+alan = "search.title_and_abstract"
+yil = [1996, 2014]
+adet = 100
+temel_kaynak = true
+amac = "CRISP-DM’nin özgün süreç tanımı ve erken metodoloji çalışmaları"
+
+[[sorgu]]
+id = "C04"
+servis = "crossref"
+dil = "en"
+ifade = "CRISP-DM towards a standard process model for data mining"
+yil = [1996, 2014]
+adet = 20
+on_filtre = ['\bcrisp[\s\-–—]*dm\b', 'cross[\s\-–—]*industry standard process for data mining']
+temel_kaynak = true
+amac = "2015 öncesi temel süreç modeli yayınları için alternatif keşif"
