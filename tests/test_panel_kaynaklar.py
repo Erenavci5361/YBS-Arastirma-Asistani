@@ -3,6 +3,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import sqlite3
 import tempfile
 import unittest
@@ -294,6 +295,183 @@ class SourcesPanelTest(unittest.TestCase):
         self.assertIn("<strong>1</strong> gün gösteriliyor", text(call(self.root, "/defter?f=ozet")))
         self.assertIn("<strong>0</strong> gün gösteriliyor", text(call(self.root, "/defter?f=tekrar")))
 
+    def test_audit_ui_ux_modes_card_filter_focus_and_notebook_export(self):
+        self._select()
+        self._db("UPDATE runs SET status='done', stage='wiki_ingested' WHERE id=1")
+        self._db("UPDATE runs SET status='running', stage='synthesized' WHERE id=2")
+        rep = self.root / "reports/2026-03-09/dun/rapor.md"
+        rep.parent.mkdir(parents=True)
+        rep.write_text(
+            "# Önceki gün sentezi\n\n"
+            "## Kısa özet\n\nAna bulgu burada.\n\n"
+            "## Bulgular\n\n### Alt başlık\n\nDetaylı bulgu.\n\n"
+            "## Kanıt sınırları\n\n- Kesitsel veri kullanıldı.\n\n"
+            "## Yalın anlatım\n\n**Soru 1?** Yalın cevap.\n\n"
+            "## Kaynakça\n\n[A01] Kaya, A. (2022). Başlık. https://doi.org/10.1000/test-1\n",
+            encoding="utf-8",
+        )
+        # Geçmiş gün seçilince üstte ince Bugüne dön şeridi + birincil eylem "Okumaya başla"
+        past = text(call(self.root, "/?gun=1"))
+        self.assertIn("today-mini", past)
+        self.assertIn("Bugüne dön", past)
+        self.assertIn("<a class='btn primary' href='#okuma-alani'>Okumaya başla</a>", past)
+        self.assertEqual(past.count("class='btn primary'"), 1)
+        self.assertIn("Rapor seçenekleri", past)
+        self.assertIn("Rapor seç", past)                                   # mobil seçici
+        # Görünüm sekmeleri: Alıştırma modunda APA metin gizli, kartlar görünür
+        al = text(call(self.root, "/?gun=1&gorunum=alistirma"))
+        self.assertIn("id='bilgi-kartlari'", al)
+        self.assertNotIn("aria-label='APA 7 literatür sentezi'", al)
+        # Bilgi kartı kategori filtresi
+        kf = text(call(self.root, "/?gun=1&kart=sinir"))
+        self.assertIn("aria-current='true'>Sınırlar", kf)
+        # Odak modu
+        od = text(call(self.root, "/?gun=1&odak=1"))
+        self.assertIn("class='focus-mode'", od)
+        self.assertIn("Odak modundan çık", od)
+        self.assertNotIn("id='kaynakca'", od)
+        # Boş defter doğrudan son yayımlanan rapora bağlanır + Markdown indirme çalışır
+        nb_empty = text(call(self.root, "/defter"))
+        self.assertIn("href='/?gun=1'", nb_empty)
+        call(self.root, "/ozet/1", "POST",
+             {"csrf": S.csrf_token(), "rev": "0", "geri": "/?gun=1", "metin": "Markdown ihracı testi."})
+        code, hdr, raw = call(self.root, "/defter/indir")
+        self.assertEqual(code, 200)
+        self.assertIn("ybs-calisma-defterim.md", hdr["Content-Disposition"])
+        self.assertIn("Markdown ihracı testi.", raw.decode("utf-8"))
+
+    def test_citation_preview_target_bar_drill_mode_font_size_and_resume(self):
+        self._select()
+        self._db("UPDATE runs SET status='done', stage='wiki_ingested', work_dir='2026-03-10_bugun' WHERE id=1")
+        self._db("UPDATE runs SET status='running', stage='synthesized' WHERE id=2")
+        rep = self.root / "reports/2026-03-09/dun/rapor.md"
+        rep.parent.mkdir(parents=True)
+        rep.write_text(
+            "# Gelişmiş stüdyo testi\n\n"
+            "## Kısa özet\n\nAna bulgu burada [A01, s. 4].\n\n"
+            "## Bulgular\n\n### Alt başlık\n\nDetaylı bulgu [A01, s. 6].\n\n"
+            "## Kanıt sınırları\n\n- Kesitsel veri kullanıldı.\n\n"
+            "## Yalın anlatım\n\n**Soru 1?** Yalın cevap.\n\n"
+            "## Kaynakça\n\nKaya, A., & Can, B. (2022). Analytics & agility. https://doi.org/10.1000/a01\n",
+            encoding="utf-8",
+        )
+        # 1) Atıf önizleme kartı (.cite-pop) + kapalı <details> dışında hedef dönüş şeridi (.bib-target-bar)
+        code, hdr, raw = call(self.root, "/?gun=1&gorunum=rapor")
+        body = raw.decode("utf-8")
+        self.assertEqual(code, 200)
+        self.assertIn("class='cite-pop'", body)
+        self.assertIn("class='bib-target-bar'", body)
+        self.assertIn("href='#cite-A01'>↑ Okuduğum yere dön</a>", body)
+        self.assertIn("ybs_son_okuma=1:rapor", hdr.get("Set-Cookie", ""))
+        self.assertIn("class='read-progress'", body)
+        self.assertNotIn("<script", body.lower())
+        # 2) Özet ve Alıştırma modlarında ölü H2 bağlantısı yok
+        oz = text(call(self.root, "/?gun=1&gorunum=ozet"))
+        self.assertIn("href='#kisa-ozet'", oz)
+        self.assertNotIn("href='#bulgular'", oz)
+        al = text(call(self.root, "/?gun=1&gorunum=alistirma"))
+        self.assertNotIn("href='#bulgular'", al)
+        self.assertNotIn("href='#yalin-anlatim'", al)
+        self.assertIn("href='#bilgi-kartlari'", al)
+        # 3) Tek kartlık alıştırma görünümü (konum göstergesi + Yanıtı göster + sonraki kart)
+        tk = text(call(self.root, "/?gun=1&gorunum=alistirma&kart_gorunum=tek&kart_no=1"))
+        self.assertIn("class='drill-stage", tk)
+        self.assertIn("Yanıtı göster", tk)
+        self.assertIn("1 / ", tk)
+        self.assertIn("Sonraki kart →", tk)
+        self.assertEqual(tk.count("class='btn primary'"), 1)
+        # 4) Odak modu üst kontrol çubuğu + yazı boyutu çerezi
+        od = text(call(self.root, "/?gun=1&odak=1"))
+        self.assertIn("class='focus-bar'", od)
+        self.assertIn("← Odak modundan çık", od)
+        code, hdr, _ = call(self.root, "/yazi?boyut=buyuk&geri=/?gun=1")
+        self.assertEqual((code, hdr["Location"]), (303, "/?gun=1"))
+        self.assertIn("ybs_yazi=buyuk", hdr["Set-Cookie"])
+        big = text(call(self.root, "/?gun=1", headers={"Cookie": "ybs_yazi=buyuk"}))
+        self.assertIn("data-text-size='buyuk'", big)
+        # 5) Kaldığın yerden devam et şeridi (farklı görünüm/gün açıkken)
+        res = text(call(self.root, "/", headers={"Cookie": "ybs_son_okuma=1:rapor"}))
+        self.assertIn("class='resume-pill'", res)
+        self.assertIn("Kaldığın yerden devam et →", res)
+        # 6) /rapor/<key> ekranında birincil eylem görünür Okumaya başla olur
+        rdr = text(call(self.root, "/rapor/2026-03-09_dun"))
+        self.assertIn("<a class='btn primary' href='#okuma-alani'>Okumaya başla</a>", rdr)
+        self.assertEqual(rdr.count("class='btn primary'"), 1)
+
+    def test_comfort_spaced_repetition_anki_export_and_archive_fulltext(self):
+        self._select()
+        self._db("UPDATE runs SET status='done', stage='wiki_ingested', work_dir='2026-03-10_bugun' WHERE id=1")
+        self._db("UPDATE runs SET status='running', stage='synthesized' WHERE id=2")
+        rep = self.root / "reports/2026-03-09/dun/rapor.md"
+        rep.parent.mkdir(parents=True)
+        rep.write_text(
+            "# Süreç modelleri sentezi\n\n"
+            "## Kısa özet\n\nCRISP-DM uyarlamaları proje başarısını artırır [A01, s. 4].\n\n"
+            "## Bulgular\n\n### Çevik döngü\n\nVeri hazırlama aşaması en kritik darboğazdır.\n\n"
+            "## Kanıt sınırları\n\n- Örneklem çoğunlukla Avrupa merkezli.\n\n"
+            "## Yalın anlatım\n\n**CRISP-DM nedir?** Altı aşamalı veri madenciliği döngüsüdür.\n\n"
+            "## Kaynakça\n\nKaya, A., & Can, B. (2022). Analytics & agility. https://doi.org/10.1000/a01\n",
+            encoding="utf-8",
+        )
+        # 1) Okuma konforu (/konfor) çerezi: Serif + Geniş + Ferah
+        code, hdr, _ = call(self.root, "/konfor?font=serif&genislik=genis&aralik=ferah&geri=/?gun=1")
+        self.assertEqual((code, hdr["Location"]), (303, "/?gun=1"))
+        self.assertIn("ybs_konfor=serif:genis:ferah", hdr["Set-Cookie"])
+        cmf = text(call(self.root, "/?gun=1", headers={"Cookie": "ybs_konfor=serif:genis:ferah"}))
+        self.assertIn("data-font='serif'", cmf)
+        self.assertIn("data-measure='genis'", cmf)
+        self.assertIn("data-lh='ferah'", cmf)
+        # 2) Tek kart öz-değerlendirme (POST /kart-puan/1) -> Tekrar kuyruğu + pekiştirme sayacı + 3 adımlı yol
+        tk = text(call(self.root, "/?gun=1&gorunum=alistirma&kart_gorunum=tek&kart_no=1"))
+        self.assertIn("class='journey-bar'", tk)
+        self.assertIn("Tekrar et (+1g)", tk)
+        self.assertIn("Biliyorum (+7g)", tk)
+        m = re.search(r"name='kart_key' value='([^']+)'", tk)
+        self.assertIsNotNone(m)
+        ckey = m.group(1)
+        code, hdr, _ = call(self.root, "/kart-puan/1", "POST", {
+            "csrf": S.csrf_token(), "kart_key": ckey, "puan": "tekrar", "geri": "/?gun=1&gorunum=alistirma&kart_gorunum=tek&kart_no=2"
+        })
+        self.assertEqual(code, 303)
+        home_due = text(call(self.root, "/"))
+        self.assertIn("class='due-banner'", home_due)
+        self.assertIn("1 bilgi kartı", home_due)
+        call(self.root, "/kart-puan/1", "POST", {
+            "csrf": S.csrf_token(), "kart_key": ckey, "puan": "bildim", "geri": "/?gun=1&gorunum=alistirma"
+        })
+        al_after = text(call(self.root, "/?gun=1&gorunum=alistirma"))
+        self.assertIn("<strong>1/", al_after)
+        self.assertIn("kart pekiştirildi", al_after)
+        # 3) Anki (.tsv) kart dışa aktarımı
+        code, hdr, raw = call(self.root, "/kartlar/indir/1")
+        self.assertEqual(code, 200)
+        self.assertIn("ybs-kartlar-kosu-1.tsv", hdr["Content-Disposition"])
+        tsv = raw.decode("utf-8")
+        self.assertIn("CRISP-DM nedir?\t", tsv)
+        # 4) Arşiv tam metin araması ve vurgulanan bağlam parçası
+        ar = text(call(self.root, "/arsiv?q=darbo%C4%9Faz"))
+        self.assertIn("class='arch-snippet'", ar)
+        self.assertIn("<mark>darboğaz</mark>", ar)
+        # 5) Manuel Açık / Koyu tema modu + Konfor sıfırlama + Yan menü arama & Yukarı çık
+        code, hdr, _ = call(self.root, "/mod?mod=acik&geri=/?gun=1")
+        self.assertEqual((code, hdr["Location"]), (303, "/?gun=1"))
+        self.assertIn("ybs_mod=acik", hdr["Set-Cookie"])
+        light = text(call(self.root, "/?gun=1", headers={"Cookie": "ybs_mod=acik"}))
+        self.assertIn("data-theme='acik'", light)
+        self.assertIn("class='side-find'", light)
+        self.assertIn("class='back-top'", light)
+        self.assertIn("class='learn-meter'", light)
+        code, hdr, _ = call(self.root, "/konfor?sifirla=1&geri=/?gun=1")
+        self.assertEqual((code, hdr["Location"]), (303, "/?gun=1"))
+        # 6) Tek kart tur bitiş özeti + Defterde kart sekmesi ve Markdown ihracı
+        done_v = text(call(self.root, "/?gun=1&gorunum=alistirma&kart_gorunum=tek&tur_bitti=1"))
+        self.assertIn("Alıştırma turu tamamlandı!", done_v)
+        nb = text(call(self.root, "/defter"))
+        self.assertIn("Tekrar bekleyen kartlar", nb)
+        self.assertIn("class='nb-cards-row'", nb)
+        nb_md = call(self.root, "/defter/indir")[2].decode("utf-8")
+        self.assertIn("Bilgi kartları:", nb_md)
+
     # ---------------------------------------------------------------- Kaynaklar
     def test_sources_quick_filters_and_rows(self):
         code, hdr, _ = call(self.root, "/kaynaklar")
@@ -512,6 +690,90 @@ class SourcesPanelTest(unittest.TestCase):
             src = f.read_text(encoding="utf-8")
             self.assertNotIn("ybs_asistan", src, f.name)
             self.assertNotIn("mode=rw", src, f.name)
+
+    def test_ozet_stale_csrf_and_conflict_keep_text(self):
+        code, _, _ = call(self.root, "/ozet/2", "POST",
+                          {"csrf": S.csrf_token(), "rev": "0", "metin": "ilk özet", "geri": "/?gun=2"})
+        self.assertEqual(code, 303)
+        f = self.root / "panel_notlari/kosu-2/OZET.json"
+        before = f.read_bytes()
+        # Eski CSRF belirteci: yazmaz, metni korur ve yeni belirteçle form sunar
+        code, _, raw = call(self.root, "/ozet/2", "POST",
+                            {"csrf": "eski", "rev": "1", "metin": "Yeni uzun özet <b>test</b>", "geri": "/?gun=2"})
+        body = raw.decode()
+        self.assertEqual(code, 403)
+        self.assertEqual(f.read_bytes(), before)
+        self.assertIn(">Yeni uzun özet &lt;b&gt;test&lt;/b&gt;</textarea>", body)
+        self.assertIn(f"name='csrf' value='{S.csrf_token()}'", body)
+        # Revizyon çakışması: yazmaz, 409 döner ve metni korur
+        code, _, raw = call(self.root, "/ozet/2", "POST",
+                            {"csrf": S.csrf_token(), "rev": "0", "metin": "Çakışan özet", "geri": "/?gun=2"})
+        self.assertEqual(code, 409)
+        self.assertEqual(f.read_bytes(), before)
+        self.assertIn(">Çakışan özet</textarea>", raw.decode())
+
+    def test_konfor_reset_has_security_headers_and_safe_redirect(self):
+        code, hdr, _ = call(self.root, "/konfor?sifirla=1&geri=/")
+        self.assertEqual(code, 303)
+        self.assertEqual(hdr["Location"], "/")
+        self.assertIn("default-src 'none'", hdr["Content-Security-Policy"])
+        self.assertEqual(hdr["X-Content-Type-Options"], "nosniff")
+        self.assertEqual(hdr["Cache-Control"], "no-store")
+        # Ters eğik çizgiyle yönlendirme koruması
+        code, hdr, _ = call(self.root, r"/konfor?sifirla=1&geri=/\kotu.example")
+        self.assertEqual(code, 303)
+        self.assertEqual(hdr["Location"], "/")
+
+    def test_markdown_separator_only_table_does_not_crash(self):
+        from ybs_panel.markdown import render_markdown
+        html_out, _ = render_markdown("|---|---|\n\nSonraki paragraf")
+        self.assertIn("<p>Sonraki paragraf</p>", html_out)
+
+    def test_rate_card_concurrent_threads_no_conflict(self):
+        import threading
+        from ybs_panel.notestore import NoteStore
+        ns = NoteStore(self.root / "panel_notlari")
+        errors: list[Exception] = []
+
+        def worker(i: int):
+            try:
+                ns.rate_card(2, f"k000000{i}", "bildim", "2026-12-11", "2026-12-18")
+            except Exception as exc:
+                errors.append(exc)
+
+        threads = [threading.Thread(target=worker, args=(i,)) for i in range(6)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        self.assertEqual(errors, [])
+        ratings, rev = ns.card_ratings(2)
+        self.assertEqual(len(ratings), 6)
+        self.assertEqual(rev, 6)
+
+    def test_with_qs_does_not_double_encode(self):
+        from ybs_panel.study import _with_qs
+        url = _with_qs("/rapor/x?surum=v%201", gorunum="ozet")
+        self.assertIn("surum=v%201", url)
+        self.assertNotIn("%2520", url)
+        self.assertIn("gorunum=ozet", url)
+
+    def test_last_read_cookie_updated_on_view_switch_and_reader(self):
+        rep = self.root / "reports/2026-03-10/bugun/rapor.md"
+        rep.parent.mkdir(parents=True, exist_ok=True)
+        rep.write_text("# Bugün Raporu\n\n## Yönetici Özeti\n\nKısa özet.\n", encoding="utf-8")
+        # Düz '/' son okuma çerezini ezmez
+        code, hdr, _ = call(self.root, "/")
+        self.assertEqual(code, 200)
+        self.assertNotIn("ybs_son_okuma=", hdr.get("Set-Cookie", ""))
+        # Görünüm değişiminde çerez yazılır
+        code, hdr, _ = call(self.root, "/?gorunum=alistirma")
+        self.assertEqual(code, 200)
+        self.assertIn("ybs_son_okuma=2:alistirma", hdr.get("Set-Cookie", ""))
+        # Rapor okuyucuda da çerez güncellenir
+        code, hdr, _ = call(self.root, "/rapor/2026-03-10_bugun?gorunum=rapor")
+        self.assertEqual(code, 200)
+        self.assertIn("ybs_son_okuma=2:rapor", hdr.get("Set-Cookie", ""))
 
 
 if __name__ == "__main__":

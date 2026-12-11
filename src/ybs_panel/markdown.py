@@ -60,11 +60,12 @@ def render_markdown(md: str) -> tuple[str, list[tuple[int, str, str]]]:
     def flush_table():
         if table:
             rows = [r for r in table if not re.fullmatch(r"\|?[\s:|-]+\|?", r)]
-            cells = [[c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", r.strip().strip("|"))] for r in rows]
-            head, *body = cells
-            out.append("<div class='table-wrap' role='region' tabindex='0' aria-label='Tablo (yatay kaydırılabilir)'><table><thead><tr>" + "".join(f"<th scope='col'>{_inline(c)}</th>" for c in head)
-                       + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{_inline(c)}</td>" for c in r) + "</tr>" for r in body)
-                       + "</tbody></table></div>")
+            if rows:
+                cells = [[c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", r.strip().strip("|"))] for r in rows]
+                head, *body = cells
+                out.append("<div class='table-wrap' role='region' tabindex='0' aria-label='Tablo (yatay kaydırılabilir)'><table><thead><tr>" + "".join(f"<th scope='col'>{_inline(c)}</th>" for c in head)
+                           + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{_inline(c)}</td>" for c in r) + "</tr>" for r in body)
+                           + "</tbody></table></div>")
             table.clear()
 
     def flush_quote():
