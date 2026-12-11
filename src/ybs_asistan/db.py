@@ -3,13 +3,19 @@ from __future__ import annotations
 
 import sqlite3
 from contextlib import contextmanager
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterator
 
 from .stages import ORDER, HUMAN_GATES, RunStatus, Stage, next_stage
 
-SCHEMA_VERSION = 3   # v3: llm_calls (model çağrı defteri) eklendi; yalnız ekleyen göç
+SCHEMA_VERSION = 4   # v3: llm_calls eklendi; v4: sources.synthesis_access_level eklendi (yalnız ekleyen göç)
+
+ACCESS_LEVELS = ("tam_metin", "yalnizca_ozet", "yalnizca_kunye")
+# v4 sütunu: eski veritabanına ALTER TABLE ile de aynı tanımla eklenir.
+SYNTHESIS_ACCESS_COLUMN = ("synthesis_access_level TEXT CHECK (synthesis_access_level IS NULL OR "
+                           "synthesis_access_level IN ('tam_metin','yalnizca_ozet','yalnizca_kunye'))")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
@@ -60,6 +66,10 @@ CREATE TABLE IF NOT EXISTS sources (
     origin                TEXT,                         -- hangi dizinden geldi (openalex, dergipark, manuel...)
     access_level          TEXT NOT NULL DEFAULT 'yalnizca_kunye'
                           CHECK (access_level IN ('tam_metin','yalnizca_ozet','yalnizca_kunye')),
+    -- v4: sentezde KULLANILAN erişim düzeyi (work/<run>/kaynaklar.json 'erisim_duzeyi'); NULL = sentez paketinde yok.
+    -- access_level keşif/check-pages/assess anındaki erişilebilirliktir ve bundan ayrı tutulur.
+    synthesis_access_level TEXT CHECK (synthesis_access_level IS NULL OR
+                          synthesis_access_level IN ('tam_metin','yalnizca_ozet','yalnizca_kunye')),
     peer_review_status    TEXT NOT NULL DEFAULT 'belirsiz'
                           CHECK (peer_review_status IN ('dogrulandi','dolayli','belirsiz','hayir')),
     peer_review_evidence  TEXT,                         -- DOI kanıt sayılmaz
@@ -167,6 +177,8 @@ def init_db(conn: sqlite3.Connection) -> None:
         "INSERT OR IGNORE INTO meta(key, value) VALUES ('schema_version', ?)", (str(SCHEMA_VERSION),)
     )
     # v2 -> v3: yalnız llm_calls tablosu eklenir (yukarıdaki SCHEMA); mevcut tablolara ve verilere dokunulmaz.
+    # v3 -> v4: sources tablosuna boş (NULL) synthesis_access_level sütunu eklenir; mevcut satırlar değişmez.
+    ensure_synthesis_access_column(conn)
     conn.execute("UPDATE meta SET value=? WHERE key='schema_version' AND CAST(value AS INTEGER) < ?",
                  (str(SCHEMA_VERSION), SCHEMA_VERSION))
 
@@ -195,6 +207,86 @@ def sync_candidates(conn, run_id: int, cands: list[dict], eleme: dict[str, dict]
              1 if e.get("derleme") else 0, e.get("karar"), e.get("gerekce"), now_iso()),
         )
     return len(cands)
+
+
+def ensure_synthesis_access_column(conn: sqlite3.Connection) -> bool:
+    """v4 sütunu yoksa ekler (geriye uyumlu, idempotent). Eklendiyse True."""
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(sources)")}
+    if not cols or "synthesis_access_level" in cols:
+        return False
+    conn.execute(f"ALTER TABLE sources ADD COLUMN {SYNTHESIS_ACCESS_COLUMN}")
+    return True
+
+
+class PackageFormatError(ValueError):
+    """kaynaklar.json sentez paketi biçiminde değil (ör. eski/boş yer tutucu); eşitleme yapılmadı."""
+
+
+@dataclass
+class AccessSync:
+    run_id: int
+    path: Path
+    changed: list[tuple[str, str | None, str | None]] = field(default_factory=list)   # (aday, eski, yeni)
+    unchanged: int = 0
+    unknown: list[str] = field(default_factory=list)      # pakette var, sources'ta yok (eklenmez)
+
+
+def read_package_access(path: Path) -> dict[str, str]:
+    """kaynaklar.json -> {aday_no: erisim_duzeyi}; yalnız erisim_duzeyi taşıyan (sentezde kullanılan) girdiler.
+
+    Biçim tanınmazsa PackageFormatError; geçersiz/çelişkili düzey varsa ValueError (hiçbir şey yazılmaz)."""
+    import json as _json
+    try:
+        doc = _json.loads(Path(path).read_bytes().decode("utf-8"))
+    except FileNotFoundError:
+        raise PackageFormatError(f"{path} yok.") from None
+    except (UnicodeDecodeError, _json.JSONDecodeError) as exc:
+        raise PackageFormatError(f"{path} okunamadı: {exc.__class__.__name__}") from None
+    items = doc.get("kaynaklar") if isinstance(doc, dict) else None
+    if not isinstance(items, list):
+        raise PackageFormatError(f"{path} içinde 'kaynaklar' listesi yok.")
+    out: dict[str, str] = {}
+    for e in items:
+        if not isinstance(e, dict) or e.get("erisim_duzeyi") is None:
+            continue                                     # hariç tutulan kaynak: erişim düzeyi yok
+        sid, lvl = e.get("aday_no"), e.get("erisim_duzeyi")
+        if not isinstance(sid, str) or not sid:
+            raise ValueError(f"{path}: aday_no eksik bir girdi erisim_duzeyi taşıyor.")
+        if lvl not in ACCESS_LEVELS:
+            raise ValueError(f"{path}: {sid} için geçersiz erisim_duzeyi: {lvl!r}")
+        if out.get(sid, lvl) != lvl:
+            raise ValueError(f"{path}: {sid} için çelişkili erisim_duzeyi ({out[sid]} / {lvl}).")
+        out[sid] = lvl
+    return out
+
+
+def sync_synthesis_access(conn, run_id: int, path: Path, dry_run: bool = False) -> AccessSync:
+    """kaynaklar.json'daki son erişim düzeyini sources.synthesis_access_level'e yansıtır (ağsız, idempotent).
+
+    Koşunun pakette olmayan kaynakları NULL olur (sentezde kullanılmadı). access_level'e dokunulmaz;
+    sources'ta olmayan aday eklenmez, yalnız raporlanır. dry_run=True ise hiçbir şey yazılmaz."""
+    levels = read_package_access(path)
+    if dry_run:                                          # kuru çalıştırma şemayı da değiştirmez
+        has_col = "synthesis_access_level" in {r[1] for r in conn.execute("PRAGMA table_info(sources)")}
+    else:
+        ensure_synthesis_access_column(conn)
+        has_col = True
+    col = "synthesis_access_level" if has_col else "NULL AS synthesis_access_level"
+    res = AccessSync(run_id, Path(path))
+    rows = conn.execute(f"SELECT id, candidate_code, {col} FROM sources WHERE run_id=?", (run_id,)).fetchall()
+    known = set()
+    for r in rows:
+        code = r["candidate_code"]
+        known.add(code)
+        new = levels.get(code)
+        if r["synthesis_access_level"] == new:
+            res.unchanged += 1
+            continue
+        res.changed.append((code, r["synthesis_access_level"], new))
+        if not dry_run:
+            conn.execute("UPDATE sources SET synthesis_access_level=? WHERE id=?", (new, r["id"]))
+    res.unknown = sorted(set(levels) - known)
+    return res
 
 
 def upsert_topic(conn, slug: str, title: str, kw_tr: str = "", kw_en: str = "",

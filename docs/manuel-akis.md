@@ -23,6 +23,12 @@ Konu seçimi (koşudan önce, isteğe bağlı): `python -m ybs_asistan.konu_seci
 | 9 | published | Motor | `gecti` ise → `reports/<tarih>/<slug>/` | `publish <id>` |
 | 10 | wiki_ingested | Arşivci (betik) | yayımlanan rapor (denetim bağı yeniden doğrulanır) → `wiki/raporlar/<tarih>_<slug>.md` + `wiki/index.md` "Raporlar" satırı; içerik kopyalanmaz, rapora göreli bağlantı | `ingest <id>` (tekrar çalıştırma idempotent) |
 
+Erişim düzeyi iki ayrı alandadır: `sources.access_level` keşif/`check-pages`/`assess` anındaki erişilebilirlik,
+`sources.synthesis_access_level` ise sentezde kullanılan düzeydir (`work/<koşu>/kaynaklar.json` `erisim_duzeyi`;
+pakette olmayan kaynakta boş). İkincisi `advance <id> fetched|extracted` ve `publish <id>` sırasında pakete eşitlenir;
+geçersiz düzey varsa aşama/yayın yapılmaz. Eski koşular için ağsız, idempotent geri doldurma:
+`sync-access [koşu no ...] [--kuru]` (`access_level` değişmez).
+
 ## Yayımlanmış rapora denetimli revizyon (`publish-revision`)
 Tamamlanmış koşuda düzeltme gerekirse koşu yeniden açılmaz; ilk yayın ve denetim geçmişi korunur.
 1. Düzeltilmiş taslak `work/<koşu>/<duzeltme-adı>/` altına yazılır (`sentez.md`, isteğe bağlı `kaynak_tablosu.md`,

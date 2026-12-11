@@ -323,13 +323,13 @@ class MigrationTest(unittest.TestCase):
             snapshot = [tuple(r) for r in conn.execute("SELECT * FROM runs")]
             db.init_db(conn)
             conn.commit()
-            self.assertEqual(conn.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone()[0], "3")
+            self.assertEqual(conn.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone()[0], str(db.SCHEMA_VERSION))
             self.assertTrue(conn.execute("SELECT 1 FROM sqlite_master WHERE name='llm_calls'").fetchone())
             after = {t: conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in before}
             self.assertEqual(before, after)
             self.assertEqual(snapshot, [tuple(r) for r in conn.execute("SELECT * FROM runs")])
             db.init_db(conn)                                                     # ikinci kez çalıştırmak zararsız
-            self.assertEqual(conn.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone()[0], "3")
+            self.assertEqual(conn.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone()[0], str(db.SCHEMA_VERSION))
             conn.close()
 
 

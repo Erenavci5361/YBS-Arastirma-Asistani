@@ -236,6 +236,67 @@ def _run_row(c, run_id):
     return row
 
 
+def _print_access_sync(res, run_id) -> None:
+    for code, old, new in res.changed:
+        print(f"  #{run_id} {code}: sentez erişimi {old or '-'} -> {new or '- (pakette yok)'}")
+    for code in res.unknown:
+        print(f"  UYARI #{run_id} {code}: kaynaklar.json'da var, sources tablosunda yok (eklenmedi).")
+
+
+def _sync_access(c, run) -> bool:
+    """work/<run>/kaynaklar.json -> sources.synthesis_access_level. Paket biçiminde değilse uyarır, sürer;
+    geçersiz erişim düzeyi varsa hiçbir şey yazmaz ve False döner (aşama/yayın yapılmaz)."""
+    path = Path(run["work_dir"]) / "kaynaklar.json"
+    try:
+        res = db.sync_synthesis_access(c, run["id"], path)
+    except db.PackageFormatError as exc:
+        print(f"UYARI: sentez erişim düzeyi eşitlenmedi ({exc}).")
+        return True
+    except ValueError as exc:
+        print(f"kaynaklar.json erişim düzeyi geçersiz; DB değiştirilmedi: {exc}")
+        return False
+    _print_access_sync(res, run["id"])
+    return True
+
+
+def cmd_sync_access(s, args) -> int:
+    """Ağsız, idempotent geri doldurma: her koşunun work/<run>/kaynaklar.json 'erisim_duzeyi' değerini
+    sources.synthesis_access_level'e yazar. access_level (keşif/assess anındaki erişilebilirlik) değişmez."""
+    if not s.paths.state_db.exists():
+        print("Veritabanı yok. Önce: python -m ybs_asistan init")
+        return 1
+    errors = 0
+    with db.session(s.paths.state_db) as c:
+        if not args.kuru:
+            db.ensure_synthesis_access_column(c)
+        ids = args.run_ids or [r["id"] for r in c.execute("SELECT id FROM runs ORDER BY id")]
+        total = 0
+        for rid in ids:
+            run = c.execute("SELECT id, work_dir FROM runs WHERE id=?", (rid,)).fetchone()
+            if run is None:
+                print(f"#{rid}: koşu bulunamadı.")
+                errors += 1
+                continue
+            path = Path(run["work_dir"]) / "kaynaklar.json"
+            try:
+                res = db.sync_synthesis_access(c, rid, path, dry_run=args.kuru)
+            except db.PackageFormatError as exc:
+                print(f"#{rid}: atlandı ({exc})")
+                continue
+            except ValueError as exc:
+                print(f"#{rid}: HATA, yazılmadı: {exc}")
+                errors += 1
+                continue
+            _print_access_sync(res, rid)
+            total += len(res.changed)
+            print(f"#{rid}: {len(res.changed)} değişiklik, {res.unchanged} aynı"
+                  + (f", {len(res.unknown)} eşleşmeyen" if res.unknown else ""))
+        if args.kuru:
+            c.rollback()
+    print(("Kuru çalıştırma: hiçbir şey yazılmadı. " if args.kuru else "") + f"Toplam değişiklik: {total}")
+    return 1 if errors else 0
+
+
 def cmd_status(s, args) -> int:
     if not s.paths.state_db.exists():
         print("Veritabanı yok. Önce: python -m ybs_asistan init")
@@ -329,6 +390,8 @@ def cmd_advance(s, args) -> int:
                     db.log_stage(c, run["id"], stage, "revision_requested", f"tur {rnd}")
                     print(f"Denetim: düzeltme (tur {rnd}). sentez.md düzeltilip yeni denetim yapılmalı.")
                 return 1
+        if stage in (Stage.FETCHED, Stage.EXTRACTED) and not _sync_access(c, run):
+            return 1
         try:
             db.complete_stage(c, run["id"], stage, args.note)
         except ValueError as exc:
@@ -429,6 +492,8 @@ def cmd_publish(s, args) -> int:
             ek_bytes = read_bound_attachment(work, chk.manifest_bytes)  # kapıda doğrulanan manifestten
         except AuditBlocked as exc:
             print(f"Süreç eki doğrulanamadı; yayın yapılmadı: {exc}")
+            return 1
+        if not _sync_access(c, run):                 # yayın öncesi sentez erişim düzeyi pakete eşitlenir
             return 1
         out = next_report_dir(s.paths.reports / run["run_date"] / run["slug"])
         try:
@@ -903,6 +968,10 @@ def build_parser() -> argparse.ArgumentParser:
     st.add_argument("run_id", type=int)
     st.add_argument("--title", required=True)
     st.add_argument("--reason", required=True)
+    sa = sub.add_parser("sync-access", help="ağsız, idempotent: kaynaklar.json erisim_duzeyi -> "
+                                            "sources.synthesis_access_level (access_level değişmez)")
+    sa.add_argument("run_ids", type=int, nargs="*", help="koşu numaraları (varsayılan: tümü)")
+    sa.add_argument("--kuru", action="store_true", help="yalnız farkları göster; DB'ye yazma")
     sub.add_parser("verify-raw", help="raw/ dosyalarının SHA-256 bütünlüğünü denetle")
     sub.add_parser("budget", help="salt okunur model bütçesi ve çağrı defteri özeti (UTC)")
     spv = sub.add_parser("synthesis-preview", help="ağsız: sentez paketinin kaynak/erişim/karakter özeti (dosya yazmaz)")
@@ -938,7 +1007,7 @@ def build_parser() -> argparse.ArgumentParser:
 COMMANDS = {
     "doctor": cmd_doctor, "init": cmd_init, "new-run": cmd_new_run, "status": cmd_status,
     "resume": cmd_resume, "advance": cmd_advance, "approve": cmd_approve, "publish": cmd_publish, "publish-revision": cmd_publish_revision, "ingest": cmd_ingest,
-    "reopen": cmd_reopen, "set-title": cmd_set_title, "assess": cmd_assess, "check-pages": cmd_check_pages, "discover": cmd_discover, "enrich": cmd_enrich, "render": cmd_render, "verify-raw": cmd_verify_raw, "budget": cmd_budget,
+    "reopen": cmd_reopen, "set-title": cmd_set_title, "assess": cmd_assess, "check-pages": cmd_check_pages, "discover": cmd_discover, "enrich": cmd_enrich, "render": cmd_render, "verify-raw": cmd_verify_raw, "sync-access": cmd_sync_access, "budget": cmd_budget,
     "fetch-extract": cmd_fetch_extract, "audit-export": cmd_audit_export, "run-pipeline": cmd_run_pipeline, "synthesis-preview": cmd_synthesis_preview, "synthesis-export": cmd_synthesis_export,
     "synthesis-check": cmd_synthesis_check, "synthesis-run": cmd_synthesis_run,
 }
