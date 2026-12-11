@@ -13,3 +13,4 @@ Yalnız denetimden geçmiş (`Karar: gecti`) bilgiler işlenir. Yazan: arşivci 
 - [Veri okuryazarlığı ve gösterge panolarını yorumlama](raporlar/2026-12-08_is-zekasi-kullaniminda-veri-okuryazarligi.md) — 2026-12-08 · koşu #4 · denetim: gecti
 - [İş analitiği yeteneğinin örgütsel çevikliğe etkisi: aracı mekanizmalar](raporlar/2026-12-09_is-analitigi-yeteneginin-orgutsel-ceviklige-etkisi.md) — 2026-12-09 · koşu #5 · sürüm 2 · denetim: gecti
 - [Veri madenciliği projelerinde süreç modellerinin kullanımı ve proje başarısı: CRISP-DM uyarlamaları](raporlar/2026-12-10_veri-madenciligi-projelerinde-surec-modellerinin-kullanimi-v.md) — 2026-12-10 · koşu #6 · denetim: gecti
+- [Büyük dil modellerinin nitel veri kodlamasında güvenilirliği: insan kodlayıcılarla karşılaştırmalı kanıt](raporlar/2026-12-11_buyuk-dil-modellerinin-nitel-veri-kodlamasinda-guvenilirligi.md) — 2026-12-11 · koşu #7 · denetim: gecti

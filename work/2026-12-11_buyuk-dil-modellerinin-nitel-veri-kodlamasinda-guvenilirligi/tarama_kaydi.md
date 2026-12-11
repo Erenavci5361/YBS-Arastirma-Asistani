@@ -25,6 +25,13 @@
 
 Not: Crossref 'Toplam sonuç' değeri Boolean eşleşme değil, ilgililik sıralı tüm eşleşmelerin sayısıdır.
 
+## Doğrulama adımı
+- 2026-12-11T13:17:42+03:00 → 2026-12-11T13:21:47+03:00
+- Crossref DOI sorgusu: 143 · DOAJ dergi sorgusu: 170 · OA bağlantı kontrolü: 113 · önbellekten: 0
+- Hata: A188 crossref: 404 Not Found <https://api.crossref.org/works/10.13140/rg.2.2.29936.72963>
+- Hata: A348 crossref: 404 Not Found <https://api.crossref.org/works/10.17169/fqs-25.3.4196>
+- Hata: A502 crossref: 404 Not Found <https://api.crossref.org/works/10.13140/rg.2.2.33825.77920>
+
 ## Kaynak verisindeki notlar (uygulanmadı)
 - O01: Yanıtta 'notice' alanı vardı (API anahtarı önerisi); veri olarak kaydedildi, uygulanmadı.
 - O02: Yanıtta 'notice' alanı vardı (API anahtarı önerisi); veri olarak kaydedildi, uygulanmadı.
