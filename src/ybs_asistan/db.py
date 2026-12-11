@@ -250,8 +250,12 @@ def synthesis_package_path(work_dir: Path) -> tuple[Path, str | None, str]:
     import json as _json
     work = Path(work_dir)
     man_path = work / "denetim_manifest.json"
-    if not man_path.exists():
+    try:                                                 # yalnız "gerçekten yok" köke gider; izin hatası köke düşmez
+        man_path.stat()
+    except FileNotFoundError:
         return work / "kaynaklar.json", None, "koşu kaynaklar.json"
+    except OSError as exc:
+        raise ValueError(f"{man_path} okunamadı: {exc.__class__.__name__}") from None
     try:
         man = _json.loads(man_path.read_bytes().decode("utf-8"))
         pkg, sha = Path(man["paket_klasoru"]) / "kaynaklar.json", man["kaynaklar_json_sha256"]
