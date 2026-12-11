@@ -1,0 +1,114 @@
+# Koşu #7 — K06 — LLM ile nitel kodlamanın güvenilirliği ve geçerliği
+# Not: LLM literatürü 2022 sonrası; yıl aralığı 2020–2026 (GPT-3 dönemi dahil). Temel kaynak sorguları ayrı.
+
+[[sorgu]]
+id = "O01"
+servis = "openalex"
+dil = "en"
+ifade = '("large language model" OR "large language models" OR LLM OR LLMs OR ChatGPT OR GPT-4 OR "GPT-3.5" OR "generative AI") AND ("qualitative coding" OR "qualitative analysis" OR "qualitative data analysis" OR "thematic analysis" OR "deductive coding" OR "inductive coding")'
+alan = "search.title_and_abstract"
+yil = [2020, 2026]
+adet = 100
+amac = "Çekirdek kavram: LLM ile nitel kodlama ve tematik analiz"
+
+[[sorgu]]
+id = "O02"
+servis = "openalex"
+dil = "en"
+ifade = '("large language model" OR "large language models" OR LLM OR LLMs OR ChatGPT OR GPT-4 OR "generative AI") AND ("intercoder reliability" OR "inter-coder reliability" OR "interrater reliability" OR "inter-rater reliability" OR "intercoder agreement" OR "Cohen kappa" OR kappa OR "Krippendorff")'
+alan = "search.title_and_abstract"
+yil = [2020, 2026]
+adet = 100
+amac = "Güvenilirlik boyutu: kodlayıcılar arası uyum ölçümleri (kappa, alfa)"
+
+[[sorgu]]
+id = "O03"
+servis = "openalex"
+dil = "en"
+ifade = '("large language model" OR "large language models" OR LLM OR LLMs OR ChatGPT OR GPT-4 OR "generative AI") AND ("content analysis" OR "text annotation" OR "text classification" OR annotation) AND ("human coders" OR "human annotators" OR "crowd workers" OR "expert coders" OR "manual coding")'
+alan = "search.title_and_abstract"
+yil = [2020, 2026]
+adet = 100
+amac = "İnsan kodlayıcılarla doğrudan karşılaştırma (içerik analizi ve metin işaretleme)"
+
+[[sorgu]]
+id = "O04"
+servis = "openalex"
+dil = "en"
+ifade = '("large language model" OR "large language models" OR LLM OR LLMs OR ChatGPT OR GPT-4 OR "generative AI") AND ("qualitative research" OR "qualitative coding" OR "content analysis" OR "thematic analysis") AND (validity OR validation OR bias OR "reproducibility" OR "replicability" OR hallucination OR consistency)'
+alan = "search.title_and_abstract"
+yil = [2020, 2026]
+adet = 100
+amac = "Geçerlik boyutu: geçerlik, yanlılık, tekrarlanabilirlik ve tutarlılık"
+
+[[sorgu]]
+id = "O05"
+servis = "openalex"
+dil = "en"
+ifade = '("large language model" OR "large language models" OR LLM OR LLMs OR ChatGPT OR GPT-4) AND ("social science" OR "social sciences" OR "political science" OR sociology OR psychology OR "communication research" OR education OR "information systems") AND (coding OR annotation OR "content analysis")'
+alan = "search.title_and_abstract"
+yil = [2020, 2026]
+adet = 100
+amac = "Sosyal bilim alanlarına göre uygulama ve yöntem çalışmaları"
+
+[[sorgu]]
+id = "O06"
+servis = "openalex"
+dil = "tr"
+ifade = '("büyük dil modeli" OR "büyük dil modelleri" OR ChatGPT OR "üretken yapay zeka") AND ("nitel analiz" OR "nitel veri" OR "nitel araştırma" OR "içerik analizi" OR "tematik analiz" OR kodlama OR "kodlayıcılar arası")'
+alan = "search.title_and_abstract"
+yil = [2020, 2026]
+adet = 100
+amac = "Türkçe literatürde LLM ile nitel analiz ve kodlama"
+
+[[sorgu]]
+id = "C01"
+servis = "crossref"
+dil = "en"
+ifade = "large language models ChatGPT qualitative coding thematic analysis intercoder reliability human coders comparison"
+yil = [2020, 2026]
+adet = 20
+on_filtre = ['\b(llms?|large language models?|chatgpt|gpt[\s\-–—]*[34]|generative ai)\b']
+amac = "Çekirdek karşılaştırma için alternatif keşif"
+
+[[sorgu]]
+id = "C02"
+servis = "crossref"
+dil = "en"
+ifade = "ChatGPT GPT-4 text annotation content analysis agreement human annotators social science validity"
+yil = [2020, 2026]
+adet = 20
+on_filtre = ['\b(llms?|large language models?|chatgpt|gpt[\s\-–—]*[34]|generative ai)\b']
+amac = "İçerik analizi ve işaretleme karşılaştırmaları için alternatif keşif"
+
+[[sorgu]]
+id = "C03"
+servis = "crossref"
+dil = "tr"
+ifade = "büyük dil modelleri ChatGPT nitel veri analizi içerik analizi kodlama güvenirlik"
+yil = [2020, 2026]
+adet = 20
+on_filtre = ['(büyük dil model|chatgpt|üretken yapay zek|\bllms?\b|large language model)']
+amac = "Türkçe çalışmalar için alternatif keşif"
+
+[[sorgu]]
+id = "O07"
+servis = "openalex"
+dil = "en"
+ifade = '("intercoder reliability" OR "inter-coder reliability" OR "intercoder agreement") AND ("content analysis" OR "qualitative research" OR "qualitative coding")'
+alan = "search.title_and_abstract"
+yil = [2000, 2014]
+adet = 100
+temel_kaynak = true
+amac = "2015 öncesi kodlayıcılar arası güvenirlik ölçütlerinin temel yöntem kaynakları"
+
+[[sorgu]]
+id = "C04"
+servis = "crossref"
+dil = "en"
+ifade = "intercoder reliability content analysis assessment reporting Krippendorff alpha"
+yil = [2000, 2014]
+adet = 20
+on_filtre = ['inter[\s\-–—]*(coder|rater)', 'krippendorff']
+temel_kaynak = true
+amac = "Temel güvenirlik kaynakları için alternatif keşif"

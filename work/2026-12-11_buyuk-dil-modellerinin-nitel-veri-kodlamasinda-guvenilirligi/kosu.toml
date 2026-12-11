@@ -1,0 +1,14 @@
+baslik = "Büyük dil modellerinin nitel veri kodlamasında güvenilirliği"
+slug = "buyuk-dil-modellerinin-nitel-veri-kodlamasinda-guvenilirligi"
+tarih = "2026-12-11"
+anahtar_tr = "büyük dil modelleri; nitel analiz; kodlayıcılar arası güvenirlik"
+anahtar_en = "large language models; qualitative coding; intercoder reliability; content analysis"
+arastirma_sorusu = "Sosyal bilim araştırmalarında büyük dil modelleriyle yapılan nitel kodlama, insan kodlayıcılarla karşılaştırıldığında hangi güvenilirlik ve geçerlik bulgularını vermektedir?"
+# Konu seçim kaydı (new-run --secim): açılıştaki kaydın yolu, SHA-256'sı ve revizyonu.
+secim_kaydi = "plans/konu_secimleri/2026-12-11.json"
+secim_sha256 = "2fbf61aab6474148214496f3d22da9f21a0c8982293e20d509f637ea4077b6e1"
+secim_revizyon = 1
+# Bu koşuya özgü daraltmalar (sözleşmeyi gevşetemez):
+yil_araligi = [2015, 2026]
+dahil_olcutleri = ["LLM ile insan kodlamasını karşılaştıran yöntem çalışmaları (2022–2026 ağırlıklı)"]
+haric_olcutleri = ["Yalnız NLP model başarımı (sosyal bilim kodlama görevi olmadan)", "Görüş yazıları"]
