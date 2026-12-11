@@ -29,3 +29,6 @@ secrets*
 /YBS-Gelistirme/
 /YBS-Izole/
 /YBS-Yedekler/
+
+# Kökte oluşan yerel tarayıcı/Chromium hata günlüğü (Git'e girmez)
+/debug.log
