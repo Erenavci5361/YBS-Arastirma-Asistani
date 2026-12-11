@@ -218,8 +218,11 @@ def ensure_synthesis_access_column(conn: sqlite3.Connection) -> bool:
         return False
     added = "synthesis_access_level" not in cols
     if added:
-        if not conn.in_transaction:                      # DDL + sürüm kaydı tek işlemde
-            conn.execute("BEGIN")
+        if not conn.in_transaction:                      # DDL + sürüm kaydı tek işlemde; yazma kilidi önce alınır
+            conn.execute("BEGIN IMMEDIATE")
+        # kilit altında yeniden bak: eşzamanlı bir yazıcı göçü az önce tamamlamış olabilir
+        added = "synthesis_access_level" not in {r[1] for r in conn.execute("PRAGMA table_info(sources)")}
+    if added:
         conn.execute(f"ALTER TABLE sources ADD COLUMN {SYNTHESIS_ACCESS_COLUMN}")
     if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='meta'").fetchone():
         # yalnız v3 -> v4; daha eski şema (ör. llm_calls'sız v2) init_db ile tamamlanmadan v4 sayılmaz
@@ -244,10 +247,11 @@ class AccessSync:
 def synthesis_package_path(work_dir: Path) -> tuple[Path, str | None, str]:
     """Sentezin dayandığı kaynaklar.json: (yol, beklenen SHA-256 | None, açıklama).
 
-    work/<koşu>/denetim_manifest.json varsa denetlenip yayımlanan paket odur: manifestteki paket_klasoru ve
-    kaynaklar_json_sha256 döner (hash okuma anında sync_synthesis_access içinde doğrulanır). Manifest okunamazsa
-    ValueError (kök dosyaya sessizce düşülmez). Manifest yoksa work/<koşu>/kaynaklar.json, hash beklentisi yok."""
+    work/<koşu>/denetim_manifest.json varsa denetlenip yayımlanan paket odur; ancak yalnız manifest bu koşunun
+    denetim.md'sine bağlıysa (yayın kapısıyla aynı kontrol: audit_export.verify_audit_binding) kabul edilir.
+    Bağ kurulamazsa ValueError (kök dosyaya sessizce düşülmez). Manifest yoksa work/<koşu>/kaynaklar.json."""
     import json as _json
+    from .audit_export import verify_audit_binding
     work = Path(work_dir)
     man_path = work / "denetim_manifest.json"
     try:                                                 # yalnız "gerçekten yok" köke gider; izin hatası köke düşmez
@@ -257,13 +261,14 @@ def synthesis_package_path(work_dir: Path) -> tuple[Path, str | None, str]:
     except OSError as exc:
         raise ValueError(f"{man_path} okunamadı: {exc.__class__.__name__}") from None
     try:
-        man = _json.loads(man_path.read_bytes().decode("utf-8"))
-        pkg, sha = Path(man["paket_klasoru"]) / "kaynaklar.json", man["kaynaklar_json_sha256"]
-    except (OSError, UnicodeDecodeError, ValueError, KeyError, TypeError) as exc:
-        raise ValueError(f"{man_path} okunamadı: {exc.__class__.__name__}") from None
-    if not isinstance(sha, str):
-        raise ValueError(f"{man_path}: kaynaklar_json_sha256 geçersiz.")
-    return pkg, sha, "denetim manifestindeki paket"
+        report = (work / "denetim.md").read_bytes().decode("utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        raise ValueError(f"denetim.md okunamadı ({exc.__class__.__name__}); manifest koşuya bağlanamaz.") from None
+    errors, man_bytes = verify_audit_binding(work, report)
+    if errors:
+        raise ValueError("denetim manifesti koşunun denetim raporuna bağlı değil: " + "; ".join(errors))
+    man = _json.loads(man_bytes.decode("utf-8"))         # bağ kontrolü bu baytları zaten ayrıştırdı
+    return Path(man["paket_klasoru"]) / "kaynaklar.json", man["kaynaklar_json_sha256"], "denetim manifestindeki paket"
 
 
 def read_package_access(path: Path, expected_sha256: str | None = None) -> dict[str, str | None]:

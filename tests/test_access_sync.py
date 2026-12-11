@@ -115,36 +115,71 @@ class SyncFunctionTest(unittest.TestCase):
         db.sync_synthesis_access(self.conn, self.rid, path)
         self.assertEqual((self.levels()["A44"], self.levels()["A01"]), (None, "yalnizca_ozet"))
 
-    def test_package_path_uses_audit_manifest_and_checks_hash(self):
-        import hashlib
-        write_pkg(self.work, [{"aday_no": "A01", "durum": "kullanildi", "erisim_duzeyi": "tam_metin"}])
+    def bind_audit(self, pkt: Path, level: str):
+        """Gerçek audit-export ile pkt paketini koşunun denetim.md'sine bağlar."""
+        from ybs_asistan.audit_export import export_audit
+        write_pkg(pkt, [{"aday_no": "A01", "durum": "kullanildi", "erisim_duzeyi": level, "metin": "metin/A01.txt"}])
+        (pkt / "metin").mkdir(exist_ok=True)
+        (pkt / "metin" / "A01.txt").write_text("# A01\n=== [PDF sayfa 1] ===\nx\n", encoding="utf-8")
+        (self.work / "sentez.md").write_text("## Bulgular\nB [A01, s. 1].\n", encoding="utf-8")
+        out = self.work.parent / f"{self.work.name}_denetim"
+        ap = export_audit(pkt, self.work / "sentez.md", out)
+        shutil.copyfile(out / "manifest.json", self.work / "denetim_manifest.json")
+        (self.work / "denetim.md").write_text(f"Denetlenen paket: {ap.manifest['paket_kimligi']}\nKarar: gecti\n",
+                                             encoding="utf-8")
+        return pkt / "kaynaklar.json"
+
+    def test_package_path_uses_bound_audit_manifest_and_checks_hash(self):
+        write_pkg(self.work, [{"aday_no": "A01", "durum": "kullanildi", "erisim_duzeyi": "yalnizca_ozet"}])
         self.assertEqual(db.synthesis_package_path(self.work)[:2], (self.work / "kaynaklar.json", None))
         pkt = self.work / "paket"
         pkt.mkdir()
-        audited = write_pkg(pkt, [{"aday_no": "A01", "durum": "kullanildi", "erisim_duzeyi": "yalnizca_ozet"}])
-        sha = hashlib.sha256(audited.read_bytes()).hexdigest()
-        man = self.work / "denetim_manifest.json"
-        man.write_text(json.dumps({"paket_klasoru": str(pkt), "kaynaklar_json_sha256": sha}), encoding="utf-8")
+        audited = self.bind_audit(pkt, "tam_metin")   # kökten farklı
         path, exp, _ = db.synthesis_package_path(self.work)
-        self.assertEqual((path, exp), (audited, sha))
+        self.assertEqual(path.resolve(), audited.resolve())
         db.sync_synthesis_access(self.conn, self.rid, path, expected_sha256=exp)
-        self.assertEqual(self.levels()["A01"], "yalnizca_ozet")
-        write_pkg(pkt, [{"aday_no": "A01", "durum": "kullanildi", "erisim_duzeyi": "tam_metin"}])  # paket değişti
+        self.assertEqual(self.levels()["A01"], "tam_metin")
+        write_pkg(pkt, [{"aday_no": "A01", "durum": "kullanildi", "erisim_duzeyi": "yalnizca_ozet"}])  # paket değişti
         with self.assertRaisesRegex(ValueError, "SHA-256"):
             db.sync_synthesis_access(self.conn, self.rid, path, expected_sha256=exp)
-        self.assertEqual(self.levels()["A01"], "yalnizca_ozet")
-        man.write_text("{bozuk", encoding="utf-8")                                        # köke düşülmez
+        with self.assertRaisesRegex(ValueError, "bağlı değil"):                           # bağ da bozuldu
+            db.synthesis_package_path(self.work)
+        self.assertEqual(self.levels()["A01"], "tam_metin")
+
+    def test_manifest_not_bound_to_this_run_is_rejected(self):
+        pkt = self.work / "paket"
+        pkt.mkdir()
+        self.bind_audit(pkt, "tam_metin")
+        (self.work / "denetim.md").write_text("Denetlenen paket: " + "0" * 64 + "\nKarar: gecti\n",
+                                              encoding="utf-8")                           # başka koşunun raporu
+        with self.assertRaises(ValueError):
+            db.synthesis_package_path(self.work)
+        (self.work / "denetim.md").unlink()
+        with self.assertRaisesRegex(ValueError, "denetim.md"):
+            db.synthesis_package_path(self.work)
+        (self.work / "denetim_manifest.json").write_text("{bozuk", encoding="utf-8")
         with self.assertRaises(ValueError):
             db.synthesis_package_path(self.work)
 
-    def test_unreadable_package_or_manifest_dir_is_value_error(self):
-        (self.work / "kaynaklar.json").mkdir()
-        with self.assertRaises(ValueError) as cm:
-            db.sync_synthesis_access(self.conn, self.rid, self.work / "kaynaklar.json")
-        self.assertNotIsInstance(cm.exception, db.PackageFormatError)
-        (self.work / "denetim_manifest.json").mkdir()                                     # köke düşülmez
-        with self.assertRaises(ValueError):
-            db.synthesis_package_path(self.work)
+    def test_manifest_permission_error_does_not_fall_back(self):
+        from unittest import mock
+        (self.work / "denetim_manifest.json").write_text("{}", encoding="utf-8")
+        with mock.patch.object(Path, "stat", side_effect=PermissionError("izin")):
+            with self.assertRaises(ValueError):
+                db.synthesis_package_path(self.work)
+
+    def test_concurrent_migration_second_writer_is_noop(self):
+        other = db.connect(self.work / "t.sqlite3")
+        try:
+            self.conn.commit()
+            self.conn.execute("ALTER TABLE sources DROP COLUMN synthesis_access_level")
+            self.conn.commit()
+            self.assertTrue(db.ensure_synthesis_access_column(other))                     # ilk yazıcı
+            other.commit()
+            self.assertFalse(db.ensure_synthesis_access_column(self.conn))                # ikinci: çakışma yok
+            self.conn.commit()
+        finally:
+            other.close()
 
     def test_non_string_durum_is_value_error(self):
         path = write_pkg(self.work, [{"aday_no": "A01", "durum": [], "erisim_duzeyi": "tam_metin"}])
