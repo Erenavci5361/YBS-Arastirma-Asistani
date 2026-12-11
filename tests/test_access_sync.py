@@ -93,6 +93,44 @@ class SyncFunctionTest(unittest.TestCase):
         with self.assertRaises(db.PackageFormatError):
             db.sync_synthesis_access(self.conn, self.rid, self.work / "yok.json")
 
+    def test_rules_match_synthesis_packet(self):
+        bad = [
+            [{"aday_no": "A01", "durum": "kullanildi"}],                                  # dahil, düzey yok
+            [{"aday_no": "A01", "durum": "belki", "erisim_duzeyi": "tam_metin"}],        # bilinmeyen durum
+            [{"aday_no": "A01", "durum": "haric"},                                       # yinelenen kimlik
+             {"aday_no": "A01", "durum": "kullanildi", "erisim_duzeyi": "tam_metin"}],
+            [{"aday_no": "X1", "durum": "kullanildi", "erisim_duzeyi": "tam_metin"}],    # geçersiz kimlik
+        ]
+        for entries in bad:
+            with self.subTest(entries=entries), self.assertRaises(ValueError):
+                db.sync_synthesis_access(self.conn, self.rid, write_pkg(self.work, entries))
+        self.assertEqual(set(self.levels().values()), {None})
+        with self.assertRaises(db.PackageFormatError):                                    # boş paket
+            db.sync_synthesis_access(self.conn, self.rid, write_pkg(self.work, []))
+
+    def test_excluded_entry_with_level_is_null(self):
+        path = write_pkg(self.work, [{"aday_no": "A44", "durum": "cikarildi", "erisim_duzeyi": "tam_metin"},
+                                     {"aday_no": "A01", "durum": "kullanildi_dusuk_guven",
+                                      "erisim_duzeyi": "yalnizca_ozet"}])
+        db.sync_synthesis_access(self.conn, self.rid, path)
+        self.assertEqual((self.levels()["A44"], self.levels()["A01"]), (None, "yalnizca_ozet"))
+
+    def test_package_path_prefers_verified_audit_manifest(self):
+        import hashlib
+        write_pkg(self.work, [{"aday_no": "A01", "durum": "kullanildi", "erisim_duzeyi": "tam_metin"}])
+        self.assertEqual(db.synthesis_package_path(self.work)[0], self.work / "kaynaklar.json")
+        pkt = self.work / "paket"
+        pkt.mkdir()
+        audited = write_pkg(pkt, [{"aday_no": "A01", "durum": "kullanildi", "erisim_duzeyi": "yalnizca_ozet"}])
+        man = {"paket_klasoru": str(pkt), "kaynaklar_json_sha256": hashlib.sha256(audited.read_bytes()).hexdigest()}
+        (self.work / "denetim_manifest.json").write_text(json.dumps(man), encoding="utf-8")
+        self.assertEqual(db.synthesis_package_path(self.work)[0], audited)
+        man["kaynaklar_json_sha256"] = "0" * 64                                           # bağ bozuk -> kök
+        (self.work / "denetim_manifest.json").write_text(json.dumps(man), encoding="utf-8")
+        path, label = db.synthesis_package_path(self.work)
+        self.assertEqual(path, self.work / "kaynaklar.json")
+        self.assertIn("doğrulanamadı", label)
+
     def test_dry_run_writes_nothing(self):
         path = write_pkg(self.work, [{"aday_no": "A44", "durum": "kullanildi", "erisim_duzeyi": "yalnizca_ozet"}])
         res = db.sync_synthesis_access(self.conn, self.rid, path, dry_run=True)
@@ -191,6 +229,47 @@ class CliTest(unittest.TestCase):
         self.assertIn("atlandı", out)
         self.assertEqual(self.run_cli("sync-access", "9")[0], 1)
 
+    def test_dry_run_on_v3_db_keeps_schema_then_write_migrates(self):
+        work = self.open_run()
+        write_pkg(work, [{"aday_no": "A44", "durum": "kullanildi", "erisim_duzeyi": "yalnizca_ozet"}])
+        dbp = self.home / "state" / "ybs.sqlite3"
+        with db.session(dbp) as c:
+            c.execute("ALTER TABLE sources DROP COLUMN synthesis_access_level")
+            c.execute("UPDATE meta SET value='3' WHERE key='schema_version'")
+        def schema():
+            conn = db.connect(dbp, read_only=True)
+            try:
+                return ("synthesis_access_level" in {r[1] for r in conn.execute("PRAGMA table_info(sources)")},
+                        conn.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone()[0])
+            finally:
+                conn.close()
+        code, out = self.run_cli("sync-access", "--kuru")
+        self.assertEqual(code, 0)
+        self.assertIn("A44: sentez erişimi - -> yalnizca_ozet", out)
+        self.assertEqual(schema(), (False, "3"))
+        self.assertEqual(self.run_cli("sync-access")[0], 0)
+        self.assertEqual(schema(), (True, str(db.SCHEMA_VERSION)))
+        with db.session(dbp) as c:                                                      # sütun var, sürüm geride
+            c.execute("UPDATE meta SET value='3' WHERE key='schema_version'")
+        self.assertEqual(self.run_cli("sync-access")[0], 0)
+        self.assertEqual(schema(), (True, str(db.SCHEMA_VERSION)))
+        self.assertEqual(self.levels()["A44"], ("tam_metin", "yalnizca_ozet"))
+
+    def test_backfill_invalid_package_writes_nothing(self):
+        work = self.open_run()
+        write_pkg(work, [{"aday_no": "A44", "durum": "kullanildi", "erisim_duzeyi": "yalnizca_ozet"},
+                         {"aday_no": "A273", "durum": "kullanildi"}])
+        code, out = self.run_cli("sync-access")
+        self.assertEqual(code, 1)
+        self.assertIn("HATA", out)
+        self.assertEqual(self.levels()["A44"], ("tam_metin", None))
+
+    def test_advance_out_of_order_does_not_persist_sync(self):
+        work = self.open_run()
+        write_pkg(work, [{"aday_no": "A44", "durum": "kullanildi", "erisim_duzeyi": "yalnizca_ozet"}])
+        self.assertEqual(self.run_cli("advance", "1", "fetched")[0], 1)                  # onay yok: sıra hatası
+        self.assertEqual(self.levels()["A44"], ("tam_metin", None))
+
     def test_advance_fetched_syncs_and_rejects_invalid_level(self):
         work = self.open_run()
         (work / "adaylar.json").write_text("[]", encoding="utf-8")
@@ -205,6 +284,12 @@ class CliTest(unittest.TestCase):
         write_pkg(work, [{"aday_no": "A44", "durum": "kullanildi", "erisim_duzeyi": "yalnizca_ozet"}])
         self.assertEqual(self.run_cli("advance", "1", "fetched")[0], 0)
         self.assertEqual(self.levels()["A44"], ("tam_metin", "yalnizca_ozet"))
+        write_pkg(work, [{"aday_no": "A44", "durum": "haric"},                     # extracted yeniden eşitler
+                         {"aday_no": "A273", "durum": "kullanildi", "erisim_duzeyi": "tam_metin"}])
+        (work / "metin").mkdir()
+        (work / "metin" / "A273.txt").write_text("t", encoding="utf-8")
+        self.assertEqual(self.run_cli("advance", "1", "extracted")[0], 0)
+        self.assertEqual(self.levels(), {"A44": ("tam_metin", None), "A273": ("tam_metin", "tam_metin")})
 
 
 if __name__ == "__main__":

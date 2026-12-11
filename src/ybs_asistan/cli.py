@@ -238,46 +238,44 @@ def _run_row(c, run_id):
 
 def _print_access_sync(res, run_id) -> None:
     for code, old, new in res.changed:
-        print(f"  #{run_id} {code}: sentez erişimi {old or '-'} -> {new or '- (pakette yok)'}")
+        print(f"  #{run_id} {code}: sentez erişimi {old or '-'} -> {new or '- (pakette yok/hariç)'}")
     for code in res.unknown:
-        print(f"  UYARI #{run_id} {code}: kaynaklar.json'da var, sources tablosunda yok (eklenmedi).")
+        print(f"  UYARI #{run_id} {code}: pakette dahil, sources tablosunda yok (eklenmedi).")
 
 
-def _sync_access(c, run) -> bool:
-    """work/<run>/kaynaklar.json -> sources.synthesis_access_level. Paket biçiminde değilse uyarır, sürer;
-    geçersiz erişim düzeyi varsa hiçbir şey yazmaz ve False döner (aşama/yayın yapılmaz)."""
-    path = Path(run["work_dir"]) / "kaynaklar.json"
+def _sync_access(c, run, path: Path | None = None, strict: bool = False):
+    """Paket -> sources.synthesis_access_level (commit çağıranın başarısına bağlı). (ok, sonuç|None) döndürür.
+    Paket biçiminde değilse: strict=False uyarır ve sürer, strict=True durur. Kurala aykırı girdi varsa hiçbir
+    şey yazılmaz ve ok=False (aşama/yayın yapılmaz)."""
+    path = path or Path(run["work_dir"]) / "kaynaklar.json"
     try:
-        res = db.sync_synthesis_access(c, run["id"], path)
+        return True, db.sync_synthesis_access(c, run["id"], path)
     except db.PackageFormatError as exc:
-        print(f"UYARI: sentez erişim düzeyi eşitlenmedi ({exc}).")
-        return True
+        print(f"{'HATA' if strict else 'UYARI'}: sentez erişim düzeyi eşitlenmedi ({exc}).")
+        return not strict, None
     except ValueError as exc:
-        print(f"kaynaklar.json erişim düzeyi geçersiz; DB değiştirilmedi: {exc}")
-        return False
-    _print_access_sync(res, run["id"])
-    return True
+        print(f"Sentez paketi geçersiz; DB değiştirilmedi: {exc}")
+        return False, None
 
 
 def cmd_sync_access(s, args) -> int:
-    """Ağsız, idempotent geri doldurma: her koşunun work/<run>/kaynaklar.json 'erisim_duzeyi' değerini
-    sources.synthesis_access_level'e yazar. access_level (keşif/assess anındaki erişilebilirlik) değişmez."""
+    """Ağsız, idempotent geri doldurma: her koşunun sentez paketindeki (doğrulanmış denetim manifesti varsa onun
+    paketi, yoksa work/<koşu>/kaynaklar.json) 'erisim_duzeyi' değerini sources.synthesis_access_level'e yazar.
+    access_level (keşif/assess anındaki erişilebilirlik) değişmez. --kuru salt okunur bağlantıyla çalışır."""
     if not s.paths.state_db.exists():
         print("Veritabanı yok. Önce: python -m ybs_asistan init")
         return 1
-    errors = 0
-    with db.session(s.paths.state_db) as c:
-        if not args.kuru:
-            db.ensure_synthesis_access_column(c)
+    errors = total = 0
+    c = db.connect(s.paths.state_db, read_only=args.kuru)
+    try:
         ids = args.run_ids or [r["id"] for r in c.execute("SELECT id FROM runs ORDER BY id")]
-        total = 0
         for rid in ids:
             run = c.execute("SELECT id, work_dir FROM runs WHERE id=?", (rid,)).fetchone()
             if run is None:
                 print(f"#{rid}: koşu bulunamadı.")
                 errors += 1
                 continue
-            path = Path(run["work_dir"]) / "kaynaklar.json"
+            path, label = db.synthesis_package_path(Path(run["work_dir"]))
             try:
                 res = db.sync_synthesis_access(c, rid, path, dry_run=args.kuru)
             except db.PackageFormatError as exc:
@@ -290,9 +288,11 @@ def cmd_sync_access(s, args) -> int:
             _print_access_sync(res, rid)
             total += len(res.changed)
             print(f"#{rid}: {len(res.changed)} değişiklik, {res.unchanged} aynı"
-                  + (f", {len(res.unknown)} eşleşmeyen" if res.unknown else ""))
-        if args.kuru:
-            c.rollback()
+                  + (f", {len(res.unknown)} eşleşmeyen" if res.unknown else "") + f" · kaynak: {label} ({path})")
+        if not args.kuru:
+            c.commit()
+    finally:
+        c.close()
     print(("Kuru çalıştırma: hiçbir şey yazılmadı. " if args.kuru else "") + f"Toplam değişiklik: {total}")
     return 1 if errors else 0
 
@@ -390,13 +390,19 @@ def cmd_advance(s, args) -> int:
                     db.log_stage(c, run["id"], stage, "revision_requested", f"tur {rnd}")
                     print(f"Denetim: düzeltme (tur {rnd}). sentez.md düzeltilip yeni denetim yapılmalı.")
                 return 1
-        if stage in (Stage.FETCHED, Stage.EXTRACTED) and not _sync_access(c, run):
-            return 1
+        synced = None
+        if stage in (Stage.FETCHED, Stage.EXTRACTED):
+            ok, synced = _sync_access(c, run)
+            if not ok:
+                return 1
         try:
             db.complete_stage(c, run["id"], stage, args.note)
         except ValueError as exc:
+            c.rollback()                             # aşama geçmediyse erişim eşitlemesi de kalıcı olmaz
             print(exc)
             return 1
+    if synced is not None:
+        _print_access_sync(synced, run["id"])
     print(f"Koşu #{args.run_id}: '{stage}' tamamlandı.")
     return 0
 
@@ -493,16 +499,22 @@ def cmd_publish(s, args) -> int:
         except AuditBlocked as exc:
             print(f"Süreç eki doğrulanamadı; yayın yapılmadı: {exc}")
             return 1
-        if not _sync_access(c, run):                 # yayın öncesi sentez erişim düzeyi pakete eşitlenir
+        # sentez erişim düzeyi, kapıda hash ile doğrulanan (denetlenen) paketten eşitlenir
+        pkg = Path(json.loads(chk.manifest_bytes.decode("utf-8"))["paket_klasoru"]) / "kaynaklar.json"
+        ok, synced = _sync_access(c, run, pkg, strict=True)
+        if not ok:
+            print("Yayın yapılmadı.")
             return 1
         out = next_report_dir(s.paths.reports / run["run_date"] / run["slug"])
         try:
             _stage_and_publish(s.paths.reports, out, work, ek_bytes, PUBLISHED_ATTACHMENT)
         except OSError as exc:
+            c.rollback()                             # yayın olmadıysa erişim eşitlemesi de kalıcı olmaz
             print(f"Yayın dosyaları yazılamadı ({exc.__class__.__name__}: {exc}); yayın yapılmadı, "
                   "aşama değişmedi.")
             return 1
         db.complete_stage(c, run["id"], Stage.PUBLISHED, str(out))
+    _print_access_sync(synced, run["id"])
     print(f"Rapor yayımlandı: {out}")
     return 0
 

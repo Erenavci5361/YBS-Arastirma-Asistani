@@ -24,10 +24,11 @@ Konu seçimi (koşudan önce, isteğe bağlı): `python -m ybs_asistan.konu_seci
 | 10 | wiki_ingested | Arşivci (betik) | yayımlanan rapor (denetim bağı yeniden doğrulanır) → `wiki/raporlar/<tarih>_<slug>.md` + `wiki/index.md` "Raporlar" satırı; içerik kopyalanmaz, rapora göreli bağlantı | `ingest <id>` (tekrar çalıştırma idempotent) |
 
 Erişim düzeyi iki ayrı alandadır: `sources.access_level` keşif/`check-pages`/`assess` anındaki erişilebilirlik,
-`sources.synthesis_access_level` ise sentezde kullanılan düzeydir (`work/<koşu>/kaynaklar.json` `erisim_duzeyi`;
-pakette olmayan kaynakta boş). İkincisi `advance <id> fetched|extracted` ve `publish <id>` sırasında pakete eşitlenir;
-geçersiz düzey varsa aşama/yayın yapılmaz. Eski koşular için ağsız, idempotent geri doldurma:
-`sync-access [koşu no ...] [--kuru]` (`access_level` değişmez).
+`sources.synthesis_access_level` ise sentezde kullanılan düzeydir (paketteki `erisim_duzeyi`; pakette olmayan veya
+hariç kaynakta boş). `advance <id> fetched|extracted` `work/<koşu>/kaynaklar.json`'dan, `publish <id>` denetim
+manifestinin hash ile doğrulanan paketinden eşitler; paket sentez kurallarına aykırıysa aşama/yayın yapılmaz ve
+DB değişmez. Eski koşular için ağsız, idempotent geri doldurma: `sync-access [koşu no ...] [--kuru]` (doğrulanan
+`denetim_manifest.json` varsa onun paketi, yoksa kök `kaynaklar.json`; `--kuru` salt okunur; `access_level` değişmez).
 
 ## Yayımlanmış rapora denetimli revizyon (`publish-revision`)
 Tamamlanmış koşuda düzeltme gerekirse koşu yeniden açılmaz; ilk yayın ve denetim geçmişi korunur.
