@@ -21,7 +21,7 @@ Her gün tek konu → hakemli literatür taraması → Türkçe, APA 7, 3–4 sa
 | `wiki/` | Yalnız arşivci (ingest) | Yalnız denetlenmiş bilgi. |
 | `state/` | Motor (`db.py`) | Elle düzenleme yok. |
 | `plans/donemler/` | Yalnız panel formları (`planstore.py`) | Atomik yazma; silme yok; kaydetme araştırma başlatmaz. `plans/plan_15gun.toml` değiştirilmez. |
-| `panel_notlari/` | Yalnız panel not formu (`notestore.py`) | Kişisel makale notu; koşu + aday kimliğiyle (`kosu-<id>/<aday>.json`); atomik yazma, silme yok. Araştırma kanıtı değildir; motor ve ajanlar okumaz/yazmaz. |
+| `panel_notlari/` | Yalnız panel formları (`notestore.py`) | Kişisel öğrenme kaydı: makale notu (`kosu-<id>/<aday>.json`), Feynman özeti (`OZET`), okuma durumu (`DURUM`), kart tekrar puanları (`KARTLAR`); atomik yazma, silme yok. Araştırma kanıtı değildir; motor ve ajanlar okumaz/yazmaz. |
 | `plans/konu_secimleri/` | Yalnız konu seçimi (`konu_secimi.py`) | Tarih başına tek kayıt; kullanıcı kararı kilitli; koşu açıldıktan sonra değişmez (`docs/konu-secimi.md`). |
 
 ## Çekirdek kurallar

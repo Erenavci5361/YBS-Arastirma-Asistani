@@ -14,7 +14,7 @@ CSS = """
 --s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.5rem;--s6:2rem;--s7:3rem;
 --r-s:4px;--r-m:8px;--r-pill:999px;--shadow-1:0 1px 2px rgb(20 35 58 / .05),0 2px 8px rgb(20 35 58 / .04);
 --measure:68ch;--sidew:15.5rem;--tap:44px}
-@media (prefers-color-scheme:dark){:root{
+@media (prefers-color-scheme:dark){:root:not([data-theme="acik"]){
 --paper:#0f1722;--paper-top:#121c29;--surface:#152132;--side:#111b28;
 --ink:#e6ebf2;--ink-2:#aab7c8;--line:#2a3a52;--line-2:#1f2c3f;--neutral-wash:#1c2a3c;
 --petrol:#6cc0bf;--petrol-ink:#90d4d2;--petrol-wash:#173438;--on-petrol:#0d1a24;

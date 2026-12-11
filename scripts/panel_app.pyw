@@ -2,13 +2,15 @@
 
 Masaüstü kısayolundan terminal penceresi açmadan yerel paneli başlatır ve
 Edge/Chrome uygulama kipinde (--app) ayrı bir masaüstü penceresi olarak açar.
-Pencere kapatıldığında, bu başlatıcının açtığı panel sunucusu temizce sonlandırılır.
+Panel sunucusu pencere kapatıldıktan sonra da arka planda çalışmayı sürdürür (sonraki açılış anında olur);
+yalnız açılış başarısız olursa bu başlatıcı sunucuyu durdurur. Sunucu çıktısı logs/panel-baslatici.log dosyasına yazılır.
 """
 from __future__ import annotations
 
 import argparse
 import ctypes
 import http.client
+import ipaddress
 import os
 import shutil
 import socket
@@ -22,6 +24,7 @@ from pathlib import Path
 CREATE_NO_WINDOW = 0x08000000
 CREATE_NEW_PROCESS_GROUP = 0x00000200
 APP_TITLE = "YBS Araştırma Paneli"
+START_TIMEOUT = 15.0
 
 
 def repo_root() -> Path:
@@ -29,31 +32,67 @@ def repo_root() -> Path:
     return Path(env).resolve() if env else Path(__file__).resolve().parents[1]
 
 
-def panel_endpoint(root: Path) -> tuple[str, int]:
-    cfg: dict = {}
+def load_settings(root: Path) -> dict:
     for name in ("settings.toml", "settings.example.toml"):
         p = root / "config" / name
         if p.is_file():
             try:
                 cfg = tomllib.loads(p.read_text(encoding="utf-8"))
-                break
+                return cfg if isinstance(cfg, dict) else {}
             except (OSError, tomllib.TOMLDecodeError):
                 pass
-    panel = cfg.get("panel", {}) if isinstance(cfg, dict) else {}
+    return {}
+
+
+def logs_dir(root: Path) -> Path:
+    """Sunucuyla aynı günlük klasörü ([paths] logs; varsayılan logs/)."""
+    paths = load_settings(root).get("paths", {})
+    rel = paths.get("logs", "logs") if isinstance(paths, dict) else "logs"
+    return root / str(rel)
+
+
+def panel_endpoint(root: Path) -> tuple[str, int]:
+    cfg = load_settings(root)
+    panel = cfg.get("panel", {})
+    panel = panel if isinstance(panel, dict) else {}
     host = str(panel.get("host", "127.0.0.1"))
     port = int(os.environ.get("YBS_PANEL_PORT") or panel.get("port", 8765))
     return host, port
 
 
+def is_loopback(host: str) -> bool:
+    if host == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
+
+
+def log_file(root: Path) -> Path:
+    d = logs_dir(root)
+    d.mkdir(parents=True, exist_ok=True)
+    return d / "panel-baslatici.log"
+
+
+def log_hint(root: Path) -> str:
+    try:
+        return f"Ayrıntı için günlüğe bakın: {log_file(root)}"
+    except OSError:
+        return "Günlük klasörü (logs/) oluşturulamadı; paneli terminalden başlatıp çıktıyı inceleyin."
+
+
 def probe_panel(host: str, port: int, timeout: float = 0.5) -> str:
-    """Port durumunu döner: 'panel' (YBS paneli çalışıyor), 'other' (başka süreç), 'free'."""
+    """Port durumunu döner: 'panel' (YBS paneli hazır), 'error' (panel hata dönüyor), 'other' (başka süreç), 'free'."""
     conn: http.client.HTTPConnection | None = None
     try:
         conn = http.client.HTTPConnection(host, port, timeout=timeout)
         conn.request("GET", "/")
         resp = conn.getresponse()
         resp.read(0)
-        return "panel" if resp.getheader("X-YBS-Panel") else "other"
+        if not resp.getheader("X-YBS-Panel"):
+            return "other"
+        return "panel" if resp.status == 200 else "error"   # panel yanıt veriyor ama hazır değil (421/500)
     except http.client.HTTPException:
         return "other"
     except OSError:
@@ -127,23 +166,32 @@ def start_panel_server(root: Path, host: str, port: int) -> subprocess.Popen:
     src_path = str(root / "src")
     prev_pp = env.get("PYTHONPATH", "")
     env["PYTHONPATH"] = f"{src_path}{os.pathsep}{prev_pp}" if prev_pp else src_path
+    env.setdefault("PYTHONIOENCODING", "utf-8")
+    try:
+        out = open(log_file(root), "a", encoding="utf-8")  # alt süreç devralır; burada kapatılabilir
+    except OSError:
+        out = None
     kwargs: dict = {
         "cwd": str(root),
         "env": env,
         "stdin": subprocess.DEVNULL,
-        "stdout": subprocess.DEVNULL,
-        "stderr": subprocess.DEVNULL,
+        "stdout": out or subprocess.DEVNULL,
+        "stderr": subprocess.STDOUT if out else subprocess.DEVNULL,
     }
     if sys.platform == "win32":
         kwargs["creationflags"] = CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP
     kwargs["close_fds"] = True
-    return subprocess.Popen(
-        [str(py), "-m", "ybs_panel", "--host", host, "--port", str(port)],
-        **kwargs,
-    )
+    try:
+        return subprocess.Popen(
+            [str(py), "-m", "ybs_panel", "--host", host, "--port", str(port)],
+            **kwargs,
+        )
+    finally:
+        if out is not None:
+            out.close()
 
 
-def wait_for_panel(host: str, port: int, proc: subprocess.Popen, timeout: float = 6.0) -> bool:
+def wait_for_panel(host: str, port: int, proc: subprocess.Popen, timeout: float = START_TIMEOUT) -> bool:
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         if proc.poll() is not None:
@@ -152,6 +200,15 @@ def wait_for_panel(host: str, port: int, proc: subprocess.Popen, timeout: float 
             return True
         time.sleep(0.1)
     return False
+
+
+def failure_reason(host: str, port: int, proc: subprocess.Popen) -> str:
+    """Açılış başarısızlığının kısa nedeni (hata kutusu için)."""
+    if proc.poll() is not None:
+        return f"Panel sunucusu {host}:{port} üzerinde başlarken kapandı."
+    if probe_panel(host, port, timeout=0.5) == "error":
+        return f"Panel sunucusu {host}:{port} üzerinde açıldı ama hata döndürüyor."
+    return f"Panel sunucusu {host}:{port} üzerinde yanıt vermedi."
 
 
 def stop_server(proc: subprocess.Popen | None) -> None:
@@ -174,8 +231,20 @@ def main(argv: list[str] | None = None) -> int:
     root = repo_root()
     host, port = panel_endpoint(root)
     url = f"http://{host}:{port}/"
+    if not is_loopback(host):
+        show_error(
+            f"Panel yalnız yerel adreste çalışır (127.0.0.1, ::1, localhost); ayarlardaki adres: {host}.\n"
+            "config/settings.toml içindeki [panel] host ayarını düzeltin."
+        )
+        return 1
 
     state = probe_panel(host, port)
+    if state == "error":
+        show_error(
+            f"{host}:{port} adresindeki panel hata döndürüyor.\n"
+            f"Paneli kapatıp yeniden açın. Sunucu günlüğü: {logs_dir(root) / 'panel.log'}"
+        )
+        return 1
     if state == "other":
         show_error(
             f"{host}:{port} adresi başka bir program tarafından kullanılıyor.\n"
@@ -191,9 +260,11 @@ def main(argv: list[str] | None = None) -> int:
             show_error(f"Panel sunucusu başlatılamadı:\n{exc}")
             return 1
         if not wait_for_panel(host, port, server_proc):
+            reason = failure_reason(host, port, server_proc)
             stop_server(server_proc)
             show_error(
-                f"Panel sunucusu {host}:{port} üzerinde yanıt vermedi.\n"
+                f"{reason}\n"
+                f"{log_hint(root)}\n"
                 "Proje ortamını (.venv) ve ayarları kontrol edin."
             )
             return 1

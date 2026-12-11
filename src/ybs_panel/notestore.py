@@ -13,12 +13,16 @@ from __future__ import annotations
 import json
 import re
 import threading
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from .planstore import atomic_write_json
 
 MAX_NOTE = 20000
+MAX_CARD_STORE = 1_000_000          # KARTLAR kaydı (puan sözlüğü) için ayrı, geniş sınır
+GRADES = ("tekrar", "zor", "bildim")
+EASE_START, EASE_MIN, EASE_MAX = 2.5, 1.3, 3.0
+FIRST_INTERVAL = {"tekrar": 0, "zor": 3, "bildim": 7}
 _ADAY = re.compile(r"^A\d{1,4}$")
 _KEY = re.compile(r"^(?:A\d{1,4}|OZET|DURUM|KARTLAR)$")
 _LOCK = threading.Lock()
@@ -26,6 +30,55 @@ _LOCK = threading.Lock()
 
 class NoteError(ValueError):
     """Kullanıcıya gösterilebilir not hatası."""
+
+
+def schedule(prev: dict | None, grade: str) -> dict:
+    """Basit SM-2: önceki kart kaydı ve puandan yeni aralık (gün), kolaylık ve başarılı tekrar sayısı.
+
+    - tekrar: kart bugün yeniden sorulur (aralık 0), kolaylık düşer, seri sıfırlanır.
+    - zor: ilk kez 3 gün; sonra aralık × 1,2 (en az +1 gün), kolaylık biraz düşer.
+    - bildim: ilk kez 7 gün; sonra aralık × kolaylık, kolaylık biraz artar.
+    """
+    if grade not in GRADES:
+        raise NoteError("Geçersiz kart değerlendirmesi.")
+    prev = prev if isinstance(prev, dict) else {}
+    try:
+        ease = float(prev.get("kolaylik", EASE_START))
+    except (TypeError, ValueError):
+        ease = EASE_START
+    try:
+        last = max(0, int(prev.get("aralik", 0)))
+    except (TypeError, ValueError):
+        last = 0
+    if "aralik" not in prev:                      # eski kayıt (aralık alanı yok): tarih ve sonraki farkından türet
+        try:
+            last = max(0, (date.fromisoformat(prev["sonraki"]) - date.fromisoformat(prev["tarih"])).days)
+        except (KeyError, TypeError, ValueError):
+            last = 0
+    try:
+        reps = max(0, int(prev.get("seri", 0)))
+    except (TypeError, ValueError):
+        reps = 0
+    if grade == "tekrar":
+        ease, interval, reps = ease - 0.2, 0, 0
+    elif grade == "zor":
+        ease -= 0.15
+        interval = FIRST_INTERVAL["zor"] if last <= 0 else max(last + 1, round(last * 1.2))
+        reps += 1
+    else:
+        ease += 0.1
+        interval = FIRST_INTERVAL["bildim"] if last <= 0 else max(last + 1, round(last * ease))
+        reps += 1
+    ease = round(min(EASE_MAX, max(EASE_MIN, ease)), 2)
+    return {"aralik": min(interval, 365), "kolaylik": ease, "seri": reps}
+
+
+def is_due(rec: dict | None, today_iso: str) -> bool:
+    """Kart bugün sorulmalı mı: yalnız `sonraki` tarihi bugün veya öncesiyse."""
+    if not isinstance(rec, dict):
+        return False
+    nxt = rec.get("sonraki") or ""
+    return bool(today_iso and nxt and nxt <= today_iso)
 
 
 class NoteStore:
@@ -86,18 +139,31 @@ class NoteStore:
             return {}, rev
         return (data if isinstance(data, dict) else {}), rev
 
-    def rate_card(self, run_id: int, card_key: str, grade: str, today_iso: str, next_iso: str) -> dict:
-        """Tek bir bilgi kartının öz-değerlendirmesini atomik olarak kaydeder."""
-        if grade not in ("tekrar", "zor", "bildim"):
+    def rate_card(self, run_id: int, card_key: str, grade: str, today_iso: str, next_iso: str | None = None) -> dict:
+        """Tek bir bilgi kartının öz-değerlendirmesini atomik olarak kaydeder.
+
+        Sonraki tekrar tarihi `schedule` ile önceki kayıttan hesaplanır; `next_iso` yalnız geriye uyumluluk için
+        kabul edilir ve yok sayılır."""
+        if grade not in GRADES:
             raise NoteError("Geçersiz kart değerlendirmesi.")
         ck = (card_key or "").strip()[:32]
         if not ck:
             raise NoteError("Geçersiz kart kimliği.")
+        try:
+            today = date.fromisoformat(today_iso)
+        except (TypeError, ValueError) as exc:
+            raise NoteError("Geçersiz tarih.") from exc
         with _LOCK:
             ratings, rev = self.card_ratings(run_id)
-            ratings[ck] = {"durum": grade, "tarih": today_iso, "sonraki": next_iso}
+            old = ratings.get(ck)
+            if isinstance(old, dict) and old.get("durum") == grade and old.get("tarih") == today_iso and grade != "tekrar":
+                return self.get(run_id, "KARTLAR") or {}   # aynı gün aynı puan (yinelenen gönderim): vade ilerlemez
+            sch = schedule(old, grade)
+            ratings[ck] = {"durum": grade, "tarih": today_iso,
+                           "sonraki": (today + timedelta(days=sch["aralik"])).isoformat(), **sch}
             return self._save_locked(
-                run_id, "KARTLAR", json.dumps(ratings, ensure_ascii=False), rev, "Kart değerlendirmeleri"
+                run_id, "KARTLAR", json.dumps(ratings, ensure_ascii=False, separators=(",", ":")), rev,
+                "Kart değerlendirmeleri", max_len=MAX_CARD_STORE,
             )
 
     def due_cards_count(self, run_id: int, today_iso: str) -> dict:
@@ -108,12 +174,10 @@ class NoteStore:
         for v in ratings.values():
             if not isinstance(v, dict):
                 continue
-            d = v.get("durum")
-            nxt = v.get("sonraki") or ""
-            if d == "bildim":
-                mastered += 1
-            if d == "tekrar" or (nxt and nxt <= today_iso):
+            if is_due(v, today_iso):
                 due += 1
+            elif v.get("durum") == "bildim":
+                mastered += 1
         return {"toplam_puanli": len(ratings), "bildim": mastered, "tekrar_bekleyen": due}
 
     def all_for_run(self, run_id: int) -> dict:
@@ -144,10 +208,11 @@ class NoteStore:
                 articles.append(data)
         return {"durum": durum_val, "ozet": ozet_rec, "makaleler": articles}
 
-    def _save_locked(self, run_id: int, aday: str, text: str, rev: int, title: str = "") -> dict:
+    def _save_locked(self, run_id: int, aday: str, text: str, rev: int, title: str = "",
+                     max_len: int = MAX_NOTE) -> dict:
         text = (text or "").replace("\r\n", "\n")
-        if len(text) > MAX_NOTE:
-            raise NoteError(f"Not en fazla {MAX_NOTE} karakter olabilir ({len(text)} karakter gönderildi).")
+        if len(text) > max_len:
+            raise NoteError(f"Not en fazla {max_len} karakter olabilir ({len(text)} karakter gönderildi).")
         cur = self.get(run_id, aday)
         cur_rev = int((cur or {}).get("revizyon", 0))
         if rev != cur_rev:

@@ -424,7 +424,7 @@ class SourcesPanelTest(unittest.TestCase):
         # 2) Tek kart öz-değerlendirme (POST /kart-puan/1) -> Tekrar kuyruğu + pekiştirme sayacı + 3 adımlı yol
         tk = text(call(self.root, "/?gun=1&gorunum=alistirma&kart_gorunum=tek&kart_no=1"))
         self.assertIn("class='journey-bar'", tk)
-        self.assertIn("Tekrar et (+1g)", tk)
+        self.assertIn("Tekrar et (bugün)", tk)
         self.assertIn("Biliyorum (+7g)", tk)
         m = re.search(r"name='kart_key' value='([^']+)'", tk)
         self.assertIsNotNone(m)

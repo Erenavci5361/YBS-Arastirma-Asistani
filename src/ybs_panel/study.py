@@ -12,6 +12,7 @@ import re
 from urllib.parse import quote, unquote
 
 from .markdown import render_markdown, slugify
+from .notestore import is_due, schedule
 
 _PLAIN_TITLES = {"yalın anlatım", "yalin anlatim", "sade anlatım", "sade anlatim"}
 _REF_TITLES = {"kaynakça", "kaynakca", "references"}
@@ -652,15 +653,10 @@ def render_study_studio(md_text: str, recs: list[dict], run_id: int | None,
         c["key"] = card_key(c["question"])
 
     def _is_due(c: dict) -> bool:
-        r = card_ratings.get(c["key"])
-        if not isinstance(r, dict):
-            return False
-        if r.get("durum") == "tekrar":
-            return True
-        nxt = r.get("sonraki") or ""
-        return bool(today_iso and nxt and nxt <= today_iso)
+        return is_due(card_ratings.get(c["key"]), today_iso or "")
 
-    mastered_n = sum(1 for c in all_cards if (card_ratings.get(c["key"]) or {}).get("durum") == "bildim")
+    mastered_n = sum(1 for c in all_cards
+                     if (card_ratings.get(c["key"]) or {}).get("durum") == "bildim" and not _is_due(c))
     due_n = sum(1 for c in all_cards if _is_due(c))
 
     if card_filter == "tekrar":
@@ -757,10 +753,15 @@ def render_study_studio(md_text: str, recs: list[dict], run_id: int | None,
                 )
             rate_bar = ""
             if run_id and card_csrf:
+                def _gap(grade: str) -> str:
+                    same_today = (cur_rate.get("durum") == grade and cur_rate.get("tarih") == today_iso
+                                  and grade != "tekrar")   # yinelenen puan vadeyi ilerletmez (notestore.rate_card)
+                    n = int(cur_rate.get("aralik", 0) or 0) if same_today else schedule(cur_rate, grade)["aralik"]
+                    return "bugün" if n == 0 else f"+{n}g"
                 rate_opts = (
-                    ("tekrar", "Tekrar et (+1g)", "grade-warn"),
-                    ("zor", "Zorlandım (+3g)", "grade-mid"),
-                    ("bildim", "Biliyorum (+7g)", "grade-ok"),
+                    ("tekrar", f"Tekrar et ({_gap('tekrar')})", "grade-warn"),
+                    ("zor", f"Zorlandım ({_gap('zor')})", "grade-mid"),
+                    ("bildim", f"Biliyorum ({_gap('bildim')})", "grade-ok"),
                 )
                 r_forms = "".join(
                     f"<form method='post' action='/kart-puan/{run_id}' class='inline-form'>{card_csrf}"

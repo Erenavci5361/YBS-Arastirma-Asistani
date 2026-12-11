@@ -6,12 +6,14 @@ makale okuyucu ve kişisel not
 dosya gezgini (/w/, /p/, /r/).
 
 Yazma: yalnız plans/donemler/ altındaki dönem dosyaları (konu ekleme, başlamamış konuyu düzenleme ve sıralama,
-taslak dönem oluşturma ve onaylama) ve panel_notlari/ altındaki kişisel makale notları. Silme ve araştırma başlatma
+taslak dönem oluşturma ve onaylama), panel_notlari/ altındaki kişisel öğrenme kayıtları (makale notu, Feynman özeti,
+okuma durumu, kart tekrar puanları) ve logs/panel.log hata günlüğü. Silme ve araştırma başlatma
 yoktur; kaydetme araştırma başlatmaz. SQLite yalnız salt okunur açılır; raw/, reports/, wiki/ ve work/ yazılmaz.
 Yerel PDF yalnız kaynak kaydıyla doğrulanmış tek dosya olarak sunulur (sources.py); raw/ gezilemez.
 
 Güvenlik:
 - Yalnız yerel arayüze bağlanır (127.0.0.1, ::1 veya localhost); port özel bağlanır (Windows'ta SO_EXCLUSIVEADDRUSE).
+- GET/HEAD/POST: Host başlığı yerel panel adresi olmalı (DNS yeniden bağlama; aksi 421).
 - POST: Host başlığı yerel adres olmalı (DNS yeniden bağlama), Origin (yoksa Referer) aynı köken olmalı, form
   süreç başına gizli anahtardan türetilen CSRF belirtecini taşımalı, gövde en fazla 64 KB olmalı.
 - Markdown ve tüm veriler kaçışlanır; CSP betik çalıştırmayı kapatır, formlar yalnız aynı kökene gönderilebilir.
@@ -31,7 +33,8 @@ import socket
 import sqlite3
 import sys
 import tomllib
-from datetime import date, datetime, timedelta, timezone
+import traceback
+from datetime import date, datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, quote, unquote, urlencode, urlparse
@@ -40,7 +43,7 @@ from . import archive
 from . import sources as srcmod
 from . import study
 from .markdown import render_markdown
-from .notestore import MAX_NOTE, NoteError, NoteStore
+from .notestore import GRADES, MAX_NOTE, NoteError, NoteStore
 from .planstore import PlanStore, StoreError
 
 try:
@@ -942,14 +945,17 @@ def view_notebook(st: Store, filtre: str = "") -> bytes:
 
 # ------------------------------------------------------------------ kaynaklar
 QUICK = (("onayli", "Onaylılar"), ("pdf", "Yerel PDF"), ("notlu", "Notlular"), ("tumu", "Tümü"))
+PAGE_SIZE = 50
 
 
 def list_state(get) -> dict:
     """Kaynak listesi durumu (URL'de taşınır): hızlı filtre g, arama q, ayrıntılı karar/erişim. Yalnız bilinen değerler."""
     g, k, e = get("g"), get("karar"), get("erisim")
     g = g or {"onayli": "onayli"}.get(k, "") or {"yerel_pdf": "pdf"}.get(e, "")   # eski bağlantılar
+    sp = get("s")
     return {"g": g if g in dict(QUICK) else "", "q": get("q")[:100].strip(),
-            "karar": k if k in srcmod.KARAR_TR else "", "erisim": e if e in srcmod.ERISIM_TR else ""}
+            "karar": k if k in srcmod.KARAR_TR else "", "erisim": e if e in srcmod.ERISIM_TR else "",
+            "s": sp if re.fullmatch(r"[0-9]{1,4}", sp) and int(sp) > 1 else ""}
 
 
 def list_qs(state: dict | None, **extra) -> str:
@@ -1028,7 +1034,7 @@ def run_picker(st: Store, run) -> str:
 
 
 def view_sources(st: Store, run_id: int, state: dict | None = None) -> tuple[int, bytes]:
-    state = state or {"g": "", "q": "", "karar": "", "erisim": ""}
+    state = {"g": "", "q": "", "karar": "", "erisim": "", "s": "", **(state or {})}
     run, d = _run_or_404(st, run_id)
     if not run or not d:
         return 404, layout("Kaynaklar", "<p class='empty'>Bu koşu veya koşu klasörü bulunamadı.</p>"
@@ -1037,12 +1043,15 @@ def view_sources(st: Store, run_id: int, state: dict | None = None) -> tuple[int
     recs = data["kayitlar"]
     noted = st.notes.has(run_id)
     g, shown = apply_list(recs, state, noted)
-    cur = {**state, "g": g}
+    pages = max(1, -(-len(shown) // PAGE_SIZE))
+    page = min(int(state["s"] or 1), pages)
+    cur = {**state, "g": g, "s": str(page) if page > 1 else ""}
+    page_items = shown[(page - 1) * PAGE_SIZE: page * PAGE_SIZE]
     counts = {"onayli": sum(r["onay"] == "kullanildi" for r in recs), "pdf": sum(bool(r["pdf"].get("uygun")) for r in recs),
               "notlu": sum(r["aday_no"] in noted for r in recs), "tumu": len(recs)}
     base = f"/kaynaklar/{run_id}"
     quick = ("<nav class='quick' aria-label='Hızlı filtre'>" + "".join(
-        f"<a href='{base}{esc(list_qs({**state, 'g': k}))}'" + (" aria-current='true'" if k == g else "")
+        f"<a href='{base}{esc(list_qs({**state, 'g': k, 's': ''}))}'" + (" aria-current='true'" if k == g else "")
         + f">{v}<span>{counts[k]}</span></a>" for k, v in QUICK) + "</nav>")
     k_opts = "".join(f"<option value='{k}'" + (" selected" if k == state["karar"] else "") + f">{v}</option>"
                      for k, v in srcmod.KARAR_TR.items())
@@ -1059,7 +1068,7 @@ def view_sources(st: Store, run_id: int, state: dict | None = None) -> tuple[int
             f"<div><label for='erisim'>Erişim</label><select id='erisim' name='erisim'><option value=''>Tümü</option>{e_opts}</select></div>"
             "<div><button class='btn' type='submit'>Uygula</button></div></div></details></form>")
     items = []
-    for r in shown:
+    for r in page_items:
         link = f"{base}/{r['aday_no']}{esc(list_qs(cur))}"
         pdf = (f"<a class='btn' href='{base}/{r['aday_no']}/pdf' target='_blank' rel='noopener' "
                f"aria-label='{r['aday_no']} PDF dosyasını yeni sekmede aç'>PDF</a>") if r["pdf"].get("uygun") else ""
@@ -1079,7 +1088,16 @@ def view_sources(st: Store, run_id: int, state: dict | None = None) -> tuple[int
                + (f"<a href='{base}{esc(list_qs({'g': g}))}'>Aramayı temizle</a> veya " if narrowed else "")
                + f"<a href='{base}?g=tumu'>tüm {len(recs)} kaynağı gösterin</a>.</p>")
     else:
-        lst = f"<ol class='sources' aria-label='{esc(label)}'>{''.join(items)}</ol>"
+        start = (page - 1) * PAGE_SIZE + 1
+        lst = f"<ol class='sources' start='{start}' aria-label='{esc(label)}'>{''.join(items)}</ol>"
+        if pages > 1:
+            def plink(n: int, txt: str) -> str:
+                return f"<a class='btn' href='{base}{esc(list_qs({**cur, 's': str(n) if n > 1 else ''}))}'>{txt}</a>"
+            prev_l = plink(page - 1, "← Önceki sayfa") if page > 1 else "<span></span>"
+            next_l = plink(page + 1, "Sonraki sayfa →") if page < pages else "<span></span>"
+            lst += (f"<nav class='pager' aria-label='Kaynak listesi sayfaları'>{prev_l}"
+                    f"<span class='pos'>Sayfa {page} / {pages} · {start}–{start + len(page_items) - 1} / {len(shown)}</span>"
+                    f"{next_l}</nav>")
     warn = ""
     if data["eksik"]:
         warn = ("<div class='note warn'><p><strong>Kaynak listesi eksik olabilir.</strong> Okunamayan dosyalar: "
@@ -1146,8 +1164,10 @@ def view_source(st: Store, run_id: int, aday: str, text: str | None = None, erro
     cur = {**state, "g": g}
     if not any(x["aday_no"] == aday for x in shown):          # liste dışı açıldıysa: tüm kaynaklarda gezin
         cur, shown = {"g": "tumu", "q": "", "karar": "", "erisim": ""}, recs
-    qs = list_qs(cur)
     i = next(n for n, x in enumerate(shown) if x["aday_no"] == aday)
+    page = i // PAGE_SIZE + 1                                  # dönüş bağlantısı makalenin bulunduğu liste sayfasına
+    cur = {**cur, "s": str(page) if page > 1 else ""}
+    qs = list_qs(cur)
     base = f"/kaynaklar/{run_id}/{aday}"
     pdf = r["pdf"]
     doi_url = _doi_url(r["doi"])
@@ -1516,6 +1536,10 @@ class Handler(BaseHTTPRequestHandler):
     raw: Path | None = None
     notes: Path | None = None
     port: int = 8765
+    log_path: Path | None = None
+    bind_host: str = "127.0.0.1"
+    _head_only = False
+    _headers_sent = False
 
     def _cookie_value(self, name: str) -> str:
         raw = self.headers.get("Cookie", "")
@@ -1563,6 +1587,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _send(self, code: int, content: bytes, ctype: str = "text/html; charset=utf-8", extra: dict | None = None,
               csp: str | None = None) -> None:
+        self._headers_sent = True
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(content)))
@@ -1579,7 +1604,8 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 self.send_header(k, v)
         self.end_headers()
-        self.wfile.write(content)
+        if not self._head_only:
+            self.wfile.write(content)
 
     @staticmethod
     def _safe_loc(geri: str) -> str:
@@ -1592,9 +1618,62 @@ class Handler(BaseHTTPRequestHandler):
         self._send(303, b"", extra={"Location": location})
 
     def _allowed_hosts(self) -> set[str]:
-        return {f"127.0.0.1:{self.port}", f"localhost:{self.port}", f"[::1]:{self.port}"}
+        hosts = {"127.0.0.1", "localhost", "[::1]"}
+        b = self.bind_host or ""
+        hosts.add(f"[{b}]" if ":" in b else b)
+        return {f"{h}:{self.port}" for h in hosts if h}
+
+    def _log_error(self, where: str) -> bool:
+        """Beklenmeyen hatayı panel günlüğüne yazar (günlük yolu yoksa stderr). Dosyaya yazıldıysa True."""
+        line = f"{datetime.now(timezone.utc).isoformat(timespec='seconds')} {where} {self.path}\n{traceback.format_exc()}\n"
+        try:
+            if self.log_path:
+                self.log_path.parent.mkdir(parents=True, exist_ok=True)
+                with self.log_path.open("a", encoding="utf-8") as fh:
+                    fh.write(line)
+                return True
+            sys.stderr.write(line)
+        except (OSError, ValueError):
+            pass
+        return False
+
+    def _guarded(self, fn, where: str) -> None:
+        """İşleyiciyi çalıştırır; beklenmeyen hatada günlüğe yazar ve (başlık gitmediyse) 500 sayfası döner."""
+        try:
+            fn()
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+        except Exception:
+            logged = self._log_error(where)
+            if not self._headers_sent:
+                try:
+                    effect = ("Bu bir okuma isteğiydi; kayıtlı veriler değiştirilmedi." if where == "GET" else
+                              "İşlemin kaydedilip kaydedilmediği doğrulanamadı; ilgili sayfayı yenileyip kontrol edin.")
+                    trace = (f"Ayrıntı panel günlüğüne yazıldı (<code>{esc(self.log_path.name)}</code>)." if logged
+                             else "Ayrıntı günlük dosyasına yazılamadı.")
+                    body = ("<div class='note err' role='alert'><p><strong>Beklenmeyen bir hata oluştu.</strong> "
+                            f"{effect} {trace}</p></div><p><a href='/'>Ana ekrana dön</a></p>")
+                    self._send(500, layout("Hata", body))
+                except Exception:
+                    pass
+
+    def _host_ok(self) -> bool:
+        return self.headers.get("Host", "") in self._allowed_hosts()
 
     def do_GET(self) -> None:  # noqa: N802
+        # DNS yeniden bağlama: yalnız yerel panel adresiyle gelen okuma isteklerine yanıt ver.
+        if not self._host_ok():
+            return self._send(421, "Host başlığı yerel panel adresi değil.".encode("utf-8"), "text/plain; charset=utf-8")
+        self._guarded(self._do_get, "GET")
+
+    def do_HEAD(self) -> None:  # noqa: N802
+        self._head_only = True
+        self.do_GET()
+
+    def do_POST(self) -> None:  # noqa: N802
+        self._guarded(self._do_post, "POST")
+
+    def _do_get(self) -> None:
         u = urlparse(self.path)
         path, qs = unquote(u.path), parse_qs(u.query)
 
@@ -1711,11 +1790,14 @@ class Handler(BaseHTTPRequestHandler):
                 kno = one("kart_no")
                 gor = one("gorunum") if one("gorunum") in VIEW_LABELS else ""
                 extra = None
+                code = 200
                 if key:
-                    rr = _run_for_key(st.runs(), key)
+                    if not archive.find(st.work, st.reports, key, one("surum") or None):
+                        code = 404
+                    rr = _run_for_key(st.runs(), key) if code == 200 else None
                     if rr:
                         extra = {"Set-Cookie": f"ybs_son_okuma={rr['id']}:{gor}; Path=/; SameSite=Lax; HttpOnly; Max-Age=2592000"}
-                return self._send(200, view_reader(st, key or None, one("surum") or None, ozet_saved=one("ozet") == "kaydedildi",
+                return self._send(code, view_reader(st, key or None, one("surum") or None, ozet_saved=one("ozet") == "kaydedildi",
                                                    gorunum=gor, kart=one("kart"), odak=one("odak") == "1",
                                                    kart_gorunum=one("kart_gorunum"),
                                                    kart_no=int(kno) if kno.isdigit() else 1,
@@ -1848,7 +1930,7 @@ class Handler(BaseHTTPRequestHandler):
         )
         return self._send(code, layout("Özet kaydedilmedi", body, "home", st=st))
 
-    def do_POST(self) -> None:  # noqa: N802
+    def _do_post(self) -> None:
         path = unquote(urlparse(self.path).path)
         form, err = self._check_post()
         st = self.store
@@ -1920,13 +2002,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(404, layout("Koşu bulunamadı", "<p class='empty'>Bu koşu bulunamadı.</p>", "home", st=st))
             puan = form.get("puan", "")
             kart_key = form.get("kart_key", "")
-            delta_map = {"tekrar": 1, "zor": 3, "bildim": 7}
-            if puan not in delta_map:
+            if puan not in GRADES:
                 return self._send(400, layout("Geçersiz puan", "<p class='empty'>Geçersiz kart değerlendirmesi.</p>", "home", st=st))
-            td = today_ist()
-            nxt = (td + timedelta(days=delta_map[puan])).isoformat()
             try:
-                st.notes.rate_card(run_id, kart_key, puan, td.isoformat(), nxt)
+                st.notes.rate_card(run_id, kart_key, puan, today_ist().isoformat())
             except (NoteError, OSError) as exc:
                 msg = str(exc) if isinstance(exc, NoteError) else f"Dosya yazılamadı ({exc.__class__.__name__})."
                 code = 409 if "değişti" in msg else (400 if isinstance(exc, NoteError) else 500)
@@ -2067,11 +2146,18 @@ def main(argv: list[str] | None = None) -> int:
     Handler.db_path = root / paths.get("state_db", "state/ybs.sqlite3")
     Handler.raw = root / paths.get("raw", "raw")
     Handler.notes = root / panel.get("notes", "panel_notlari")
+    log_dir = root / paths.get("logs", "logs")
     protected = [Handler.raw, Handler.reports, Handler.work, Handler.plans, root / paths.get("wiki", "wiki"), Handler.db_path.parent]
     if any(Handler.notes.resolve().is_relative_to(p.resolve()) or p.resolve().is_relative_to(Handler.notes.resolve())
            for p in protected):
         print(f"Not klasörü araştırma klasörleriyle çakışıyor: {Handler.notes}. [panel] notes ayarını değiştirin.")
         return 2
+    if any(log_dir.resolve().is_relative_to(p.resolve()) or p.resolve().is_relative_to(log_dir.resolve())
+           for p in protected + [Handler.notes]):
+        print(f"Günlük klasörü korunan klasörlerle çakışıyor: {log_dir}. [paths] logs ayarını değiştirin.")
+        return 2
+    Handler.log_path = log_dir / "panel.log"
+    Handler.bind_host = args.host
     Handler.port = args.port
     try:
         srv = ExclusiveServer((args.host, args.port), Handler)
