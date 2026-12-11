@@ -7,7 +7,8 @@ from ybs_asistan.cli import COMMANDS
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / ".claude" / "skills"
-EXPECTED = {"academic-search", "screen-papers", "resume-research", "panel-tasarimi"}
+EXPECTED = {"academic-search", "screen-papers", "resume-research", "panel-tasarimi",
+            "gunluk-kosu-baslatma", "yayin-revizyon-denetimi", "egitici-okuma-tasarimi"}
 THIRD_PARTY = {"frontend-design"}   # dış kaynaktan değiştirilmeden alındı; KAYNAK.md + LICENSE.txt zorunlu
 
 
@@ -15,8 +16,16 @@ def frontmatter(text: str) -> dict:
     assert text.startswith("---\n"), "ilk satır --- olmalı"
     block = text.split("\n---\n", 1)[0][4:]
     out = {}
+    folded = None                          # '>-' katlanmış blok skaleri: girintili satırlar tek boşlukla birleşir
     for line in block.splitlines():
+        if folded is not None and line.startswith("  "):
+            out[folded] = (out[folded] + " " + line.strip()).strip()
+            continue
+        folded = None
         key, sep, val = line.partition(": ")
+        if sep and val == ">-":
+            out[key], folded = "", key
+            continue
         assert sep, f"geçersiz satır: {line!r}"
         # düz YAML skalerleri: tırnakla başlamamalı, içinde ': ' veya ' #' olmamalı
         assert not val.startswith(('"', "'", "[", "{", "&", "*", "!", "|", ">")), line
