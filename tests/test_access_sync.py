@@ -115,21 +115,32 @@ class SyncFunctionTest(unittest.TestCase):
         db.sync_synthesis_access(self.conn, self.rid, path)
         self.assertEqual((self.levels()["A44"], self.levels()["A01"]), (None, "yalnizca_ozet"))
 
-    def test_package_path_prefers_verified_audit_manifest(self):
+    def test_package_path_uses_audit_manifest_and_checks_hash(self):
         import hashlib
         write_pkg(self.work, [{"aday_no": "A01", "durum": "kullanildi", "erisim_duzeyi": "tam_metin"}])
-        self.assertEqual(db.synthesis_package_path(self.work)[0], self.work / "kaynaklar.json")
+        self.assertEqual(db.synthesis_package_path(self.work)[:2], (self.work / "kaynaklar.json", None))
         pkt = self.work / "paket"
         pkt.mkdir()
         audited = write_pkg(pkt, [{"aday_no": "A01", "durum": "kullanildi", "erisim_duzeyi": "yalnizca_ozet"}])
-        man = {"paket_klasoru": str(pkt), "kaynaklar_json_sha256": hashlib.sha256(audited.read_bytes()).hexdigest()}
-        (self.work / "denetim_manifest.json").write_text(json.dumps(man), encoding="utf-8")
-        self.assertEqual(db.synthesis_package_path(self.work)[0], audited)
-        man["kaynaklar_json_sha256"] = "0" * 64                                           # bağ bozuk -> kök
-        (self.work / "denetim_manifest.json").write_text(json.dumps(man), encoding="utf-8")
-        path, label = db.synthesis_package_path(self.work)
-        self.assertEqual(path, self.work / "kaynaklar.json")
-        self.assertIn("doğrulanamadı", label)
+        sha = hashlib.sha256(audited.read_bytes()).hexdigest()
+        man = self.work / "denetim_manifest.json"
+        man.write_text(json.dumps({"paket_klasoru": str(pkt), "kaynaklar_json_sha256": sha}), encoding="utf-8")
+        path, exp, _ = db.synthesis_package_path(self.work)
+        self.assertEqual((path, exp), (audited, sha))
+        db.sync_synthesis_access(self.conn, self.rid, path, expected_sha256=exp)
+        self.assertEqual(self.levels()["A01"], "yalnizca_ozet")
+        write_pkg(pkt, [{"aday_no": "A01", "durum": "kullanildi", "erisim_duzeyi": "tam_metin"}])  # paket değişti
+        with self.assertRaisesRegex(ValueError, "SHA-256"):
+            db.sync_synthesis_access(self.conn, self.rid, path, expected_sha256=exp)
+        self.assertEqual(self.levels()["A01"], "yalnizca_ozet")
+        man.write_text("{bozuk", encoding="utf-8")                                        # köke düşülmez
+        with self.assertRaises(ValueError):
+            db.synthesis_package_path(self.work)
+
+    def test_non_string_durum_is_value_error(self):
+        path = write_pkg(self.work, [{"aday_no": "A01", "durum": [], "erisim_duzeyi": "tam_metin"}])
+        with self.assertRaises(ValueError):
+            db.sync_synthesis_access(self.conn, self.rid, path)
 
     def test_dry_run_writes_nothing(self):
         path = write_pkg(self.work, [{"aday_no": "A44", "durum": "kullanildi", "erisim_duzeyi": "yalnizca_ozet"}])
@@ -249,6 +260,11 @@ class CliTest(unittest.TestCase):
         self.assertEqual(schema(), (False, "3"))
         self.assertEqual(self.run_cli("sync-access")[0], 0)
         self.assertEqual(schema(), (True, str(db.SCHEMA_VERSION)))
+        with db.session(dbp) as c:                                                      # v2 sürümü: v4 sayılmaz
+            c.execute("ALTER TABLE sources DROP COLUMN synthesis_access_level")
+            c.execute("UPDATE meta SET value='2' WHERE key='schema_version'")
+        self.assertEqual(self.run_cli("sync-access")[0], 0)
+        self.assertEqual(schema(), (True, "2"))
         with db.session(dbp) as c:                                                      # sütun var, sürüm geride
             c.execute("UPDATE meta SET value='3' WHERE key='schema_version'")
         self.assertEqual(self.run_cli("sync-access")[0], 0)

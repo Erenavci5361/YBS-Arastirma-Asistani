@@ -27,8 +27,8 @@ Erişim düzeyi iki ayrı alandadır: `sources.access_level` keşif/`check-pages
 `sources.synthesis_access_level` ise sentezde kullanılan düzeydir (paketteki `erisim_duzeyi`; pakette olmayan veya
 hariç kaynakta boş). `advance <id> fetched|extracted` `work/<koşu>/kaynaklar.json`'dan, `publish <id>` denetim
 manifestinin hash ile doğrulanan paketinden eşitler; paket sentez kurallarına aykırıysa aşama/yayın yapılmaz ve
-DB değişmez. Eski koşular için ağsız, idempotent geri doldurma: `sync-access [koşu no ...] [--kuru]` (doğrulanan
-`denetim_manifest.json` varsa onun paketi, yoksa kök `kaynaklar.json`; `--kuru` salt okunur; `access_level` değişmez).
+DB değişmez. Eski koşular için ağsız, idempotent geri doldurma: `sync-access [koşu no ...] [--kuru]` (
+`denetim_manifest.json` varsa onun paketi SHA-256 doğrulanarak, yoksa kök `kaynaklar.json`; `--kuru` salt okunur; `access_level` değişmez).
 
 ## Yayımlanmış rapora denetimli revizyon (`publish-revision`)
 Tamamlanmış koşuda düzeltme gerekirse koşu yeniden açılmaz; ilk yayın ve denetim geçmişi korunur.

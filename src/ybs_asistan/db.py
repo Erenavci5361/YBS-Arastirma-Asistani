@@ -222,8 +222,9 @@ def ensure_synthesis_access_column(conn: sqlite3.Connection) -> bool:
             conn.execute("BEGIN")
         conn.execute(f"ALTER TABLE sources ADD COLUMN {SYNTHESIS_ACCESS_COLUMN}")
     if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='meta'").fetchone():
-        conn.execute("UPDATE meta SET value=? WHERE key='schema_version' AND CAST(value AS INTEGER) < ?",
-                     (str(SCHEMA_VERSION), SCHEMA_VERSION))
+        # yalnız v3 -> v4; daha eski şema (ör. llm_calls'sız v2) init_db ile tamamlanmadan v4 sayılmaz
+        conn.execute("UPDATE meta SET value=? WHERE key='schema_version' AND CAST(value AS INTEGER) = ?",
+                     (str(SCHEMA_VERSION), SCHEMA_VERSION - 1))
     return added
 
 
@@ -240,40 +241,47 @@ class AccessSync:
     unknown: list[str] = field(default_factory=list)      # pakette var, sources'ta yok (eklenmez)
 
 
-def synthesis_package_path(work_dir: Path) -> tuple[Path, str]:
-    """Sentezin dayandığı kaynaklar.json: work/<koşu>/denetim_manifest.json varsa ve gösterdiği paketin
-    kaynaklar.json'u manifestteki SHA-256 ile eşleşiyorsa o (denetlenip yayımlanan paket), yoksa
-    work/<koşu>/kaynaklar.json. (yol, açıklama) döndürür."""
-    import hashlib
+def synthesis_package_path(work_dir: Path) -> tuple[Path, str | None, str]:
+    """Sentezin dayandığı kaynaklar.json: (yol, beklenen SHA-256 | None, açıklama).
+
+    work/<koşu>/denetim_manifest.json varsa denetlenip yayımlanan paket odur: manifestteki paket_klasoru ve
+    kaynaklar_json_sha256 döner (hash okuma anında sync_synthesis_access içinde doğrulanır). Manifest okunamazsa
+    ValueError (kök dosyaya sessizce düşülmez). Manifest yoksa work/<koşu>/kaynaklar.json, hash beklentisi yok."""
     import json as _json
     work = Path(work_dir)
-    root = work / "kaynaklar.json"
     man_path = work / "denetim_manifest.json"
     if not man_path.is_file():
-        return root, "koşu kaynaklar.json"
+        return work / "kaynaklar.json", None, "koşu kaynaklar.json"
     try:
         man = _json.loads(man_path.read_bytes().decode("utf-8"))
-        pkg = Path(man["paket_klasoru"]) / "kaynaklar.json"
-        ok = hashlib.sha256(pkg.read_bytes()).hexdigest() == man["kaynaklar_json_sha256"]
-    except (OSError, UnicodeDecodeError, ValueError, KeyError, TypeError):
-        ok = False
-    if not ok:
-        return root, "koşu kaynaklar.json (denetim manifesti doğrulanamadı)"
-    return pkg, "denetim manifestindeki paket"
+        pkg, sha = Path(man["paket_klasoru"]) / "kaynaklar.json", man["kaynaklar_json_sha256"]
+    except (OSError, UnicodeDecodeError, ValueError, KeyError, TypeError) as exc:
+        raise ValueError(f"{man_path} okunamadı: {exc.__class__.__name__}") from None
+    if not isinstance(sha, str):
+        raise ValueError(f"{man_path}: kaynaklar_json_sha256 geçersiz.")
+    return pkg, sha, "denetim manifestindeki paket"
 
 
-def read_package_access(path: Path) -> dict[str, str | None]:
+def read_package_access(path: Path, expected_sha256: str | None = None) -> dict[str, str | None]:
     """kaynaklar.json -> {aday_no: erisim_duzeyi | None}. Sentez paketi kurallarıyla (synthesis.build_synthesis_task)
     aynı doğrulama: geçerli ve yinelenmeyen kimlik, bilinen durum; dahil kaynakta geçerli erişim düzeyi zorunlu,
     hariç kaynak None (sentezde kullanılmadı).
 
-    Paket biçiminde değilse PackageFormatError; kurala aykırı girdi varsa ValueError (hiçbir şey yazılmaz)."""
+    expected_sha256 verilirse dosya tek kez okunur ve AYNI baytların hash'i eşleşmezse ValueError (denetlenen paket
+    değişmiş). Paket biçiminde değilse PackageFormatError; kurala aykırı girdi varsa ValueError (hiçbir şey yazılmaz)."""
+    import hashlib
     import json as _json
     from .synthesis import EXCLUDED, ID_RX, INCLUDED
     try:
-        doc = _json.loads(Path(path).read_bytes().decode("utf-8"))
+        body = Path(path).read_bytes()
     except FileNotFoundError:
+        if expected_sha256 is not None:
+            raise ValueError(f"{path} yok (denetim manifestindeki paket).") from None
         raise PackageFormatError(f"{path} yok.") from None
+    if expected_sha256 is not None and hashlib.sha256(body).hexdigest() != expected_sha256.lower():
+        raise ValueError(f"{path}: SHA-256 denetim manifestiyle eşleşmiyor; denetlenen paket değişmiş.")
+    try:
+        doc = _json.loads(body.decode("utf-8"))
     except (UnicodeDecodeError, _json.JSONDecodeError) as exc:
         raise PackageFormatError(f"{path} okunamadı: {exc.__class__.__name__}") from None
     items = doc.get("kaynaklar") if isinstance(doc, dict) else None
@@ -287,6 +295,8 @@ def read_package_access(path: Path) -> dict[str, str | None]:
         if sid in out:
             raise ValueError(f"{path}: yinelenen kaynak kimliği: {sid}")
         durum, lvl = e.get("durum"), e.get("erisim_duzeyi")
+        if not isinstance(durum, str):
+            raise ValueError(f"{path}: {sid} için durum metin değil: {durum!r}")
         if durum in EXCLUDED:
             out[sid] = None
         elif durum in INCLUDED:
@@ -298,13 +308,14 @@ def read_package_access(path: Path) -> dict[str, str | None]:
     return out
 
 
-def sync_synthesis_access(conn, run_id: int, path: Path, dry_run: bool = False) -> AccessSync:
+def sync_synthesis_access(conn, run_id: int, path: Path, dry_run: bool = False,
+                          expected_sha256: str | None = None) -> AccessSync:
     """Paketteki son erişim düzeyini sources.synthesis_access_level'e yansıtır (ağsız, idempotent).
 
     Paket önce bütünüyle doğrulanır; hata varsa hiçbir şey (şema dahil) yazılmaz. Koşunun pakette olmayan veya
     hariç kaynakları NULL olur. access_level'e dokunulmaz; sources'ta olmayan dahil aday eklenmez, yalnız
     raporlanır. dry_run=True ise hiçbir şey yazılmaz (salt okunur bağlantıyla da çalışır)."""
-    levels = read_package_access(path)
+    levels = read_package_access(path, expected_sha256)
     if dry_run:
         has_col = "synthesis_access_level" in {r[1] for r in conn.execute("PRAGMA table_info(sources)")}
     else:

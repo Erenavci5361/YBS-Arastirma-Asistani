@@ -243,13 +243,13 @@ def _print_access_sync(res, run_id) -> None:
         print(f"  UYARI #{run_id} {code}: pakette dahil, sources tablosunda yok (eklenmedi).")
 
 
-def _sync_access(c, run, path: Path | None = None, strict: bool = False):
+def _sync_access(c, run, path: Path | None = None, strict: bool = False, sha256: str | None = None):
     """Paket -> sources.synthesis_access_level (commit çağıranın başarısına bağlı). (ok, sonuç|None) döndürür.
     Paket biçiminde değilse: strict=False uyarır ve sürer, strict=True durur. Kurala aykırı girdi varsa hiçbir
     şey yazılmaz ve ok=False (aşama/yayın yapılmaz)."""
     path = path or Path(run["work_dir"]) / "kaynaklar.json"
     try:
-        return True, db.sync_synthesis_access(c, run["id"], path)
+        return True, db.sync_synthesis_access(c, run["id"], path, expected_sha256=sha256)
     except db.PackageFormatError as exc:
         print(f"{'HATA' if strict else 'UYARI'}: sentez erişim düzeyi eşitlenmedi ({exc}).")
         return not strict, None
@@ -275,9 +275,9 @@ def cmd_sync_access(s, args) -> int:
                 print(f"#{rid}: koşu bulunamadı.")
                 errors += 1
                 continue
-            path, label = db.synthesis_package_path(Path(run["work_dir"]))
             try:
-                res = db.sync_synthesis_access(c, rid, path, dry_run=args.kuru)
+                path, sha, label = db.synthesis_package_path(Path(run["work_dir"]))
+                res = db.sync_synthesis_access(c, rid, path, dry_run=args.kuru, expected_sha256=sha)
             except db.PackageFormatError as exc:
                 print(f"#{rid}: atlandı ({exc})")
                 continue
@@ -500,8 +500,9 @@ def cmd_publish(s, args) -> int:
             print(f"Süreç eki doğrulanamadı; yayın yapılmadı: {exc}")
             return 1
         # sentez erişim düzeyi, kapıda hash ile doğrulanan (denetlenen) paketten eşitlenir
-        pkg = Path(json.loads(chk.manifest_bytes.decode("utf-8"))["paket_klasoru"]) / "kaynaklar.json"
-        ok, synced = _sync_access(c, run, pkg, strict=True)
+        man = json.loads(chk.manifest_bytes.decode("utf-8"))
+        ok, synced = _sync_access(c, run, Path(man["paket_klasoru"]) / "kaynaklar.json", strict=True,
+                                  sha256=man["kaynaklar_json_sha256"])   # aynı baytlar hem hash hem ayrıştırma
         if not ok:
             print("Yayın yapılmadı.")
             return 1
