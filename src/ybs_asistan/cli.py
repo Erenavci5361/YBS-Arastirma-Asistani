@@ -98,6 +98,8 @@ def _secim_kosu_toml(plan: dict) -> str:
                  f"secim_kaydi = {_toml_deger(plan['secim_kaydi'])}",
                  f"secim_sha256 = {_toml_deger(plan['secim_sha256'])}",
                  f"secim_revizyon = {int(plan['secim_revizyon'])}",
+                 "# Açılışı kim başlattı: elle (new-run --secim) veya isci_onayi (başlatıcı onayı).",
+                 f"acilis = {_toml_deger(plan.get('acilis', 'elle'))}",
                  "# Bu koşuya özgü daraltmalar (sözleşmeyi gevşetemez):",
                  "yil_araligi = [2015, 2026]",
                  f"dahil_olcutleri = {_toml_deger(plan['dahil'])}",
@@ -105,20 +107,11 @@ def _secim_kosu_toml(plan: dict) -> str:
     return "\n".join(satirlar) + "\n"
 
 
-def _new_run_secim(s, args) -> int:
-    """new-run --secim <tarih>: başlık, slug, anahtar sözcükler, soru ve tarih seçim kaydından gelir."""
-    import sqlite3
+def secim_acici(s):
+    """konu_secimi.kosu_ac için `ac(plan) -> (run_id, work_dir)`: kosu.toml + DB koşusu (tarih kilidi altında
+    çağrılır). new-run --secim ve arka plan işçisi onayı (isci --onayla) aynı açılış yolunu paylaşır."""
     import tomllib
     from . import konu_secimi as ks
-    tarih = args.secim
-    fazla = [ad for ad, v in (("--title", args.title), ("--slug", args.slug), ("--kw-tr", args.kw_tr),
-                              ("--kw-en", args.kw_en)) if v]
-    if fazla:
-        print(f"--secim ile {', '.join(fazla)} verilemez: bu alanlar seçim kaydından alınır. Koşu açılmadı.")
-        return 1
-    if args.date and args.date != tarih:
-        print(f"--date ({args.date}) seçim tarihiyle ({tarih}) aynı olmalı; koşu açılmadı.")
-        return 1
 
     def ac(plan: dict):
         work = s.paths.work / f"{plan['tarih']}_{plan['slug']}"
@@ -131,18 +124,28 @@ def _new_run_secim(s, args) -> int:
                                        "koşu açılmadı, kayıt değişmedi.")
             run = (c.execute("SELECT id FROM runs WHERE topic_id=? AND run_date=?", (t["id"], plan["tarih"]))
                    .fetchone() if t else None)
+        if run is not None and not kosu.exists():
+            # Açılış sırası kosu.toml -> DB olduğundan seçimden açılmış koşunun kosu.toml'u hep vardır. Olmaması,
+            # koşunun elle açıldığını (veya dosyanın silindiğini) gösterir: seçimden üretip devralma.
+            raise ks.KosuCakismasi(f"Koşu #{run['id']} DB'de var ama {work.name}/kosu.toml yok; seçime bağlı "
+                                   "olduğu kanıtlanamıyor. Koşu açılmadı, kayıt değişmedi; elle incelenmeli.")
         yaz = True
         if kosu.exists():
             try:
                 with kosu.open("rb") as fh:
                     mevcut = tomllib.load(fh)
-            except (OSError, tomllib.TOMLDecodeError) as exc:
+            except (OSError, ValueError) as exc:          # ValueError: TOMLDecodeError ve UnicodeDecodeError
                 raise ks.KosuCakismasi(f"{kosu} okunamadı ({type(exc).__name__}); koşu açılmadı.") from exc
             if mevcut.get("secim_kaydi") != plan["secim_kaydi"]:
                 raise ks.KosuCakismasi(f"{work.name}/kosu.toml zaten var ve bu seçim kaydına bağlı değil (elle "
                                        "'new-run --title' ile açılmış olabilir). Koşu açılmadı, kayıt değişmedi.")
             if mevcut.get("secim_sha256") == plan["secim_sha256"]:
                 yaz = False                  # yarıda kalan önceki deneme: aynı kayıttan yazılmış
+                plan["acilis_kaynagi"] = mevcut.get("acilis", "elle")
+                if plan["acilis_kaynagi"] == "isci_onayi" and plan.get("acilis") != "isci_onayi":
+                    raise ks.KosuCakismasi(f"{work.name}: işçi onayıyla başlayan açılış yarım kalmış. Elle "
+                                           "tamamlanmadı (işçi yetkisi kaybolmasın); başlatıcıdan aynı onayı "
+                                           f"yeniden verin: 'isci --onayla --tarih {plan['tarih']} ...'.")
             elif run is not None:
                 raise ks.KosuCakismasi(f"Koşu #{run['id']} açık, ancak kosu.toml seçim kaydının başka bir "
                                        "revizyonuna bağlı; elle incelenmeli. Kayıt değişmedi.")
@@ -151,6 +154,7 @@ def _new_run_secim(s, args) -> int:
             tmp = kosu.with_name(".kosu.toml.tmp")
             tmp.write_text(_secim_kosu_toml(plan), encoding="utf-8", newline="\n")
             os.replace(tmp, kosu)
+            plan["acilis_kaynagi"] = plan.get("acilis", "elle")
         with db.session(s.paths.state_db) as c:
             tid = db.upsert_topic(c, plan["slug"], plan["baslik"], "; ".join(plan["anahtar_tr"]),
                                   "; ".join(plan["anahtar_en"]))
@@ -161,6 +165,23 @@ def _new_run_secim(s, args) -> int:
                                   f"sha256 {plan['secim_sha256'][:12]}…)")
         return rid, work
 
+    return ac
+
+
+def _new_run_secim(s, args) -> int:
+    """new-run --secim <tarih>: başlık, slug, anahtar sözcükler, soru ve tarih seçim kaydından gelir."""
+    import sqlite3
+    from . import konu_secimi as ks
+    tarih = args.secim
+    fazla = [ad for ad, v in (("--title", args.title), ("--slug", args.slug), ("--kw-tr", args.kw_tr),
+                              ("--kw-en", args.kw_en)) if v]
+    if fazla:
+        print(f"--secim ile {', '.join(fazla)} verilemez: bu alanlar seçim kaydından alınır. Koşu açılmadı.")
+        return 1
+    if args.date and args.date != tarih:
+        print(f"--date ({args.date}) seçim tarihiyle ({tarih}) aynı olmalı; koşu açılmadı.")
+        return 1
+    ac = secim_acici(s)
     try:
         kayit, bag, yeni = ks.kosu_ac(s, tarih, ac)
     except ks.GorunumHatasi as exc:
@@ -203,11 +224,34 @@ def cmd_new_run(s, args) -> int:
         print("new-run: --title veya --secim YYYY-MM-DD gerekli.")
         return 1
     run_date = args.date or today(s.timezone)
+    from . import konu_secimi as ks
+    try:
+        # Seçimden açılış (new-run --secim / isci --onayla) ile aynı tarih kilidi: çakışma kontrolü ile DB yazımı
+        # arasına elle açılan koşu giremez.
+        with ks.tarih_kilidi(s, run_date):
+            return _new_run_elle(s, args, run_date)
+    except ks.SecimHatasi as exc:
+        print(f"{exc} Koşu açılmadı.")
+        return 1
+
+
+def _new_run_elle(s, args, run_date: str) -> int:
     slug = args.slug or slugify(args.title)
     work = s.paths.work / f"{run_date}_{slug}"
     work.mkdir(parents=True, exist_ok=True)
     kosu = work / "kosu.toml"
-    if not kosu.exists():
+    if kosu.exists():
+        try:
+            secime_bagli = "secim_kaydi" in kosu.read_text(encoding="utf-8")
+        except (OSError, ValueError):
+            secime_bagli = True
+        if secime_bagli:
+            # Seçimden (elle --secim veya işçi onayı) başlamış, belki yarım kalmış açılış: elle devralınmaz.
+            print(f"{work.name}/kosu.toml bir konu seçim kaydına bağlı (seçimden açılış başlamış). Elle koşu "
+                  f"açılmadı. Açılış işçi onayıyla başladıysa başlatıcıdan aynı onayı yeniden verin; elle "
+                  f"başladıysa 'new-run --secim {run_date}' ile sürdürün.")
+            return 2
+    else:
         kosu.write_text(
             f'baslik = "{args.title}"\nslug = "{slug}"\ntarih = "{run_date}"\n'
             f'anahtar_tr = "{args.kw_tr}"\nanahtar_en = "{args.kw_en}"\n'
@@ -1020,7 +1064,25 @@ def build_parser() -> argparse.ArgumentParser:
     srn.add_argument("manifest", help="synthesis-export ile üretilen manifest.json")
     srn.add_argument("--gercek", action="store_true", help="tek gerçek sağlayıcı çağrısı (ayrıca onay ister)")
     srn.add_argument("--cikti-adi", help="work/<koşu>/sentez_calismalari/ altındaki yeni dizin adı (varsayılan: UTC zaman)")
+    isc = sub.add_parser("isci", help="arka plan işçisi: --plan (salt okunur karar), --sec (konu seçimi), "
+                                      "--onayla (kullanıcı onayıyla koşu aç); çıktı JSON")
+    kip = isc.add_mutually_exclusive_group(required=True)
+    kip.add_argument("--plan", action="store_true",
+                     help="salt okunur: yarın için iş var mı? (seçim, koşu, DB içeriği, kilit veya günlük yazmaz)")
+    kip.add_argument("--sec", action="store_true", help="kayıt yoksa otomatik konu seç (koşu açmaz, onay sayılmaz)")
+    kip.add_argument("--calistir", action="store_true",
+                     help="yetkili koşuyu aday toplamaya kadar yürüt (ağ: OpenAlex/Crossref); elemede durur")
+    kip.add_argument("--onayla", action="store_true",
+                     help="başlatıcıda gösterilen seçimi onayla: koşuyu aç ve işçiye eleme kapısına kadar yetki ver")
+    isc.add_argument("--tarih", help="YYYY-MM-DD (varsayılan: yarın, Europe/Istanbul; --onayla için zorunlu)")
+    isc.add_argument("--revizyon", type=int, help="--onayla: gösterilen seçim revizyonu")
+    isc.add_argument("--sha256", help="--onayla: gösterilen seçim kaydının SHA-256 değeri")
     return p
+
+
+def cmd_isci(s, args) -> int:
+    from .isci import cmd_isci as _cmd
+    return _cmd(s, args)
 
 
 COMMANDS = {
@@ -1028,7 +1090,7 @@ COMMANDS = {
     "resume": cmd_resume, "advance": cmd_advance, "approve": cmd_approve, "publish": cmd_publish, "publish-revision": cmd_publish_revision, "ingest": cmd_ingest,
     "reopen": cmd_reopen, "set-title": cmd_set_title, "assess": cmd_assess, "check-pages": cmd_check_pages, "discover": cmd_discover, "enrich": cmd_enrich, "render": cmd_render, "verify-raw": cmd_verify_raw, "sync-access": cmd_sync_access, "budget": cmd_budget,
     "fetch-extract": cmd_fetch_extract, "audit-export": cmd_audit_export, "run-pipeline": cmd_run_pipeline, "synthesis-preview": cmd_synthesis_preview, "synthesis-export": cmd_synthesis_export,
-    "synthesis-check": cmd_synthesis_check, "synthesis-run": cmd_synthesis_run,
+    "synthesis-check": cmd_synthesis_check, "synthesis-run": cmd_synthesis_run, "isci": cmd_isci,
 }
 
 

@@ -32,3 +32,7 @@ secrets*
 
 # Kökte oluşan yerel tarayıcı/Chromium hata günlüğü (Git'e girmez)
 /debug.log
+# konu seçimi sıra kilidi (OS kilidi; içerik yok)
+plans/.konu_secimi.kilit
+# arka plan işçisinin tek örnek kilidi (OS kilidi)
+state/isci.kilit

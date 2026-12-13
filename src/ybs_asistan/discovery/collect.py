@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import tomllib
 from datetime import datetime
 from pathlib import Path
@@ -80,6 +81,13 @@ def _merge(base: dict, extra: dict) -> None:
 
 
 QUERY_KEYS = ("servis", "ifade", "alan", "yil", "adet", "ek_filtre")
+
+
+def _atomik_yaz(p: Path, veri) -> None:
+    """JSON'u geçici dosyaya yazıp os.replace ile yayımlar: kesintide yarım dosya kalmaz."""
+    tmp = p.with_name(f".{p.name}.tmp")
+    tmp.write_text(json.dumps(veri, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp, p)
 
 
 def _previous_entries(work: Path) -> dict[str, dict]:
@@ -263,8 +271,8 @@ def discover(work: Path, raw_dir: Path, run_date: str, tz: str, budget: dict, ma
                onbellekten=sum(1 for e in log["sorgular"] if e.get("onbellek")), tekil_kayit=unique_total,
                havuza_alinan=len(candidates), havuz_disi=0, yeni_kimlik=registry["_yeni"],
                tekrar_birlesen=sum(len(r) for _, r in per_query) - unique_total)
-    (work / "adaylar.json").write_text(json.dumps(candidates, ensure_ascii=False, indent=2), encoding="utf-8")
-    (work / "tarama_kaydi.json").write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
+    _atomik_yaz(work / "adaylar.json", candidates)
+    _atomik_yaz(work / "tarama_kaydi.json", log)
     return log
 
 
@@ -301,7 +309,7 @@ def assign_stable_ids(work: Path, order: list[str], merged: dict[str, dict], whe
             nxt += 1
             new += 1
         rec["aday_no"] = reg["kayitlar"][k]["id"]
-    f.write_text(json.dumps(reg, ensure_ascii=False, indent=2), encoding="utf-8")
+    _atomik_yaz(f, reg)
     reg["_yeni"] = new
     return reg
 
@@ -392,7 +400,13 @@ def enrich(work: Path, raw_dir: Path, run_date: str, tz: str, mailto: str = "", 
                     rec["abstract"], rec["abstract_source"] = cr["abstract"], "crossref"
             except http.HttpError as exc:
                 v["crossref"] = {"bulundu": False, "hata": str(exc)}
-                dl["hatalar"].append(f"{rec['aday_no']} crossref: {exc}")
+                if exc.status == 404:
+                    # Kalıcı sonuç: DOI Crossref'te kayıtlı değil. Aday için kayda geçer, taramayı bloke etmez
+                    # (hakemlilik/künye eleme adımında bu bilgiyle değerlendirilir).
+                    v["crossref"]["kalici"] = True
+                    dl.setdefault("bulunamayan", []).append(f"{rec['aday_no']} crossref 404: {rec['doi']}")
+                else:
+                    dl["hatalar"].append(f"{rec['aday_no']} crossref: {exc}")
         # 2) DOAJ dergi kaydı (hakem süreci beyanı)
         doaj_rec = None
         for issn in rec.get("issn") or []:
@@ -403,9 +417,10 @@ def enrich(work: Path, raw_dir: Path, run_date: str, tz: str, mailto: str = "", 
                     if doaj_cache[issn]:
                         _store_raw(raw_dir, run_date, f"doaj_{issn}.json", resp)
                 except http.HttpError as exc:
-                    doaj_cache[issn] = None
+                    # Geçici ağ hatası önbelleğe yazılmaz: sonraki enrich bu ISSN'i yeniden sorgular.
                     dl["hatalar"].append(f"{rec['aday_no']} doaj {issn}: {exc}")
-            if doaj_cache[issn]:
+                    continue
+            if doaj_cache.get(issn):
                 doaj_rec = doaj_cache[issn]
                 break
         v["doaj_kaydi"] = bool(doaj_rec)
@@ -447,7 +462,7 @@ def enrich(work: Path, raw_dir: Path, run_date: str, tz: str, mailto: str = "", 
                 rec["access_note"] = "Açık erişim tam metin bulunamadı (OpenAlex: kapalı/bilinmiyor)."
         rec["dogrulama"] = v
     dl["bitis"] = now_local(tz)
-    cache_file.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
-    (work / "adaylar.json").write_text(json.dumps(cands, ensure_ascii=False, indent=2), encoding="utf-8")
-    (work / "tarama_kaydi.json").write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
+    _atomik_yaz(cache_file, cache)
+    _atomik_yaz(work / "adaylar.json", cands)
+    _atomik_yaz(work / "tarama_kaydi.json", log)
     return cands

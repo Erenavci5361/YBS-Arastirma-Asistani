@@ -62,6 +62,10 @@ class KosuCakismasi(SecimHatasi):
     yazılmaz; hangisinin geçerli olduğuna kullanıcı karar verir (CLI çıkış 2)."""
 
 
+class EskiOnay(SecimHatasi):
+    """Onay, gösterilen seçimin artık güncel olmayan bir revizyonuna/baytlarına ait; hiçbir şey yazılmaz."""
+
+
 class GorunumHatasi(SecimHatasi):
     """Karar JSON'a kaydedildi, ancak .md görünümü yazılamadı (sonraki goster/sec JSON'dan yeniler)."""
 
@@ -194,7 +198,7 @@ class Baglam:
             self.erisilemedi("iş durumu veritabanı", yol, "dosya bulunamadı (henüz koşu yok olabilir)")
             return
         try:
-            c = sqlite3.connect(f"file:{yol.as_posix()}?mode=ro", uri=True)
+            c = sqlite3.connect(f"{yol.resolve().as_uri()}?mode=ro", uri=True)
             try:
                 rows = c.execute("SELECT t.slug, t.title, t.keywords_tr, t.keywords_en, r.id, r.run_date, r.status "
                                  "FROM topics t LEFT JOIN runs r ON r.topic_id=t.id ORDER BY r.run_date").fetchall()
@@ -416,31 +420,148 @@ def kayit_oku(s, tarih: str) -> dict | None:
         raise SecimHatasi(f"{p.name} bozuk; elle incelenmeli, üzerine yazılmadı ({exc}).") from exc
 
 
+def _pid_yasiyor(pid: int) -> bool:
+    """Süreç hâlâ çalışıyor mu? Emin olunamazsa True (kilit korunur)."""
+    if pid <= 0:
+        return True
+    if os.name == "nt":
+        import ctypes
+        k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        h = k32.OpenProcess(0x1000, False, pid)          # PROCESS_QUERY_LIMITED_INFORMATION
+        if not h:
+            return ctypes.get_last_error() != 87          # 87 ERROR_INVALID_PARAMETER: böyle süreç yok
+        try:
+            kod = ctypes.c_ulong()
+            if not k32.GetExitCodeProcess(h, ctypes.byref(kod)):
+                return True
+            return kod.value == 259                       # STILL_ACTIVE
+        finally:
+            k32.CloseHandle(h)
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except OSError:
+        return True
+    return True
+
+
+@contextmanager
+def _sira_kilidi(s):
+    """Tarih kilidi dosyalarının OLUŞTURULMASI, SİLİNMESİ ve bayat kilit devralma işlemlerini sıralayan işletim
+    sistemi kilidi (msvcrt/fcntl; süreç ölünce OS kendiliğinden bırakır). Yalnız bu kısa işlemler süresince
+    tutulur. Böylece devralanın "sahibi oku -> ölü mü -> sil" adımları arasına başka bir sürecin kilit bırakması
+    veya yeni kilit alması giremez ve canlı bir kilit asla silinmez. Dosya plans/.konu_secimi.kilit'tir, silinmez."""
+    yol = secim_dizini(s).parent / ".konu_secimi.kilit"
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(yol, os.O_CREAT | os.O_RDWR)
+    try:
+        son = time.monotonic() + KILIT_BEKLEME
+        while True:
+            try:
+                if os.name == "nt":
+                    import msvcrt
+                    os.lseek(fd, 0, os.SEEK_SET)
+                    msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+                else:
+                    import fcntl
+                    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except OSError:
+                if time.monotonic() >= son:
+                    raise SecimHatasi(f"{yol.name} sıra kilidi {KILIT_BEKLEME:g} sn içinde alınamadı.") from None
+                time.sleep(0.005)
+        try:
+            yield
+        finally:
+            if os.name == "nt":
+                import msvcrt
+                os.lseek(fd, 0, os.SEEK_SET)
+                msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(fd, fcntl.LOCK_UN)
+    finally:
+        os.close(fd)
+
+
+def _bayat_kilidi_kaldir(p: Path) -> bool:
+    """Kilit dosyasındaki PID ölü bir sürece aitse (zorla sonlanmış işlem) kilidi kaldırır; yaşa bakılmaz.
+    ÇAĞIRAN _sira_kilidi'ni tutar: okuma, canlılık kontrolü ve silme bölünmez."""
+    try:
+        icerik = p.read_text(encoding="ascii").strip()
+    except (OSError, ValueError):
+        return False
+    # Oluşturma + PID yazımı sıra kilidi altında tek adımdır; sıra kilidi altında BOŞ görülen dosya, yazımı yarıda
+    # kalmış (disk dolu / süreç kesildi) bir denemedir ve güvenle kaldırılır. Okunamayan içerik korunur.
+    if icerik:
+        try:
+            pid = int(icerik)
+        except ValueError:
+            return False
+        if _pid_yasiyor(pid):
+            return False
+    try:
+        os.unlink(p)
+    except OSError:
+        return False
+    return True
+
+
 @contextmanager
 def tarih_kilidi(s, tarih: str):
-    """Tarih başına yazım kilidi (O_EXCL kilit dosyası). Oku-değiştir-yaz ve JSON+Markdown çifti bu kilit altında
-    yapılır; böylece eşzamanlı güncellemede son kaydedilen karar hem JSON'da hem .md görünümünde aynıdır."""
+    """Tarih başına yazım kilidi (O_EXCL kilit dosyası, içinde sahibin PID'i). Oku-değiştir-yaz ve JSON+Markdown
+    çifti bu kilit altında yapılır. Zorla sonlanmış sürecin kilidi (PID ölü) sıra kilidi altında devralınır."""
     p = kayit_yolu(s, tarih).with_name(f".{tarih}.lock")
     p.parent.mkdir(parents=True, exist_ok=True)
     son = time.monotonic() + KILIT_BEKLEME
+    sonraki_bayat = 0.0                   # ölü sahip kontrolü: ilk çakışmada, sonra en çok saniyede bir
     while True:
-        try:
-            fd = os.open(p, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-            break
-        except FileExistsError:
-            if time.monotonic() >= son:
-                raise SecimHatasi(f"{p.name} kilidi {KILIT_BEKLEME:g} sn içinde alınamadı; başka bir seçim yazımı "
-                                  "sürüyor olabilir. Çalışan işlem yoksa kilit dosyasını inceleyip kaldırın.") from None
-            time.sleep(0.02)
+        with _sira_kilidi(s):
+            try:
+                fd = os.open(p, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            except (FileExistsError, PermissionError):   # Windows: silinmekte olan dosya PermissionError verir
+                simdi = time.monotonic()
+                if simdi >= sonraki_bayat:
+                    sonraki_bayat = simdi + 1.0
+                    if _bayat_kilidi_kaldir(p):
+                        continue
+            else:
+                try:
+                    try:
+                        os.write(fd, f"{os.getpid()}\n".encode())
+                    finally:
+                        os.close(fd)
+                except OSError as exc:       # PID yazılamadı: boş kilit dosyası bırakma
+                    _kilit_sil(p)
+                    raise SecimHatasi(f"{p.name} kilidi yazılamadı ({type(exc).__name__}: {exc}); "
+                                      "hiçbir şey yazılmadı.") from exc
+                break
+        if time.monotonic() >= son:
+            raise SecimHatasi(f"{p.name} kilidi {KILIT_BEKLEME:g} sn içinde alınamadı; başka bir seçim yazımı "
+                              "sürüyor olabilir. Çalışan işlem yoksa kilit dosyasını inceleyip kaldırın.")
+        time.sleep(0.02)
     try:
-        os.write(fd, f"{os.getpid()}\n".encode())
-        os.close(fd)
         yield
     finally:
+        with _sira_kilidi(s):
+            _kilit_sil(p)
+
+
+def _kilit_sil(p: Path) -> None:
+    """Windows'ta başka bir süreç dosyayı kısa süre açık tutabilir (paylaşım ihlali); silme birkaç kez denenir
+    ki kilit diskte kalıp sonraki çalıştırmaları bekletmesin."""
+    son = time.monotonic() + 2.0
+    while True:
         try:
             os.unlink(p)
+            return
         except FileNotFoundError:
-            pass
+            return
+        except PermissionError:
+            if time.monotonic() >= son:
+                raise
+            time.sleep(0.01)
 
 
 def _md_yaz(p: Path, kayit: dict) -> None:
@@ -550,13 +671,14 @@ def acik_kosular(s, tarih: str) -> list[dict]:
     yol = s.paths.state_db
     if not yol.exists():
         return []
-    c = sqlite3.connect(f"file:{yol.as_posix()}?mode=ro", uri=True)
+    c = sqlite3.connect(f"{yol.resolve().as_uri()}?mode=ro", uri=True)
     try:
-        rows = c.execute("SELECT r.id, t.title, t.slug FROM runs r JOIN topics t ON t.id=r.topic_id "
+        # LEFT JOIN: konu satırı eksik koşu da görünür (boş başlık -> seçimle çakışır, ikinci koşu açılmaz).
+        rows = c.execute("SELECT r.id, t.title, t.slug FROM runs r LEFT JOIN topics t ON t.id=r.topic_id "
                          "WHERE r.run_date=? ORDER BY r.id", (tarih,)).fetchall()
     finally:
         c.close()
-    return [{"id": rid, "baslik": title, "slug": slug} for rid, title, slug in rows]
+    return [{"id": rid, "baslik": title or "", "slug": slug} for rid, title, slug in rows]
 
 
 def kosu_acik_mi(s, tarih: str) -> list[str]:
@@ -671,13 +793,18 @@ def _kullanici_belirle(s, tarih, baslik, soru, gerekce, konu_id, kw_tr, kw_en) -
 
 
 # ---------------------------------------------------------------- seçimden koşu açma (new-run --secim)
-def kosu_ac(s, tarih: str, ac) -> tuple[dict, dict, bool]:
+def kosu_ac(s, tarih: str, ac, beklenen: tuple[int, str] | None = None,
+            onay: dict | None = None) -> tuple[dict, dict, bool]:
     """Kaydedilmiş seçimden koşu açar ve kaydı o koşuya bağlayıp kilitler. Döner: (kayıt, koşu bağı, yeni_mi).
 
     `ac(plan) -> (run_id, work_dir)` kosu.toml'u ve DB koşusunu oluşturur (cli.py); bu fonksiyon tarih kilidini
     tutar ve seçim kaydına yalnız kendisi yazar. Sıra: kosu.toml → DB → kayıt bağı. Yarıda kesilirse yeniden
     çalıştırma aynı koşuyu bulur (DB benzersizliği + kosu.toml'daki SHA-256) ve yalnız eksik bağı tamamlar.
-    Kayıt zaten bağlıysa hiçbir şey yazılmaz (yeniden deneme / eşzamanlı çağrı ikinci koşu açmaz)."""
+    Kayıt zaten bağlıysa hiçbir şey yazılmaz (yeniden deneme / eşzamanlı çağrı ikinci koşu açmaz).
+
+    `beklenen=(revizyon, sha256)`: kullanıcının gördüğü seçimin kimliği (arka plan işçisi onayı). Kilit altında
+    yeniden okunan kayıt bununla eşleşmezse `EskiOnay`; kayıt zaten bağlıysa bağın açılış kimliğiyle eşleşmeli.
+    `onay`: bağa `isci_onayi` olarak aynı atomik yazımla eklenir (işçinin eleme kapısına kadar devam yetkisi)."""
     with tarih_kilidi(s, tarih):
         p = kayit_yolu(s, tarih)
         try:
@@ -692,6 +819,14 @@ def kosu_ac(s, tarih: str, ac) -> tuple[dict, dict, bool]:
             raise SecimHatasi(f"{p.name} bozuk; elle incelenmeli, koşu açılmadı ({type(exc).__name__}).") from exc
         if kayit.get("tarih") != tarih:
             raise SecimHatasi(f"{p.name} içindeki tarih ({kayit.get('tarih')!r}) dosya adıyla uyuşmuyor; koşu açılmadı.")
+        if beklenen is not None:
+            b_rev, b_sha = beklenen
+            bag0 = kayit.get("kosu")
+            kimlik = ((bag0.get("kayit_revizyon"), bag0.get("kayit_sha256")) if isinstance(bag0, dict)
+                      else (kayit.get("revizyon", 1), hashlib.sha256(ham).hexdigest()))
+            if kimlik != (b_rev, b_sha):
+                raise EskiOnay(f"Onay güncel değil: gösterilen seçim revizyon {b_rev}, ancak kayıt değişmiş "
+                               f"(şu an revizyon {kimlik[0]}). Koşu açılmadı; güncel seçimi yeniden onaylayın.")
         if kayit.get("kosu"):
             return kayit, kayit["kosu"], False
         baslik = (secim.get("baslik") or "").strip()
@@ -701,7 +836,13 @@ def kosu_ac(s, tarih: str, ac) -> tuple[dict, dict, bool]:
         if not soru:
             raise SecimHatasi("Seçim kaydında araştırma sorusu yok (belirtilmemiş); koşu açılmadı. "
                               "'belirle --soru ...' ile soruyu ekleyin.")
-        _, cakisan = kosu_cakismalari(s, tarih, kayit)
+        kosular, cakisan = kosu_cakismalari(s, tarih, kayit)
+        baska_slug = [x for x in kosular if x not in cakisan and x["slug"] != slugify(baslik)]
+        if baska_slug:
+            raise KosuCakismasi(
+                f"ÇAKIŞMA: {tarih} seçimi '{baslik}' ile aynı başlıklı koşu başka kısa adla açılmış ("
+                + "; ".join(f"koşu #{x['id']}: {x['slug']}" for x in baska_slug)
+                + "). Koşu açılmadı, kayıt değişmedi; elle incelenmeli.")
         if cakisan:
             raise KosuCakismasi(
                 f"ÇAKIŞMA: {tarih} seçimi '{baslik}', ancak aynı tarihte farklı konulu koşu açık ("
@@ -713,9 +854,15 @@ def kosu_ac(s, tarih: str, ac) -> tuple[dict, dict, bool]:
                 "dahil": _liste(secim.get("dahil")), "haric": _liste(secim.get("haric")),
                 "secim_kaydi": _goreli(p, s.root), "secim_sha256": hashlib.sha256(ham).hexdigest(),
                 "secim_revizyon": revizyon}
+        if onay:
+            plan["acilis"] = "isci_onayi"
         run_id, work = ac(plan)
         bag = {"run_id": run_id, "work_dir": _goreli(Path(work), s.root), "kayit_sha256": plan["secim_sha256"],
                "kayit_revizyon": revizyon, "acilis": _zaman()}
+        # Yetki yalnız açılışı işçi onayının başlattığı koşuya: yarım kalmış ELLE açılış (new-run --secim)
+        # eski ekrandan gelen onayla tamamlanırsa bağ yazılır ama yetki verilmez (ac, kosu.toml'daki acilis'i döner).
+        if onay and plan.get("acilis_kaynagi") == "isci_onayi":
+            bag["isci_onayi"] = dict(onay, zaman=bag["acilis"])
         yeni = dict(kayit, kosu=bag, revizyon=revizyon + 1)
         yeni["gecmis"] = list(kayit.get("gecmis", [])) + [
             {"zaman": bag["acilis"], "olay": "kosu_acildi", "onceki": baslik, "yeni": f"koşu #{run_id} (kilitli)"}]

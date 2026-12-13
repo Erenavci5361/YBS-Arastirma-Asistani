@@ -464,7 +464,8 @@ class KonuSecimiTest(unittest.TestCase):
         from unittest import mock
         d = self.home / "plans" / "konu_secimleri"
         d.mkdir(parents=True)
-        (d / f".{TARIH}.lock").write_text("999\n", encoding="utf-8")
+        # Canlı bir sürecin kilidi (ölü sürecin kilidi artık devralınır; bkz. test_isci)
+        (d / f".{TARIH}.lock").write_text(f"{os.getpid()}\n", encoding="utf-8")
         with mock.patch.object(ks, "KILIT_BEKLEME", 0.1):
             code, out = self.run_cli("belirle", "--tarih", TARIH, "--baslik", "X", "--soru", "X?")
         self.assertEqual(code, 1)
