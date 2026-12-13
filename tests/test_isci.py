@@ -1094,5 +1094,27 @@ class DoajGeciciHataTest(unittest.TestCase):
             self.assertFalse(aday["dogrulama"]["crossref"]["bulundu"])
 
 
+
+class GuvenliUrlTest(unittest.TestCase):
+    """Koşu #8 gerçek denemesinde enrich'i düşüren URL (boşluklu yayıncı PDF bağlantısı)."""
+
+    def test_bosluklu_url_kodlanir(self):
+        from ybs_asistan.discovery import http
+        u = "https://ornek.org/get/JAFM/VOL. 12 NO. 1 2026/Digital Transformation 473-492.pdf"
+        self.assertEqual(http.guvenli_url(u),
+                         "https://ornek.org/get/JAFM/VOL.%2012%20NO.%201%202026/Digital%20Transformation%20473-492.pdf")
+
+    def test_mevcut_kacis_ve_sorgu_korunur(self):
+        from ybs_asistan.discovery import http
+        u = "https://ornek.org/a%20b/c.pdf?x=1&y=a%2Fb"
+        self.assertEqual(http.guvenli_url(u), u)
+
+    def test_gecersiz_url_httperror_olur(self):
+        from ybs_asistan.discovery import collect
+        r = collect.check_link("bozuk adres")
+        self.assertIn("hata", r)
+        self.assertIsNone(r["http"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,7 @@
 """Küçük HTTP istemcisi (yalnız standart kütüphane): oran sınırı, 429 geri çekilmesi, zaman aşımı."""
 from __future__ import annotations
 
+import http.client as http_client
 import json
 import time
 import urllib.error
@@ -53,16 +54,29 @@ def build_url(base: str, params: dict) -> str:
     return f"{base}?{urllib.parse.urlencode(clean)}" if clean else base
 
 
+def guvenli_url(url: str) -> str:
+    """Dış kaynaktan gelen URL'deki boşluk/denetim karakteri/ASCII dışı karakterleri yüzde kodlar (mevcut %XX
+    kaçışları korunur). Örn. yayıncı PDF bağlantısında boşluk: http.client bunu reddeder."""
+    p = urllib.parse.urlsplit(url.strip())
+    yol = urllib.parse.quote(p.path, safe="/%:@!$&'()*+,;=-._~")
+    sorgu = urllib.parse.quote(p.query, safe="=&%:@!$'()*+,;/?-._~")
+    return urllib.parse.urlunsplit((p.scheme, p.netloc, yol, sorgu, ""))
+
+
 def get(url: str, *, timeout: float = 30.0, retries: int = 3, method: str = "GET",
         extra_headers: dict | None = None, max_bytes: int | None = None) -> Response:
-    host = urllib.parse.urlparse(url).hostname or ""
+    istek_url = guvenli_url(url)
+    host = urllib.parse.urlparse(istek_url).hostname or ""
     headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
     headers.update(extra_headers or {})
     attempt = 0
     while True:
         attempt += 1
         _throttle(host)
-        req = urllib.request.Request(url, headers=headers, method=method)
+        try:
+            req = urllib.request.Request(istek_url, headers=headers, method=method)
+        except ValueError as exc:                 # şema yok vb.: yeniden deneme anlamsız
+            raise HttpError(url, None, f"geçersiz URL: {exc}") from None
         t0 = time.monotonic()
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -76,6 +90,8 @@ def get(url: str, *, timeout: float = 30.0, retries: int = 3, method: str = "GET
                 time.sleep(min(delay, 60))
                 continue
             raise HttpError(url, exc.code, exc.reason) from None
+        except (http_client.InvalidURL, ValueError) as exc:   # kodlamadan sonra da geçersizse: kalıcı hata
+            raise HttpError(url, None, f"geçersiz URL: {exc}") from None
         except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
             if attempt <= retries:
                 time.sleep(2.0 ** attempt)
