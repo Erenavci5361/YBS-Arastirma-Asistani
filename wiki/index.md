@@ -16,3 +16,4 @@ Yalnız denetimden geçmiş (`Karar: gecti`) bilgiler işlenir. Yazan: arşivci 
 - [Büyük dil modellerinin nitel veri kodlamasında güvenilirliği: insan kodlayıcılarla karşılaştırmalı kanıt](raporlar/2026-12-11_buyuk-dil-modellerinin-nitel-veri-kodlamasinda-guvenilirligi.md) — 2026-12-11 · koşu #7 · denetim: gecti
 - [Dijital dönüşümde çalışan direncinin öncülleri ve direnci azaltan yönetim uygulamaları](raporlar/2026-12-14_dijital-donusumde-calisan-direncinin-onculleri.md) — 2026-12-14 · koşu #8 · denetim: gecti
 - [KOBİ'lerde yapay zekâ benimsemesinin belirleyicileri: Teknoloji-Örgüt-Çevre çerçevesiyle sınırlı kanıt](raporlar/2026-12-17_kobi-lerde-yapay-zeka-benimsemesinin-belirleyicileri.md) — 2026-12-17 · koşu #10 · denetim: gecti
+- [Vatandaşların e-devlet hizmetlerinde algıladığı hizmet kalitesi: boyutlar, memnuniyet ve kullanım niyeti](raporlar/2026-12-18_vatandaslarin-e-devlet-hizmetlerinde-algiladigi-hizmet-kalit.md) — 2026-12-18 · koşu #11 · denetim: gecti

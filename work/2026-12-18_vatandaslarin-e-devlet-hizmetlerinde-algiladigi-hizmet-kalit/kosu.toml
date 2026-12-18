@@ -1,0 +1,16 @@
+baslik = "Vatandaşların e-devlet hizmetlerinde algıladığı hizmet kalitesi"
+slug = "vatandaslarin-e-devlet-hizmetlerinde-algiladigi-hizmet-kalit"
+tarih = "2026-12-18"
+anahtar_tr = "e-devlet; algılanan hizmet kalitesi; vatandaş memnuniyeti; e-hizmet kalitesi"
+anahtar_en = "e-government service quality; perceived service quality; citizen satisfaction; e-service quality"
+arastirma_sorusu = "Vatandaş odaklı ampirik çalışmalara göre e-devlet hizmetlerinde algılanan hizmet kalitesi hangi boyutlardan oluşmakta ve memnuniyet ile kullanım niyetiyle nasıl ilişkilenmektedir?"
+# Konu seçim kaydı (new-run --secim): açılıştaki kaydın yolu, SHA-256'sı ve revizyonu.
+secim_kaydi = "plans/konu_secimleri/2026-12-18.json"
+secim_sha256 = "d8584e9e51a10adbad702e174bf16ef8971215e3b024c423a5ad94cd2e885640"
+secim_revizyon = 1
+# Açılışı kim başlattı: elle (new-run --secim) veya isci_onayi (başlatıcı onayı).
+acilis = "isci_onayi"
+# Bu koşuya özgü daraltmalar (sözleşmeyi gevşetemez):
+yil_araligi = [2015, 2026]
+dahil_olcutleri = ["Vatandaş örnekleminde e-devlet hizmet kalitesini ölçen anket veya karma yöntemli çalışmalar", "E-hizmet kalitesi ölçeklerini (ör. E-S-QUAL uyarlamaları) e-devlette kullanan çalışmalar; Türkiye örnekleri ayrıca işaretlenir"]
+haric_olcutleri = ["Kurum içi dijital dönüşüm, örgütsel değişim veya çalışan bakışı çalışmaları (K09)", "Altyapı, siber güvenlik veya teknik mimari tanımları", "Özel sektör e-hizmet kalitesi çalışmaları"]

@@ -1,0 +1,535 @@
+[
+ {
+  "aday_no": "A01",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "memnuniyet",
+   "guven"
+  ],
+  "gerekce": "E-devlet kullanmış vatandaşlarla kesitsel anket, standart ölçekler: e-devlet hizmet kalitesi memnuniyet ve kamu güvenini olumlu etkiliyor; memnuniyet aracı (özete göre). Ülke, örneklem büyüklüğü ve kalite boyutları özette belirtilmemiş.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem dayanağı yalnız derginin kendi politika beyanı."
+ },
+ {
+  "aday_no": "A02",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "boyutlar",
+   "memnuniyet",
+   "guven"
+  ],
+  "gerekce": "Endonezya Serang'da nüfus hizmetleri çevrimiçi platformu (Smartdukcapil) 379 kullanıcı: e-devlet hizmet kalitesi memnuniyeti olumlu etkiliyor, en önemli gösterge bilgi kalitesi; memnuniyet güveni etkiliyor (özete göre).",
+  "gecmis": [],
+  "oncelik": 1,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A03",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "boyutlar",
+   "memnuniyet",
+   "turkiye"
+  ],
+  "gerekce": "Diyarbakır'da 693 katılımcıyla anket (SPSS): e-Devlet hizmet kalitesi boyutlarının (kullanılabilirlik, bilgi güvenliği, erişilebilirlik vb.) vatandaş memnuniyetine etkisi (özete göre). Türkiye örneği.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi",
+  "not": "turkiye_ornegi"
+ },
+ {
+  "aday_no": "A04",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "boyutlar",
+   "memnuniyet"
+  ],
+  "gerekce": "Yunanistan TAXISnet, 220 anket, MUSA çok ölçütlü memnuniyet analizi: içerik, gezinme, görünüm ve e-hizmetler boyutları (özete göre).",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A05",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Hastane hasta sadakati; e-devlet değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A06",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "boyutlar",
+   "turkiye"
+  ],
+  "gerekce": "Türkiye'de e-belediye hizmetlerinin kalitesi kurumsal eşbiçimlilik kuramıyla; derinlemesine mülakat, kullanıcı deneyimi ve portal incelemesi (özete göre). Vatandaş anketi değil; kurum/portal düzeyi. Türkiye örneği.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir. turkiye_ornegi"
+ },
+ {
+  "aday_no": "A07",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "memnuniyet",
+   "kullanim_niyeti"
+  ],
+  "gerekce": "Tayland'da 298 katılımcı: e-devlet hizmet kalitesi vatandaş memnuniyetini etkiliyor; algılanan fayda (ve kolaylık) aracı (özete göre). Kalite boyutları ve analiz yöntemi özette net değil.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A08",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Kamu yönetiminde çevik yönetişim; kavramsal, vatandaş kalite algısı yok (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A09",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "boyutlar",
+   "olcek"
+  ],
+  "gerekce": "E-devlet hizmet kalitesi ölçüm ölçeklerinin derlemesi ve boyut önerisi (özete göre). Yeni veri yok.",
+  "gecmis": [],
+  "rol": "tanim_kuram"
+ },
+ {
+  "aday_no": "A10",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "memnuniyet"
+  ],
+  "gerekce": "Karnataka Sakala kamu hizmet sunumu ve yaşam kalitesi; elektronik hizmet kalitesi ölçümü odak değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A11",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "boyutlar",
+   "memnuniyet",
+   "olcek"
+  ],
+  "gerekce": "800 e-devlet kullanıcısına anket, 350 geçerli yanıt, SEM: e-hizmet kalitesi boyutları memnuniyeti etkiliyor; tutarlılık kısmi aracı, farkındalık ılımlayıcı değil (özete göre). Ülke özette belirtilmemiş.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A12",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Gana'da ATM hizmet kalitesi (bankacılık). Özel sektör hizmet/e-hizmet kalitesi; e-devlet değil (hariç ölçütü).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A13",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "boyutlar",
+   "kullanim_niyeti"
+  ],
+  "gerekce": "Şehir portalı kullanıcılarıyla vatandaş anketi: belirli yerel e-devlet hizmetlerini gelecekte kullanma tercihleri, önem ve kalite karşılanma algıları (keşfedici) (özete göre).",
+  "gecmis": [],
+  "rol": "destekleyici_ssbi",
+  "not": "mukerrer: A15 ile aynı özet (EG dergisi, iki DOI)"
+ },
+ {
+  "aday_no": "A14",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Vietnam hastanesi hasta memnuniyeti; e-devlet değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A15",
+  "karar": "haric",
+  "kural": "eleyici",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "boyutlar",
+   "kullanim_niyeti"
+  ],
+  "gerekce": "A13 ile aynı özet: şehir portalı kullanıcılarıyla keşfedici vatandaş anketi (özete göre).",
+  "gecmis": [
+   {
+    "tarih": "2026-12-17T20:13:26+00:00",
+    "eski_karar": "dahil",
+    "eski_gerekce": "Kural K5 önerisi",
+    "yeni_karar": "haric",
+    "neden": "A13 ile aynı özet ve yazarlar, aynı dergi (Electronic Government, an International Journal); iki DOI sürümü. Tek kayıt (A13, 2018) tutuldu; mükerrer kaynak çift sayılmasın diye A15 Hariç."
+   }
+  ],
+  "not": "mukerrer: A13 ile aynı özet (EG dergisi, iki DOI)"
+ },
+ {
+  "aday_no": "A16",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "boyutlar",
+   "memnuniyet"
+  ],
+  "gerekce": "Endonezya JKN programında 180 bağımsız üye: SERVQUAL beş boyutu memnuniyeti, memnuniyet katılımı etkiliyor (özete göre). Kamu sağlık sigortası hizmeti; elektronik hizmet değil.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem dayanağı yalnız derginin kendi politika beyanı."
+ },
+ {
+  "aday_no": "A17",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "boyutlar",
+   "derleme"
+  ],
+  "gerekce": "Scopus'tan 2008–Ağustos 2025 arası 84 hakemli makalenin bibliyometrik analizi + SLR: e-devlet ve kamu hizmet kalitesi araştırma temaları (özete göre).",
+  "gecmis": [],
+  "rol": "tanim_kuram"
+ },
+ {
+  "aday_no": "A18",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "memnuniyet"
+  ],
+  "gerekce": "Batı Cava yerel yönetiminde kamu hizmeti pazarlaması ve SERVQUAL; nitel vaka (6 kurum + 12 vatandaş); elektronik hizmet kalitesi ölçümü değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A19",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "derleme"
+  ],
+  "gerekce": "Dijital liderlik ve e-devlet hizmet kalitesi üzerine 10 çalışmalık derleme; odak liderlik (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A20",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Shopee kullanıcı memnuniyeti. Özel sektör hizmet/e-hizmet kalitesi; e-devlet değil (hariç ölçütü).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A21",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "boyutlar",
+   "memnuniyet"
+  ],
+  "gerekce": "Mısır'da teknoloji odaklı vatandaşlarla karma yöntem: kolay etkileşim, yerine getirme, güvenlik/gizlilik, vatandaş ilgisi ve güvenilirlik beş etmeninden dördü memnuniyeti farklı derecelerde etkiliyor (özete göre). Örneklem büyüklüğü özette yok.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A22",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Bukalapak mobil uygulaması. Özel sektör hizmet/e-hizmet kalitesi; e-devlet değil (hariç ölçütü).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A23",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "boyutlar",
+   "olcek"
+  ],
+  "gerekce": "Ürdün hükümeti e-hizmet kalitesinin işletmeler bakışıyla SERVQUAL tabanlı çerçeveyle değerlendirilmesi (özete göre). Vatandaş değil işletme kullanıcıları.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A24",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Apple satın alma sonrası niyet. Özel sektör hizmet/e-hizmet kalitesi; e-devlet değil (hariç ölçütü).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A25",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "memnuniyet",
+   "derleme"
+  ],
+  "gerekce": "Endonezya SPBE: 16 Scopus/SINTA makalesinin anlatısal derlemesi; kamu hizmeti dijitalleşmesi ve memnuniyet (özete göre).",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A26",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "boyutlar",
+   "memnuniyet",
+   "guven"
+  ],
+  "gerekce": "Bandung'da kamu e-hizmet uygulaması kullanıcıları (n=150, amaçlı örnekleme), SEM: bilgi kalitesi, veri güvenliği ve veri gizliliği e-hizmet kalitesini, o da vatandaş memnuniyetini etkiliyor (özete göre).",
+  "gecmis": [],
+  "oncelik": 1,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A27",
+  "karar": "insana_sor",
+  "kural": "K3",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "boyutlar",
+   "olcek"
+  ],
+  "gerekce": "Vietnam (ve Japonya) arz ve talep tarafı bakışıyla e-devlet hizmet kalitesi değerlendirme çerçevesi; anket + uzman görüşmeleri (özete göre). Depo kaydı (Waseda); tez olabilir.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Kaynak türü depo kaydı (Yayın yeri belirtilmemiş; yayın türü doğrulanamadı.)."
+ },
+ {
+  "aday_no": "A28",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "memnuniyet"
+  ],
+  "gerekce": "Başlık kamu hizmetlerinde vatandaş memnuniyetinin belirleyicileri ve hizmet kalitesinin aracı rolünü belirtiyor; özet kaydı yok; elektronik hizmet olup olmadığı bilinmiyor.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A29",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Azerbaycan e-demografi kavramsal derleme; vatandaş kalite algısı yok (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A30",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "boyutlar",
+   "memnuniyet"
+  ],
+  "gerekce": "Başlık Mogadişu yerel yönetiminde SERVQUAL ile kamu hizmet kalitesi ve vatandaş memnuniyetini belirtiyor (Quality & Quantity); özet kaydı yok; elektronik hizmet olup olmadığı bilinmiyor.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A31",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "boyutlar",
+   "memnuniyet"
+  ],
+  "gerekce": "İran KDV e-hizmetini kullanan vergi mükellefleriyle elektronik anket: işlem performansı ve erişilebilirlik içerik/sunum kalitesini en çok etkiliyor; algılar genel kaliteyi ve memnuniyeti etkiliyor (özete göre). Mükellef (vatandaş/işletme karışık olabilir); örneklem büyüklüğü özette yok.",
+  "gecmis": [],
+  "rol": "destekleyici_ssbi"
+ },
+ {
+  "aday_no": "A32",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tayland dijital bankacılıkta self-servis teknoloji kalitesi. Özel sektör hizmet/e-hizmet kalitesi; e-devlet değil (hariç ölçütü).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A33",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "boyutlar",
+   "olcek"
+  ],
+  "gerekce": "14 hizmet kalitesi değerlendirme çerçevesinin sistematik incelemesi ve İran için e-devlet kalite değerlendirme modeli; e-devlet uzmanlarıyla anket (özete göre). Vatandaş örneklemi değil uzman.",
+  "gecmis": [],
+  "rol": "tanim_kuram"
+ },
+ {
+  "aday_no": "A34",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "memnuniyet",
+   "guven"
+  ],
+  "gerekce": "Başlık e-devlette hizmet ve sistem kalitesinin vatandaş memnuniyetine etkisini, güvenin aracı rolünü belirtiyor; özet kaydı yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A35",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Sağlık hizmetinde iç pazarlama ve hasta memnuniyeti; e-devlet değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A36",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlıktan bağlam açık: Bukalapak uygulama kullanıcıları (özel sektör); özet kaydı yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A37",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlıktan bağlam açık: güzellik sektöründe müşteri hizmet kalitesi (özel sektör); özet kaydı yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A38",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Otel hizmet kalitesi. Özel sektör hizmet/e-hizmet kalitesi; e-devlet değil (hariç ölçütü).",
+  "gecmis": []
+ }
+]

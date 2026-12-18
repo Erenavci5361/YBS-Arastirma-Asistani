@@ -1,0 +1,41 @@
+# Arka plan işçisi tarafından kosu.toml anahtar sözcüklerinden KURAL TABANLI üretildi (model yok).
+# Kapsam yetersizse eleme oturumunda academic-search skill'iyle genişletin.
+
+[[sorgu]]
+id = "O01"
+servis = "openalex"
+dil = "en"
+ifade = "\"e-government service quality\" AND (\"perceived service quality\" OR \"citizen satisfaction\" OR \"e-service quality\")"
+alan = "search.title_and_abstract"
+yil = [2015, 2026]
+adet = 50
+amac = "Çekirdek kavram + diğer anahtar ifadeler (kural tabanlı)"
+
+[[sorgu]]
+id = "O02"
+servis = "openalex"
+dil = "en"
+ifade = "\"e-government service quality\" AND \"perceived service quality\" AND \"citizen satisfaction\""
+alan = "search.title_and_abstract"
+yil = [2015, 2026]
+adet = 50
+amac = "İlk üç anahtar ifadenin kesişimi (daraltılmış, kural tabanlı)"
+
+[[sorgu]]
+id = "C01"
+servis = "crossref"
+dil = "en"
+ifade = "e-government service quality perceived service quality citizen satisfaction e-service quality"
+yil = [2015, 2026]
+adet = 20
+amac = "Crossref alternatif keşif (kural tabanlı)"
+
+[[sorgu]]
+id = "O03"
+servis = "openalex"
+dil = "tr"
+ifade = "\"e-devlet\" AND (\"algılanan hizmet kalitesi\" OR \"vatandaş memnuniyeti\" OR \"e-hizmet kalitesi\")"
+alan = "search.title_and_abstract"
+yil = [2015, 2026]
+adet = 30
+amac = "Türkçe anahtar ifadeler (kural tabanlı)"
