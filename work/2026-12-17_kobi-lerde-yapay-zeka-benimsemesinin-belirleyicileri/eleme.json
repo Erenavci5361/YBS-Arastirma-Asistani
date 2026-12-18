@@ -1,0 +1,919 @@
+[
+ {
+  "aday_no": "A01",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "cevre",
+   "buyukluk"
+  ],
+  "gerekce": "Suudi Arabistan'da altı sektörden yöneticilerle anket, PLS-SEM, firma büyüklüğüne göre çok gruplu analiz: göreli avantaj, uyumluluk, sürdürülebilir insan sermayesi, pazar/müşteri talebi ve devlet desteği YZ benimsemesinde anlamlı (özete göre). Örneklem büyüklüğü özetin görülen kısmında yok.",
+  "gecmis": [],
+  "oncelik": 1,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A02",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "cevre"
+  ],
+  "gerekce": "Başlık sigorta sektöründe TOE ile YZ benimsemesini belirtiyor; özet kaydı yok; KOBİ örneklemi olup olmadığı bilinmiyor.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A03",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "cevre",
+   "derleme"
+  ],
+  "gerekce": "Bütünleştirici literatür derlemesiyle KOBİ'de YZ için TOE çerçevesi: 5 teknolojik, 4 örgütsel, 4 çevresel belirleyici (özete göre). Yeni veri yok.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A04",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "cevre"
+  ],
+  "gerekce": "BAE konaklama KOBİ'lerinde 315 yanıt, TOE + TAM, SEM: algılanan rekabet avantajı vb. benimseme niyetiyle ilişkili (özete göre). Niyet ölçülüyor, fiili benimseme değil.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A05",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "cevre"
+  ],
+  "gerekce": "Hizmet KOBİ'lerinde mobil pazarlama teknolojisinin TOE ile benimsenmesi (özete göre). Teknoloji YZ değil; TOE'nin KOBİ'de karşılaştırma kanıtı.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A06",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "ABD organ tahsisinde YZ için TOE gerilimleri; KOBİ değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A07",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "cevre"
+  ],
+  "gerekce": "BRICS+ ülkelerinde 487 imalat/hizmet KOBİ'si (2025) + 32 yönetici görüşmesi, TOE, PLS-SEM: üretken YZ benimsemesinin belirleyicileri ve sonuçları; teknolojik hazırlık vb. (özete göre).",
+  "gecmis": [],
+  "oncelik": 1,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A08",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji"
+  ],
+  "gerekce": "KOBİ sahip/yöneticilerine çevrimiçi anket (kolayda örnekleme), SEM: teknolojik etmenler YZ benimsemesini yordıyor, muhasebe otomasyonu kısmi aracı (özete göre). Yalnız teknolojik boyut; örneklem büyüklüğü özette yok.",
+  "gecmis": [],
+  "rol": "destekleyici_ssbi"
+ },
+ {
+  "aday_no": "A09",
+  "karar": "haric",
+  "kural": "K3",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "cevre",
+   "derleme"
+  ],
+  "gerekce": "Addis Ababa KOBİ'lerinde YZ engellerinin TOE ile nitel sistematik derlemesi (2024–2026 kurumsal/politika kaynakları): yüksek donanım maliyeti, yerel dil verisi, dijital okuryazarlık, yetenek açığı, zayıf ekosistem (özete göre). Depo kaydı (Zenodo).",
+  "gecmis": [],
+  "not": "Kaynak türü depo kaydı (Açık depo kaydı (Zenodo/Neliti/RePEc); dergi makalesi olduğu gösterilmedi.)."
+ },
+ {
+  "aday_no": "A10",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "orgut"
+  ],
+  "gerekce": "210 İtalyan yenilikçi girişimde dinamik yetenek çerçevesi, PLS-SEM: dinamik yetenekler YZ benimsemesini artırıyor (özete göre). TOE değil; girişim örneklemi.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A11",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Pakistan ve ABD'de YZ ve ulusal rekabetçilik; makro karşılaştırma (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A12",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "cevre"
+  ],
+  "gerekce": "Dört büyük denetim firmasında görüşmeler, TOE: çevresel etmenler (düzenleyici belirsizlik, pazar baskısı) benimsemeyi engelleyebilir (özete göre). Büyük kurumlarla sınırlı (hariç ölçütü).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A13",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "cevre"
+  ],
+  "gerekce": "TOE + DOI ile KOBİ'de YZ benimsemesinin on kritik zorluğu (veri erişimi, beceri açığı, kültürel direnç, altyapı, yönetişim) (özete göre). Analitik/derleme; birincil veri özette belirtilmemiş.",
+  "gecmis": [],
+  "rol": "tanim_kuram"
+ },
+ {
+  "aday_no": "A14",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "cevre"
+  ],
+  "gerekce": "Otomotiv kuruluşlarında talep tahmini için YZ/ML benimsemesi, TOE (özete göre). Firma büyüklüğü özetin görülen kısmında belirtilmemiş.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A15",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "cevre",
+   "buyukluk",
+   "derleme"
+  ],
+  "gerekce": "WoS + Scopus'tan 78 hakemli makalenin bibliyometrik + sistematik derlemesi: KOBİ ve büyük firmalarda YZ benimsemesi 10 boyutta karşılaştırılıyor (teknoloji hazırlığı, özelleştirme vb.) (özete göre).",
+  "gecmis": [],
+  "rol": "tanim_kuram"
+ },
+ {
+  "aday_no": "A16",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "cevre"
+  ],
+  "gerekce": "Malezya KOBİ'leri için TOE + TAM tabanlı sekiz etmenli kavramsal çerçeve (üst yönetim desteği, çalışan uyumu, rekabet baskısı, ortak desteği vb.) (özete göre). Test edilmemiş.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem dayanağı yalnız derginin kendi politika beyanı."
+ },
+ {
+  "aday_no": "A17",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Avrupa KOBİ'lerinde YZ benimsemesi ile gelir büyümesi; YZ benimsemesinin sonuçları (performans/verimlilik) inceleniyor; benimseme etmenleri değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A18",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Kenya akademik kütüphanelerinde TOE ile YZ; KOBİ değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A19",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "derleme"
+  ],
+  "gerekce": "Scopus 2020–2024 bibliyometrik + sistematik derleme (PRISMA): KOBİ'lerde YZ'nin etkisi; kümelerden biri benimseme (özete göre). Odak benimseme etmenlerinden çok etki.",
+  "gecmis": [],
+  "rol": "tanim_kuram"
+ },
+ {
+  "aday_no": "A20",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "derleme"
+  ],
+  "gerekce": "Başlık DOI ve TOE'nin bir derlemesini belirtiyor; özet kaydı yok, bağlam bilinmiyor.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A21",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "cevre"
+  ],
+  "gerekce": "İş zekâsı benimsemesi için genişletilmiş TOE; her ölçekte işletme, YZ değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A22",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "BT hizmet operasyonlarında YZ'nin rolü; KOBİ benimseme etmenleri değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A23",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "KOBİ'lerde YZ'nin çalışan verimliliğine etkisi; YZ benimsemesinin sonuçları (performans/verimlilik) inceleniyor; benimseme etmenleri değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A24",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Eğitimde teknoloji benimseme ve direnç; KOBİ değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A25",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "orgut",
+   "cevre",
+   "derleme"
+  ],
+  "gerekce": "11 kaynaklık odaklı bütünleştirici derleme (2015–2025): sahip-yönetici bilgi/tutumu, örgütsel hazırlık (veri, beceri) ve çevresel baskılar (özete göre). Yazarlar sistematik/kapsamlı olmadığını belirtiyor.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A26",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İmalatta Endüstri 4.0 benimsemesi, TOE; YZ değil, büyüklük belirtilmemiş (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A27",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Çinli KOBİ'lerde YZ benimsemesi ile örgütsel performans; YZ benimsemesinin sonuçları (performans/verimlilik) inceleniyor; benimseme etmenleri değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A28",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlıktan bağlam açık: KOBİ'lerde blokzincir (YZ değil) için genişletilmiş TOE; özet kaydı yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A29",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Nijerya KOBİ'lerinde YZ benimsemesi ve performans; YZ benimsemesinin sonuçları (performans/verimlilik) inceleniyor; benimseme etmenleri değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A30",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık YZ benimsemesi, BT altyapısı ve örgütsel çeviklik (Bangalore) ilişkisini belirtiyor; özet kaydı yok, KOBİ olup olmadığı ve yönelim bilinmiyor.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A31",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İhracatçı KOBİ'lerde YZ benimsemesi ve ihracat performansı; YZ benimsemesinin sonuçları (performans/verimlilik) inceleniyor; benimseme etmenleri değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A32",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "KOBİ'lerde YZ, yeşil İKY ve çevresel sürdürülebilirlik; YZ benimsemesinin sonuçları (performans/verimlilik) inceleniyor; benimseme etmenleri değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A33",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlıktan bağlam açık: sosyal medya pazarlaması benimsemesi ve KOBİ performansı (YZ değil); özet kaydı yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A34",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "derleme"
+  ],
+  "gerekce": "KOBİ'lerde YZ engelleri ve faydalarına literatür taraması: insan kaynağının teknik yetkinliği, finansal durum, büyüklük, sahip yönelimi, farkındalık, veri kalitesi (özete göre).",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem dayanağı yalnız derginin kendi politika beyanı."
+ },
+ {
+  "aday_no": "A35",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "cevre"
+  ],
+  "gerekce": "Gelişmekte olan pazarda küçük işletmelerde fintek benimsemesi, TOE (özete göre). YZ değil; TOE'nin küçük işletme kanıtı.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A36",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İmalat KOBİ'lerinde girişimci yönelim → dijital dönüşüm, YZ aracı; YZ benimsemesinin TOE etmenleri değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A37",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Lojistik firmalarında otomatik depolama sistemleri, TOE; YZ değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A38",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "KOBİ'lerde YZ, kalite yönetimi ve sürdürülebilir performans; YZ benimsemesinin sonuçları (performans/verimlilik) inceleniyor; benimseme etmenleri değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A39",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji",
+   "orgut"
+  ],
+  "gerekce": "Zimbabve'de 400 KOBİ sahibi, DOI çerçevesi: sürdürülebilir finansal yönetim için YZ benimseme düzeyi ve etkileyen etmenler (özete göre). TOE değil.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A40",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "KOBİ'lerde girişimci yönelim, YZ benimsemesi ve dijital dönüşüm; YZ benimsemesi aracı (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A41",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "cevre",
+   "derleme"
+  ],
+  "gerekce": "Botsvana odaklı yapılandırılmış anlatısal derleme (RBV, DC, TOE, DOI): devlet politikası, ekosistem, finansa erişim ve pazar baskısı etkinleştirici; beceri açığı, altyapı kısıtları (özete göre).",
+  "gecmis": [],
+  "rol": "tanim_kuram"
+ },
+ {
+  "aday_no": "A42",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "KOBİ'lerde YZ benimsemesi ve örgütsel dayanıklılık; YZ benimsemesinin sonuçları (performans/verimlilik) inceleniyor; benimseme etmenleri değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A43",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "cevre"
+  ],
+  "gerekce": "Nijerya'da 220 yanıt, SEM: göreli avantaj, YZ karmaşıklığı, çalışan yeteneği, devlet düzenlemesi ve iş rolleri; yönetim desteği ılımlayıcı (özete göre). Bağımlı değişken benimseme ile performans arasında karışık sunulmuş.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A44",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "orgut",
+   "cevre"
+  ],
+  "gerekce": "Sicilya şarap sektöründe düşük teknolojili KOBİ'ler: odak grup (13 yönetici) + görüşmeler; dinamik yetenek ve özümseme kapasitesi; etkinleştirici ve engeller firma içi, sınırlar ve ekosistemde (özete göre). TOE değil; nitel.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A45",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Malezya KOBİ'lerinde süreç optimizasyonu mu dönüşüm mü tercihi (10 görüşme); benimseme etmenleri odak değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A46",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık Hint KOBİ'lerinde YZ benimsemesi ve firma rekabetçiliği/verimlilik farkını belirtiyor; özet kaydı yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A47",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "orgut",
+   "derleme"
+  ],
+  "gerekce": "PRISMA 2020 sistematik derleme, 21 çalışma: Nijerya KOBİ'lerinde bilgi yönetimi uygulamalarının YZ benimsemesinin öncülü olabilirliği (özete göre).",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem dayanağı yalnız derginin kendi politika beyanı."
+ },
+ {
+  "aday_no": "A48",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "KOBİ hayatta kalma stratejileri ve sürdürülebilirlik; YZ ılımlayıcı (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A49",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "derleme"
+  ],
+  "gerekce": "YZ benimsemesi ve KOBİ performansı üzerine SLR (konferans); YZ benimsemesinin sonuçları (performans/verimlilik) inceleniyor; benimseme etmenleri değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A50",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "cevre"
+  ],
+  "gerekce": "Ekvador'da 250 KOBİ, TOE + AMO, PLS-SEM: insan yeteneği yönetiminde YZ benimsemesi orta düzeyde (özete göre). Belirleyici bulgular özetin görülen kısmında yok.",
+  "gecmis": [],
+  "rol": "destekleyici_ssbi"
+ },
+ {
+  "aday_no": "A51",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Malezya KOBİ'lerinde YZ'nin çalışan performansına etkisi; YZ benimsemesinin sonuçları (performans/verimlilik) inceleniyor; benimseme etmenleri değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A52",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "cevre"
+  ],
+  "gerekce": "Nijerya'da 360 inşaat KOBİ'si, DOI + TOE + TAM, faktör analizi ve çoklu regresyon: YZ benimsemesinin belirleyicileri (özete göre).",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A53",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "cevre"
+  ],
+  "gerekce": "Başlık Hint imalat KOBİ'lerinde YZ benimsemesinin sürücüleri, engelleri ve performansı (Operations Research Forum); özet kaydı yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A54",
+  "karar": "haric",
+  "kural": "K3",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "cevre"
+  ],
+  "gerekce": "BAE KOBİ'lerinde etkili YZ benimsemesini etkileyen teknolojik, örgütsel ve çevresel etmenler; kanıta dayalı çerçeve (özete göre). Depo kaydı (Zenodo); birincil veri belirsiz.",
+  "gecmis": [],
+  "not": "Kaynak türü depo kaydı (Açık depo kaydı (Zenodo/Neliti/RePEc); dergi makalesi olduğu gösterilmedi.)."
+ },
+ {
+  "aday_no": "A55",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "cevre"
+  ],
+  "gerekce": "TAM + TOE etmenleri arasında nedensellik ve öncelik için DEMATEL-ANP; 5 uzman yargısı (özete göre). Çok küçük uzman örneklemi; KOBİ örneklemi değil uzman görüşü.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A56",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "BT odaklı KOBİ'lerde yatırım yeniliği, YZ ve dinamik yetenekler → çevik yenilik (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A57",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Zambiya KOBİ'lerinde YZ benimsemesi, verimlilik ve işletme maliyeti; YZ benimsemesinin sonuçları (performans/verimlilik) inceleniyor; benimseme etmenleri değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A58",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "derleme"
+  ],
+  "gerekce": "Orta-Doğu Avrupa KOBİ'lerinde YZ benimseme zorlukları; yarı yapılandırılmış literatür derlemesi (Lehçe özet) (özete göre).",
+  "gecmis": [],
+  "rol": "tanim_kuram"
+ },
+ {
+  "aday_no": "A59",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "cevre",
+   "derleme"
+  ],
+  "gerekce": "PRISMA 2020 SLR: 40 birincil ampirik çalışma; KOBİ'lerde YZ benimsemesini yönlendiren TOE koşulları, engeller ve sonuçlar; Bangladeş için çerçeve (özete göre). Arama yalnız OpenAlex.",
+  "gecmis": [],
+  "oncelik": 1,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A60",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "KOBİ'lerde YZ ve çalışan performansı; ikincil kanıtın tematik analizi (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A61",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık KOBİ'lerde YZ benimsemesi ve yeşil tedarik zinciri yönetimini belirtiyor; özet kaydı yok; depo kaydı.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A62",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "teknoloji",
+   "orgut",
+   "cevre"
+  ],
+  "gerekce": "Sarawak KOBİ'lerinde dolandırıcılık önleme için muhasebede YZ: TOE-UTAUT bağlama duyarlı çerçeve geliştirme (özete göre). Ampirik test özette belirtilmemiş.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A63",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "KOBİ'lerde YZ'nin performansa etkisi; YZ benimsemesinin sonuçları (performans/verimlilik) inceleniyor; benimseme etmenleri değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A64",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "KOBİ'lerde YZ'nin İK işlev rollerine etkisi; YZ benimsemesinin sonuçları (performans/verimlilik) inceleniyor; benimseme etmenleri değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A65",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "orgut"
+  ],
+  "gerekce": "Şili'de kadın liderliğindeki 14 yerleşik KOBİ, çoklu vaka: bilgi, tutum, beceri, algılanan engeller; dayanıklı liderlik ve yönetsel bilgi öne çıkıyor (özete göre). TOE değil; nitel.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A66",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "ABD imalatında YZ'nin verimliliğe etkisi; masa başı çalışma (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A67",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "teknoloji"
+  ],
+  "gerekce": "Başlık soğuk zincir lojistiği KOBİ'lerinde teknik karmaşıklık ve uyumluluğun YZ benimsemesinin belirleyicileri olduğunu belirtiyor; özet kaydı yok.",
+  "gecmis": [],
+  "oncelik": 3
+ }
+]

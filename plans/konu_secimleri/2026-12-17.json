@@ -1,0 +1,202 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-17",
+ "saat_dilimi": "Europe/Istanbul",
+ "olusturma": "2026-12-16T10:17:53+00:00",
+ "dayanaklar": [
+  {
+   "tur": "plan_donemi",
+   "yol": "plans/donemler/D01.json",
+   "not": "D01 · durum: taslak · revizyon 7"
+  },
+  {
+   "tur": "veritabani",
+   "yol": "state/ybs.sqlite3",
+   "not": "9 konu/koşu kaydı (salt okunur)"
+  },
+  {
+   "tur": "wiki_dizini",
+   "yol": "wiki/index.md",
+   "not": "yayımlanmış raporlar"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-11-15/self-servis-is-zekasi-karar-verme/rapor.md",
+   "not": "Self-servis iş zekâsı, karar verme ve kullanıcı özerkliği: Koşu #1 literatür sentezi (taslak) · açık soru/boşluk: 4"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-11-29/uretken-yz-guven-kullanim-niyeti/rapor.md",
+   "not": "İş yerinde üretken yapay zekâya güven ve çalışanların kullanım niyeti: Kaynaklı literatür sentezi · açık soru/boşluk: 3"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-12-02/yz-destekli-karar-uygun-guvenme/rapor.md",
+   "not": "YZ destekli karar görevlerinde güven ile doğru/hatalı öneriye tepki: Kaynaklı literatür sentezi · açık soru/boşluk: 1"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-12-08/is-zekasi-kullaniminda-veri-okuryazarligi/rapor.md",
+   "not": "Veri okuryazarlığı ve gösterge panolarını yorumlama · açık soru/boşluk: 0"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-12-09/is-analitigi-yeteneginin-orgutsel-ceviklige-etkisi/surum-2/rapor.md",
+   "not": "İş analitiği yeteneğinin örgütsel çevikliğe etkisi: aracı mekanizmalar · açık soru/boşluk: 0"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-12-10/veri-madenciligi-projelerinde-surec-modellerinin-kullanimi-v/rapor.md",
+   "not": "Veri madenciliği projelerinde süreç modellerinin kullanımı ve proje başarısı: CRISP-DM uyarlamaları · açık soru/boşluk: 0"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-12-11/buyuk-dil-modellerinin-nitel-veri-kodlamasinda-guvenilirligi/rapor.md",
+   "not": "Büyük dil modellerinin nitel veri kodlamasında güvenilirliği: insan kodlayıcılarla karşılaştırmalı kanıt · açık soru/boşluk: 1"
+  },
+  {
+   "tur": "not",
+   "yol": "C:\\Users\\W11'\\Desktop\\IkinciBeyin\\notes\\ybs-arastirma-asistani.md",
+   "not": "Beyin kasası: proje notu · okunan bölümler: Amaç, İlgili çalışmalar"
+  }
+ ],
+ "erisilemeyen_kaynaklar": [],
+ "supheli": [],
+ "gecmis": [
+  {
+   "zaman": "2026-12-16T10:17:53+00:00",
+   "olay": "otomatik_secim",
+   "yeni": "KOBİ'lerde yapay zekâ benimsemesinin belirleyicileri"
+  },
+  {
+   "zaman": "2026-12-16T10:17:55+00:00",
+   "olay": "kosu_acildi",
+   "onceki": "KOBİ'lerde yapay zekâ benimsemesinin belirleyicileri",
+   "yeni": "koşu #10 (kilitli)"
+  }
+ ],
+ "secim": {
+  "kaynak": "otomatik",
+  "konu_id": "K05-kobi-yz-benimseme-toe",
+  "baslik": "KOBİ'lerde yapay zekâ benimsemesinin belirleyicileri",
+  "arastirma_sorusu": "Teknoloji-Örgüt-Çevre (TOE) çerçevesini kullanan çalışmalara göre KOBİ'lerde yapay zekâ benimsemesini en tutarlı biçimde hangi etmenler açıklar?",
+  "alan": "Yapay zekâ uygulamaları",
+  "anahtar_tr": [
+   "yapay zekâ benimseme",
+   "KOBİ",
+   "TOE çerçevesi"
+  ],
+  "anahtar_en": [
+   "artificial intelligence adoption",
+   "SME",
+   "technology-organization-environment framework"
+  ],
+  "dahil": [
+   "KOBİ örnekleminde YZ benimseme etmenlerini ölçen ampirik çalışmalar"
+  ],
+  "haric": [
+   "Büyük kurumlarla sınırlı çalışmalar (ayrı belirtilmedikçe)",
+   "Bireysel kabul modelleri (K10/K11)"
+  ],
+  "gerekce": "D01 dönemindeki bekleyen 15 konudan biri (K05-kobi-yz-benimseme-toe). Önceki konuyla kısmi örtüşme var (İş yerinde üretken yapay zekâ araçlarına güven ve çalışanların kullanım niyeti; benzerlik 0.15); kapsam ayrıştırılmalı. Ek öncelik işareti yok; plan sırasına göre seçildi.",
+  "plan_kaynagi": "plans/donemler/D01.json",
+  "puan": -0.34
+ },
+ "kullanici_kilidi": false,
+ "tekrar_kontrolu": [
+  {
+   "onceki": "İş yerinde üretken yapay zekâ araçlarına güven ve çalışanların kullanım niyeti",
+   "kaynak": "koşu #2 (2026-11-29, done)",
+   "benzerlik": 0.15,
+   "neden": "kısmi örtüşme"
+  }
+ ],
+ "acik_sorular": [],
+ "elenen_tekrarlar": [
+  {
+   "konu_id": "K01-ba-yetenek-ceviklik",
+   "baslik": "İş analitiği yeteneğinin örgütsel çevikliğe etkisi",
+   "cakisma": {
+    "onceki": "İş analitiği yeteneğinin örgütsel çevikliğe etkisi",
+    "kaynak": "koşu #5 (2026-12-09, done)",
+    "benzerlik": 1.0,
+    "neden": "tekrar"
+   }
+  },
+  {
+   "konu_id": "K03-vm-surec-modeli",
+   "baslik": "Veri madenciliği projelerinde süreç modellerinin kullanımı ve proje başarısı",
+   "cakisma": {
+    "onceki": "Veri madenciliği projelerinde süreç modellerinin kullanımı ve proje başarısı",
+    "kaynak": "koşu #6 (2026-12-10, done)",
+    "benzerlik": 1.0,
+    "neden": "tekrar"
+   }
+  },
+  {
+   "konu_id": "K06-llm-nitel-kodlama",
+   "baslik": "Büyük dil modellerinin nitel veri kodlamasında güvenilirliği",
+   "cakisma": {
+    "onceki": "Büyük dil modellerinin nitel veri kodlamasında güvenilirliği",
+    "kaynak": "koşu #7 (2026-12-11, done)",
+    "benzerlik": 1.0,
+    "neden": "tekrar"
+   }
+  },
+  {
+   "konu_id": "K09-dijital-donusum-direnc",
+   "baslik": "Dijital dönüşümde çalışan direncinin öncülleri",
+   "cakisma": {
+    "onceki": "Dijital dönüşümde çalışan direncinin öncülleri",
+    "kaynak": "koşu #8 (2026-12-14, running)",
+    "benzerlik": 1.0,
+    "neden": "tekrar"
+   }
+  },
+  {
+   "konu_id": "K10-tkm-uretken-yz",
+   "baslik": "Üretken yapay zekâ araçlarının kabulünde genişletilmiş TKM",
+   "cakisma": {
+    "onceki": "İş yerinde üretken yapay zekâ araçlarına güven ve çalışanların kullanım niyeti",
+    "kaynak": "koşu #2 (2026-11-29, done)",
+    "benzerlik": 0.43,
+    "neden": "tekrar"
+   }
+  },
+  {
+   "konu_id": "K11-beklenti-onay-sureklilik",
+   "baslik": "Kurumsal sistemlerde kullanım sürekliliği: beklenti-onay modeli",
+   "cakisma": {
+    "onceki": "Kurumsal sistemlerde kullanım sürekliliği: beklenti-onay modeli",
+    "kaynak": "koşu #9 (2026-12-16, running)",
+    "benzerlik": 1.0,
+    "neden": "tekrar"
+   }
+  },
+  {
+   "konu_id": "K12-veri-okuryazarligi-pano-yorumu",
+   "baslik": "İş zekâsı kullanımında veri okuryazarlığı",
+   "cakisma": {
+    "onceki": "İş zekâsı kullanımında veri okuryazarlığı",
+    "kaynak": "koşu #4 (2026-12-08, done)",
+    "benzerlik": 1.0,
+    "neden": "tekrar"
+   }
+  }
+ ],
+ "revizyon": 2,
+ "kosu": {
+  "run_id": 10,
+  "work_dir": "work/2026-12-17_kobi-lerde-yapay-zeka-benimsemesinin-belirleyicileri",
+  "kayit_sha256": "1b2c327b3713721843f29b3758651725483efb55de2b8fa1f1f24a41c67af13b",
+  "kayit_revizyon": 1,
+  "acilis": "2026-12-16T10:17:55+00:00",
+  "isci_onayi": {
+   "kaynak": "baslatici",
+   "kapsam": "eleme_kapisina_kadar",
+   "secim_sha256": "1b2c327b3713721843f29b3758651725483efb55de2b8fa1f1f24a41c67af13b",
+   "secim_revizyon": 1,
+   "zaman": "2026-12-16T10:17:55+00:00"
+  }
+ }
+}

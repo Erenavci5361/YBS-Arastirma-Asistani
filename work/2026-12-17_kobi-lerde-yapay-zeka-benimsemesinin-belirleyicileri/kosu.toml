@@ -1,0 +1,16 @@
+baslik = "KOBİ'lerde yapay zekâ benimsemesinin belirleyicileri"
+slug = "kobi-lerde-yapay-zeka-benimsemesinin-belirleyicileri"
+tarih = "2026-12-17"
+anahtar_tr = "yapay zekâ benimseme; KOBİ; TOE çerçevesi"
+anahtar_en = "artificial intelligence adoption; SME; technology-organization-environment framework"
+arastirma_sorusu = "Teknoloji-Örgüt-Çevre (TOE) çerçevesini kullanan çalışmalara göre KOBİ'lerde yapay zekâ benimsemesini en tutarlı biçimde hangi etmenler açıklar?"
+# Konu seçim kaydı (new-run --secim): açılıştaki kaydın yolu, SHA-256'sı ve revizyonu.
+secim_kaydi = "plans/konu_secimleri/2026-12-17.json"
+secim_sha256 = "1b2c327b3713721843f29b3758651725483efb55de2b8fa1f1f24a41c67af13b"
+secim_revizyon = 1
+# Açılışı kim başlattı: elle (new-run --secim) veya isci_onayi (başlatıcı onayı).
+acilis = "isci_onayi"
+# Bu koşuya özgü daraltmalar (sözleşmeyi gevşetemez):
+yil_araligi = [2015, 2026]
+dahil_olcutleri = ["KOBİ örnekleminde YZ benimseme etmenlerini ölçen ampirik çalışmalar"]
+haric_olcutleri = ["Büyük kurumlarla sınırlı çalışmalar (ayrı belirtilmedikçe)", "Bireysel kabul modelleri (K10/K11)"]

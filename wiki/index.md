@@ -15,3 +15,4 @@ Yalnız denetimden geçmiş (`Karar: gecti`) bilgiler işlenir. Yazan: arşivci 
 - [Veri madenciliği projelerinde süreç modellerinin kullanımı ve proje başarısı: CRISP-DM uyarlamaları](raporlar/2026-12-10_veri-madenciligi-projelerinde-surec-modellerinin-kullanimi-v.md) — 2026-12-10 · koşu #6 · denetim: gecti
 - [Büyük dil modellerinin nitel veri kodlamasında güvenilirliği: insan kodlayıcılarla karşılaştırmalı kanıt](raporlar/2026-12-11_buyuk-dil-modellerinin-nitel-veri-kodlamasinda-guvenilirligi.md) — 2026-12-11 · koşu #7 · denetim: gecti
 - [Dijital dönüşümde çalışan direncinin öncülleri ve direnci azaltan yönetim uygulamaları](raporlar/2026-12-14_dijital-donusumde-calisan-direncinin-onculleri.md) — 2026-12-14 · koşu #8 · denetim: gecti
+- [KOBİ'lerde yapay zekâ benimsemesinin belirleyicileri: Teknoloji-Örgüt-Çevre çerçevesiyle sınırlı kanıt](raporlar/2026-12-17_kobi-lerde-yapay-zeka-benimsemesinin-belirleyicileri.md) — 2026-12-17 · koşu #10 · denetim: gecti
