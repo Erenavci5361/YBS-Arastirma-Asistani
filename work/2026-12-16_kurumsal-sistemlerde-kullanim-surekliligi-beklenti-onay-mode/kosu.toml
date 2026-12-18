@@ -1,0 +1,16 @@
+baslik = "Kurumsal sistemlerde kullanım sürekliliği: beklenti-onay modeli"
+slug = "kurumsal-sistemlerde-kullanim-surekliligi-beklenti-onay-mode"
+tarih = "2026-12-16"
+anahtar_tr = "kullanım sürekliliği; beklenti-onay modeli; kurumsal kaynak planlaması; kullanım sonrası davranış"
+anahtar_en = "IS continuance; expectation-confirmation model; ERP post-adoption; continuance intention"
+arastirma_sorusu = "Beklenti-onay modelini kullanan ampirik çalışmalara göre kurumsal bilgi sistemlerinde (ör. ERP) kullanım sürekliliği niyetini hangi değişkenler (onay, algılanan fayda, memnuniyet) ve hangi bağlam koşulları açıklamaktadır?"
+# Konu seçim kaydı (new-run --secim): açılıştaki kaydın yolu, SHA-256'sı ve revizyonu.
+secim_kaydi = "plans/konu_secimleri/2026-12-16.json"
+secim_sha256 = "aa7d0ecc0332a3c284b7913a6dac37cfc2fece86d471e084d6728911d73e889c"
+secim_revizyon = 1
+# Açılışı kim başlattı: elle (new-run --secim) veya isci_onayi (başlatıcı onayı).
+acilis = "isci_onayi"
+# Bu koşuya özgü daraltmalar (sözleşmeyi gevşetemez):
+yil_araligi = [2015, 2026]
+dahil_olcutleri = ["Kurumsal veya iş yeri bilgi sistemlerinde beklenti-onay modelini (ECM/ISCM) temel alan ampirik çalışmalar", "Zorunlu ve gönüllü kullanım bağlamları ayrı etiketlenir"]
+haric_olcutleri = ["İlk kabul/benimseme niyetiyle sınırlı çalışmalar (K10)", "Tüketici mobil uygulamaları ve sosyal medya", "Beklenti-onay modeli kullanmayan salt TKM/UTAUT çalışmaları"]

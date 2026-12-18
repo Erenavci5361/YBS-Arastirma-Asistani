@@ -1,0 +1,879 @@
+[
+ {
+  "aday_no": "A01",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "memnuniyet",
+   "fayda"
+  ],
+  "gerekce": "Genişletilmiş ECM: algılanan fayda yerine algılanan yarar; bilişsel ve duygusal memnuniyet sürekliliği yordıyor, duygusal memnuniyet daha güçlü (özete göre). İş yeri ve kişisel kullanım birlikte; kurumsal sistem ayrı değil, örneklem büyüklüğü özette yok.",
+  "gecmis": [],
+  "rol": "destekleyici_ssbi",
+  "not": "kullanim: karma (is yeri + kisisel)"
+ },
+ {
+  "aday_no": "A02",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "onay",
+   "fayda",
+   "memnuniyet",
+   "baglam"
+  ],
+  "gerekce": "131 Malezyalı BT çalışanı: onay, algılanan fayda, memnuniyet ve iş-yaşam dengesi pandemi sonrası uzaktan çalışmayı sürdürme niyetini açıklıyor (özete göre). Sürdürülen şey bir bilgi sistemi değil çalışma biçimi (uzaktan çalışma).",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "kullanim: gonullu degil/belirtilmemis"
+ },
+ {
+  "aday_no": "A03",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (Yayın VOD.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A04",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (Turist sohbet robotu.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A05",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "MOOC sürekliliği; öğrenen bağlamı (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A06",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "onay",
+   "kuram"
+  ],
+  "gerekce": "Başlık kabul öncesi beklentilerin kabul sonrası süreklilik niyetini nasıl biçimlendirdiğini genişletilmiş ECM ile inceliyor; özet kaydı yok, bağlam bilinmiyor.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A07",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Vatandaş/hasta/kütüphane kullanıcısı bağlamında kamu-hizmet sistemi; kurumsal iş yeri sistemi değil. PU/PEOU ile e-devlet (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A08",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (MAXIM ulaşım uygulaması.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A09",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (Mobil oyun.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A10",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlıktan bağlam açık: mobil oyun uygulamaları (tüketici); özet kaydı yok. Bağlam hariç ölçütüne giriyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A11",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Çevrimiçi hizmetlerde geçiş maliyetinin memnuniyet–süreklilik ilişkisine eklenmesi; kavramsal öneri, tüketici çevrimiçi hizmet bağlamı (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A12",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (Kripto para borsası, n=248.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A13",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (Çevrimiçi ürün önerisi.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A14",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlıktan bağlam açık: metaverse oyun platformları (tüketici); özet kaydı yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A15",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (Uber.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A16",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (E-cüzdan.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A17",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (TripAdvisor.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A18",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (DANA dijital cüzdan.)",
+  "gecmis": [],
+  "not": "mukerrer: A32 ile aynı özet, farklı DOI sürümü"
+ },
+ {
+  "aday_no": "A19",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlıktan bağlam açık: çevrimiçi oyunlarda hedonik süreklilik; özet kaydı yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A20",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Öğrenci e-öğrenme bağlamı; kurumsal veya iş yeri bilgi sistemi değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A21",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (İslami mobil bankacılık.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A22",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (YZ resim uygulaması.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A23",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "onay",
+   "fayda",
+   "memnuniyet",
+   "kuram"
+  ],
+  "gerekce": "Tayvan elektronik sektöründe 330 katılımcı (SEM): iş zekâsı sistemlerinin kabul sonrası sürekliliği için ECM, TAM ve birleşik model karşılaştırılıyor; birleşik model en açıklayıcı (özete göre). Kullanımın zorunlu/gönüllü olduğu özette belirtilmemiş.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi",
+  "not": "kullanim: belirtilmemis"
+ },
+ {
+  "aday_no": "A24",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Vatandaş/hasta/kütüphane kullanıcısı bağlamında kamu-hizmet sistemi; kurumsal iş yeri sistemi değil. (E-sağlık hizmetleri.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A25",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "onay",
+   "fayda",
+   "memnuniyet"
+  ],
+  "gerekce": "Entegre muhasebe-bütçe yazılımı deneyimli kullanıcılarında 2009 ve 2013 ölçümleriyle genişletilmiş ECM-IS (algılanan kullanım kolaylığı eklenmiş): yalnız kolaylık→memnuniyet yolu ikinci ölçümde güçlenmiş, diğer yollar değişmemiş (özete göre). Örneklem büyüklüğü özette yok.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi",
+  "not": "kullanim: belirtilmemis; iki dalga"
+ },
+ {
+  "aday_no": "A26",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Öğrenci e-öğrenme bağlamı; kurumsal veya iş yeri bilgi sistemi değil. (Çevrimiçi kütüphane kaynakları.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A27",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlıktan bağlam açık: mobil veri hizmeti (tüketici); özet kaydı yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A28",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Öğrenci e-öğrenme bağlamı; kurumsal veya iş yeri bilgi sistemi değil. (Mobil öğrenme.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A29",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (İslami blog; kavramsal, depo kaydı.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A30",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Öğrenci e-öğrenme bağlamı; kurumsal veya iş yeri bilgi sistemi değil. (MOOC, lisans öğrencileri.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A31",
+  "karar": "insana_sor",
+  "kural": "K4",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "fayda",
+   "memnuniyet"
+  ],
+  "gerekce": "Tasarım bilimiyle geliştirilen karar destek sohbet robotu; saha ortamında 83 katılımcı, PLS-SEM: algılanan fayda en güçlü yordayıcı, memnuniyet sürekliliği etkilemiyor (özete göre). Kurumsal bağlam ve katılımcı türü özette açık değil; bildiri deposu (AISeL).",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "kullanim: belirtilmemis"
+ },
+ {
+  "aday_no": "A32",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (DANA dijital cüzdan.)",
+  "gecmis": [],
+  "not": "mukerrer: A18 ile aynı özet, farklı DOI sürümü"
+ },
+ {
+  "aday_no": "A33",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (Mobil ödeme.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A34",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlıktan bağlam açık: sosyal medya sürekliliği; özet kaydı yok. Hariç ölçütü.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A35",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (Mobil anlık mesajlaşma.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A36",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (İslami dijital banka.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A37",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Öğrenci e-öğrenme bağlamı; kurumsal veya iş yeri bilgi sistemi değil. (Irak yükseköğretim, ECM+UTAUT.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A38",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "onay",
+   "fayda",
+   "memnuniyet",
+   "guven",
+   "zorunlu"
+  ],
+  "gerekce": "Endonezya'da zorunlu G2E sistemi (SimASN), 200 memur, PLS-SEM: güven en güçlü doğrudan yordayıcı, ardından memnuniyet ve algılanan fayda; onayın doğrudan etkisi yok, etkisi güven ve memnuniyet üzerinden (özete göre).",
+  "gecmis": [],
+  "oncelik": 1,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir. kullanim: zorunlu"
+ },
+ {
+  "aday_no": "A39",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlıktan bağlam açık: akıllı telefon (tüketici); özet kaydı yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A40",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Öğrenci e-öğrenme bağlamı; kurumsal veya iş yeri bilgi sistemi değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A41",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kuram"
+  ],
+  "gerekce": "Bhattacherjee (2001) modelinin mobil bankacılıkta 256 üniversite öğrencisiyle replikasyonu; tüm hipotezler destekleniyor (özete göre). Tüketici bağlamı; yalnız modelin genellenebilirliğine kanıt.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A42",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "onay",
+   "memnuniyet",
+   "kalite",
+   "kuram"
+  ],
+  "gerekce": "Açık kaynak ERP son kullanıcısı için süreklilik modeli önerisi: onay→memnuniyet→süreklilik bağı korunuyor, sistem/bilgi/hizmet kalitesi memnuniyeti açıklıyor, kullanıcı geçmişi ılımlayıcı (özete göre). Literatür + nitel çalışmaya dayalı öneri; model test edilmemiş.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir. kullanim: belirtilmemis"
+ },
+ {
+  "aday_no": "A43",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (Mobil iletişim hizmeti, Kore/Çin.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A44",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Vatandaş/hasta/kütüphane kullanıcısı bağlamında kamu-hizmet sistemi; kurumsal iş yeri sistemi değil. (Kütüphane self-servis.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A45",
+  "karar": "insana_sor",
+  "kural": "K4",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "onay",
+   "memnuniyet"
+  ],
+  "gerekce": "Laboratuvar deneyi: artımlı özellik güncellemeleri olumlu beklenti onaylanmaması ve memnuniyet üzerinden süreklilik niyetini artırıyor; güncelleme sıklığında devrilme noktası var (özete göre). Mesleki/özel kullanım ayrımı yok; deney ortamı.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A46",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "onay",
+   "fayda",
+   "memnuniyet",
+   "kuram"
+  ],
+  "gerekce": "Bhattacherjee (2001) modelinin bulut hizmetinde (Dropbox, Almanya, n=321) replikasyonu: onay→fayda, onay+fayda→memnuniyet, memnuniyet+fayda→süreklilik doğrulanıyor (özete göre). Tüketici bağlamı; çekirdek ECM yollarının replikasyon kanıtı.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "kullanim: gonullu (freemium)"
+ },
+ {
+  "aday_no": "A47",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (Giyilebilir fitness cihazı.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A48",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "onay",
+   "fayda",
+   "memnuniyet",
+   "kalite"
+  ],
+  "gerekce": "Bir lisede e-karne sistemini kullanan 39 personel (müfredat, sınıf öğretmeni, yönetici): ECM ve DeLone-McLean ile betimsel yüzde düzeyleri (özete göre). Küçük doymuş örneklem; yollar test edilmiş görünmüyor.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir. kullanim: is yeri (belirtilmemis zorunluluk)"
+ },
+ {
+  "aday_no": "A49",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Vatandaş/hasta/kütüphane kullanıcısı bağlamında kamu-hizmet sistemi; kurumsal iş yeri sistemi değil. (Work-net iş arama portalı kullanıcıları.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A50",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (Douyin.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A51",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Çevrimiçi forumda 293 üniversite öğrencisi; kişilik özellikleri→onay (özete göre). Tüketici/öğrenci bağlamı.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A52",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (AR katalog uygulaması.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A53",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "UiTM'de 69 eğitimcinin LMS süreklilik niyeti; yalnız TAM (PU, PEOU), ECM kullanılmıyor (özete göre). Hariç ölçütü: salt TKM.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A54",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (Mobil sosyal ağ.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A55",
+  "karar": "insana_sor",
+  "kural": "K3",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "fayda",
+   "memnuniyet",
+   "kuram"
+  ],
+  "gerekce": "LLM bağlamında amaç yönelimine göre algılanan faydanın dinamik olduğu kavramsal uzantı (TAM + IS süreklilik); öğrenme ve performans amaç yönelimi memnuniyeti farklı yönlerde etkiliyor (özete göre). Kavramsal önerme; ampirik test özette yok; bildiri deposu.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Kaynak türü depo kaydı (Yayın yeri belirtilmemiş; yayın türü doğrulanamadı.)."
+ },
+ {
+  "aday_no": "A56",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (Seyahat UGC platformları.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A57",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (E-cüzdan; ECM kullanılmıyor.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A58",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "onay",
+   "fayda",
+   "memnuniyet"
+  ],
+  "gerekce": "Suudi bir kamu üniversitesinde 311 dijital içerik kullanıcısı: uyumluluk, kolaylık, öz yeterlik ve kolaylaştırıcı koşullar onay ve faydayı; onay ve fayda memnuniyeti; memnuniyet sürekliliği yordıyor (özete göre). Akademik kurum içi kullanım; katılımcıların akademisyen mi öğrenci mi olduğu özette karışık (başlık 'academics').",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "kullanim: belirtilmemis"
+ },
+ {
+  "aday_no": "A59",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "fayda",
+   "memnuniyet",
+   "kalite"
+  ],
+  "gerekce": "ECM-IS'e algılanan hizmet kalitesi eklenmiş; model süreklilik varyansının %66'sını açıklıyor; fayda, memnuniyet ve hizmet kalitesi anlamlı (özete göre). Kullanıcı türü ve sistem bağlamı özette belirtilmemiş.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A60",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "onay",
+   "fayda",
+   "memnuniyet",
+   "baglam"
+  ],
+  "gerekce": "Endonezya'da kurumlar arası yazışma arşiv sistemi SRIKANDI: BM olgunluk modeli + ECM ile süreklilik niyeti (özete göre). Örneklem ve bulgular özetin görülen kısmında yok; kamu personeli kullanımı.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem dayanağı yalnız derginin kendi politika beyanı. kullanim: kamu is yeri (zorunluluk belirtilmemis)"
+ },
+ {
+  "aday_no": "A61",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (Mobil arama motoru.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A62",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (WeRun spor uygulaması.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A63",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "baglam"
+  ],
+  "gerekce": "Başlık çevrimiçi vergi beyanında teknolojik yordayıcılar ve davranışsal aracılar (risk ılımlayıcı); özet kaydı yok. Muhtemelen vatandaş bağlamı; ECM kullanımı bilinmiyor.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A64",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Pandemi sonrası e-öğrenme süreklilik niyeti (ECM + ılımlayıcılar); öğrenci/eğitim bağlamı (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A65",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlıktan bağlam açık: kırsal yaşlılarda psikolojik dijital uçurum; süreklilik/ECM değil; özet kaydı yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A66",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "kalite",
+   "baglam"
+  ],
+  "gerekce": "Başlık Çin'de kurumsal sistemlerin teknolojik özelliklerinin kullanıcı süreklilik davranışına etkisini belirtiyor (Computers in Industry); özet kaydı yok, ECM kullanımı bilinmiyor.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A67",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (Sosyal ağ hizmetleri.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A68",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (Kripto mobil cüzdan.)",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A69",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "baglam",
+   "kuram"
+  ],
+  "gerekce": "Yükseköğretimde eğitimcilerin e-öğrenme teknolojisini sürdürme niyeti: yönetici–eğitimci amaç uyumu ve yönetsel teşvikler etkili; amaç uyumu teşvik etkisini zayıflatıyor; IS süreklilik modeli %27, genişletilmiş model %47 varyans (özete göre). Örgütsel bağlam koşulu kanıtı.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi",
+  "not": "kullanim: is yeri (yonetsel etki)"
+ },
+ {
+  "aday_no": "A70",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tüketici/bireysel uygulama bağlamı; kurumsal veya iş yeri bilgi sistemi değil (hariç ölçütü: tüketici mobil uygulamaları ve sosyal medya). (E-ticaret sitesi.)",
+  "gecmis": []
+ }
+]
