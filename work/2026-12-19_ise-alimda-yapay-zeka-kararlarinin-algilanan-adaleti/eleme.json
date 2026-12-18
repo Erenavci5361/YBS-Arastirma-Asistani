@@ -1,0 +1,485 @@
+[
+ {
+  "aday_no": "A01",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aday_algisi",
+   "kabul"
+  ],
+  "gerekce": "350 iş başvurusu sahibiyle yapılandırılmış anket ve çoklu doğrusal regresyon: algoritmik işe alım, algılanan adalet ve İK teknoloji okuryazarlığı işe alım kabulünü olumlu etkiliyor; en güçlü yordayıcı algılanan adalet (özete göre). Ülke ve tasarımın kesitsel olup olmadığı özette belirtilmemiş.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A02",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "onyargi"
+  ],
+  "gerekce": "Yapay zekâ destekli işe alımda önyargı kaynakları, vaka ve makine öğrenmesi modelleri incelemesi ile azaltma stratejileri; algılanan adaleti ölçmüyor (özete göre). Koşu hariç ölçütü: yalnız önyargı odaklı teknik çalışma.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A03",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "etik",
+   "insan_denetimi"
+  ],
+  "gerekce": "İşe alımda yapay zekânın etik sonuçları üzerine vaka ve düzenleme incelemesi, paradigma önerisi; ampirik algı ölçümü yok (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A04",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "onyargi"
+  ],
+  "gerekce": "Algoritmik önyargı kaynakları ve önyargı azaltma yöntemlerinin ikincil veriyle değerlendirilmesi; teknik denetim odaklı, algılanan adaleti ölçmüyor (özete göre). Koşu hariç ölçütüne giriyor.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A05",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "verimlilik"
+  ],
+  "gerekce": "İmalat sektöründe algoritmik işe alım üzerine PRISMA ile altı çalışmalık sistematik derleme; odak verimlilik ve kavramsallaştırma, algılanan adalet değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A06",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "usul_adaleti",
+   "insan_denetimi"
+  ],
+  "gerekce": "Algoritmik işe alımda verimlilik, usul adaleti ve insan yargısını dengeleyen kavramsal çerçeve; adayların usul adaleti algısını tartışıyor ama ampirik veri yok (özete göre).",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "A08 ile aynı özet; mükerrer olabilir. Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A07",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "kurumsal_risk"
+  ],
+  "gerekce": "Bir biyoteknoloji şirketinde yapay zekâ tarama başarısızlığı üzerine vaka ve anlatısal derleme; algılanan adalet ölçümü yok (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A08",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "usul_adaleti"
+  ],
+  "gerekce": "A06 ile aynı başlık ve özet, farklı dergide; mükerrer yayın kuşkusu. Kavramsal çerçeve, ampirik veri yok (özete göre).",
+  "gecmis": [],
+  "not": "A06'nın mükerreri (aynı başlık ve özet)."
+ },
+ {
+  "aday_no": "A09",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "hukuk"
+  ],
+  "gerekce": "Nijerya iş hukukunun yapay zekâ ile işe alım, izleme ve işten çıkarmayı düzenleme yeterliliği üzerine hukuki analiz; koşu hariç ölçütü (hukuki görüş yazısı) (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A10",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "etik"
+  ],
+  "gerekce": "Özet yok; başlık algoritmik adaletin etik zorunluluğu üzerine eleştirel analiz olduğunu düşündürüyor. Yalnız başlıkla karar verilmedi.",
+  "gecmis": [],
+  "oncelik": 3,
+  "not": "Hakem dayanağı dolaylı (yalnız dizin/yayıncı beyanı veya editoryal tarihler); kesin hakemli sunulmaz."
+ },
+ {
+  "aday_no": "A11",
+  "karar": "dahil",
+  "kural": "eleyici",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetici_algisi",
+   "insan_denetimi"
+  ],
+  "gerekce": "Pakistan yazılım sektöründe İK uygulayıcılarıyla nitel kanıt ve literatür derlemesi: yapay zekâ standartlaşma ve hız sağlıyor ama önyargı, şeffaflık ve hesap verebilirlik sorunları getiriyor; İK uzmanları hibrit modelde son kararı ve denetimi elinde tutuyor (özete göre). Algılanan adalet doğrudan ölçülmemiş; yönetici/İK bakışı için destekleyici.",
+  "gecmis": [],
+  "rol": "baglam_genel_bi",
+  "not": "Kural dışı karar: K5 genel/destekleyici grupta yalnız yüksek uygunluğu Dahil eder; araştırma sorusu yöneticilerin değerlendirmesini de kapsadığı ve hakem süreci derginin politika sayfasından doğrulandığı için İK uygulayıcılarının bakışını veren tek nitel çalışma destekleyici olarak önerildi. Algılanan adaleti ölçmez."
+ },
+ {
+  "aday_no": "A12",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "insan_denetimi"
+  ],
+  "gerekce": "Özet yok; başlık Suudi sanayi kuruluşlarında yapay zekâ destekli işe alım kararlarının etkililik, adalet ve insan denetimi açısından derlemesi olduğunu söylüyor. Yalnız başlıkla karar verilmedi.",
+  "gecmis": [],
+  "oncelik": 3,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A13",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "insan_denetimi",
+   "yonetici_algisi"
+  ],
+  "gerekce": "Pakistan'da dört çok uluslu şirkette işe alımda çalışan 390 kişiyle anket: yapay zekâ okuryazarlığı ile algoritmik işe alımda etik ses arasındaki ilişki, psikolojik güvenlik ve ahlaki öz yeterlik aracılığı (özete göre). İnsan denetiminin işleyişine ilişkin; algılanan adaleti ölçmüyor.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Özette yol yönleri tutarsız ifade edilmiş (\"ethical voice to AI literacy\"). Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A14",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "aday_algisi",
+   "guven"
+  ],
+  "gerekce": "Özet yok; başlık adalet, güven ve aday deneyimini incelediğini söylüyor. Yalnız başlıkla karar verilmedi.",
+  "gecmis": [],
+  "oncelik": 1,
+  "not": "Özet yok ama başlık doğrudan konuyla ilgili; hakem politikası doğrulandı ve kimliği doğrulanmış tam metin raw/'da. Özet/yöntem tam metinden okunursa çekirdek aday olabilir; insan kararı gerekir."
+ },
+ {
+  "aday_no": "A15",
+  "karar": "haric",
+  "kural": "K3",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "seffaflik",
+   "insan_denetimi",
+   "guven"
+  ],
+  "gerekce": "164 örgütsel işe alım biriminde beş yıllık yarı deneysel fark-içinde-fark tasarımı: açıklanabilir yapay zekâ ve insan döngüde mimarilerinin aday çeşitliliği, işe alım kalitesi, aday güveni ve hukuki risk üzerindeki değişimi (özete göre). Algılanan adalet doğrudan ölçülmüyor; aday güveni ölçülüyor.",
+  "gecmis": [],
+  "not": "Özet 2021–2026 beş yıllık veri bildiriyor ve 2026'da yayımlanmış; tasarımın uygulanabilirliği tam metinden doğrulanmalı."
+ },
+ {
+  "aday_no": "A16",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aday_algisi",
+   "usul_adaleti"
+  ],
+  "gerekce": "Algoritmik işe alım araçlarına ilişkin aday usul adaleti algısı üzerine toplam 1.300'den fazla katılımcılı yedi temel çalışmanın derlemesi; davranışsal kontrol ve sosyal bulunuşluk alt boyutlarında adalet algısının daha düşük olduğunu bildiriyor, genel usul adaleti bulguları karışık (özete göre). Konunun doğrudan derlemesi; birincil çalışma değil.",
+  "gecmis": [],
+  "rol": "tanim_kuram"
+ },
+ {
+  "aday_no": "A17",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "calisan_algisi",
+   "aciklama"
+  ],
+  "gerekce": "Nijerya'da banka, telekom ve teknoloji çalışanlarıyla kesitsel anket ve 2×2 (karar kaynağı × açıklama) vinyet deneyi: yapay zekâ ve yönetici kaynaklı prim kararlarında algılanan adalet, önyargı ve güven (özete göre). Konu işe alım değil ücret/prim değerlendirmesi; açıklama etkisi için destekleyici.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Özette örneklem 'N = [400]' biçiminde köşeli parantezle yazılmış; şablon kalıntısı olabilir, tam metinden doğrulanmalı. Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A18",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "usul_adaleti",
+   "hesap_verebilirlik"
+  ],
+  "gerekce": "Yirmi makalenin bütünleştirici sentezinden işe alıma özgü veri yönetişimi çerçevesi; sonuç eşitsizliklerini adayların usul adaleti algısından ayırıyor, dört önerme sunuyor (özete göre). Ampirik veri yok.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A19",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "usul_adaleti",
+   "insan_denetimi",
+   "duzenleme"
+  ],
+  "gerekce": "AB Yapay Zekâ Yasası altında adil algoritmik işe alım için çok katmanlı karar mimarisi öneren kavramsal makale; örgütsel adalet kuramı ve insan denetimini bütünleştiriyor (özete göre). Ampirik veri yok.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A20",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "engellilik"
+  ],
+  "gerekce": "Özet yok; başlık engellilik, adalet ve algoritmik önyargı üzerine olduğunu söylüyor. Yalnız başlıkla karar verilmedi.",
+  "gecmis": [],
+  "oncelik": 3,
+  "not": "Hakem dayanağı dolaylı (yalnız dizin/yayıncı beyanı veya editoryal tarihler); kesin hakemli sunulmaz."
+ },
+ {
+  "aday_no": "A21",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "aday_algisi",
+   "karar_kaynagi",
+   "seffaflik"
+  ],
+  "gerekce": "ABD'de çalışma çağındaki 246 yetişkinle deney: sonuç (kabul/ret), karar kaynağı (algoritma, yönetici, algoritmik veri kullanan yönetici) ve süreç açıklaması (yok, tanımsal, önyargı giderme) algılanan adaleti etkiliyor; retler daha az adil, yönetici kaynaklarda açıklama adaleti artırıyor, algoritmada önyargı giderme açıklaması ters etki (bumerang) yapıyor (özete göre).",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi",
+  "not": "Hakem dayanağı dolaylı (yalnız dizin/yayıncı beyanı veya editoryal tarihler); kesin hakemli sunulmaz. Tam metin gönderilmiş sürüm/ön baskı; dergi sürümüyle sayfa ve ifade farklı olabilir."
+ },
+ {
+  "aday_no": "A22",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "onyargi",
+   "etik"
+  ],
+  "gerekce": "Özet yok; başlık yapay zekâ destekli işe alımda önyargı, etik ve adalet analizi olduğunu söylüyor. Yalnız başlıkla karar verilmedi.",
+  "gecmis": [],
+  "oncelik": 3,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A23",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "onyargi",
+   "yonetisim"
+  ],
+  "gerekce": "İşe alımda yapay zekâ üzerine çok disiplinli derleme: süreç verimliliğine güçlü, işe alım kalitesine zayıf ve karışık kanıt; önyargı mekanizmaları taksonomisi ve denetime yönelen yönetişim literatürü (özete göre). Algılanan adalet doğrudan merkezde değil.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A24",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "duzenleme",
+   "etik"
+  ],
+  "gerekce": "Literatür, sektör uygulamaları ve düzenlemelerin derlemesi; mevcut düzenlemelerin işe alımı dolaylı denetlediği sonucuna varıyor (özete göre). Algı ölçümü yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A25",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "esitsizlik"
+  ],
+  "gerekce": "Algoritmik işe alımın örgütsel eşitsizliklere etkisi üzerine kapsam belirleme ve sorunsallaştırma derlemesi; kavram önerisi (özete göre). Algılanan adalet odağı yok.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A26",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "yonetisim"
+  ],
+  "gerekce": "Özet yok; başlık kurumsal yönetimde (yönetim kurulu) algoritmik denetim üzerine; işe alım konusu değil.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A27",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "verimlilik",
+   "adalet"
+  ],
+  "gerekce": "Özet yok; başlık yapay zekâ araçlarının işe alımda verimlilik ve adalete etkisini incelediğini söylüyor. Yalnız başlıkla karar verilmedi.",
+  "gecmis": [],
+  "oncelik": 3,
+  "not": "Özet yok; hakem politikası sayfası bulundu, tam metin raw/'da. Başlık genel; insan kararı gerekir."
+ },
+ {
+  "aday_no": "A28",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "onyargi"
+  ],
+  "gerekce": "Algoritmik işe alımda önyargıyı saptayan ve azaltan çok katmanlı teknik çerçeve (ML-BAMS) geliştirme ve değerlendirme; algılanan adalet ölçülmüyor (özete göre). Koşu hariç ölçütü: teknik önyargı çalışması.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A29",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "calisan_algisi"
+  ],
+  "gerekce": "Özet yok; başlık KOBİ'lerde insan–yapay zekâ işbirliği ile insana yakışır iş arasında algılanan algoritmik adaletin aracılığını incelediğini söylüyor; işe alım olup olmadığı belirsiz.",
+  "gecmis": [],
+  "oncelik": 3,
+  "not": "Hakem dayanağı dolaylı (yalnız dizin/yayıncı beyanı veya editoryal tarihler); kesin hakemli sunulmaz."
+ },
+ {
+  "aday_no": "A30",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "duzenleme"
+  ],
+  "gerekce": "Hindistan yapay zekâ yönetişimi ve veri koruma mevzuatının İK uygulamalarına belgesel analizi (özete göre). Algı ölçümü yok; hukuki/politika odaklı.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A31",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "iletisim"
+  ],
+  "gerekce": "Özet yok; başlık kurumsal yapay zekâ iletişimi, yayıncı ideolojisi ve algılanan algoritmik adalet üzerine; işe alım bağlamı başlıkta yok.",
+  "gecmis": [],
+  "oncelik": 3,
+  "not": "Hakem dayanağı dolaylı (yalnız dizin/yayıncı beyanı veya editoryal tarihler); kesin hakemli sunulmaz."
+ },
+ {
+  "aday_no": "A32",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "onyargi"
+  ],
+  "gerekce": "Kaynak bulma (sourcing) algoritmalarının ayrımcılık riskini değerlendirmek için işe alım sürecinin genişletilmiş modeli ve ölçüm yaklaşımları (özete göre). Algılanan adalet değil, çıktı eşitsizliği odaklı.",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A33",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "onyargi"
+  ],
+  "gerekce": "2020–2026 literatürünün kavramsal ve sistematik derlemesi; algoritmik önyargının kaynakları ve sonuçları (özete göre). Algı ölçümü yok.",
+  "gecmis": []
+ }
+]

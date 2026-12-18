@@ -1,0 +1,16 @@
+baslik = "İşe alımda yapay zekâ kararlarının algılanan adaleti"
+slug = "ise-alimda-yapay-zeka-kararlarinin-algilanan-adaleti"
+tarih = "2026-12-19"
+anahtar_tr = "algoritmik işe alım; algılanan adalet; yapay zekâ etiği"
+anahtar_en = "algorithmic hiring; perceived fairness; AI in recruitment; human oversight"
+arastirma_sorusu = "Aday ve yöneticilerin algoritmik işe alım kararlarını algılanan adalet açısından nasıl değerlendirdiğini ve bunu hangi etmenlerin (şeffaflık, insan denetimi) değiştirdiğini ampirik çalışmalar nasıl raporluyor?"
+# Konu seçim kaydı (new-run --secim): açılıştaki kaydın yolu, SHA-256'sı ve revizyonu.
+secim_kaydi = "plans/konu_secimleri/2026-12-19.json"
+secim_sha256 = "72ce8aa422fe4ceb04b5e11627272b450a03c1ad7e91d054ee37013a1335de9f"
+secim_revizyon = 1
+# Açılışı kim başlattı: elle (new-run --secim) veya isci_onayi (başlatıcı onayı).
+acilis = "isci_onayi"
+# Bu koşuya özgü daraltmalar (sözleşmeyi gevşetemez):
+yil_araligi = [2015, 2026]
+dahil_olcutleri = ["Algılanan adaleti ölçen deney, anket veya nitel çalışmalar"]
+haric_olcutleri = ["Yalnız önyargı ölçen teknik denetim çalışmaları", "Hukuki görüş yazıları"]
