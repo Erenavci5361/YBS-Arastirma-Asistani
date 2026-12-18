@@ -1,0 +1,1456 @@
+[
+ {
+  "aday_no": "A01",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "bireysel_oncul",
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "Ukrayna işletmelerinde dijital dönüşümde çalışan direnci: iş kaybı korkusu, dijital beceri eksikliği, belirsizlik, iş yükü ve yetersiz iletişim belirleyici olarak sayılıyor; ulusal/uluslararası uygulamalar karşılaştırılıyor (özete göre). Analitik/karşılaştırmalı; birincil veri ve örneklem özette belirtilmemiş.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A02",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "bireysel_oncul",
+   "orgutsel_oncul",
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "Dijital dönüşüm projelerinde direncin psikolojik, örgütsel ve kültürel nedenleri ile azaltıcı değişim yönetimi mekanizmaları ele alınıyor (özete göre). Yöntem, veri ve örneklem özette belirtilmemiş.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A03",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "orgutsel_oncul"
+  ],
+  "gerekce": "Suudi kamu kurumlarında dönüşüm sürecinde örgütsel çatışma ile çalışan direnci ilişkisi; kesitsel anket n=384, r=0,612, regresyonla anlamlı pozitif ilişki (özete göre). Örgütsel öncül kanıtı.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A04",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Bir şirketler grubunda dijital dönüşüm ve dijital liderliğin yorumlanması (nitel); çalışan direnci öncülleri incelenmiyor (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A05",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Dijital dönüşümde sürdürülebilir değişim yönetimi yollarına genel bakış; direnç öncülleri veya ampirik veri özette yok (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A06",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "bireysel_oncul"
+  ],
+  "gerekce": "Direnci ölçmek için sıfır-atış LLM ve istem mühendisliğiyle 'müttefikler stratejisi' sınıflaması öneren yöntem çalışması; nedenler (bilinmeyen korkusu, kontrol kaybı) bağlam olarak geçiyor (özete göre). Ölçüm yöntemi; öncül testi değil.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A07",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetim_uygulamasi",
+   "derleme"
+  ],
+  "gerekce": "İnsan odaklı tasarım + değişim yönetimi bütünleşmesi üzerine 31 makalelik yapılandırılmış literatür derlemesi; çalışan zararı (teknostres vb.) ve üç bütünleştirme yöntemi (özete göre). Direnç doğrudan ölçülmüyor.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A08",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Türk bankacılığında dijitalleşmenin İK süreçlerine etkisi (13 görüşme); 'kurumsal atalet' bir engel olarak geçiyor ancak çalışan direnci odak değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A09",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Dijital dönüşümde değişim yönetimi zorluklarına genel bakış; yöntem ve veri özette belirtilmemiş, bulgular genel (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A10",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "YZ destekli değişim yönetimi; ikincil veri (kurum raporları, danışmanlık belgeleri, vaka örnekleri). Hakemli ampirik kanıt niteliği zayıf (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A11",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "orgutsel_oncul",
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "Türkiye'de çeşitli sektörlerden 22 üst yöneticiyle nitel görüşme; çalışan direnci önemli engel, stratejik planlama ve değişim yönetimi öneriliyor (özete göre). Yönetici bakışı; çalışan verisi yok.",
+  "gecmis": [],
+  "rol": "destekleyici_ssbi"
+ },
+ {
+  "aday_no": "A12",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "derleme"
+  ],
+  "gerekce": "WoS'tan 229 yayının bibliyometrik analizi: dijital dönüşümde stratejik risk olarak değişime direnç literatürünün evrimi (özete göre). Kapsam haritası; öncül etkisi test etmiyor.",
+  "gecmis": [],
+  "rol": "tanim_kuram"
+ },
+ {
+  "aday_no": "A13",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetim_uygulamasi",
+   "derleme"
+  ],
+  "gerekce": "2020–2025 arası 38 hakemli makale ve sektör raporunun sistematik derlemesi; liderlik, paydaş katılımı, kültür uyumu, iletişim; direnç bir engel olarak belirleniyor (özete göre). Sektör raporları da dahil.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A14",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "Nijerya'da değişim uygulamasının çalışan direncine etkisi; şeffaf iletişim ve çalışan katılımı aracı, yönetici empatisi kısmen (PLS-SEM) (özete göre). Dijital dönüşüme özgü değil; genel örgütsel değişim kanıtı.",
+  "gecmis": [],
+  "oncelik": 1,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A15",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Eğitim kurumlarında değişim yönetimi ve liderlik üzerine literatür taraması; dijital dönüşümde çalışan direnci değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A16",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "Başlık dijital dönüşümde dönüşümcü liderlik ve değişime direnci yetenek yönetimiyle ilişkilendiriyor; özet kaydı yok, yöntem ve bulgu bilinmiyor.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A17",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "sonuc"
+  ],
+  "gerekce": "Faslı 768 profesyonelde SEM: değişime direnç dijital dönüşümü olumsuz etkiliyor, BİT benimsemesi olumlu (özete göre). Direnç burada sonuç değil öncül değişken; direncin öncülleri test edilmiyor.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A18",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Editoryal görüş yazısı; ampirik kanıt veya sistematik derleme değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A19",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Öğretim elemanlarında dijital doygunluk; SWOT ve NLP analizi; çalışan direnci öncülleri odak değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A20",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "Nitel görüşme ve vaka çalışmasıyla dijital dönüşümde değişim yönetimi zorlukları (direnç, beceri açığı, kültür) ve çözümler (liderlik, eğitim, iletişim) (özete göre). Örneklem özette belirtilmemiş.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A21",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Örgütsel dijital habitus kavramı (Bourdieu); firma düzeyi eğilimsel değişim, çalışan direnci öncülleri değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A22",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Sağlık turizminde yönetim aracı seçimi (Entropi-TOPSIS); konu dışı (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A23",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "Endüstri 4.0 dijital dönüşüm modellerini değişim yönetimi literatürüne göre değerlendiren kavramsal çalışma; başarısızlık nedenleri (yönetim desteği eksikliği vb.) (özete göre).",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A24",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Kotter, Lewin, ADKAR gibi modellerin genel tanıtımı; özgün veri yok (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A25",
+  "karar": "insana_sor",
+  "kural": "K5",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "bireysel_oncul",
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "627 çalışanda PLS-SEM: dijital değişim yoğunluğu yorgunluğu artırıyor; İK geliştirme desteği daha düşük yorgunlukla ilişkili (özete göre). Direnç değil dijital değişim yorgunluğu ölçülüyor; yakın kavram.",
+  "gecmis": [],
+  "oncelik": 2
+ },
+ {
+  "aday_no": "A26",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tasarım bilimi ile çalışan yetkinliği çerçevesi; direnç öncülleri incelenmiyor (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A27",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Geleneksel işletmelerde değişim yönetimi stratejileri; özetin görülen kısmında yöntem ve direnç öncülü yok (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A28",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "bireysel_oncul"
+  ],
+  "gerekce": "Başlık dijital dönüşümde liderlik zihniyetinin çalışan davranışına etkisini belirtiyor; özet kaydı yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A29",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Yükseköğretimde örgütsel değişim yönetimi çerçeveleri; genel (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A30",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "bireysel_oncul"
+  ],
+  "gerekce": "Başlık dijital dönüşümde çalışan değişim tepkilerini belirtiyor; özet kaydı yok; yayın yeri bildiri kitabı (AoM Proceedings).",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A31",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık dijital dönüşümde değişim yönetimini belirtiyor; özet ve yayın yeri kaydı yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A32",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "orgutsel_oncul",
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "BT sektöründe 135 profesyonelle anket: hangi değişim yönetimi modelleri etkili, model seçimini belirleyen örgütsel etmenler, engeller ve katalizörler (özete göre).",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A33",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "bireysel_oncul",
+   "sonuc"
+  ],
+  "gerekce": "260 çalışanda iki dalgalı veri: değişimin algılanan kapsamı/sıklığı duygusal direnç üzerinden uykusuzluk ve iyi oluşla ilişkili; sık değişim T1 davranışsal direnciyle pozitif, T2 ile negatif (özete göre). Dijital dönüşüme özgü değil; bireysel öncül kanıtı.",
+  "gecmis": [],
+  "oncelik": 1,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A34",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Çalışan dijital okuryazarlığını örgütsel sağlayıcı olarak kavramsallaştıran 30 makalelik derleme; direnç incelenmiyor (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A35",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "Sekiz değişim yönetimi modelini (Lewin, ADKAR, Kotter vb.) karmaşık dijital dönüşümde direnci yönetme açısından karşılaştıran analiz (özete göre). Ampirik veri özette yok.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem dayanağı yalnız derginin kendi politika beyanı."
+ },
+ {
+  "aday_no": "A36",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "Başlık klasik değişim yönetimi çerçevelerinin dijital dönüşümde geçerliliğini sorguluyor; özet kaydı yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A37",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "orgutsel_oncul",
+   "yonetim_uygulamasi",
+   "sonuc"
+  ],
+  "gerekce": "Nijerya'da 3 bankadan 294 çalışan: çalışan direnci dönüşüm sonuçlarını olumsuz, değişim yönetimi uygulamaları olumlu etkiliyor; örgüt kültürü ılımlayıcı (özete göre).",
+  "gecmis": [],
+  "oncelik": 1,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A38",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "YZ ve büyük veri uygulamasının örgüt performansına etkisi; direnç öncülleri odak değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A39",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "bireysel_oncul"
+  ],
+  "gerekce": "Bir firmada anket: paradoks zihniyeti dijital dönüşüm stratejisinin kabulünü artırıyor; beklenen değişim kapsamı, değişime olumlu tutumun kabule etkisini zayıflatıyor (özete göre). Direnç yerine kabul ölçülüyor.",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A40",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "orgutsel_oncul"
+  ],
+  "gerekce": "Suudi bir hastanede 278 çalışan: örgütsel hazırlık performansı açıklıyor ancak direnci istatistiksel olarak azaltmıyor; insan hazırlığı en zayıf boyut (özete göre).",
+  "gecmis": [],
+  "oncelik": 1,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A41",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Mobil öğrenmede değişime direncin ılımlayıcı rolü; dijital dönüşümde direncin öncülleri değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A42",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Dijital dönüşümde değişim yönetimi özellikleri üzerine genel analiz; veri yok (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A43",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Yönetişimde dijital dönüşümün ön koşulları (SLR + morfolojik analiz); çalışan direnci odak değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A44",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "bireysel_oncul"
+  ],
+  "gerekce": "Başlık örgütsel değişimde çalışan direnci etmenlerini belirtiyor; özet kaydı yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A45",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Ukrayna bankacılık sektörünün dijital dönüşümü (makro); konu dışı (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A46",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "orgutsel_oncul"
+  ],
+  "gerekce": "Başlık Cezayir'de değişime direnç kültürü ve dijital dönüşüm hazırlığını belirtiyor; özet kaydı yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A47",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Hindistan KOBİ'lerinde analitik tabanlı dijital dönüşüm; özet kendini 'dissertation' olarak tanımlıyor; direnç odak değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A48",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "bireysel_oncul",
+   "orgutsel_oncul"
+  ],
+  "gerekce": "Fas kamu yönetiminde YZ uygulamasına direnç; yarı yapılandırılmış görüşmeler: dijital okuryazarlık eksikliği, iş kaybı korkusu, altyapı ve liderlik bağlılığı eksikliği (özete göre). Özetteki 'korelasyon' ifadesi nitel veriye dayanıyor.",
+  "gecmis": [],
+  "oncelik": 1,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A49",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "Başlık dijital liderlik, çalışan hazırlığı ve dönüşüm başarısı üzerine bütünleştirici derleme belirtiyor; özet kaydı yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A50",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "Zanaat işletmelerinde değişim yönetimi olgunluk modeli boyutları (tasarım bilimi, 39 uzman); direnç öncülü test etmiyor (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A51",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Vietnam üniversitelerinde bilgi transferi, değişim yönetimi ve okul liderliği; çalışan direnci odak değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A52",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "Altı Avrupa firmasında 39 görüşme (Gioia): dijital güçlendirme stratejileri (beceri geliştirme, karara katılım, özerklik) ve dağıtık/katılımcı liderliğin direnci azalttığı (özete göre).",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A53",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Dinamik yetenekler ve değişim yönetimi aracılığı; proje düzeyi, çalışan direnci değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A54",
+  "karar": "insana_sor",
+  "kural": "K6",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "bireysel_oncul",
+   "orgutsel_oncul",
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "Direncin bireysel, örgütsel ve teknolojik belirleyicilerini iyi oluş ve dinamik yetenekle birleştiren kavramsal çerçeve; analitik sentez (özete göre). Ampirik test yok.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem durumu belirsiz: dergi hakem politikası sayfası veya dizin kaydı bulunamadı; hakemsizlik kanıtı değildir."
+ },
+ {
+  "aday_no": "A55",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Dijital dönüşüm döneminde iç KSS'nin işten ayrılma niyetine etkisi; direnç incelenmiyor (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A56",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "BT kuruluşlarında çalışan uyum yeteneği üzerine genel metin; yöntem özette belirtilmemiş (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A57",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık dijital değişimin kuramsal arka planını belirtiyor; özet kaydı yok.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A58",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Yükseköğretimde değişim yönetimi (Fransızca, kuramsal); çalışan direnci öncülleri odak değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A59",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "bireysel_oncul"
+  ],
+  "gerekce": "120 çalışanda PLS-SEM: değişime direnç dijital teknoloji kullanım niyetini olumsuz etkiliyor; algılanan fayda ile ilişkisini ılımlamıyor (özete göre). Direnç öncül olarak değil yordayıcı olarak ele alınıyor.",
+  "gecmis": [],
+  "rol": "destekleyici_ssbi"
+ },
+ {
+  "aday_no": "A60",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "Pakistan hizmet sektöründe 370 çalışan (PLS-SEM): iletişim/katılım ve İK eğitim-geliştirme, iyi oluş ve değişime hazırlık üzerinden direnci azaltıyor; kültür ve teknolojik karmaşıklık ılımlayıcı (özete göre).",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A61",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Mısır lojistiğinde dijital dönüşüm başarısının değişim yönetimi etkinliğine etkisi (ADKAR boyutları); direnç öncülü değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A62",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Sigortacılıkta dijital dönüşüm engelleri; sektör düzeyi (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A63",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "124 çalışanda dijital okuryazarlığın bulut teknolojisi kullanımına etkisi (TPB); direnç incelenmiyor (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A64",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "22 katılımcıyla sorunsuz dijital dönüşüm çerçeveleri (liderlik, kültür, altyapı); direnç öncülü odak değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A65",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "Dijital dönüşümde değişim yönetimi için eylem öğrenmesi; kavramsal (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A66",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Dijital dönüşümü sürükleyen liderlik rolleri ve yetkinlikler; direnç odak değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A67",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "bireysel_oncul",
+   "orgutsel_oncul",
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "Finlandiya'da on sanayi firmasında çoklu vaka: bireysel, örgütsel ve teknolojik düzeyde direnci artıran etmenler; öğrenme, iletişim ve katılımdan oluşan azaltma stratejisi; direnç–iyi oluş bağı (özete göre).",
+  "gecmis": [],
+  "rol": "cekirdek_ssbi"
+ },
+ {
+  "aday_no": "A68",
+  "karar": "haric",
+  "kural": "K3",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "orgutsel_oncul"
+  ],
+  "gerekce": "Tabuk Üniversitesi'nde karma yöntem (n=380 SEM + 24 görüşme): dijital dönüşüm katılımcı dijital liderlik ve altyapıyla kültürü iyileştiriyor; değişime direnç bu ilişkiyi zayıflatıyor (özete göre). Öğrenciler de örneklemde.",
+  "gecmis": [],
+  "not": "Kaynak türü depo kaydı (Açık depo kaydı (Zenodo/Neliti/RePEc); dergi makalesi olduğu gösterilmedi.)."
+ },
+ {
+  "aday_no": "A69",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Çin borsa firmalarında çalışan sahipliğinin firma dijital dönüşümüne etkisi; firma düzeyi, direnç yok (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A70",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Dijital dönüşüm ve iş süreci modelleme; konu dışı (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A71",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "544 banka çalışanında dijital dönüşüm algısının motivasyon ve istihdam edilebilirlik algısına etkisi; direnç ölçülmüyor (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A72",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Dijital dönüşüm ve örgüt performansı; yönetici zorlukları genel (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A73",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Şirkette değişim yönetimi ve kurum kültürü göstergeleri; direnç öncülü odak değil; yayın yeri kaydı yok (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A74",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Sorumlu YZ uygulamaları ve dijital dönüşüm; konu dışı (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A75",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İnsan faktörü açısından değişim yönetimi sorunları; kavramsal, veri yok (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A76",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "E-ticaret büyümesi; konu dışı (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A77",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Değişim yönetimi yöntem ve araçlarının kümelenmesi (Ukraynaca); direnç öncülü değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A78",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Dijital dönüşüm ve örgüt kültürü; genel (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A79",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Endonezya kâr amacı gütmeyen kuruluşlarda dijital dönüşüm, değişim yönetimi ve bağlılığın performansa etkisi; direnç ölçülmüyor (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A80",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Yerel yönetimde dijital dönüşüm etmenleri (kapsam derlemesi); kurum düzeyi (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A81",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Depo kaydı (Zenodo); dijital dönüşüm ve değişim yönetimi üzerine genel metin (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A82",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Dijital dönüşüm ve örgüt kültürü; kavramsal (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A83",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Tedarik zincirinde büyük ölçekli dijital dönüşüm; direnç odak değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A84",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İlaç kalite sistemlerinde liderlik; konu dışı (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A85",
+  "karar": "insana_sor",
+  "kural": "K2",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "belirsiz",
+  "dayanak": "yalniz_baslik",
+  "alt_soru": [],
+  "gerekce": "Başlık dijital dönüşümde stratejik değişim yönetimini belirtiyor; özet kaydı yok; yayın yeri kurumsal depo.",
+  "gecmis": [],
+  "oncelik": 3
+ },
+ {
+  "aday_no": "A86",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Kamu alımlarında e-tedarik; konu dışı (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A87",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Çin borsa firmalarında dijital dönüşümün çalışan korumasına etkisi; firma düzeyi panel (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A88",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Sektörler arası dijital dönüşüm girişimleri; genel sistematik derleme (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A89",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Kolombiya kamu sektöründe ortak üretim; konu dışı (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A90",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "COVID-19'da ön saf hizmet çalışanlarında dijital dönüşümün kriz hazırlığı inancına etkisi; direnç incelenmiyor (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A91",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "KOBİ dijital dönüşümüne İK geliştirme bakışı; direnç bir engel olarak anılıyor, veri yok (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A92",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "orgutsel_oncul",
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "Çeşitli sektörlerden çalışanlarla anket + literatür: çalışan direnci, iletişim eksikliği, yetersiz eğitim, zayıf liderlik, katı kültür başlıca engeller (özete göre). Örneklem büyüklüğü özette belirtilmemiş.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem dayanağı yalnız derginin kendi politika beyanı."
+ },
+ {
+  "aday_no": "A93",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "yuksek",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "bireysel_oncul",
+   "yonetim_uygulamasi",
+   "derleme"
+  ],
+  "gerekce": "İmalatta 2021–2025 arası 25 makalenin SLR'si (PRISMA): direnç kaynakları (iş kaybı korkusu, beceri eksikliği, statüko, iletişim eksikliği) ve azaltıcı stratejiler (liderlik bağlılığı, eğitim, katılım, iletişim) (özete göre).",
+  "gecmis": [],
+  "oncelik": 1,
+  "not": "Hakem dayanağı yalnız derginin kendi politika beyanı."
+ },
+ {
+  "aday_no": "A94",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Dijital liderlik ve değişim yönetimi; kavramsal (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A95",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Öğretim vakası (tedarik zinciri, KOBİ); ampirik araştırma değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A96",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "orgutsel_oncul",
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "Endonezya'da bir bankada dijital dönüşüm vakası: kapalı kapı tasarımı ve iletişim eksikliği ekonomik korku, grup ataleti, örtük direnç ve seçici algıya yol açıyor; Kuvvet Alanı Analizi ve Lewin ile strateji (özete göre). Tek vaka, analitik.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem dayanağı yalnız derginin kendi politika beyanı."
+ },
+ {
+  "aday_no": "A97",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "İnşaatta BİM için insan odaklı değişim yönetimi çerçevesi (literatür + ağ analizi); direnç ikincil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A98",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Finans ve ekonomi mühendisliğinde dijital dönüşüm; konu dışı (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A99",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "orgutsel_oncul",
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "12 KOBİ'de sahip, yönetici ve çalışanlarla nitel çoklu vaka: değişim yönetimi engelleri; empatik değişim liderliği belirleyici (özete göre).",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem dayanağı yalnız derginin kendi politika beyanı."
+ },
+ {
+  "aday_no": "A100",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Değişim ve bilgi yönetimi bütünleşmesi için yöntem önerisi (ADKAR); direnç öncülü değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A101",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "yonetim_uygulamasi"
+  ],
+  "gerekce": "300 yönetici/çalışan anketi + 25 görüşme: dönüşüme hazırlık değişim yönetimi uygulamalarını, onlar da sonuçları artırıyor; liderlik bağlılığı, katılım, iletişim kritik (özete göre). Direnç ayrıca ölçülmemiş görünüyor.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem dayanağı yalnız derginin kendi politika beyanı."
+ },
+ {
+  "aday_no": "A102",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Geleneksel taksi hizmetlerinde operasyon yönetimi; konu dışı (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A103",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İş süreçlerinin dijitalleşmesinde değişim yönetimi; kavramsal (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A104",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Kolombiya kamu hizmetlerinde YZ tabanlı değişim modeli önerisi; direnç öncülü odak değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A105",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Muhasebede dijital dönüşüm; konu dışı (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A106",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Uygulayıcı yönelimli bağlı çalışan yazısı; ampirik değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A107",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Değişim yönetimi ve siber güvenlik; konu dışı (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A108",
+  "karar": "insana_sor",
+  "kural": "K5b",
+  "kanit_grubu": "genel_bi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "bireysel_oncul"
+  ],
+  "gerekce": "Endonezya bankacılığında 95 çalışan: özerklik, ilişkili olma ve performans dijital dönüşümü aktif destekleme niyetini artırıyor (özete göre). Direnç değil destek niyeti; küçük örneklem.",
+  "gecmis": [],
+  "oncelik": 2,
+  "not": "Hakem dayanağı yalnız derginin kendi politika beyanı."
+ },
+ {
+  "aday_no": "A109",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Hastane yönetiminde dijital dönüşüm ve liderlik zorlukları (literatür + vaka); direnç bir zorluk olarak anılıyor (özete göre).",
+  "gecmis": [],
+  "not": "mukerrer: A116 ile aynı özet"
+ },
+ {
+  "aday_no": "A110",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Dijital dönüşümün çalışan bağlılığına etkisi; direnç engelleyici olarak anılıyor, odak değil (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A111",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kuramsal",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "İşletme yönetiminde dijital dönüşüm üzerine kavramsal derleme (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A112",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "yok",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Oto tamir KOBİ'sinde karar destek vakası; konu dışı (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A113",
+  "karar": "dahil",
+  "kural": "K5",
+  "kanit_grubu": "dogrudan_ssbi",
+  "uygunluk": "orta",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [
+   "bireysel_oncul"
+  ],
+  "gerekce": "Çalışanların dijitalleşme duygusu dönüşüm yatkınlığını, yatkınlık da katılım isteğini yordayan ampirik çalışma (özete göre). Direnç değil katılım ölçülüyor; örneklem özette belirtilmemiş.",
+  "gecmis": [],
+  "rol": "destekleyici_ssbi"
+ },
+ {
+  "aday_no": "A114",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Telekomünikasyonda sektörler arası dijital dönüşüm uygulamaları; konu dışı (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A115",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "Kamu çalışanlarında öğrenme yönetim sistemi başarısı (DeLone-McLean); direnç yok (özete göre).",
+  "gecmis": []
+ },
+ {
+  "aday_no": "A116",
+  "karar": "haric",
+  "kural": "K1",
+  "kanit_grubu": "kapsam_disi",
+  "uygunluk": "dusuk",
+  "dayanak": "baslik_ozet",
+  "alt_soru": [],
+  "gerekce": "A109 ile aynı başlık ve özet, farklı dergide (mükerrer/kopya yayın şüphesi). Konu açısından da düşük (özete göre).",
+  "gecmis": [],
+  "not": "mukerrer: A109 ile aynı özet"
+ }
+]

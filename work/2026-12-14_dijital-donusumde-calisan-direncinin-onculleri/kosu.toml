@@ -1,0 +1,16 @@
+baslik = "Dijital dönüşümde çalışan direncinin öncülleri"
+slug = "dijital-donusumde-calisan-direncinin-onculleri"
+tarih = "2026-12-14"
+anahtar_tr = "dijital dönüşüm; değişime direnç; değişim yönetimi"
+anahtar_en = "digital transformation; resistance to change; change management; employee"
+arastirma_sorusu = "Örgütsel dijital dönüşüm süreçlerinde çalışanların değişime direncini hangi bireysel ve örgütsel etmenler öngörür ve hangi yönetim uygulamaları bu direnci azaltır?"
+# Konu seçim kaydı (new-run --secim): açılıştaki kaydın yolu, SHA-256'sı ve revizyonu.
+secim_kaydi = "plans/konu_secimleri/2026-12-14.json"
+secim_sha256 = "6dff8911b7990a67405f8c12ac53e205e57324ae9547ee14b303420b2243724b"
+secim_revizyon = 1
+# Açılışı kim başlattı: elle (new-run --secim) veya isci_onayi (başlatıcı onayı).
+acilis = "isci_onayi"
+# Bu koşuya özgü daraltmalar (sözleşmeyi gevşetemez):
+yil_araligi = [2015, 2026]
+dahil_olcutleri = ["Çalışan direncini ölçen veya açıklayan ampirik çalışmalar"]
+haric_olcutleri = ["Vatandaşın algıladığı e-devlet hizmet kalitesi (K08)", "Yalnız müşteri tarafı benimseme"]

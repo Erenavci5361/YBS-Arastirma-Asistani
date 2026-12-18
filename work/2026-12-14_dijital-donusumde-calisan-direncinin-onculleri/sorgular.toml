@@ -1,0 +1,41 @@
+# Arka plan işçisi tarafından kosu.toml anahtar sözcüklerinden KURAL TABANLI üretildi (model yok).
+# Kapsam yetersizse eleme oturumunda academic-search skill'iyle genişletin.
+
+[[sorgu]]
+id = "O01"
+servis = "openalex"
+dil = "en"
+ifade = "\"digital transformation\" AND (\"resistance to change\" OR \"change management\" OR \"employee\")"
+alan = "search.title_and_abstract"
+yil = [2015, 2026]
+adet = 50
+amac = "Çekirdek kavram + diğer anahtar ifadeler (kural tabanlı)"
+
+[[sorgu]]
+id = "O02"
+servis = "openalex"
+dil = "en"
+ifade = "\"digital transformation\" AND \"resistance to change\" AND \"change management\""
+alan = "search.title_and_abstract"
+yil = [2015, 2026]
+adet = 50
+amac = "İlk üç anahtar ifadenin kesişimi (daraltılmış, kural tabanlı)"
+
+[[sorgu]]
+id = "C01"
+servis = "crossref"
+dil = "en"
+ifade = "digital transformation resistance to change change management employee"
+yil = [2015, 2026]
+adet = 20
+amac = "Crossref alternatif keşif (kural tabanlı)"
+
+[[sorgu]]
+id = "O03"
+servis = "openalex"
+dil = "tr"
+ifade = "\"dijital dönüşüm\" AND (\"değişime direnç\" OR \"değişim yönetimi\")"
+alan = "search.title_and_abstract"
+yil = [2015, 2026]
+adet = 30
+amac = "Türkçe anahtar ifadeler (kural tabanlı)"
