@@ -36,3 +36,6 @@ secrets*
 plans/.konu_secimi.kilit
 # arka plan işçisinin tek örnek kilidi (OS kilidi)
 state/isci.kilit
+# WoS/Scopus dışa aktarma dosyaları: lisans gereği yalnız yerelde kalır (güvenli ağ dışına dağıtılmaz)
+/iceaktarim/**
+!/iceaktarim/BENIOKU.md

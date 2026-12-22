@@ -81,6 +81,20 @@ def openalex_search(query: str, years: tuple[int, int], per_page: int = 25,
     return resp, data.get("results", [])
 
 
+def openalex_by_dois(dois: list[str]):
+    """En çok 50 DOI için OpenAlex kayıtları (tek istek). DOI'ler normalize edilmiş olmalı."""
+    if not dois or len(dois) > 50:
+        raise ValueError("openalex_by_dois: 1–50 DOI gerekir.")
+    params = {"filter": "doi:" + "|".join(f"https://doi.org/{d}" for d in dois), "per_page": 50,
+              "select": OPENALEX_SELECT}
+    resp = http.get(http.build_url(OPENALEX, params))
+    data = resp.json()
+    meta = data.get("meta", {})
+    resp.meta = {"count": meta.get("count"), "cost_usd": meta.get("cost_usd"),
+                 "remaining_usd": resp.headers.get("x-ratelimit-remaining-usd")}
+    return resp, data.get("results", [])
+
+
 def openalex_to_record(w: dict) -> dict:
     loc = w.get("primary_location") or {}
     src = loc.get("source") or {}

@@ -315,3 +315,36 @@ class PlanstoreKuramTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GuncellikKuramSorguTest(unittest.TestCase):
+    def test_kuram_sorgusu_uretilir(self):
+        kosu = {"anahtar_en": "task-technology fit; generative AI analytics; self-service business intelligence",
+                "anahtar_tr": "", "yil_araligi": [2020, 2026],
+                "kuram": {"ad": "TTF", "arama_en": ["task-technology fit", "cognitive fit"]}}
+        q = tomllib.loads(isci.sorgular_uret(kosu))["sorgu"]
+        o4 = next(x for x in q if x["id"] == "O04")
+        self.assertEqual(o4["ifade"], '("task-technology fit" OR "cognitive fit") AND '
+                                      '("generative AI analytics" OR "self-service business intelligence")')
+        self.assertTrue(all(x["yil"] == [2020, 2026] for x in q))
+        self.assertNotIn("O04", [x["id"] for x in tomllib.loads(isci.sorgular_uret(
+            {"anahtar_en": "a; b", "anahtar_tr": ""}))["sorgu"]])
+
+    def test_oz_ve_anahtar_kelime_kurali(self):
+        r = kuram_rules("TTF")
+        self.assertIn("## Öz", r)
+        self.assertIn("Anahtar kelimeler:", r)
+
+
+class GuncelYilKosuTest(Ortam):
+    aralik = 1
+
+    def test_secimden_acilan_kosu_profil_yil_araligini_alir(self):
+        s = load_settings()
+        self.assertEqual(s.profile["tarama"].get("guncel_yil_araligi"), [2020, 2026])
+        self.ks_main(["belirle", "--tarih", "2026-12-25", "--konu-id", "K01-test", "--gerekce", "yıl testi"])
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            self.assertEqual(cli.main(["new-run", "--secim", "2026-12-25"]), 0)
+        work = self.home / self.kayit("2026-12-25")["kosu"]["work_dir"]
+        self.assertEqual(tomllib.loads((work / "kosu.toml").read_text(encoding="utf-8"))["yil_araligi"], [2020, 2026])

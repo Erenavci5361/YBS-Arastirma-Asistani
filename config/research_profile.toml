@@ -44,6 +44,9 @@ haric = ["blog", "basın bülteni", "hakemsiz ön baskı (yalnız bağlam için,
 yil_araligi = { baslangic = 2015, bitis = 2026 }   # konuya göre koşu başında daraltılabilir
 hedef_kaynak_sayisi = { min = 6, ideal = 10, max = 15 }   # kota değil, üst sınır; az kanıt açıkça bildirilir
 aday_havuzu_max = 60     # eleme öncesi en fazla aday
+# Kullanıcı kararı (2026-12-23): güncel çalışmalar esas alınır. Seçimden açılan koşuların tarama yılı bu aralıktır;
+# elemede 2023–2026 çalışmalarına öncelik verilir. Kuramın temel kaynakları (ör. 1991, 1995) bu sınırdan muaftır.
+guncel_yil_araligi = [2020, 2026]
 
 [rapor]
 uzunluk = "Kaynakça hariç yaklaşık 3–4 sayfa (≈1400–2000 kelime)"

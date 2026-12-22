@@ -2,7 +2,7 @@
  "id": "D02",
  "ad": "Dönem 2 — kuram temelli YZ",
  "durum": "onaylandi",
- "revizyon": 11,
+ "revizyon": 19,
  "olusturma": "2026-12-22T19:17:35+00:00",
  "kaynak": "panel (elle oluşturuldu)",
  "baslangic_tarihi": null,
@@ -62,13 +62,32 @@
      "Vessey, I. (1991). Cognitive fit: A theory-based analysis of the graphs versus tables literature. Decision Sciences, 22(2), 219–240. https://doi.org/10.1111/j.1540-5915.1991.tb00344.x"
     ],
     "temel_onerme": "Plan notu: teknoloji özellikleri görev gereksinimleriyle uyumlu olduğunda kullanım ve bireysel performans artar; problem temsili görevle uyumlu olduğunda karar daha doğru ve hızlıdır.",
-    "sentezde_kullanim": "Bulgular görev özellikleri, araç (YZ asistanı) özellikleri, uyum ve performans/kullanım yapılarına göre örgütlenir; YZ'nin uyumu artırdığı ve bozduğu koşullar ayrıştırılır. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+    "sentezde_kullanim": "Bulgular görev özellikleri, araç (YZ asistanı) özellikleri, uyum ve performans/kullanım yapılarına göre örgütlenir; YZ'nin uyumu artırdığı ve bozduğu koşullar ayrıştırılır. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır.",
+    "arama_en": [
+     "task-technology fit",
+     "cognitive fit"
+    ]
    },
    "literatur_durumu": "ön tarama bekliyor",
    "durum": "bekliyor",
    "eklenme": "2026-12-22T19:17:35+00:00",
    "kaynak": "panel",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T21:02:02+00:00",
+     "onceki": {
+      "kuram": {
+       "ad": "Görev-Teknoloji Uyumu (TTF) ve Bilişsel Uyum Kuramı",
+       "temel_kaynaklar": [
+        "Goodhue, D. L., & Thompson, R. L. (1995). Task-technology fit and individual performance. MIS Quarterly, 19(2), 213–236. https://doi.org/10.2307/249689",
+        "Vessey, I. (1991). Cognitive fit: A theory-based analysis of the graphs versus tables literature. Decision Sciences, 22(2), 219–240. https://doi.org/10.1111/j.1540-5915.1991.tb00344.x"
+       ],
+       "temel_onerme": "Plan notu: teknoloji özellikleri görev gereksinimleriyle uyumlu olduğunda kullanım ve bireysel performans artar; problem temsili görevle uyumlu olduğunda karar daha doğru ve hızlıdır.",
+       "sentezde_kullanim": "Bulgular görev özellikleri, araç (YZ asistanı) özellikleri, uyum ve performans/kullanım yapılarına göre örgütlenir; YZ'nin uyumu artırdığı ve bozduğu koşullar ayrıştırılır. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+      }
+     }
+    }
+   ]
   },
   {
    "id": "yapay-zeka-yeteneginin-firma-performansi-50836a",
@@ -106,13 +125,34 @@
      "Mikalef, P., & Gupta, M. (2021). Artificial intelligence capability: Conceptualization, measurement calibration, and empirical study on its impact on organizational creativity and firm performance. Information & Management, 58(3), 103434. https://doi.org/10.1016/j.im.2021.103434"
     ],
     "temel_onerme": "Plan notu: değerli, nadir, taklit edilmesi zor ve örgütlenmiş kaynaklar sürdürülebilir rekabet üstünlüğü sağlar; dinamik yetenekler bu kaynakları değişen çevreye göre yeniden yapılandırır.",
-    "sentezde_kullanim": "YZ yeteneği bileşenleri (somut, insan, maddi olmayan kaynaklar), aracı mekanizmalar ve düzenleyiciler ayrı başlıklarda; KTG ile dinamik yetenek açıklamaları karşılaştırılır. Mikalef ve Gupta (2021) kavramsallaştırma örneğidir. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+    "sentezde_kullanim": "YZ yeteneği bileşenleri (somut, insan, maddi olmayan kaynaklar), aracı mekanizmalar ve düzenleyiciler ayrı başlıklarda; KTG ile dinamik yetenek açıklamaları karşılaştırılır. Mikalef ve Gupta (2021) kavramsallaştırma örneğidir. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır.",
+    "arama_en": [
+     "resource-based view",
+     "dynamic capabilities",
+     "AI capability"
+    ]
    },
    "literatur_durumu": "ön tarama bekliyor",
    "durum": "bekliyor",
    "eklenme": "2026-12-22T19:17:35+00:00",
    "kaynak": "panel",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T21:02:02+00:00",
+     "onceki": {
+      "kuram": {
+       "ad": "Kaynak Temelli Görüş (KTG) ve Dinamik Yetenekler",
+       "temel_kaynaklar": [
+        "Barney, J. (1991). Firm resources and sustained competitive advantage. Journal of Management, 17(1), 99–120. https://doi.org/10.1177/014920639101700108",
+        "Teece, D. J., Pisano, G., & Shuen, A. (1997). Dynamic capabilities and strategic management. Strategic Management Journal, 18(7), 509–533. https://doi.org/10.1002/(SICI)1097-0266(199708)18:7<509::AID-SMJ882>3.0.CO;2-Z",
+        "Mikalef, P., & Gupta, M. (2021). Artificial intelligence capability: Conceptualization, measurement calibration, and empirical study on its impact on organizational creativity and firm performance. Information & Management, 58(3), 103434. https://doi.org/10.1016/j.im.2021.103434"
+       ],
+       "temel_onerme": "Plan notu: değerli, nadir, taklit edilmesi zor ve örgütlenmiş kaynaklar sürdürülebilir rekabet üstünlüğü sağlar; dinamik yetenekler bu kaynakları değişen çevreye göre yeniden yapılandırır.",
+       "sentezde_kullanim": "YZ yeteneği bileşenleri (somut, insan, maddi olmayan kaynaklar), aracı mekanizmalar ve düzenleyiciler ayrı başlıklarda; KTG ile dinamik yetenek açıklamaları karşılaştırılır. Mikalef ve Gupta (2021) kavramsallaştırma örneğidir. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+      }
+     }
+    }
+   ]
   },
   {
    "id": "makine-ogrenmesi-tabanli-sistemlerin-bas-6a33b4",
@@ -149,13 +189,31 @@
      "DeLone, W. H., & McLean, E. R. (2003). The DeLone and McLean model of information systems success: A ten-year update. Journal of Management Information Systems, 19(4), 9–30. https://doi.org/10.1080/07421222.2003.11045748"
     ],
     "temel_onerme": "Plan notu: sistem, bilgi ve hizmet kalitesi kullanım/kullanım niyetini ve kullanıcı memnuniyetini, bunlar da net faydayı etkiler.",
-    "sentezde_kullanim": "Her başarı boyutu bir alt başlık; ML/YZ'ye özgü yeni kalite boyutları (açıklanabilirlik, güvenilirlik) modelin genişletmesi olarak tartışılır. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+    "sentezde_kullanim": "Her başarı boyutu bir alt başlık; ML/YZ'ye özgü yeni kalite boyutları (açıklanabilirlik, güvenilirlik) modelin genişletmesi olarak tartışılır. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır.",
+    "arama_en": [
+     "IS success model",
+     "DeLone and McLean"
+    ]
    },
    "literatur_durumu": "ön tarama bekliyor",
    "durum": "bekliyor",
    "eklenme": "2026-12-22T19:17:35+00:00",
    "kaynak": "panel",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T21:02:02+00:00",
+     "onceki": {
+      "kuram": {
+       "ad": "DeLone ve McLean Bilgi Sistemleri Başarı Modeli",
+       "temel_kaynaklar": [
+        "DeLone, W. H., & McLean, E. R. (2003). The DeLone and McLean model of information systems success: A ten-year update. Journal of Management Information Systems, 19(4), 9–30. https://doi.org/10.1080/07421222.2003.11045748"
+       ],
+       "temel_onerme": "Plan notu: sistem, bilgi ve hizmet kalitesi kullanım/kullanım niyetini ve kullanıcı memnuniyetini, bunlar da net faydayı etkiler.",
+       "sentezde_kullanim": "Her başarı boyutu bir alt başlık; ML/YZ'ye özgü yeni kalite boyutları (açıklanabilirlik, güvenilirlik) modelin genişletmesi olarak tartışılır. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+      }
+     }
+    }
+   ]
   },
   {
    "id": "is-yerinde-yapay-zeka-kullanimi-ve-calis-1a4e02",
@@ -192,13 +250,32 @@
      "Tarafdar, M., Tu, Q., Ragu-Nathan, B. S., & Ragu-Nathan, T. S. (2007). The impact of technostress on role stress and productivity. Journal of Management Information Systems, 24(1), 301–328. https://doi.org/10.2753/MIS0742-1222240109"
     ],
     "temel_onerme": "Plan notu: tekno-aşırı yük, tekno-istila, tekno-karmaşıklık, tekno-güvensizlik ve tekno-belirsizlik rol stresini artırır ve verimliliği düşürür; örgütsel engelleyiciler bu etkiyi azaltır.",
-    "sentezde_kullanim": "Bulgular teknostres yaratıcıları, sonuçlar ve engelleyiciler olarak örgütlenir; YZ'ye özgü yeni yaratıcılar (ör. iş güvencesizliği) genişletme olarak tartışılır. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+    "sentezde_kullanim": "Bulgular teknostres yaratıcıları, sonuçlar ve engelleyiciler olarak örgütlenir; YZ'ye özgü yeni yaratıcılar (ör. iş güvencesizliği) genişletme olarak tartışılır. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır.",
+    "arama_en": [
+     "technostress",
+     "techno-overload",
+     "techno-insecurity"
+    ]
    },
    "literatur_durumu": "ön tarama bekliyor",
    "durum": "bekliyor",
    "eklenme": "2026-12-22T19:17:35+00:00",
    "kaynak": "panel",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T21:02:02+00:00",
+     "onceki": {
+      "kuram": {
+       "ad": "Teknostres Kuramı (yaratıcılar ve engelleyiciler)",
+       "temel_kaynaklar": [
+        "Tarafdar, M., Tu, Q., Ragu-Nathan, B. S., & Ragu-Nathan, T. S. (2007). The impact of technostress on role stress and productivity. Journal of Management Information Systems, 24(1), 301–328. https://doi.org/10.2753/MIS0742-1222240109"
+       ],
+       "temel_onerme": "Plan notu: tekno-aşırı yük, tekno-istila, tekno-karmaşıklık, tekno-güvensizlik ve tekno-belirsizlik rol stresini artırır ve verimliliği düşürür; örgütsel engelleyiciler bu etkiyi azaltır.",
+       "sentezde_kullanim": "Bulgular teknostres yaratıcıları, sonuçlar ve engelleyiciler olarak örgütlenir; YZ'ye özgü yeni yaratıcılar (ör. iş güvencesizliği) genişletme olarak tartışılır. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+      }
+     }
+    }
+   ]
   },
   {
    "id": "algoritmik-yonetim-ve-calisan-motivasyon-9c8718",
@@ -236,13 +313,32 @@
      "Kellogg, K. C., Valentine, M. A., & Christin, A. (2020). Algorithms at work: The new contested terrain of control. Academy of Management Annals, 14(1), 366–410. https://doi.org/10.5465/annals.2018.0174"
     ],
     "temel_onerme": "Plan notu: özerklik, yetkinlik ve ilişkisellik ihtiyaçlarının karşılanması içsel motivasyonu ve iyi oluşu destekler; engellenmesi dışsal/kontrollü motivasyona kayışa yol açar.",
-    "sentezde_kullanim": "Her temel psikolojik ihtiyaç bir alt başlık; algoritmik denetim biçimleri (yönlendirme, değerlendirme, disiplin) bu ihtiyaçlarla eşleştirilir. Kellogg ve diğerleri (2020) bağlam derlemesidir. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+    "sentezde_kullanim": "Her temel psikolojik ihtiyaç bir alt başlık; algoritmik denetim biçimleri (yönlendirme, değerlendirme, disiplin) bu ihtiyaçlarla eşleştirilir. Kellogg ve diğerleri (2020) bağlam derlemesidir. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır.",
+    "arama_en": [
+     "self-determination theory",
+     "basic psychological needs"
+    ]
    },
    "literatur_durumu": "ön tarama bekliyor",
    "durum": "bekliyor",
    "eklenme": "2026-12-22T19:17:35+00:00",
    "kaynak": "panel",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T21:02:02+00:00",
+     "onceki": {
+      "kuram": {
+       "ad": "Öz-Belirleme Kuramı",
+       "temel_kaynaklar": [
+        "Deci, E. L., & Ryan, R. M. (2000). The \"what\" and \"why\" of goal pursuits: Human needs and the self-determination of behavior. Psychological Inquiry, 11(4), 227–268. https://doi.org/10.1207/S15327965PLI1104_01",
+        "Kellogg, K. C., Valentine, M. A., & Christin, A. (2020). Algorithms at work: The new contested terrain of control. Academy of Management Annals, 14(1), 366–410. https://doi.org/10.5465/annals.2018.0174"
+       ],
+       "temel_onerme": "Plan notu: özerklik, yetkinlik ve ilişkisellik ihtiyaçlarının karşılanması içsel motivasyonu ve iyi oluşu destekler; engellenmesi dışsal/kontrollü motivasyona kayışa yol açar.",
+       "sentezde_kullanim": "Her temel psikolojik ihtiyaç bir alt başlık; algoritmik denetim biçimleri (yönlendirme, değerlendirme, disiplin) bu ihtiyaçlarla eşleştirilir. Kellogg ve diğerleri (2020) bağlam derlemesidir. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+      }
+     }
+    }
+   ]
   },
   {
    "id": "kamu-kurumlarinda-yapay-zeka-benimsemesi-f6dabe",
@@ -278,13 +374,32 @@
      "DiMaggio, P. J., & Powell, W. W. (1983). The iron cage revisited: Institutional isomorphism and collective rationality in organizational fields. American Sociological Review, 48(2), 147–160. https://doi.org/10.2307/2095101"
     ],
     "temel_onerme": "Plan notu: örgütler zorlayıcı, taklitçi ve normatif baskılar altında meşruiyet kazanmak için benzer yapı ve uygulamaları benimser.",
-    "sentezde_kullanim": "Üç baskı türü ayrı alt başlıklar; sembolik ve özsel benimseme ayrımı ayrışan bulgularda tartışılır. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+    "sentezde_kullanim": "Üç baskı türü ayrı alt başlıklar; sembolik ve özsel benimseme ayrımı ayrışan bulgularda tartışılır. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır.",
+    "arama_en": [
+     "institutional theory",
+     "institutional isomorphism",
+     "institutional pressures"
+    ]
    },
    "literatur_durumu": "ön tarama bekliyor",
    "durum": "bekliyor",
    "eklenme": "2026-12-22T19:17:35+00:00",
    "kaynak": "panel",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T21:02:02+00:00",
+     "onceki": {
+      "kuram": {
+       "ad": "Kurumsal Kuram (kurumsal eşbiçimlilik)",
+       "temel_kaynaklar": [
+        "DiMaggio, P. J., & Powell, W. W. (1983). The iron cage revisited: Institutional isomorphism and collective rationality in organizational fields. American Sociological Review, 48(2), 147–160. https://doi.org/10.2307/2095101"
+       ],
+       "temel_onerme": "Plan notu: örgütler zorlayıcı, taklitçi ve normatif baskılar altında meşruiyet kazanmak için benzer yapı ve uygulamaları benimser.",
+       "sentezde_kullanim": "Üç baskı türü ayrı alt başlıklar; sembolik ve özsel benimseme ayrımı ayrışan bulgularda tartışılır. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+      }
+     }
+    }
+   ]
   },
   {
    "id": "yapay-zeka-ve-cevresel-surdurulebilirlik-07cf00",
@@ -322,7 +437,12 @@
      "Melville, N. P. (2010). Information systems innovation for environmental sustainability. MIS Quarterly, 34(1), 1–22. https://doi.org/10.2307/20721412"
     ],
     "temel_onerme": "Plan notu: çevresel kirlilik önleme, ürün sorumluluğu ve sürdürülebilir kalkınma yetenekleri rekabet üstünlüğü kaynağıdır; BS, inançlardan eylemlere ve çevresel sonuçlara giden süreçte rol oynar.",
-    "sentezde_kullanim": "Bulgular inanç/motivasyon, YZ destekli eylemler ve çevresel/örgütsel sonuçlar düzeyinde örgütlenir. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+    "sentezde_kullanim": "Bulgular inanç/motivasyon, YZ destekli eylemler ve çevresel/örgütsel sonuçlar düzeyinde örgütlenir. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır.",
+    "arama_en": [
+     "natural-resource-based view",
+     "belief-action-outcome",
+     "green information systems"
+    ]
    },
    "literatur_durumu": "ön tarama bekliyor",
    "durum": "bekliyor",
@@ -346,6 +466,20 @@
        "natural-resource-based view",
        "environmental performance"
       ]
+     }
+    },
+    {
+     "zaman": "2026-12-22T21:02:02+00:00",
+     "onceki": {
+      "kuram": {
+       "ad": "Doğal Kaynak Temelli Görüş ve İnanç-Eylem-Sonuç (BAO) Çerçevesi",
+       "temel_kaynaklar": [
+        "Hart, S. L. (1995). A natural-resource-based view of the firm. Academy of Management Review, 20(4), 986–1014. https://doi.org/10.2307/258963",
+        "Melville, N. P. (2010). Information systems innovation for environmental sustainability. MIS Quarterly, 34(1), 1–22. https://doi.org/10.2307/20721412"
+       ],
+       "temel_onerme": "Plan notu: çevresel kirlilik önleme, ürün sorumluluğu ve sürdürülebilir kalkınma yetenekleri rekabet üstünlüğü kaynağıdır; BS, inançlardan eylemlere ve çevresel sonuçlara giden süreçte rol oynar.",
+       "sentezde_kullanim": "Bulgular inanç/motivasyon, YZ destekli eylemler ve çevresel/örgütsel sonuçlar düzeyinde örgütlenir. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+      }
      }
     }
    ]
@@ -384,14 +518,32 @@
      "Bostrom, R. P., & Heinen, J. S. (1977). MIS problems and failures: A socio-technical perspective. MIS Quarterly, 1(4), 11–28. https://doi.org/10.2307/249019"
     ],
     "temel_onerme": "Plan notu: bilgi sistemi başarısı, sosyal (insan, yapı) ve teknik (teknoloji, görev) alt sistemlerin birlikte eniyilenmesine bağlıdır; yalnız teknik eniyileme başarısızlığa yol açar.",
-    "sentezde_kullanim": "Bulgular sosyal alt sistem, teknik alt sistem ve ortak eniyileme sonuçları olarak örgütlenir. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+    "sentezde_kullanim": "Bulgular sosyal alt sistem, teknik alt sistem ve ortak eniyileme sonuçları olarak örgütlenir. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır.",
+    "arama_en": [
+     "sociotechnical systems",
+     "socio-technical"
+    ]
    },
    "literatur_durumu": "ön tarama bekliyor",
    "durum": "bekliyor",
    "eklenme": "2026-12-22T19:17:35+00:00",
    "kaynak": "panel",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T21:02:02+00:00",
+     "onceki": {
+      "kuram": {
+       "ad": "Sosyoteknik Sistemler Yaklaşımı",
+       "temel_kaynaklar": [
+        "Bostrom, R. P., & Heinen, J. S. (1977). MIS problems and failures: A socio-technical perspective. MIS Quarterly, 1(4), 11–28. https://doi.org/10.2307/249019"
+       ],
+       "temel_onerme": "Plan notu: bilgi sistemi başarısı, sosyal (insan, yapı) ve teknik (teknoloji, görev) alt sistemlerin birlikte eniyilenmesine bağlıdır; yalnız teknik eniyileme başarısızlığa yol açar.",
+       "sentezde_kullanim": "Bulgular sosyal alt sistem, teknik alt sistem ve ortak eniyileme sonuçları olarak örgütlenir. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+      }
+     }
+    }
+   ]
   }
  ],
- "guncelleme": "2026-12-22T20:48:05+00:00"
+ "guncelleme": "2026-12-22T21:02:02+00:00"
 }

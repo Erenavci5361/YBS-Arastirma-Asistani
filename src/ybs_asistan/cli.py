@@ -94,6 +94,7 @@ def _secim_kosu_toml(plan: dict) -> str:
     satirlar += [f"anahtar_tr = {_toml_deger('; '.join(plan['anahtar_tr']))}",
                  f"anahtar_en = {_toml_deger('; '.join(plan['anahtar_en']))}",
                  f"arastirma_sorusu = {_toml_deger(plan['arastirma_sorusu'])}",
+                 f"konu_id = {_toml_deger(plan.get('konu_id') or '')}",
                  "# Konu seçim kaydı (new-run --secim): açılıştaki kaydın yolu, SHA-256'sı ve revizyonu.",
                  f"secim_kaydi = {_toml_deger(plan['secim_kaydi'])}",
                  f"secim_sha256 = {_toml_deger(plan['secim_sha256'])}",
@@ -101,14 +102,14 @@ def _secim_kosu_toml(plan: dict) -> str:
                  "# Açılışı kim başlattı: elle (new-run --secim) veya isci_onayi (başlatıcı onayı).",
                  f"acilis = {_toml_deger(plan.get('acilis', 'elle'))}",
                  "# Bu koşuya özgü daraltmalar (sözleşmeyi gevşetemez):",
-                 "yil_araligi = [2015, 2026]",
+                 f"yil_araligi = {_toml_deger(plan.get('yil_araligi') or [2015, 2026])}",
                  f"dahil_olcutleri = {_toml_deger(plan['dahil'])}",
                  f"haric_olcutleri = {_toml_deger(plan['haric'])}"]
     kuram = plan.get("kuram")
     if isinstance(kuram, dict) and kuram.get("ad"):
         # Dönem planındaki dayanak kuram (sentez bu çerçeveyle kurulur; bkz. docs/akademik-yazim-rehberi.md).
         satirlar += ["", "[kuram]"] + [f"{a} = {_toml_deger(kuram[a])}" for a in
-                                       ("ad", "temel_kaynaklar", "temel_onerme", "sentezde_kullanim") if a in kuram]
+                                       ("ad", "temel_kaynaklar", "temel_onerme", "sentezde_kullanim", "arama_en") if a in kuram]
     return "\n".join(satirlar) + "\n"
 
 
@@ -119,6 +120,9 @@ def secim_acici(s):
     from . import konu_secimi as ks
 
     def ac(plan: dict):
+        yil = (s.profile or {}).get("tarama", {}).get("guncel_yil_araligi")
+        if (isinstance(yil, list) and len(yil) == 2 and all(type(x) is int for x in yil) and 1990 <= yil[0] <= yil[1]):
+            plan.setdefault("yil_araligi", yil)    # güncellik önceliği (kullanıcı kararı 2026-12-23)
         work = s.paths.work / f"{plan['tarih']}_{plan['slug']}"
         kosu = work / "kosu.toml"
         with db.session(s.paths.state_db) as c:
@@ -648,6 +652,39 @@ def cmd_set_title(s, args) -> int:
     return 0
 
 
+def cmd_iceaktar_kontrol(s, args) -> int:
+    """Salt okunur: iceaktarim/ altındaki WoS/Scopus dosyalarını okur, künye sayısını ve klasör yerleşimini bildirir."""
+    from .discovery import iceaktar
+    kok = s.root / "iceaktarim"
+    dosyalar = [Path(args.dosya)] if args.dosya else sorted(
+        f for f in kok.rglob("*") if f.is_file() and f.suffix.lower() in (".ris", ".bib", ".csv", ".txt"))
+    if not dosyalar:
+        print("iceaktarim/ altında dışa aktarma dosyası yok. Rehber: docs/wos-scopus-rehberi.md")
+        return 1
+    kod = 0
+    for f in dosyalar:
+        f = f if f.is_absolute() else (Path.cwd() / f)
+        try:
+            rel = f.resolve().relative_to(kok.resolve()).parts
+        except ValueError:
+            print(f"✗ {f}: iceaktarim/ klasörünün dışında; okunmaz.")
+            kod = 1
+            continue
+        yer = "✓ yer doğru" if len(rel) == 3 and rel[1] in ("wos", "scopus") else               "✗ yer yanlış: iceaktarim/<konu klasörü>/wos/ veya .../scopus/ içine koyun"
+        try:
+            o = iceaktar.oku(f)
+        except iceaktar.IceaktarmaHatasi as exc:
+            print(f"✗ {'/'.join(rel)}: {exc}")
+            kod = 1
+            continue
+        print(f"{'/'.join(rel)} · {o['bicim']} · {len(o['kayitlar'])} kayıt · {o['doi_sayisi']} DOI · yıl "
+              f"{o['yil_araligi'] or 'yok'} · {yer}")
+        if not yer.startswith("✓"):
+            kod = 1
+    print("Not: dosyadan yalnız künye okunur; özetler DOI ile OpenAlex'ten alınır. Dosyalar Git'e girmez.")
+    return kod
+
+
 def cmd_cancel_run(s, args) -> int:
     """Koşuyu kullanıcı kararıyla iptal eder (silmez): work/, raw/ ve aşama geçmişi korunur."""
     with db.session(s.paths.state_db) as c:
@@ -1048,6 +1085,8 @@ def build_parser() -> argparse.ArgumentParser:
     st.add_argument("run_id", type=int)
     st.add_argument("--title", required=True)
     st.add_argument("--reason", required=True)
+    ik = sub.add_parser("iceaktar-kontrol", help="salt okunur: iceaktarim/ altındaki WoS/Scopus dosyalarını denetle")
+    ik.add_argument("dosya", nargs="?")
     cr = sub.add_parser("cancel-run", help="koşuyu kullanıcı kararıyla iptal et (silmez; gerekçe zorunlu)")
     cr.add_argument("run_id", type=int)
     cr.add_argument("--reason", required=True)
@@ -1108,7 +1147,7 @@ def cmd_isci(s, args) -> int:
 COMMANDS = {
     "doctor": cmd_doctor, "init": cmd_init, "new-run": cmd_new_run, "status": cmd_status,
     "resume": cmd_resume, "advance": cmd_advance, "approve": cmd_approve, "publish": cmd_publish, "publish-revision": cmd_publish_revision, "ingest": cmd_ingest,
-    "reopen": cmd_reopen, "set-title": cmd_set_title, "cancel-run": cmd_cancel_run, "assess": cmd_assess, "check-pages": cmd_check_pages, "discover": cmd_discover, "enrich": cmd_enrich, "render": cmd_render, "verify-raw": cmd_verify_raw, "sync-access": cmd_sync_access, "budget": cmd_budget,
+    "reopen": cmd_reopen, "set-title": cmd_set_title, "cancel-run": cmd_cancel_run, "iceaktar-kontrol": cmd_iceaktar_kontrol, "assess": cmd_assess, "check-pages": cmd_check_pages, "discover": cmd_discover, "enrich": cmd_enrich, "render": cmd_render, "verify-raw": cmd_verify_raw, "sync-access": cmd_sync_access, "budget": cmd_budget,
     "fetch-extract": cmd_fetch_extract, "audit-export": cmd_audit_export, "run-pipeline": cmd_run_pipeline, "synthesis-preview": cmd_synthesis_preview, "synthesis-export": cmd_synthesis_export,
     "synthesis-check": cmd_synthesis_check, "synthesis-run": cmd_synthesis_run, "isci": cmd_isci,
 }

@@ -27,6 +27,10 @@ Deterministik işler betikle yapılır; model yalnız sorgu planını yazar ve s
      "technostress" AND "artificial intelligence"); `temel_kaynaklar` DOI'lerini aday havuzuna kuram temeli
      olarak ekle (künye Crossref'ten; tam metin yalnız yasal açık erişimse). Kuramı kullanmayan ama soruya
      doğrudan yanıt veren çalışmalar da toplanır; eleme bunları ayrı etiketler.
+   - WoS/Scopus dışa aktarımları (kullanıcı, `iceaktarim/<konu_id>/{wos,scopus}/`): işçi bunları `servis = "dosya"`
+     sorgusu (W01…) olarak kendisi ekler. Dosya tarama sonrası geldiyse onaydan önce `reopen <id> --to planned`, aynı
+     biçimde W sorgusu ekle, `discover <id> --sorgu Wxx`. Dosyadan yalnız künye okunur; dosyayı açıp özetini okuma.
+     Rehber: `docs/wos-scopus-rehberi.md`; denetim: `python -m ybs_asistan iceaktar-kontrol`.
 3. Keşif: `python -m ybs_asistan discover <id>` → `adaylar.json` (tüm tekil kayıtlar), `kimlik_kaydi.json`,
    `tarama_kaydi.{json,md}`.
 4. Eleyici önce ağsız uygunluk değerlendirmesini yazar (`screen-papers` 1. adım); doğrulama yalnız uygunluğu

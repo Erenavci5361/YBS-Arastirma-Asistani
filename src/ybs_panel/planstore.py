@@ -125,11 +125,14 @@ def validate_topic(form: dict, areas: list[str], current_area: str | None = None
             kuram = {"ad": _clean(k.get("ad", "")),
                      "temel_kaynaklar": _items(k.get("temel_kaynaklar", ""), sep=r"\n"),
                      "temel_onerme": _clean(k.get("temel_onerme", "")),
-                     "sentezde_kullanim": _clean(k.get("sentezde_kullanim", ""))}
+                     "sentezde_kullanim": _clean(k.get("sentezde_kullanim", "")),
+                     "arama_en": _items(k.get("arama_en", ""), sep=r"[\n;]")}
             if not 3 <= len(kuram["ad"]) <= 200:
                 errs["kuram"] = "Kuram adı 3–200 karakter olmalı."
             elif len(kuram["temel_kaynaklar"]) > 6 or any(len(x) > 400 for x in kuram["temel_kaynaklar"]):
                 errs["kuram"] = "Temel kaynak: en çok 6 satır, her biri en fazla 400 karakter."
+            elif len(kuram["arama_en"]) > 6 or any(len(x) > 80 for x in kuram["arama_en"]):
+                errs["kuram"] = "Kuram arama ifadesi: en çok 6, her biri en fazla 80 karakter."
             elif len(kuram["temel_onerme"]) > 600 or len(kuram["sentezde_kullanim"]) > 600:
                 errs["kuram"] = "Kuram açıklamaları en fazla 600 karakter olmalı."
             else:

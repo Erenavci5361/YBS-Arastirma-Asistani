@@ -23,6 +23,8 @@ enstitünüzün kılavuzu tezde bağlayıcıdır.
 
 ## 1. Yapı (rapor.md bölümleri)
 
+0. **Öz ve anahtar kelimeler** — 150–250 sözcük; amaç, yöntem, ana bulgu ve kuramsal sonuç; ardından 3–7 Türkçe
+   anahtar kelime [Y: tez özeti ve anahtar sözcükler; T: TR Dizin ölçütlerinde her makalede öz ve anahtar kelime].
 1. **Giriş ve kapsam** — konuyu güdüle, ana kavramların çalışma tanımını ver, katkıyı açıkça söyle [W s. xv];
    analiz düzeyini (birey / grup / örgüt), bağlamı ve zaman sınırını belirt [W s. xv]. Araştırma sorusu metinde
    göze çarpmalı ve "bu inceleme neden gerekli?" sorusunu abartısız yanıtlamalı [T].
@@ -37,7 +39,15 @@ enstitünüzün kılavuzu tezde bağlayıcıdır.
 6. **Sonuç ve kuramsal çıkarımlar** — kanıtın kurama katkısı (doğrular / sınır koşulu ekler / genişletir),
    YBS uygulaması için çıkarım ve gelecek araştırma yolu [W s. xix; Y s. 17 "Literatür Taramasının Sonucu"; N].
 7. **Kanıt sınırları** — (proje kuralı) erişim düzeyi, belirsiz hakem durumu, az kanıt.
-8. **Kaynakça** — APA 7; her giriş metinde atıflı, tersi de [A; T: "ham liste" değil, metinle ilişkili].
+8. **Kaynakça** — APA 7; her giriş metinde atıflı, tersi de [A; T: "ham liste" değil, metinle ilişkili]. DOI'si olan
+   her kaynakta DOI bağlantısı yazılır (TÜBİTAK EK-1 Kaynaklar kuralı: DOI eklenmesi zorunlu) [T].
+
+## 1a. Kaynak seçimi: kuram ve güncellik (kullanıcı kararı, 2026-12-23)
+
+- Öncelik kuramı kullanan veya sınayan çalışmalardadır; kuram dışı doğrudan kanıt ikinci sıradadır ve ayrı etiketlenir.
+- Tarama yılı `research_profile.toml [tarama].guncel_yil_araligi` (2020–2026); elemede 2023–2026 öne geçer.
+  Kuramın temel kaynakları (ör. Barney, 1991) bu sınırdan muaftır ve "kuram temeli" olarak ayrı tutulur.
+- Raporun Yöntem bölümü kaynakların yıl dağılımını ve kaçının kuramı kullandığını yazar.
 
 ## 2. Sentez kuralları
 

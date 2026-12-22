@@ -425,7 +425,7 @@ def gerekce_yaz(d: dict, b: Baglam, kural: str = "puan") -> str:
 
 
 # ---------------------------------------------------------------- kuram
-KURAM_ALANLARI = ("ad", "temel_kaynaklar", "temel_onerme", "sentezde_kullanim")
+KURAM_ALANLARI = ("ad", "temel_kaynaklar", "temel_onerme", "sentezde_kullanim", "arama_en")
 
 
 def kuram_temizle(v) -> dict | None:
@@ -995,7 +995,7 @@ def kosu_ac(s, tarih: str, ac, beklenen: tuple[int, str] | None = None,
                 "anahtar_tr": _liste(secim.get("anahtar_tr")), "anahtar_en": _liste(secim.get("anahtar_en")),
                 "dahil": _liste(secim.get("dahil")), "haric": _liste(secim.get("haric")),
                 "secim_kaydi": _goreli(p, s.root), "secim_sha256": hashlib.sha256(ham).hexdigest(),
-                "secim_revizyon": revizyon}
+                "secim_revizyon": revizyon, "konu_id": secim.get("konu_id") or ""}
         if kuram_temizle(secim.get("kuram")):
             plan["kuram"] = kuram_temizle(secim.get("kuram"))
         if onay:

@@ -80,7 +80,7 @@ def _merge(base: dict, extra: dict) -> None:
                 lst.append(c)
 
 
-QUERY_KEYS = ("servis", "ifade", "alan", "yil", "adet", "ek_filtre")
+QUERY_KEYS = ("servis", "ifade", "alan", "yil", "adet", "ek_filtre", "dosya")
 
 
 def _atomik_yaz(p: Path, veri) -> None:
@@ -126,6 +126,66 @@ def _tag(item: dict, recs: list[dict], entry: dict) -> list[dict]:
     return kept
 
 
+ICEAKTARIM_KLASORU = "iceaktarim"
+
+
+def dosya_yolu(work: Path, rel: str) -> Path:
+    """Dosya sorgusunun yolu: proje kökündeki iceaktarim/ altında olmalı (Git dışı, lisanslı dışa aktarım)."""
+    kok = work.resolve().parents[1]
+    yol = (kok / rel).resolve()
+    if not yol.is_relative_to((kok / ICEAKTARIM_KLASORU).resolve()):
+        raise ValueError(f"Dosya sorgusu yalnız {ICEAKTARIM_KLASORU}/ altındaki dosyayı okuyabilir: {rel}")
+    return yol
+
+
+def _dosya_kayitlari(item: dict, entry: dict, work: Path, raw_dir: Path, run_date: str,
+                     prev: dict | None, kalan_istek: int) -> tuple[list[dict], int]:
+    """WoS/Scopus dışa aktarma dosyası -> kayıtlar. Dosyadan yalnız künye okunur; DOI'li kayıtların açık üst verisi
+    (özet dahil) OpenAlex'ten DOI ile alınır. Dosya raw/'a KOPYALANMAZ; yalnız SHA-256'sı kaydedilir. Döner:
+    (kayıtlar, yapılan istek sayısı)."""
+    from . import iceaktar
+    oku = iceaktar.oku(dosya_yolu(work, item["dosya"]))
+    vt = item.get("veritabani") or "belirtilmemiş"
+    entry.update(dosya=item["dosya"], veritabani=vt, bicim=oku["bicim"], dosya_sha256=oku["sha256"],
+                 dosya_kayit=len(oku["kayitlar"]), dosya_doi=oku["doi_sayisi"])
+    dois = list(dict.fromkeys(k["doi"] for k in oku["kayitlar"] if k["doi"]))
+    sonuc, istek = [], 0
+    if (prev and prev.get("dosya_sha256") == oku["sha256"] and prev.get("raw_path")
+            and rawstore.verify(Path(prev["raw_path"]), prev["raw_sha256"])):
+        sonuc = json.loads(Path(prev["raw_path"]).read_text(encoding="utf-8")).get("results", [])
+        entry.update(raw_path=prev["raw_path"], raw_sha256=prev["raw_sha256"],
+                     onbellek="Dosya değişmedi; önceki OpenAlex yanıtı yeniden kullanıldı (ağ çağrısı yok).")
+    elif dois:
+        for i in range(0, len(dois), 50):
+            if istek >= kalan_istek:
+                entry["uyari"] = "İstek tavanı doldu; DOI eşleştirmesi yarım kaldı (kalanlar yalnız künye)."
+                break
+            _, res = sources.openalex_by_dois(dois[i:i + 50])
+            sonuc += res
+            istek += 1
+        govde = json.dumps({"kaynak": "openalex doi eşleştirmesi", "dosya_sha256": oku["sha256"],
+                            "results": sonuc}, ensure_ascii=False).encode("utf-8")
+        path, digest = rawstore.store(raw_dir, run_date, f"{item['id']}_dosya_openalex.json", govde)
+        entry.update(raw_path=str(path), raw_sha256=digest)
+    eslesen = {r["doi"]: r for r in (sources.openalex_to_record(w) for w in sonuc) if r.get("doi")}
+    yil = item.get("yil")
+    recs, yil_disi = [], 0
+    for k in oku["kayitlar"]:
+        r = eslesen.get(k["doi"]) if k["doi"] else None
+        if r is None:
+            r = dict({a: k[a] for a in iceaktar.KUNYE_ALANLARI}, abstract=None, abstract_source=None, found_via=[])
+        else:
+            r = dict(r)
+        if yil and r.get("year") and not (yil[0] <= r["year"] <= yil[1]):
+            yil_disi += 1
+            continue
+        r["dis_dizin"] = vt
+        recs.append(r)
+    entry.update(doi_eslesen=len(eslesen), yalniz_kunye=sum(1 for r in recs if not r.get("openalex_id")),
+                 yil_disi_elenen=yil_disi, alinan=len(recs), sonuc_sayisi=len(oku["kayitlar"]), maliyet_usd=None)
+    return recs, istek
+
+
 def validate_only(q: dict, only: str | None) -> None:
     """'--sorgu' kimliği sorgular.toml'da yoksa ağ çağrısı ve dosya yazımından önce reddeder."""
     if only is None:
@@ -169,6 +229,17 @@ def discover(work: Path, raw_dir: Path, run_date: str, tz: str, budget: dict, ma
         entry["zaman"] = now_local(tz)
         selected = only is None or item["id"] == only
         prev = None if (force and selected) else previous.get(item["id"])
+        if item["servis"] == "dosya":
+            try:
+                recs, n = _dosya_kayitlari(item, entry, work, raw_dir, run_date, prev,
+                                           max_requests - requests_made if selected else 0)
+                requests_made += n
+                per_query.append((item["id"], _tag(item, recs, entry)))
+            except (http.HttpError, ValueError, KeyError, OSError) as exc:
+                entry["hata"] = str(exc)
+                log["hatalar"].append(f"{item['id']}: {exc}")
+            log["sorgular"].append(entry)
+            continue
         if prev and _same_inputs(item, prev) and rawstore.verify(Path(prev["raw_path"]), prev["raw_sha256"]):
             body = json.loads(Path(prev["raw_path"]).read_text(encoding="utf-8"))
             if item["servis"] == "openalex":
@@ -232,7 +303,7 @@ def discover(work: Path, raw_dir: Path, run_date: str, tz: str, budget: dict, ma
         if not (e.get("raw_path") and rawstore.verify(Path(e["raw_path"]), e["raw_sha256"])):
             continue
         body = json.loads(Path(e["raw_path"]).read_text(encoding="utf-8"))
-        if e["servis"] == "openalex":
+        if e["servis"] in ("openalex", "dosya"):
             recs = [sources.openalex_to_record(w) for w in body.get("results", [])]
         else:
             recs = [sources.crossref_to_record(it) for it in body.get("message", {}).get("items", [])]

@@ -25,6 +25,9 @@ Model içerik uygunluğunu yazar. Kaynak türü, hakem durumu ve erişim düzeyi
    `oncelik`; önceki karar farklıysa eski karar + eski gerekçe `gecmis`e.
    `kosu.toml [kuram]` varsa her Dahil kaydına `kuram_iliskisi` ekle: `kurami_kullanir` / `kurami_sinar_veya_genisletir`
    / `kuram_disi_dogrudan_kanit` / `kuram_temeli` (özete göre); kuram temeli kaynak birincil çalışma sayısına katılmaz.
+   **Öncelik (kullanıcı kararı 2026-12-23):** önce kuramı kullanan/sınayan çalışmalar, sonra kuram dışı doğrudan kanıt;
+   aynı uygunlukta yeni olan (2023–2026) öne geçer. Önerilen setin çoğunluğu kuram temelli olmalı; değilse nedeni
+   `eleme_ozet.md` kanıt sınırlarında yazılır (kota için zayıf kuram temelli kaynak alınmaz).
    Onay sonrası sentezden önce `work/<run>/kavram_matrisi.md` (kuram yapıları × kaynak) çıkarılır
    (`docs/akademik-yazim-rehberi.md` §2).
 5. `work/<run>/eleme_ozet.md`: önerilen set, öncelik-1 İnsana Sor, **kanıt sınırları** (alt boyut kapsamı, SSBI'ye özgü

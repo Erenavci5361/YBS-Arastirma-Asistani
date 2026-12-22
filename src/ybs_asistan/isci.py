@@ -447,7 +447,24 @@ def _bool(ifadeler: list[str]) -> str:
     return f"{t[0]} AND ({' OR '.join(t[1:])})"
 
 
-def sorgular_uret(kosu: dict) -> str | None:
+ICE_UZANTILAR = (".ris", ".bib", ".csv", ".txt")
+
+
+def iceaktarim_dosyalari(kok: Path, kosu: dict) -> list[tuple[str, str]]:
+    """iceaktarim/<konu_id>/{wos,scopus}/ altındaki dışa aktarma dosyaları: [(göreli yol, veritabanı)]."""
+    kid = str(kosu.get("konu_id") or "").strip()
+    if not kid or "/" in kid or "\\" in kid or kid.startswith("."):
+        return []
+    out = []
+    for vt in ("wos", "scopus"):
+        d = kok / "iceaktarim" / kid / vt
+        if d.is_dir():
+            out += [(f.relative_to(kok).as_posix(), vt) for f in sorted(d.iterdir())
+                    if f.is_file() and f.suffix.lower() in ICE_UZANTILAR]
+    return out
+
+
+def sorgular_uret(kosu: dict, dosyalar: list[tuple[str, str]] | None = None) -> str | None:
     """kosu.toml'dan kural tabanlı sorgular.toml metni (model yok). Anahtar sözcük yoksa None."""
     from .cli import _toml_deger
     en, tr = _ifadeler(kosu.get("anahtar_en")), _ifadeler(kosu.get("anahtar_tr"))
@@ -472,6 +489,19 @@ def sorgular_uret(kosu: dict) -> str | None:
         ekle("C01", "crossref", "en", " ".join(en), 20, "Crossref alternatif keşif (kural tabanlı)", openalex=False)
     if tr:
         ekle("O03", "openalex", "tr", _bool(tr), 30, "Türkçe anahtar ifadeler (kural tabanlı)")
+    kuram = kosu.get("kuram") if isinstance(kosu.get("kuram"), dict) else {}
+    k_en = _ifadeler(kuram.get("arama_en"))
+    if k_en and en:
+        # Dayanak kuramı kullanan çalışmalar: (kuram ifadeleri) AND (YZ bağlamı / çekirdek kavram).
+        baglam = [x for x in en if x.casefold() not in {y.casefold() for y in k_en}][:3]
+        ifade = "(" + " OR ".join(f'"{x}"' for x in k_en) + ")"
+        if baglam:
+            ifade += " AND (" + " OR ".join(f'"{x}"' for x in baglam) + ")"
+        ekle("O04", "openalex", "en", ifade, 50, "Dayanak kuramı kullanan çalışmalar (kosu.toml [kuram].arama_en)")
+    for i, (rel, vt) in enumerate(dosyalar or [], 1):
+        bloklar.append("\n".join(["[[sorgu]]", f'id = "W{i:02d}"', 'servis = "dosya"', f"dosya = {_toml_deger(rel)}",
+                                   f"veritabani = {_toml_deger(vt)}", f"yil = {_toml_deger(yil)}",
+                                   f"amac = {_toml_deger(f'{vt.upper()} dışa aktarımı (kullanıcı); yalnız künye, üst veri OpenAlex DOI ile')}"]))
     bas = ("# Arka plan işçisi tarafından kosu.toml anahtar sözcüklerinden KURAL TABANLI üretildi (model yok).\n"
            "# Kapsam yetersizse eleme oturumunda academic-search skill'iyle genişletin.\n\n")
     return bas + "\n\n".join(bloklar) + "\n"
@@ -565,7 +595,7 @@ def _calistir_kilitli(s, tarih: str, out: dict) -> dict:
                     kosu = tomllib.load(fh)
             except (OSError, ValueError) as exc:
                 return dict(out, sonuc="hata", gerekce=f"kosu.toml okunamadı ({type(exc).__name__}).")
-            metin = sorgular_uret(kosu)
+            metin = sorgular_uret(kosu, iceaktarim_dosyalari(s.root, kosu))
             if metin is None:
                 return dict(out, sonuc="hata", gerekce="kosu.toml'da anahtar sözcük yok; sorgu üretilemedi. "
                             "sorgular.toml'u academic-search skill'iyle yazın.")
