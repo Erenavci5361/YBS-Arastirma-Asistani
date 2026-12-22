@@ -108,6 +108,29 @@ class BaslangicTest(Ortam):
         self.assertEqual(isci.planla(s, "2026-12-24")["karar"], "secim_gerekli")
 
 
+class SiraTest(Ortam):
+    aralik = 1
+
+    def test_plan_sirasi_ve_puan_kurali(self):
+        s = load_settings()
+        s.profile.setdefault("konu_ilkeleri", {})["secim_kurali"] = "plan_sirasi"
+        uygun = [{"konu": {"id": "a"}, "puan": -1.0}, {"konu": {"id": "b"}, "puan": 0.5}]
+        self.assertEqual(ks.en_iyi_aday(s, uygun)["konu"]["id"], "a")
+        s.profile["konu_ilkeleri"]["secim_kurali"] = "puan"
+        self.assertEqual(ks.en_iyi_aday(s, uygun)["konu"]["id"], "b")
+        del s.profile["konu_ilkeleri"]["secim_kurali"]
+        self.assertEqual(ks.secim_kurali(s), "puan")
+
+    def test_profilde_plan_sirasi_ilk_konuyu_secer(self):
+        prof = self.home / "config" / "research_profile.toml"
+        satirlar = [x for x in prof.read_text(encoding="utf-8").splitlines() if not x.startswith("secim_kurali")]
+        satirlar = [x + '\nsecim_kurali = "plan_sirasi"' if x == "[konu_ilkeleri]" else x for x in satirlar]
+        prof.write_text("\n".join(satirlar) + "\n", encoding="utf-8")
+        self.ks_main(["sec", "--tarih", "2026-12-25"])
+        self.assertEqual(self.kayit("2026-12-25")["secim"]["konu_id"], "K01-test")
+        self.assertIn("plan sırası", self.kayit("2026-12-25")["secim"]["gerekce"])
+
+
 class HerGunTest(Ortam):
     aralik = 1
 

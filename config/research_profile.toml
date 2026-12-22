@@ -32,6 +32,9 @@ kuram_zorunlu = true    # her konu bir dayanak kurama bağlanır; plan konusunda
 kuram_havuzu = "YBS ve ilgili alanlarda yerleşik kuramlar (ör. TTF, bilişsel uyum, KTG/dinamik yetenekler, DeLone-McLean, teknostres, öz-belirleme, kurumsal kuram, doğal kaynak temelli görüş, sosyoteknik sistemler)"
 kuram_kaynak_kurali = "Kuramın temel kaynağı plan aşamasında Crossref'te doğrulanır; raporda yalnız koşu paketindeki kaynaklarla anlatılır."
 yazim_rehberi = "docs/akademik-yazim-rehberi.md"
+# Kullanıcı kararı (2026-12-22): konular dönem planındaki sırayla işlenir (Gün 1, Gün 2, ...); tekrar sayılan konu atlanır.
+# "puan" = eski davranış (açık boşluk/not eşleşmesine göre öncelik).
+secim_kurali = "plan_sirasi"
 
 [tarama]
 diller = ["tr", "en"]

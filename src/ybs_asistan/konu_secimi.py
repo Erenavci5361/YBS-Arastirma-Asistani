@@ -386,7 +386,21 @@ def degerlendir(b: Baglam) -> list[dict]:
     return sonuc
 
 
-def gerekce_yaz(d: dict, b: Baglam) -> str:
+def secim_kurali(s) -> str:
+    """Profil `[konu_ilkeleri].secim_kurali`: "plan_sirasi" (tekrar olmayan ilk bekleyen konu, dönem sırasıyla) veya
+    "puan" (varsayılan: boşluk/not eşleşmesi ve tekrar cezasıyla puanlama)."""
+    v = (getattr(s, "profile", None) or {}).get("konu_ilkeleri", {}).get("secim_kurali")
+    return "plan_sirasi" if v == "plan_sirasi" else "puan"
+
+
+def en_iyi_aday(s, uygun: list[dict]) -> dict:
+    """Tekrar olmayan adaylardan seçilecek olanı döner (uygun boş olmamalı). Adaylar dönem ve konu sırasındadır."""
+    if secim_kurali(s) == "plan_sirasi":
+        return uygun[0]
+    return max(uygun, key=lambda x: x["puan"])
+
+
+def gerekce_yaz(d: dict, b: Baglam, kural: str = "puan") -> str:
     k = d["konu"]
     kaynak = str(k.get("_kaynak") or "")
     donem = Path(kaynak).stem if kaynak.startswith("plans/donemler/") else (b.donem or "plan")
@@ -403,7 +417,9 @@ def gerekce_yaz(d: dict, b: Baglam) -> str:
                         "kapsam ayrıştırılmalı.")
     else:
         parcalar.append("Önceki konu ve koşularla anlamlı örtüşme bulunmadı.")
-    if not d["bosluk"] and not d["not"]:
+    if kural == "plan_sirasi":
+        parcalar.append("Seçim kuralı: plan sırası (kullanıcı kararı); tekrar olmayan ilk bekleyen konu.")
+    elif not d["bosluk"] and not d["not"]:
         parcalar.append("Ek öncelik işareti yok; plan sırasına göre seçildi.")
     return " ".join(parcalar)
 
@@ -808,14 +824,14 @@ def _otomatik_sec(s, tarih: str) -> tuple[dict, bool]:
     if not adaylar:
         raise SecimHatasi("Uygun konu bulunamadı: bekleyen plan konusu yok ya da hepsi önceki konuların tekrarı. "
                           "Kayıt yazılmadı; 'belirle' ile konu verin veya yeni plan dönemi ekleyin.")
-    d = max(adaylar, key=lambda x: x["puan"])
+    d = en_iyi_aday(s, adaylar)
     k = d["konu"]
     kayit = _iskelet(tarih, s.timezone, b)
     kayit["secim"] = {"kaynak": "otomatik", "konu_id": k.get("id"), "baslik": k.get("baslik", ""),
                       "arastirma_sorusu": k.get("arastirma_sorusu", ""), "alan": k.get("alan", ""),
                       "anahtar_tr": _liste(k.get("anahtar_tr")), "anahtar_en": _liste(k.get("anahtar_en")),
                       "dahil": _liste(k.get("dahil")), "haric": _liste(k.get("haric")),
-                      "gerekce": gerekce_yaz(d, b), "plan_kaynagi": k.get("_kaynak"), "puan": d["puan"]}
+                      "gerekce": gerekce_yaz(d, b, secim_kurali(s)), "plan_kaynagi": k.get("_kaynak"), "puan": d["puan"]}
     if kuram_temizle(k.get("kuram")):
         kayit["secim"]["kuram"] = kuram_temizle(k.get("kuram"))
     kayit["kullanici_kilidi"] = False

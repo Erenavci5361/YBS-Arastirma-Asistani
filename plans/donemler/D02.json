@@ -2,7 +2,7 @@
  "id": "D02",
  "ad": "Dönem 2 — kuram temelli YZ",
  "durum": "onaylandi",
- "revizyon": 10,
+ "revizyon": 11,
  "olusturma": "2026-12-22T19:17:35+00:00",
  "kaynak": "panel (elle oluşturuldu)",
  "baslangic_tarihi": null,
@@ -295,15 +295,16 @@
     "yapay zekâ",
     "çevresel sürdürülebilirlik",
     "yeşil bilgi sistemleri",
-    "doğal kaynak temelli görüş",
-    "çevresel performans"
+    "yeşil yapay zekâ",
+    "çevre yönetimi"
    ],
    "anahtar_en": [
     "artificial intelligence",
     "environmental sustainability",
     "green information systems",
-    "natural-resource-based view",
-    "environmental performance"
+    "green AI",
+    "sustainable operations",
+    "eco-efficiency"
    ],
    "dahil": [
     "Örgüt düzeyinde YZ kullanımı ile çevresel performans/uygulamalar arasındaki ilişkiyi inceleyen ampirik çalışmalar"
@@ -327,7 +328,27 @@
    "durum": "bekliyor",
    "eklenme": "2026-12-22T19:17:35+00:00",
    "kaynak": "panel",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T20:48:05+00:00",
+     "onceki": {
+      "anahtar_tr": [
+       "yapay zekâ",
+       "çevresel sürdürülebilirlik",
+       "yeşil bilgi sistemleri",
+       "doğal kaynak temelli görüş",
+       "çevresel performans"
+      ],
+      "anahtar_en": [
+       "artificial intelligence",
+       "environmental sustainability",
+       "green information systems",
+       "natural-resource-based view",
+       "environmental performance"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "endustri-5-0-da-insanyapay-zeka-is-birli-749d4b",
@@ -372,5 +393,5 @@
    "gecmis": []
   }
  ],
- "guncelleme": "2026-12-22T19:46:00+00:00"
+ "guncelleme": "2026-12-22T20:48:05+00:00"
 }

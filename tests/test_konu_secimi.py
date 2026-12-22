@@ -56,6 +56,7 @@ class KonuSecimiTest(unittest.TestCase):
         metin = "\n".join(x for x in metin.splitlines() if not x.startswith("uretim_baslangic_gunu"))  # gerçek üretim başlangıç günü testlere girmez
         # Bu takım ardışık günlerin seçim kurallarını sınar; koşu aralığı (ara gün) test_kuram_aralik.py'de.
         metin = metin.replace("kosu_araligi_gun = 2", "kosu_araligi_gun = 1")
+        metin = metin.replace('secim_kurali = "plan_sirasi"', 'secim_kurali = "puan"')   # bu takım puan kuralını sınar
         prof.write_text(metin, encoding="utf-8")
         (self.home / "plans" / "donemler").mkdir(parents=True)
         self.yaz_donem(DONEM)

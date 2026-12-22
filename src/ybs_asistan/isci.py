@@ -228,7 +228,7 @@ def planla(s, tarih: str | None = None, simdi: datetime | None = None) -> dict:
                          + "; ".join(f"{e['ad']} ({e['neden']})" for e in bozuk))
         if not uygun:
             return bitir("uygun_konu_yok", "Bekleyen plan konusu yok ya da hepsi önceki konuların tekrarı.")
-        en_iyi = max(uygun, key=lambda x: x["puan"])["konu"]
+        en_iyi = ks.en_iyi_aday(s, uygun)["konu"]
         sonuc["aday_sayisi"] = len(uygun)
         sonuc["onerilen_konu"] = {"konu_id": en_iyi.get("id"), "baslik": en_iyi.get("baslik", "")}
         return bitir("secim_gerekli", f"{tarih} için seçim kaydı yok; {len(uygun)} uygun plan konusu var.")
