@@ -180,6 +180,55 @@ class DonemGecisiTest(Ortam):
         self.assertEqual(isci.planla(load_settings(), "2026-12-27")["karar"], "uygun_konu_yok")
 
 
+class IptalTest(Ortam):
+    def test_secim_iptali_ara_gunu_kaldirir_ve_kosu_acilmaz(self):
+        self.ks_main(["sec", "--tarih", "2026-12-25"])
+        self.assertEqual(isci.planla(load_settings(), "2026-12-26")["karar"], "ara_gun")
+        self.ks_main(["iptal", "--tarih", "2026-12-25", "--gerekce", "kullanıcı D02'ye geçti"])
+        k = self.kayit("2026-12-25")
+        self.assertTrue(k["iptal"] and k["kullanici_kilidi"])
+        self.assertEqual(k["gecmis"][-1]["olay"], "kullanici_iptali")
+        p = isci.planla(load_settings(), "2026-12-25")
+        self.assertEqual((p["karar"], p["is_var"], p["insan_gerekli"]), ("secim_iptal", False, False))
+        self.assertIn("İPTAL EDİLDİ", (self.home / "plans" / "konu_secimleri" / "2026-12-25.md")
+                      .read_text(encoding="utf-8"))
+        self.assertEqual(isci.planla(load_settings(), "2026-12-26")["karar"], "secim_gerekli")
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            self.assertEqual(cli.main(["new-run", "--secim", "2026-12-25"]), 1)
+        self.assertIn("iptal", buf.getvalue())
+        # belirle iptali kaldırır
+        self.ks_main(["belirle", "--tarih", "2026-12-25", "--konu-id", "K02-test", "--gerekce", "geri aldım"])
+        self.assertNotIn("iptal", self.kayit("2026-12-25"))
+
+    def test_kosu_iptali_ara_gun_saymaz_ve_isci_kosu_iptal_der(self):
+        self.ks_main(["sec", "--tarih", "2026-12-25"])
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            self.assertEqual(cli.main(["new-run", "--secim", "2026-12-25"]), 0)
+            rid = self.kayit("2026-12-25")["kosu"]["run_id"]
+            self.assertEqual(cli.main(["cancel-run", str(rid), "--reason", "kısa"]), 1)
+            self.assertEqual(cli.main(["cancel-run", str(rid), "--reason", "kullanıcı konuyu iptal etti"]), 0)
+            self.assertEqual(cli.main(["cancel-run", str(rid), "--reason", "ikinci kez iptal"]), 1)
+        self.assertEqual(isci.planla(load_settings(), "2026-12-25")["karar"], "kosu_iptal")
+        self.assertEqual(isci.planla(load_settings(), "2026-12-26")["karar"], "secim_gerekli")
+        self.ks_main(["iptal", "--tarih", "2026-12-25", "--gerekce", "bağlı kayıt iptal edilemez"], beklenen=1)
+
+    def test_donem_kapatma(self):
+        with tempfile.TemporaryDirectory() as d:
+            st = PlanStore(Path(d))
+            p = st.create_period("Dönem X")
+            f = PlanstoreKuramTest.FORM
+            k1 = st.add_topic(p["id"], f, ["A"], p["revizyon"])
+            k2 = st.add_topic(p["id"], {**f, "baslik": "İkinci konu başlığı"}, ["A"], st.get(p["id"])["revizyon"])
+            with self.assertRaises(StoreError):
+                st.close_period(p["id"], st.get(p["id"])["revizyon"], {k1["id"]: "silindi"}, "geçersiz durum")
+            q = st.close_period(p["id"], st.get(p["id"])["revizyon"], {k1["id"]: "tamamlandi", k2["id"]: "iptal"},
+                                "Kullanıcı sonraki döneme geçti")
+            self.assertEqual((q["durum"], [k["durum"] for k in q["konular"]]), ("tamamlandi", ["tamamlandi", "iptal"]))
+            self.assertEqual(q["konular"][1]["gecmis"][-1]["onceki"], {"durum": "bekliyor"})
+
+
 class SentezKuramTest(unittest.TestCase):
     def paket(self, **ek):
         tmp = tempfile.TemporaryDirectory()

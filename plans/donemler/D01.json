@@ -1,12 +1,15 @@
 {
  "id": "D01",
  "ad": "Dönem 1",
- "durum": "taslak",
- "revizyon": 7,
+ "durum": "tamamlandi",
+ "revizyon": 9,
  "olusturma": "2026-11-15T19:15:49+00:00",
  "kaynak": "plans/plan_15gun.toml (sürüm 2)",
  "baslangic_tarihi": null,
- "onay": null,
+ "onay": {
+  "zaman": "2026-12-22T19:48:18+00:00",
+  "not": "Panelden kullanıcı onayı. Günlük motor ve zamanlama bağlı olmadığı için araştırma başlatılmadı."
+ },
  "ortak_olcutler": {
   "ana_kaynak_turu": "hakemli dergi makalesi",
   "ek_kaynak_turu": "hakem süreci belgeli konferans bildirisi — ayrı listelenir, isteğe bağlıdır, ana kaynak sayısına katılmaz",
@@ -47,10 +50,18 @@
    ],
    "ybs_katkisi": "Analitik yatırımlarının hangi örgütsel yeteneklere dönüştüğünü açıklayan kuramsal çerçeveyi (kaynak temelli görüş, dinamik yetenekler) YBS yönetimi açısından derler.",
    "literatur_durumu": "ön tarama bekliyor",
-   "durum": "bekliyor",
+   "durum": "tamamlandi",
    "eklenme": "2026-11-15T19:15:49+00:00",
    "kaynak": "plan_15gun.toml",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T19:54:20+00:00",
+     "onceki": {
+      "durum": "bekliyor"
+     },
+     "not": "Kullanıcı kararı (2026-12-22): Dönem 1 kapatıldı; koşu #13-#15 ve 23 Aralık seçimi iptal, 24 Aralık'tan itibaren Dönem 2."
+    }
+   ]
   },
   {
    "id": "K02-pano-tasarim-bilissel-yuk",
@@ -79,10 +90,18 @@
    ],
    "ybs_katkisi": "Power BI gibi araçlarla geliştirilen raporların tasarımına kanıta dayalı ilkeler sağlar; İBE ile iş zekâsını birleştirir.",
    "literatur_durumu": "ön tarama bekliyor",
-   "durum": "bekliyor",
+   "durum": "iptal",
    "eklenme": "2026-11-15T19:15:49+00:00",
    "kaynak": "plan_15gun.toml",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T19:54:20+00:00",
+     "onceki": {
+      "durum": "bekliyor"
+     },
+     "not": "Kullanıcı kararı (2026-12-22): Dönem 1 kapatıldı; koşu #13-#15 ve 23 Aralık seçimi iptal, 24 Aralık'tan itibaren Dönem 2."
+    }
+   ]
   },
   {
    "id": "K03-vm-surec-modeli",
@@ -108,10 +127,18 @@
    ],
    "ybs_katkisi": "Veri madenciliğini yalnız teknik bir iş olarak değil, yönetilen bir bilgi sistemi projesi olarak ele alır; proje yönetimi ve YBS derslerine bağlanır.",
    "literatur_durumu": "ön tarama bekliyor",
-   "durum": "bekliyor",
+   "durum": "tamamlandi",
    "eklenme": "2026-11-15T19:15:49+00:00",
    "kaynak": "plan_15gun.toml",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T19:54:20+00:00",
+     "onceki": {
+      "durum": "bekliyor"
+     },
+     "not": "Kullanıcı kararı (2026-12-22): Dönem 1 kapatıldı; koşu #13-#15 ve 23 Aralık seçimi iptal, 24 Aralık'tan itibaren Dönem 2."
+    }
+   ]
   },
   {
    "id": "K04-xai-guven",
@@ -139,10 +166,18 @@
    ],
    "ybs_katkisi": "YZ destekli karar sistemlerinin örgütte benimsenmesinde güvenin rolünü kullanıcı düzeyinde açıklar.",
    "literatur_durumu": "ön tarama bekliyor",
-   "durum": "bekliyor",
+   "durum": "iptal",
    "eklenme": "2026-11-15T19:15:49+00:00",
    "kaynak": "plan_15gun.toml",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T19:54:20+00:00",
+     "onceki": {
+      "durum": "bekliyor"
+     },
+     "not": "Kullanıcı kararı (2026-12-22): Dönem 1 kapatıldı; koşu #13-#15 ve 23 Aralık seçimi iptal, 24 Aralık'tan itibaren Dönem 2."
+    }
+   ]
   },
   {
    "id": "K05-kobi-yz-benimseme-toe",
@@ -168,10 +203,18 @@
    ],
    "ybs_katkisi": "Örgüt düzeyinde benimseme kuramlarını YZ bağlamında sınar; Türkiye KOBİ'leri için karşılaştırma zemini sağlar.",
    "literatur_durumu": "ön tarama bekliyor",
-   "durum": "bekliyor",
+   "durum": "tamamlandi",
    "eklenme": "2026-11-15T19:15:49+00:00",
    "kaynak": "plan_15gun.toml",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T19:54:20+00:00",
+     "onceki": {
+      "durum": "bekliyor"
+     },
+     "not": "Kullanıcı kararı (2026-12-22): Dönem 1 kapatıldı; koşu #13-#15 ve 23 Aralık seçimi iptal, 24 Aralık'tan itibaren Dönem 2."
+    }
+   ]
   },
   {
    "id": "K06-llm-nitel-kodlama",
@@ -198,10 +241,18 @@
    ],
    "ybs_katkisi": "YBS ve sosyal bilim araştırmalarında YZ'nin yöntem aracı olarak kullanımının sınırlarını belirler.",
    "literatur_durumu": "ön tarama bekliyor",
-   "durum": "bekliyor",
+   "durum": "tamamlandi",
    "eklenme": "2026-11-15T19:15:49+00:00",
    "kaynak": "plan_15gun.toml",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T19:54:20+00:00",
+     "onceki": {
+      "durum": "bekliyor"
+     },
+     "not": "Kullanıcı kararı (2026-12-22): Dönem 1 kapatıldı; koşu #13-#15 ve 23 Aralık seçimi iptal, 24 Aralık'tan itibaren Dönem 2."
+    }
+   ]
   },
   {
    "id": "K07-ise-alim-algoritmik-adalet",
@@ -228,10 +279,18 @@
    ],
    "ybs_katkisi": "İK bilgi sistemlerinde YZ kullanımının sosyal ve etik sonuçlarını kullanıcı algısı düzeyinde ele alır.",
    "literatur_durumu": "ön tarama bekliyor",
-   "durum": "bekliyor",
+   "durum": "tamamlandi",
    "eklenme": "2026-11-15T19:15:49+00:00",
    "kaynak": "plan_15gun.toml",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T19:54:20+00:00",
+     "onceki": {
+      "durum": "bekliyor"
+     },
+     "not": "Kullanıcı kararı (2026-12-22): Dönem 1 kapatıldı; koşu #13-#15 ve 23 Aralık seçimi iptal, 24 Aralık'tan itibaren Dönem 2."
+    }
+   ]
   },
   {
    "id": "K08-edevlet-algilanan-hizmet-kalitesi",
@@ -262,10 +321,18 @@
    ],
    "ybs_katkisi": "Kamu bilgi sistemlerinin değerini vatandaşın algıladığı kalite üzerinden ölçen kanıtı derler; Türkiye e-Devlet Kapısı bağlamına uyarlanabilir.",
    "literatur_durumu": "ön tarama bekliyor",
-   "durum": "bekliyor",
+   "durum": "tamamlandi",
    "eklenme": "2026-11-15T19:15:49+00:00",
    "kaynak": "plan_15gun.toml",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T19:54:20+00:00",
+     "onceki": {
+      "durum": "bekliyor"
+     },
+     "not": "Kullanıcı kararı (2026-12-22): Dönem 1 kapatıldı; koşu #13-#15 ve 23 Aralık seçimi iptal, 24 Aralık'tan itibaren Dönem 2."
+    }
+   ]
   },
   {
    "id": "K09-dijital-donusum-direnc",
@@ -292,10 +359,18 @@
    ],
    "ybs_katkisi": "Bilgi sistemi projelerinde başarısızlığın insan boyutunu açıklar; uygulama yönetimi için kanıt sağlar.",
    "literatur_durumu": "ön tarama bekliyor",
-   "durum": "bekliyor",
+   "durum": "tamamlandi",
    "eklenme": "2026-11-15T19:15:49+00:00",
    "kaynak": "plan_15gun.toml",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T19:54:20+00:00",
+     "onceki": {
+      "durum": "bekliyor"
+     },
+     "not": "Kullanıcı kararı (2026-12-22): Dönem 1 kapatıldı; koşu #13-#15 ve 23 Aralık seçimi iptal, 24 Aralık'tan itibaren Dönem 2."
+    }
+   ]
   },
   {
    "id": "K10-tkm-uretken-yz",
@@ -323,10 +398,18 @@
    ],
    "ybs_katkisi": "YBS'nin temel kuramlarından TKM'nin yeni teknoloji sınıfında açıklayıcılığını sınar.",
    "literatur_durumu": "ön tarama bekliyor",
-   "durum": "bekliyor",
+   "durum": "iptal",
    "eklenme": "2026-11-15T19:15:49+00:00",
    "kaynak": "plan_15gun.toml",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T19:54:20+00:00",
+     "onceki": {
+      "durum": "bekliyor"
+     },
+     "not": "Kullanıcı kararı (2026-12-22): Dönem 1 kapatıldı; koşu #13-#15 ve 23 Aralık seçimi iptal, 24 Aralık'tan itibaren Dönem 2."
+    }
+   ]
   },
   {
    "id": "K11-beklenti-onay-sureklilik",
@@ -357,10 +440,18 @@
    ],
    "ybs_katkisi": "Kurumsal sistemlerin uzun dönem kullanımını açıklayan kullanım sonrası kuramı YBS bağlamında derler.",
    "literatur_durumu": "ön tarama bekliyor",
-   "durum": "bekliyor",
+   "durum": "tamamlandi",
    "eklenme": "2026-11-15T19:15:49+00:00",
    "kaynak": "plan_15gun.toml",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T19:54:20+00:00",
+     "onceki": {
+      "durum": "bekliyor"
+     },
+     "not": "Kullanıcı kararı (2026-12-22): Dönem 1 kapatıldı; koşu #13-#15 ve 23 Aralık seçimi iptal, 24 Aralık'tan itibaren Dönem 2."
+    }
+   ]
   },
   {
    "id": "K12-veri-okuryazarligi-pano-yorumu",
@@ -392,10 +483,18 @@
    ],
    "ybs_katkisi": "İş zekâsı yatırımlarının çıktısını kullanıcı yetkinliği üzerinden açıklar; pilot taramada eksik kalan veri okuryazarlığı boyutunu ayrı soru olarak ele alır.",
    "literatur_durumu": "ön tarama bekliyor",
-   "durum": "bekliyor",
+   "durum": "tamamlandi",
    "eklenme": "2026-11-15T19:15:49+00:00",
    "kaynak": "plan_15gun.toml",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T19:54:20+00:00",
+     "onceki": {
+      "durum": "bekliyor"
+     },
+     "not": "Kullanıcı kararı (2026-12-22): Dönem 1 kapatıldı; koşu #13-#15 ve 23 Aralık seçimi iptal, 24 Aralık'tan itibaren Dönem 2."
+    }
+   ]
   },
   {
    "id": "K13-churn-aciklanabilirlik",
@@ -426,10 +525,18 @@
    ],
    "ybs_katkisi": "Veri madenciliği çıktısının işletme kararına dönüşmesinde açıklanabilirliğin rolünü teknik başarımdan ayırarak ele alır.",
    "literatur_durumu": "ön tarama bekliyor",
-   "durum": "bekliyor",
+   "durum": "iptal",
    "eklenme": "2026-11-15T19:15:49+00:00",
    "kaynak": "plan_15gun.toml",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T19:54:20+00:00",
+     "onceki": {
+      "durum": "bekliyor"
+     },
+     "not": "Kullanıcı kararı (2026-12-22): Dönem 1 kapatıldı; koşu #13-#15 ve 23 Aralık seçimi iptal, 24 Aralık'tan itibaren Dönem 2."
+    }
+   ]
   },
   {
    "id": "K14-uretken-yz-bilgi-calisanlari",
@@ -462,10 +569,18 @@
    ],
    "ybs_katkisi": "Üretken YZ'nin bilgi işi verimliliğine etkisine ilişkin nedensel kanıtı, kabul çalışmalarından ayırarak YBS bağlamında değerlendirir.",
    "literatur_durumu": "ön tarama bekliyor",
-   "durum": "bekliyor",
+   "durum": "iptal",
    "eklenme": "2026-11-15T19:15:49+00:00",
    "kaynak": "plan_15gun.toml",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T19:54:20+00:00",
+     "onceki": {
+      "durum": "bekliyor"
+     },
+     "not": "Kullanıcı kararı (2026-12-22): Dönem 1 kapatıldı; koşu #13-#15 ve 23 Aralık seçimi iptal, 24 Aralık'tan itibaren Dönem 2."
+    }
+   ]
   },
   {
    "id": "K15-sohbet-botu-antropomorfizm",
@@ -494,11 +609,23 @@
    ],
    "ybs_katkisi": "Konuşma tabanlı arayüzlerin tasarım kararlarını kullanıcı sonuçlarıyla ilişkilendirir; İBE ile hizmet sistemlerini birleştirir.",
    "literatur_durumu": "ön tarama bekliyor",
-   "durum": "bekliyor",
+   "durum": "iptal",
    "eklenme": "2026-11-15T19:15:49+00:00",
    "kaynak": "plan_15gun.toml",
-   "gecmis": []
+   "gecmis": [
+    {
+     "zaman": "2026-12-22T19:54:20+00:00",
+     "onceki": {
+      "durum": "bekliyor"
+     },
+     "not": "Kullanıcı kararı (2026-12-22): Dönem 1 kapatıldı; koşu #13-#15 ve 23 Aralık seçimi iptal, 24 Aralık'tan itibaren Dönem 2."
+    }
+   ]
   }
  ],
- "guncelleme": "2026-11-15T19:29:47+00:00"
+ "guncelleme": "2026-12-22T19:54:20+00:00",
+ "kapanis": {
+  "zaman": "2026-12-22T19:54:20+00:00",
+  "not": "Kullanıcı kararı (2026-12-22): Dönem 1 kapatıldı; koşu #13-#15 ve 23 Aralık seçimi iptal, 24 Aralık'tan itibaren Dönem 2."
+ }
 }

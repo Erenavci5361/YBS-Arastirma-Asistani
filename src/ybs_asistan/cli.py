@@ -648,6 +648,18 @@ def cmd_set_title(s, args) -> int:
     return 0
 
 
+def cmd_cancel_run(s, args) -> int:
+    """Koşuyu kullanıcı kararıyla iptal eder (silmez): work/, raw/ ve aşama geçmişi korunur."""
+    with db.session(s.paths.state_db) as c:
+        try:
+            db.cancel_run(c, args.run_id, args.reason)
+        except ValueError as exc:
+            print(exc)
+            return 1
+    print(f"Koşu #{args.run_id} kullanıcı kararıyla iptal edildi (status=failed). Dosyalar silinmedi.")
+    return 0
+
+
 def _work_of(s, run_id):
     with db.session(s.paths.state_db) as c:
         run = _run_row(c, run_id)
@@ -1036,6 +1048,9 @@ def build_parser() -> argparse.ArgumentParser:
     st.add_argument("run_id", type=int)
     st.add_argument("--title", required=True)
     st.add_argument("--reason", required=True)
+    cr = sub.add_parser("cancel-run", help="koşuyu kullanıcı kararıyla iptal et (silmez; gerekçe zorunlu)")
+    cr.add_argument("run_id", type=int)
+    cr.add_argument("--reason", required=True)
     sa = sub.add_parser("sync-access", help="ağsız, idempotent: kaynaklar.json erisim_duzeyi -> "
                                             "sources.synthesis_access_level (access_level değişmez)")
     sa.add_argument("run_ids", type=int, nargs="*", help="koşu numaraları (varsayılan: tümü)")
@@ -1093,7 +1108,7 @@ def cmd_isci(s, args) -> int:
 COMMANDS = {
     "doctor": cmd_doctor, "init": cmd_init, "new-run": cmd_new_run, "status": cmd_status,
     "resume": cmd_resume, "advance": cmd_advance, "approve": cmd_approve, "publish": cmd_publish, "publish-revision": cmd_publish_revision, "ingest": cmd_ingest,
-    "reopen": cmd_reopen, "set-title": cmd_set_title, "assess": cmd_assess, "check-pages": cmd_check_pages, "discover": cmd_discover, "enrich": cmd_enrich, "render": cmd_render, "verify-raw": cmd_verify_raw, "sync-access": cmd_sync_access, "budget": cmd_budget,
+    "reopen": cmd_reopen, "set-title": cmd_set_title, "cancel-run": cmd_cancel_run, "assess": cmd_assess, "check-pages": cmd_check_pages, "discover": cmd_discover, "enrich": cmd_enrich, "render": cmd_render, "verify-raw": cmd_verify_raw, "sync-access": cmd_sync_access, "budget": cmd_budget,
     "fetch-extract": cmd_fetch_extract, "audit-export": cmd_audit_export, "run-pipeline": cmd_run_pipeline, "synthesis-preview": cmd_synthesis_preview, "synthesis-export": cmd_synthesis_export,
     "synthesis-check": cmd_synthesis_check, "synthesis-run": cmd_synthesis_run, "isci": cmd_isci,
 }

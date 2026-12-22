@@ -461,6 +461,27 @@ def fail_run(conn, run_id: int, stage: Stage, error: str) -> None:
     log_stage(conn, run_id, stage, "failed", error)
 
 
+IPTAL_ONEKI = "Kullanıcı iptali: "
+
+
+def cancel_run(conn, run_id: int, reason: str) -> None:
+    """Koşuyu kullanıcı kararıyla kapatır: status=failed, error='Kullanıcı iptali: ...'. Hiçbir dosya, aşama kaydı
+    veya ham veri silinmez; tamamlanmış (done) veya zaten kapatılmış koşu iptal edilmez."""
+    reason = (reason or "").strip()
+    if len(reason) < 5:
+        raise ValueError("İptal gerekçesi en az 5 karakter olmalı.")
+    run = conn.execute("SELECT status, stage FROM runs WHERE id=?", (run_id,)).fetchone()
+    if run is None:
+        raise ValueError(f"Koşu bulunamadı: {run_id}")
+    if run["status"] in (RunStatus.DONE, RunStatus.FAILED):
+        raise ValueError(f"Koşu #{run_id} '{run['status']}' durumunda; iptal edilmedi.")
+    fail_run(conn, run_id, run["stage"] or Stage.PLANNED, IPTAL_ONEKI + reason)
+
+
+def is_cancelled(error) -> bool:
+    return isinstance(error, str) and error.startswith(IPTAL_ONEKI)
+
+
 def unfinished_runs(conn) -> list[sqlite3.Row]:
     return conn.execute(
         "SELECT r.*, t.title, t.slug FROM runs r JOIN topics t ON t.id=r.topic_id "

@@ -658,6 +658,8 @@ def md_gorunum(k: dict) -> str:
          f"- **Gerekçe:** {s['gerekce']}"]
     if s.get("konu_id"):
         L.append(f"- **Plan konusu:** `{s['konu_id']}`")
+    if isinstance(k.get("iptal"), dict):
+        L.append(f"- **İPTAL EDİLDİ** ({k['iptal'].get('zaman')}): {k['iptal'].get('gerekce')} — bu tarihte koşu açılmaz.")
     if isinstance(s.get("kuram"), dict) and s["kuram"].get("ad"):
         L.append(f"- **Dayanak kuram:** {s['kuram']['ad']}")
         for kay in s["kuram"].get("temel_kaynaklar") or []:
@@ -712,11 +714,14 @@ def acik_kosular(s, tarih: str) -> list[dict]:
     c = sqlite3.connect(f"{yol.resolve().as_uri()}?mode=ro", uri=True)
     try:
         # LEFT JOIN: konu satırı eksik koşu da görünür (boş başlık -> seçimle çakışır, ikinci koşu açılmaz).
-        rows = c.execute("SELECT r.id, t.title, t.slug FROM runs r LEFT JOIN topics t ON t.id=r.topic_id "
-                         "WHERE r.run_date=? ORDER BY r.id", (tarih,)).fetchall()
+        rows = c.execute("SELECT r.id, t.title, t.slug, r.status, r.error FROM runs r LEFT JOIN topics t "
+                         "ON t.id=r.topic_id WHERE r.run_date=? ORDER BY r.id", (tarih,)).fetchall()
     finally:
         c.close()
-    return [{"id": rid, "baslik": title or "", "slug": slug} for rid, title, slug in rows]
+    # iptal: kullanıcı kararıyla kapatılmış koşu (db.cancel_run; db import edilmeden önek denetlenir)
+    return [{"id": rid, "baslik": title or "", "slug": slug,
+             "iptal": st == "failed" and isinstance(er, str) and er.startswith("Kullanıcı iptali: ")}
+            for rid, title, slug, st, er in rows]
 
 
 def kosu_acik_mi(s, tarih: str) -> list[str]:
@@ -738,10 +743,18 @@ def ara_gun_nedeni(s, tarih: str) -> str | None:
     gun = datetime.strptime(tarih, "%Y-%m-%d").date()
     for i in range(1, aralik):
         onceki = (gun - timedelta(days=i)).isoformat()
-        if kayit_yolu(s, onceki).exists():
+        try:
+            k = kayit_oku(s, onceki)
+        except SecimHatasi:
+            k = {}                       # okunamayan kayıt: temkinli davran, ara gün say
+        kosular = acik_kosular(s, onceki)
+        acik = [f"koşu #{x['id']}: {x['baslik']}" for x in kosular if not x.get("iptal")]
+        # İptal: koşuya bağlanmamış seçim iptali veya o tarihteki tüm koşuların kullanıcı iptali -> sayılmaz.
+        iptal = isinstance(k, dict) and ((k.get("iptal") and not k.get("kosu"))
+                                         or (k.get("kosu") and kosular and not acik))
+        if k is not None and not iptal:
             return (f"{tarih} ara gün: koşu aralığı {aralik} gün ve {onceki} için seçim kaydı var. "
                     f"Sonraki koşu en erken {(gun + timedelta(days=aralik - i)).isoformat()}.")
-        acik = kosu_acik_mi(s, onceki)
         if acik:
             return (f"{tarih} ara gün: koşu aralığı {aralik} gün ve {onceki} tarihinde koşu var "
                     f"({'; '.join(acik)}). Sonraki koşu en erken {(gun + timedelta(days=aralik - i)).isoformat()}.")
@@ -861,6 +874,32 @@ def _kullanici_belirle(s, tarih, baslik, soru, gerekce, konu_id, kw_tr, kw_en) -
     return kayit
 
 
+def secim_iptal(s, tarih: str, gerekce: str) -> dict:
+    """Kullanıcı kararı: koşuya bağlanmamış seçim kaydını iptal eder (silmez). Kayıt durur, `iptal` alanı eklenir,
+    kullanıcı kilidi etkinleşir; o tarihte otomatik seçim ve koşu açılmaz, ara gün hesabında sayılmaz.
+    Koşuya bağlı kayıt iptal edilmez: koşu `cancel-run` ile kapatılır. `belirle` iptali kaldırıp yeni karar yazar."""
+    gerekce = (gerekce or "").strip()
+    if len(gerekce) < 5:
+        raise SecimHatasi("İptal gerekçesi en az 5 karakter olmalı; hiçbir şey yazılmadı.")
+    with tarih_kilidi(s, tarih):
+        kayit = kayit_oku(s, tarih)
+        if kayit is None:
+            raise SecimHatasi(f"{tarih} için seçim kaydı yok; iptal edilecek bir şey yok.")
+        if kayit.get("kosu"):
+            raise SecimHatasi(f"{tarih} seçimi koşu #{kayit['kosu'].get('run_id')} ile açılmış; seçim iptal "
+                              "edilmez. Koşuyu 'python -m ybs_asistan cancel-run <id> --reason ...' ile iptal edin.")
+        if kayit.get("iptal"):
+            return kayit
+        kayit["iptal"] = {"zaman": _zaman(), "gerekce": gerekce}
+        kayit["kullanici_kilidi"] = True
+        kayit["revizyon"] = kayit.get("revizyon", 1) + 1
+        kayit.setdefault("gecmis", []).append({"zaman": _zaman(), "olay": "kullanici_iptali",
+                                               "onceki": kayit["secim"].get("baslik"), "yeni": None,
+                                               "gerekce": gerekce})
+        _yaz(kayit_yolu(s, tarih), kayit, yeni=False)
+        return kayit
+
+
 # ---------------------------------------------------------------- seçimden koşu açma (new-run --secim)
 def kosu_ac(s, tarih: str, ac, beklenen: tuple[int, str] | None = None,
             onay: dict | None = None) -> tuple[dict, dict, bool]:
@@ -898,6 +937,9 @@ def kosu_ac(s, tarih: str, ac, beklenen: tuple[int, str] | None = None,
                                f"(şu an revizyon {kimlik[0]}). Koşu açılmadı; güncel seçimi yeniden onaylayın.")
         if kayit.get("kosu"):
             return kayit, kayit["kosu"], False
+        if kayit.get("iptal"):
+            raise SecimHatasi(f"{tarih} seçimi kullanıcı tarafından iptal edildi; koşu açılmadı. Yeni konu için "
+                              "'belirle' kullanın.")
         baslik = (secim.get("baslik") or "").strip()
         soru = (secim.get("arastirma_sorusu") or "").strip()
         if not baslik or "\n" in baslik or len(baslik) > 300:
@@ -969,7 +1011,8 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="ybs-konu", description="Ertesi günün araştırma konusunu seç ve kaydet")
     sub = p.add_subparsers(dest="cmd", required=True)
     for ad, yardim in (("sec", "otomatik seçim (kayıt varsa dokunmaz)"), ("goster", "kaydı göster"),
-                       ("belirle", "kullanıcı kararı: konu ver veya değiştir (öncelikli, kilitli)")):
+                       ("belirle", "kullanıcı kararı: konu ver veya değiştir (öncelikli, kilitli)"),
+                       ("iptal", "kullanıcı kararı: koşuya bağlanmamış seçimi iptal et (silmez)")):
         sp = sub.add_parser(ad, help=yardim)
         sp.add_argument("--tarih", help="YYYY-MM-DD (varsayılan: yarın, Europe/Istanbul)")
     bl = sub.choices["belirle"]
@@ -979,6 +1022,7 @@ def main(argv: list[str] | None = None) -> int:
     bl.add_argument("--gerekce")
     bl.add_argument("--kw-tr", default="")
     bl.add_argument("--kw-en", default="")
+    sub.choices["iptal"].add_argument("--gerekce", required=True)
     args = p.parse_args(argv)
     # Çıkış kodları: 0 tamam · 1 hiçbir şey kaydedilmedi/hata · 2 dikkat: koşu çakışması veya karar JSON'a
     # kaydedildi ama .md görünümü yazılamadı.
@@ -987,6 +1031,14 @@ def main(argv: list[str] | None = None) -> int:
     try:
         tarih = args.tarih or hedef_tarih(s.timezone)
         kayit_yolu(s, tarih)          # tarih doğrulaması, her şeyden önce
+        if args.cmd == "iptal":
+            try:
+                k = secim_iptal(s, tarih, args.gerekce)
+            except GorunumHatasi as exc:
+                print(f"İptal JSON'a KAYDEDİLDİ; Markdown görünümü GÜNCELLENEMEDİ ({exc}).")
+                return 2
+            print(f"{tarih} seçimi iptal edildi ({k['secim']['baslik']}); kayıt silinmedi, bu tarihte koşu açılmaz.")
+            return 0
         if args.cmd == "belirle":
             try:
                 k = kullanici_belirle(s, tarih, args.baslik, args.soru, args.gerekce, args.konu_id,

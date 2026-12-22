@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 TOPIC_FIELDS = ("baslik", "arastirma_sorusu", "alan", "anahtar_tr", "anahtar_en", "dahil", "haric", "ybs_katkisi")
-STATES = ("bekliyor", "basladi", "tamamlandi")
+STATES = ("bekliyor", "basladi", "tamamlandi", "iptal")
 PERIOD_STATES = ("taslak", "onaylandi", "tamamlandi")
 NEW_PERIOD_THRESHOLD = 3
 _ID_RX = re.compile(r"^D\d{2,3}$")
@@ -289,6 +289,30 @@ class PlanStore:
             ks[i], ks[j] = ks[j], ks[i]
             self._save(period, rev)
             return period
+
+    def close_period(self, pid: str, rev: int, topic_states: dict[str, str], note: str) -> dict:
+        """Kullanıcı kararıyla dönemi kapatır: verilen konuların durumunu (tamamlandi/iptal) yazar, eski durumu
+        konunun `gecmis`ine ekler ve dönemi `tamamlandi` yapar. Konu silinmez; listede olmayan konuya dokunulmaz."""
+        note = _clean(note)
+        if len(note) < 5:
+            raise StoreError("Kapanış gerekçesi en az 5 karakter olmalı.")
+        with _LOCK:
+            period = self.get(pid)
+            if period["durum"] == "tamamlandi":
+                raise StoreError("Dönem zaten tamamlanmış.")
+            by_id = {k["id"]: k for k in period["konular"]}
+            bad = [tid for tid, st in topic_states.items() if tid not in by_id or st not in ("tamamlandi", "iptal")]
+            if bad:
+                raise StoreError(f"Geçersiz konu/durum: {', '.join(bad)}")
+            for tid, st in topic_states.items():
+                k = by_id[tid]
+                if k.get("durum") != st:
+                    k.setdefault("gecmis", []).append({"zaman": now(), "onceki": {"durum": k.get("durum")},
+                                                       "not": note})
+                    k["durum"] = st
+            period["durum"] = "tamamlandi"
+            period["kapanis"] = {"zaman": now(), "not": note}
+            return self._save(period, rev)
 
     def approve(self, pid: str, rev: int, confirmed: bool) -> dict:
         with _LOCK:

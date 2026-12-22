@@ -1,0 +1,294 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-23",
+ "saat_dilimi": "Europe/Istanbul",
+ "olusturma": "2026-12-22T18:52:12+00:00",
+ "dayanaklar": [
+  {
+   "tur": "plan_donemi",
+   "yol": "plans/donemler/D01.json",
+   "not": "D01 · durum: taslak · revizyon 7"
+  },
+  {
+   "tur": "veritabani",
+   "yol": "state/ybs.sqlite3",
+   "not": "15 konu/koşu kaydı (salt okunur)"
+  },
+  {
+   "tur": "wiki_dizini",
+   "yol": "wiki/index.md",
+   "not": "yayımlanmış raporlar"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-11-15/self-servis-is-zekasi-karar-verme/rapor.md",
+   "not": "Self-servis iş zekâsı, karar verme ve kullanıcı özerkliği: Koşu #1 literatür sentezi (taslak) · açık soru/boşluk: 4"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-11-29/uretken-yz-guven-kullanim-niyeti/rapor.md",
+   "not": "İş yerinde üretken yapay zekâya güven ve çalışanların kullanım niyeti: Kaynaklı literatür sentezi · açık soru/boşluk: 3"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-12-02/yz-destekli-karar-uygun-guvenme/rapor.md",
+   "not": "YZ destekli karar görevlerinde güven ile doğru/hatalı öneriye tepki: Kaynaklı literatür sentezi · açık soru/boşluk: 1"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-12-08/is-zekasi-kullaniminda-veri-okuryazarligi/rapor.md",
+   "not": "Veri okuryazarlığı ve gösterge panolarını yorumlama · açık soru/boşluk: 0"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-12-09/is-analitigi-yeteneginin-orgutsel-ceviklige-etkisi/surum-2/rapor.md",
+   "not": "İş analitiği yeteneğinin örgütsel çevikliğe etkisi: aracı mekanizmalar · açık soru/boşluk: 0"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-12-10/veri-madenciligi-projelerinde-surec-modellerinin-kullanimi-v/rapor.md",
+   "not": "Veri madenciliği projelerinde süreç modellerinin kullanımı ve proje başarısı: CRISP-DM uyarlamaları · açık soru/boşluk: 0"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-12-11/buyuk-dil-modellerinin-nitel-veri-kodlamasinda-guvenilirligi/rapor.md",
+   "not": "Büyük dil modellerinin nitel veri kodlamasında güvenilirliği: insan kodlayıcılarla karşılaştırmalı kanıt · açık soru/boşluk: 1"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-12-14/dijital-donusumde-calisan-direncinin-onculleri/rapor.md",
+   "not": "Dijital dönüşümde çalışan direncinin öncülleri ve direnci azaltan yönetim uygulamaları · açık soru/boşluk: 0"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-12-16/kurumsal-sistemlerde-kullanim-surekliligi-beklenti-onay-mode/rapor.md",
+   "not": "Kurumsal sistemlerde kullanım sürekliliği: beklenti-onay modeline dayalı sınırlı kanıt · açık soru/boşluk: 0"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-12-17/kobi-lerde-yapay-zeka-benimsemesinin-belirleyicileri/rapor.md",
+   "not": "KOBİ'lerde yapay zekâ benimsemesinin belirleyicileri: Teknoloji-Örgüt-Çevre çerçevesiyle sınırlı kanıt · açık soru/boşluk: 0"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-12-18/vatandaslarin-e-devlet-hizmetlerinde-algiladigi-hizmet-kalit/rapor.md",
+   "not": "Vatandaşların e-devlet hizmetlerinde algıladığı hizmet kalitesi: boyutlar, memnuniyet ve kullanım niyeti · açık soru/boşluk: 0"
+  },
+  {
+   "tur": "rapor",
+   "yol": "reports/2026-12-19/ise-alimda-yapay-zeka-kararlarinin-algilanan-adaleti/rapor.md",
+   "not": "İşe alımda yapay zekâ kararlarının algılanan adaleti: karar kaynağı, açıklama ve insan denetimi üzerine sınırlı kanıt · açık soru/boşluk: 0"
+  },
+  {
+   "tur": "not",
+   "yol": "C:\\Users\\W11'\\Desktop\\IkinciBeyin\\notes\\ybs-arastirma-asistani.md",
+   "not": "Beyin kasası: proje notu · okunan bölümler: Amaç, İlgili çalışmalar"
+  }
+ ],
+ "erisilemeyen_kaynaklar": [],
+ "supheli": [],
+ "gecmis": [
+  {
+   "zaman": "2026-12-22T18:52:12+00:00",
+   "olay": "otomatik_secim",
+   "yeni": "Veri madenciliğinde açıklanabilirlik: müşteri kaybı tahmini"
+  },
+  {
+   "zaman": "2026-12-22T19:54:20+00:00",
+   "olay": "kullanici_iptali",
+   "onceki": "Veri madenciliğinde açıklanabilirlik: müşteri kaybı tahmini",
+   "yeni": null,
+   "gerekce": "Kullanıcı kararı (2026-12-22): Dönem 1 konusu iptal, 24 Aralık'tan itibaren Dönem 2'ye geçildi"
+  }
+ ],
+ "secim": {
+  "kaynak": "otomatik",
+  "konu_id": "K13-churn-aciklanabilirlik",
+  "baslik": "Veri madenciliğinde açıklanabilirlik: müşteri kaybı tahmini",
+  "arastirma_sorusu": "Müşteri kaybı tahmininde açıklanabilir modellerin işletme kullanıcıları açısından katkıları ve sınırları nelerdir?",
+  "alan": "Veri madenciliği",
+  "anahtar_tr": [
+   "müşteri kaybı tahmini",
+   "açıklanabilir model",
+   "veri madenciliği",
+   "işletme kullanıcıları"
+  ],
+  "anahtar_en": [
+   "customer churn prediction",
+   "interpretable machine learning",
+   "explainability",
+   "managerial insight"
+  ],
+  "dahil": [
+   "Açıklanabilir/yorumlanabilir churn modellerinin karar vericiye sağladığı içgörü, eylem veya kullanılabilirlik boyutunu tartışan veya ölçen çalışmalar",
+   "Kullanıcı değerlendirmesi, vaka veya yönetsel çıkarım içeren uygulamalı çalışmalar"
+  ],
+  "haric": [
+   "Salt algoritma doğruluğu karşılaştırmaları (yalnız AUC/doğruluk tabloları)",
+   "Genel YZ karar destek sistemlerinde güven çalışmaları (K04)",
+   "Veri madenciliği süreç modeli çalışmaları (K03)"
+  ],
+  "gerekce": "D01 dönemindeki bekleyen 15 konudan biri (K13-churn-aciklanabilirlik). Önceki konuyla kısmi örtüşme var (Veri madenciliği projelerinde süreç modellerinin kullanımı ve proje başarısı; benzerlik 0.31); kapsam ayrıştırılmalı. Ek öncelik işareti yok; plan sırasına göre seçildi.",
+  "plan_kaynagi": "plans/donemler/D01.json",
+  "puan": -0.74
+ },
+ "kullanici_kilidi": true,
+ "tekrar_kontrolu": [
+  {
+   "onceki": "Veri madenciliği projelerinde süreç modellerinin kullanımı ve proje başarısı",
+   "kaynak": "koşu #6 (2026-12-10, done)",
+   "benzerlik": 0.31,
+   "neden": "kısmi örtüşme"
+  },
+  {
+   "onceki": "Veri madenciliği projelerinde süreç modellerinin kullanımı ve proje başarısı",
+   "kaynak": "plans/konu_secimleri/2026-12-10.json",
+   "benzerlik": 0.31,
+   "neden": "kısmi örtüşme"
+  },
+  {
+   "onceki": "Veri madenciliği projelerinde süreç modellerinin kullanımı ve proje başarısı: CRISP-DM uyarlamaları",
+   "kaynak": "reports/2026-12-10/veri-madenciligi-projelerinde-surec-modellerinin-kullanimi-v/rapor.md",
+   "benzerlik": 0.29,
+   "neden": "kısmi örtüşme"
+  }
+ ],
+ "acik_sorular": [],
+ "elenen_tekrarlar": [
+  {
+   "konu_id": "K01-ba-yetenek-ceviklik",
+   "baslik": "İş analitiği yeteneğinin örgütsel çevikliğe etkisi",
+   "cakisma": {
+    "onceki": "İş analitiği yeteneğinin örgütsel çevikliğe etkisi",
+    "kaynak": "koşu #5 (2026-12-09, done)",
+    "benzerlik": 1.0,
+    "neden": "tekrar"
+   }
+  },
+  {
+   "konu_id": "K02-pano-tasarim-bilissel-yuk",
+   "baslik": "Gösterge paneli tasarımının yorum doğruluğu ve bilişsel yüke etkisi",
+   "cakisma": {
+    "onceki": "Gösterge paneli tasarımının yorum doğruluğu ve bilişsel yüke etkisi",
+    "kaynak": "koşu #14 (2026-12-21, running)",
+    "benzerlik": 1.0,
+    "neden": "tekrar"
+   }
+  },
+  {
+   "konu_id": "K03-vm-surec-modeli",
+   "baslik": "Veri madenciliği projelerinde süreç modellerinin kullanımı ve proje başarısı",
+   "cakisma": {
+    "onceki": "Veri madenciliği projelerinde süreç modellerinin kullanımı ve proje başarısı",
+    "kaynak": "koşu #6 (2026-12-10, done)",
+    "benzerlik": 1.0,
+    "neden": "tekrar"
+   }
+  },
+  {
+   "konu_id": "K05-kobi-yz-benimseme-toe",
+   "baslik": "KOBİ'lerde yapay zekâ benimsemesinin belirleyicileri",
+   "cakisma": {
+    "onceki": "KOBİ'lerde yapay zekâ benimsemesinin belirleyicileri",
+    "kaynak": "koşu #10 (2026-12-17, done)",
+    "benzerlik": 1.0,
+    "neden": "tekrar"
+   }
+  },
+  {
+   "konu_id": "K06-llm-nitel-kodlama",
+   "baslik": "Büyük dil modellerinin nitel veri kodlamasında güvenilirliği",
+   "cakisma": {
+    "onceki": "Büyük dil modellerinin nitel veri kodlamasında güvenilirliği",
+    "kaynak": "koşu #7 (2026-12-11, done)",
+    "benzerlik": 1.0,
+    "neden": "tekrar"
+   }
+  },
+  {
+   "konu_id": "K07-ise-alim-algoritmik-adalet",
+   "baslik": "İşe alımda yapay zekâ kararlarının algılanan adaleti",
+   "cakisma": {
+    "onceki": "İşe alımda yapay zekâ kararlarının algılanan adaleti",
+    "kaynak": "koşu #12 (2026-12-19, done)",
+    "benzerlik": 1.0,
+    "neden": "tekrar"
+   }
+  },
+  {
+   "konu_id": "K08-edevlet-algilanan-hizmet-kalitesi",
+   "baslik": "Vatandaşların e-devlet hizmetlerinde algıladığı hizmet kalitesi",
+   "cakisma": {
+    "onceki": "Vatandaşların e-devlet hizmetlerinde algıladığı hizmet kalitesi",
+    "kaynak": "koşu #11 (2026-12-18, done)",
+    "benzerlik": 1.0,
+    "neden": "tekrar"
+   }
+  },
+  {
+   "konu_id": "K09-dijital-donusum-direnc",
+   "baslik": "Dijital dönüşümde çalışan direncinin öncülleri",
+   "cakisma": {
+    "onceki": "Dijital dönüşümde çalışan direncinin öncülleri",
+    "kaynak": "koşu #8 (2026-12-14, done)",
+    "benzerlik": 1.0,
+    "neden": "tekrar"
+   }
+  },
+  {
+   "konu_id": "K10-tkm-uretken-yz",
+   "baslik": "Üretken yapay zekâ araçlarının kabulünde genişletilmiş TKM",
+   "cakisma": {
+    "onceki": "İş yerinde üretken yapay zekâ araçlarına güven ve çalışanların kullanım niyeti",
+    "kaynak": "koşu #2 (2026-11-29, done)",
+    "benzerlik": 0.43,
+    "neden": "tekrar"
+   }
+  },
+  {
+   "konu_id": "K11-beklenti-onay-sureklilik",
+   "baslik": "Kurumsal sistemlerde kullanım sürekliliği: beklenti-onay modeli",
+   "cakisma": {
+    "onceki": "Kurumsal sistemlerde kullanım sürekliliği: beklenti-onay modeli",
+    "kaynak": "koşu #9 (2026-12-16, done)",
+    "benzerlik": 1.0,
+    "neden": "tekrar"
+   }
+  },
+  {
+   "konu_id": "K12-veri-okuryazarligi-pano-yorumu",
+   "baslik": "İş zekâsı kullanımında veri okuryazarlığı",
+   "cakisma": {
+    "onceki": "İş zekâsı kullanımında veri okuryazarlığı",
+    "kaynak": "koşu #4 (2026-12-08, done)",
+    "benzerlik": 1.0,
+    "neden": "tekrar"
+   }
+  },
+  {
+   "konu_id": "K14-uretken-yz-bilgi-calisanlari",
+   "baslik": "Üretken yapay zekâ ve bilgi çalışanları",
+   "cakisma": {
+    "onceki": "Üretken yapay zekâ ve bilgi çalışanları",
+    "kaynak": "koşu #15 (2026-12-22, running)",
+    "benzerlik": 1.0,
+    "neden": "tekrar"
+   }
+  },
+  {
+   "konu_id": "K15-sohbet-botu-antropomorfizm",
+   "baslik": "Sohbet botlarında antropomorfizmin kullanıcı deneyimi ve güvene etkisi",
+   "cakisma": {
+    "onceki": "Sohbet botlarında antropomorfizmin kullanıcı deneyimi ve güvene etkisi",
+    "kaynak": "koşu #13 (2026-12-20, running)",
+    "benzerlik": 1.0,
+    "neden": "tekrar"
+   }
+  }
+ ],
+ "revizyon": 2,
+ "iptal": {
+  "zaman": "2026-12-22T19:54:20+00:00",
+  "gerekce": "Kullanıcı kararı (2026-12-22): Dönem 1 konusu iptal, 24 Aralık'tan itibaren Dönem 2'ye geçildi"
+ }
+}

@@ -24,6 +24,8 @@ Masaüstü başlatıcı açılışta bu komutu çağırır ve JSON sonucuna gör
 
 Kararlar (`karar`):
   uygun_konu_yok        seçim yok, koşu yok, plan havuzunda uygun aday yok                 (iş yok)
+  secim_iptal           seçim kaydı kullanıcı tarafından iptal edildi (konu_secimi iptal)       (iş yok)
+  kosu_iptal            seçime bağlı koşu kullanıcı tarafından iptal edildi (cancel-run)       (iş yok)
   ara_gun               seçim yok, koşu yok; profildeki koşu aralığı (kosu_araligi_gun) dolmadı  (iş yok)
   secim_gerekli         seçim yok, koşu yok, en az bir uygun aday var                       (iş var)
   acilis_onayi_bekliyor seçim var, koşuya bağlı değil, aynı tarihte koşu yok                (iş var: onay iste)
@@ -48,6 +50,7 @@ from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 
+from . import db
 from . import konu_secimi as ks
 from .stages import ORDER, RunStatus, Stage
 
@@ -72,15 +75,15 @@ def _kosular(s, tarih: str) -> list[dict]:
         c = sqlite3.connect(f"{yol.resolve().as_uri()}?mode=ro", uri=True)
         try:
             # LEFT JOIN: konu satırı eksik koşu da görünür kalsın (başlığı boş -> seçimle çakışır).
-            rows = c.execute("SELECT r.id, r.status, r.stage, r.work_dir, t.title, t.slug FROM runs r "
+            rows = c.execute("SELECT r.id, r.status, r.stage, r.work_dir, t.title, t.slug, r.error FROM runs r "
                              "LEFT JOIN topics t ON t.id=r.topic_id WHERE r.run_date=? ORDER BY r.id",
                              (tarih,)).fetchall()
         finally:
             c.close()
     except sqlite3.Error as exc:
         raise _Okunamadi(f"Veritabanı okunamadı ({type(exc).__name__}: {exc}).") from exc
-    return [{"run_id": i, "status": st, "stage": sg, "work_dir": wd, "baslik": b or "", "slug": sl}
-            for i, st, sg, wd, b, sl in rows]
+    return [{"run_id": i, "status": st, "stage": sg, "work_dir": wd, "baslik": b or "", "slug": sl, "error": er}
+            for i, st, sg, wd, b, sl, er in rows]
 
 
 def _kayit(s, tarih: str) -> tuple[dict | None, str | None]:
@@ -157,6 +160,8 @@ def _durum_karari(kosu: dict) -> tuple[str, str]:
         idx = -1 if sg is None else ORDER.index(Stage(sg))
     except ValueError:
         return "okuma_hatasi", f"Koşu #{rid} tanınmayan aşama değeri taşıyor ({sg!r}); elle incelenmeli."
+    if st == RunStatus.FAILED and db.is_cancelled(kosu.get("error")):
+        return "kosu_iptal", f"Koşu #{rid} kullanıcı kararıyla iptal edildi."
     if st == RunStatus.FAILED:
         return "kosu_hatali", f"Koşu #{rid} hata durumunda; elle incelenmeli."
     # Motorun ürettiği çiftler: (None, pending) yeni koşu; (planned|searched, running) complete_stage/reopen.
@@ -230,6 +235,11 @@ def planla(s, tarih: str | None = None, simdi: datetime | None = None) -> dict:
                       "revizyon": kayit.get("revizyon", 1), "sha256": sha,
                       "kullanici_kilidi": bool(kayit.get("kullanici_kilidi")),
                       "bagli_kosu": bag["run_id"] if bag else None}
+
+    if kayit.get("iptal") and not bag:
+        sonuc["diger_kosular"] = kosular
+        return bitir("secim_iptal", f"{tarih} seçimi kullanıcı tarafından iptal edildi "
+                     f"({kayit['iptal'].get('gerekce', 'gerekçe yok')}); bu tarihte koşu açılmaz.")
 
     if not bag:
         sonuc["diger_kosular"] = kosular
