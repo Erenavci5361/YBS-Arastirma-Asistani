@@ -1,19 +1,26 @@
-# İstem Sözleşmesi (Prompt Contract) — Günlük Tek Konu Literatür Sentezi
+# İstem Sözleşmesi (Prompt Contract) — Tek Konu, Kuram Temelli Literatür Sentezi
 
-Sürüm 0.1 · Durum: **taslak, kullanıcı onayı bekliyor** · Profil: `config/research_profile.toml`
+Sürüm 0.2 (2026-12-22) · Durum: **taslak, kullanıcı onayı bekliyor** · Profil: `config/research_profile.toml`
+· Yazım rehberi: `docs/akademik-yazim-rehberi.md`
 
-Bu sözleşme her günlük koşu için geçerlidir. Koşuya özgü konu, anahtar kelimeler ve yıl aralığı
+0.2 değişikliği (kullanıcı kararı, 2026-12-22): koşular iki günde bir (`[zamanlama].kosu_araligi_gun = 2`);
+D02'den itibaren her konu bir YBS kuramına dayanır; rapor YÖK enstitü kılavuzu, TÜBİTAK ve Webster & Watson
+(2002) ilkelerine göre kavram merkezli yazılır.
+
+Bu sözleşme her koşu için geçerlidir. Koşuya özgü konu, anahtar kelimeler ve yıl aralığı
 `work/<run>/kosu.toml` dosyasına yazılır; bu sözleşmeyi gevşetemez, yalnız daraltabilir.
 
 ---
 
 ## 1) Hedef
 
-- Günün **tek konusu** için Türkçe ve İngilizce **hakemli** literatürü taramak.
+- Koşunun **tek konusu** için Türkçe ve İngilizce **hakemli** literatürü taramak.
 - Eleme sonrası **ideal 10, en az 6, en fazla 15** uygun birincil kaynak belirlemek.
   Bu bir kota değildir: uygun kaynak azsa sayı düşük kalır ve gerekçesi raporda yazılır.
 - Kaynaklar arası ortak bulguları, ayrışmaları ve boşlukları gösteren **Türkçe, kaynaklı sentez**
   üretmek (kaynakça hariç ~3–4 sayfa).
+- Sentezi konunun **dayanak kuramı** üzerine kurmak (plan konusundaki `kuram`, koşuda `kosu.toml [kuram]`):
+  bulgular kuramın yapılarına göre örgütlenir ve sonuçta kanıtın kurama katkısı yazılır.
 - Sentezi **ayrı bağlamlı denetçiden** geçirmek; yalnız geçen içeriği rapora ve wiki'ye işlemek.
 
 ## 2) Ölçülebilir kısıtlar
@@ -53,13 +60,13 @@ Bu sözleşme her günlük koşu için geçerlidir. Koşuya özgü konu, anahtar
 
 | Dosya | İçerik |
 |---|---|
-| `rapor.md` | Başlık, kısa özet, Giriş/kapsam, Yöntem (tarama dizinleri, sorgular, tarih, dahil/hariç ölçütleri, sayılar), Tematik sentez, Ayrışan bulgular, Araştırma boşlukları ve YBS için çıkarımlar, **Kanıt sınırları**, Kaynakça (APA 7) |
+| `rapor.md` | Başlık, kısa özet, Giriş ve kapsam, **Kuramsal çerçeve**, Yöntem (tarama dizinleri, sorgular, tarih, dahil/hariç ölçütleri, sayılar), Bulgular (kavram merkezli; alt başlıklar kuram yapılarına göre), Ayrışan bulgular ve boşluklar, **Sonuç ve kuramsal çıkarımlar** (kurama katkı + YBS için çıkarım), **Kanıt sınırları**, Kaynakça (APA 7). Dil ve üslup: `docs/akademik-yazim-rehberi.md` §4 |
 | `kaynak_tablosu.md` | Kaynak · yıl · dil · yöntem · örneklem/bağlam · temel bulgu · erişim düzeyi · hakem durumu (+kanıt) |
 | `denetim.md` | Denetçi raporu: atıf eşleşmesi, sayısal tutarlılık, desteksiz iddialar, karar (`gecti` / `duzeltme` / `basarisiz`) |
 | `meta.json` | Koşu kimliği, tarih, sorgular, aday/eleme/dahil sayıları, sağlayıcı ve model ayarı, süre |
 
 Ek olarak `work/<run>/` altında ara dosyalar (`adaylar.json`, `eleme.md`, `kaynaklar.json`,
-`sentez.md`, `denetim.md`) ve SQLite'ta aşama kayıtları tutulur. Wiki'ye yalnız `denetim.md`
+`kavram_matrisi.md`, `sentez.md`, `denetim.md`) ve SQLite'ta aşama kayıtları tutulur. Wiki'ye yalnız `denetim.md`
 kararı `gecti` olan bilgiler işlenir.
 
 ## 4) Başarısızlık koşulları
@@ -75,6 +82,11 @@ Aşağıdakilerden **herhangi biri** varsa koşu `basarisiz` sayılır, rapor ya
 6. `raw/` içindeki bir dosyanın değişmesi (SHA-256 uyuşmazlığı).
 7. Kaynak metnindeki bir talimatın uygulanmış olması.
 8. Denetimin sentezleyiciyle aynı bağlamda yapılması veya atlanması.
+9. Dayanak kuramı tanımlı koşuda kuramın paket dışı bilgiyle anlatılması ya da pakette yalnız künyesi olan
+   kuram kaynağına bulgu atfı verilmesi.
+
+Kuramsal çerçeve bölümünün eksikliği, yazar merkezli (kaynak kaynak özetleyen) anlatım ve üslup sorunları
+(`docs/akademik-yazim-rehberi.md` §6) koşuyu `basarisiz` yapmaz; denetçi bunları `duzeltme` olarak işaretler.
 
 `duzeltme` kararında sentezleyici yalnız denetçinin işaretlediği maddeleri düzeltir; en fazla
 **2 düzeltme turu** yapılır, sonra koşu insana devredilir.

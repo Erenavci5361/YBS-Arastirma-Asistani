@@ -104,6 +104,11 @@ def _secim_kosu_toml(plan: dict) -> str:
                  "yil_araligi = [2015, 2026]",
                  f"dahil_olcutleri = {_toml_deger(plan['dahil'])}",
                  f"haric_olcutleri = {_toml_deger(plan['haric'])}"]
+    kuram = plan.get("kuram")
+    if isinstance(kuram, dict) and kuram.get("ad"):
+        # Dönem planındaki dayanak kuram (sentez bu çerçeveyle kurulur; bkz. docs/akademik-yazim-rehberi.md).
+        satirlar += ["", "[kuram]"] + [f"{a} = {_toml_deger(kuram[a])}" for a in
+                                       ("ad", "temel_kaynaklar", "temel_onerme", "sentezde_kullanim") if a in kuram]
     return "\n".join(satirlar) + "\n"
 
 

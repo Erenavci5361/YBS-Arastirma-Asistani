@@ -9,7 +9,7 @@ Her gün tek konu → hakemli literatür taraması → Türkçe, APA 7, 3–4 sa
 - Panel: `src/ybs_panel/` (salt okunur; motoru import etmez, yalnız dosya + SQLite okur)
 - Durum: `state/ybs.sqlite3` · Okunabilir bilgi: `reports/`, `wiki/` (Markdown)
 - Ayarlar: `config/settings.toml` (örnek: `settings.example.toml`), profil: `config/research_profile.toml`
-- Sözleşme: `promptcontract.md` · Akış: `docs/manuel-akis.md`
+- Sözleşme: `promptcontract.md` · Akış: `docs/manuel-akis.md` · Yazım: `docs/akademik-yazim-rehberi.md`
 
 ## Klasör sahipliği
 | Klasör | Kim yazar | Kural |
@@ -58,3 +58,4 @@ Her gün tek konu → hakemli literatür taraması → Türkçe, APA 7, 3–4 sa
 <!-- Operatör düzeltmeleri buraya numaralı eklenir. -->
 1. Dağıtım — Her zaman önce yerel sürümü tamamla ve VPS çalışmasına ancak operatör ayrıca karar verdiğinde başla, çünkü öncelik yerel akışın uçtan uca çalışmasıdır.
 2. İş bölümü — Her zaman uygulamayı (komut çalıştırma, dosya üretme, aşama kaydı) Claude Code yürütsün; süreci yönlendirme ve çıktıları doğrulama Codex'te kalsın, çünkü operatörün çalışma düzeni yürütme ile denetim/yönlendirmeyi ayrı ajanlarda tutar.
+3. Konu ve yazım — Her zaman (D02'den itibaren) konuyu bir profil alanının YZ ile ilişkisi üzerinden seç, bir YBS kuramına dayandır ve sentezi `docs/akademik-yazim-rehberi.md`'ye göre kuram/kavram merkezli yaz; koşuları iki günde bir aç (`kosu_araligi_gun = 2`), çünkü operatör 2026-12-22'de akademik yazıma uygun, kuram temelli ve daha seyrek sentez istedi.

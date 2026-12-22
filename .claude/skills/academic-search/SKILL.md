@@ -23,6 +23,10 @@ Deterministik işler betikle yapılır; model yalnız sorgu planını yazar ve s
    - Örnek teknoloji (ör. Power BI) sorguyu daraltmamalı.
    - Temel kaynak için 2015 öncesi ayrı sorgu: `temel_kaynak = true`. Crossref sorgularına `on_filtre` ekle.
    - Eksik kapsam tamamlanırken yalnız eksik sorguyu ekle/değiştir; diğerleri önbellekten gelir.
+   - `kosu.toml` içinde `[kuram]` varsa (D02+): kuram adı + konu kavramıyla ayrı TR/EN sorgu yaz (ör.
+     "technostress" AND "artificial intelligence"); `temel_kaynaklar` DOI'lerini aday havuzuna kuram temeli
+     olarak ekle (künye Crossref'ten; tam metin yalnız yasal açık erişimse). Kuramı kullanmayan ama soruya
+     doğrudan yanıt veren çalışmalar da toplanır; eleme bunları ayrı etiketler.
 3. Keşif: `python -m ybs_asistan discover <id>` → `adaylar.json` (tüm tekil kayıtlar), `kimlik_kaydi.json`,
    `tarama_kaydi.{json,md}`.
 4. Eleyici önce ağsız uygunluk değerlendirmesini yazar (`screen-papers` 1. adım); doğrulama yalnız uygunluğu

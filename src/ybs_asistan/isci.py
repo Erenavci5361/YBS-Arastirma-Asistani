@@ -24,6 +24,7 @@ Masaüstü başlatıcı açılışta bu komutu çağırır ve JSON sonucuna gör
 
 Kararlar (`karar`):
   uygun_konu_yok        seçim yok, koşu yok, plan havuzunda uygun aday yok                 (iş yok)
+  ara_gun               seçim yok, koşu yok; profildeki koşu aralığı (kosu_araligi_gun) dolmadı  (iş yok)
   secim_gerekli         seçim yok, koşu yok, en az bir uygun aday var                       (iş var)
   acilis_onayi_bekliyor seçim var, koşuya bağlı değil, aynı tarihte koşu yok                (iş var: onay iste)
   acilis_yarim_kaldi    seçimden açılış başlamış (kosu.toml/DB) ama seçim bağı yazılmamış   (insan; yeniden denenebilir)
@@ -198,6 +199,12 @@ def planla(s, tarih: str | None = None, simdi: datetime | None = None) -> dict:
             sonuc["diger_kosular"] = kosular
             return bitir("elle_acilmis_kosu", f"{tarih} için seçim kaydı yok, ancak koşu açılmış "
                          f"({', '.join('#%s' % k['run_id'] for k in kosular)}); işçi bu koşuyu devralmaz.")
+        try:
+            neden = ks.ara_gun_nedeni(s, tarih)
+        except (ks.SecimHatasi, sqlite3.Error, OSError) as exc:
+            return bitir("okuma_hatasi", f"Koşu aralığı denetlenemedi ({type(exc).__name__}: {exc}).")
+        if neden:
+            return bitir("ara_gun", neden)
         try:
             b = ks.baglam_kur(s, tarih)
             uygun = [d for d in ks.degerlendir(b) if not d["tekrar"]]

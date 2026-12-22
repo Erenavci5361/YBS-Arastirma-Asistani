@@ -19,11 +19,19 @@ alanlar = [
   "İnsan-bilgisayar etkileşimi",
 ]
 # Kullanıcı kararı (2026-11-15): bu iki alan profilde kalır. 15 günlük plan v2'de konu olarak yer almıyorlar;
-# sonraki konu planlarında değerlendirilmeleri gerekir.
+# sonraki konu planlarında değerlendirilmeleri gerekir. (2026-12-22: ikisi de D02'de birer konu olarak yer aldı.)
 sonraki_planlarda_degerlendir = [
   "Sürdürülebilirlik ve bilgi sistemleri",
   "Endüstri 5.0 — yapay zekâ ve YBS perspektifi",
 ]
+
+[konu_ilkeleri]
+# Kullanıcı kararı (2026-12-22), D02'den itibaren her yeni dönem planı için geçerli.
+odak = "Her ilgi alanı yapay zekâ ile ilişkisi üzerinden ele alınır (alan × YZ); kullanıcı sosyal bilimler alanında YBS yüksek lisans öğrencisidir."
+kuram_zorunlu = true    # her konu bir dayanak kurama bağlanır; plan konusunda `kuram` alanı (ad, temel_kaynaklar, ...)
+kuram_havuzu = "YBS ve ilgili alanlarda yerleşik kuramlar (ör. TTF, bilişsel uyum, KTG/dinamik yetenekler, DeLone-McLean, teknostres, öz-belirleme, kurumsal kuram, doğal kaynak temelli görüş, sosyoteknik sistemler)"
+kuram_kaynak_kurali = "Kuramın temel kaynağı plan aşamasında Crossref'te doğrulanır; raporda yalnız koşu paketindeki kaynaklarla anlatılır."
+yazim_rehberi = "docs/akademik-yazim-rehberi.md"
 
 [tarama]
 diller = ["tr", "en"]
@@ -39,10 +47,13 @@ uzunluk = "Kaynakça hariç yaklaşık 3–4 sayfa (≈1400–2000 kelime)"
 atif_stili = "APA 7"
 klasor_duzeni = "reports/YYYY-MM-DD/<konu-slug>/"
 
-[zamanlama]   # henüz etkin değil
+[zamanlama]   # saat henüz etkin değil; kosu_araligi_gun konu seçimi ve arka plan işçisinde etkin
 saat_dilimi = "Europe/Istanbul"
 saat = "08:00"
 plan_gun_sayisi = 15
+# Kullanıcı kararı (2026-12-22): her gün değil, iki günde bir sentez. Son seçim/koşudan sonraki (aralık-1) gün
+# "ara gün"dür; otomatik seçim ve işçi koşu açmaz (kullanıcı `belirle` ile yine konu verebilir). 1 = her gün.
+kosu_araligi_gun = 2
 kacirilan_is_politikasi = "acilista_en_fazla_1_kosu"   # biriken günler sırayla, onaylı ilerler
 
 [konu_secimi]

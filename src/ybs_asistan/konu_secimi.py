@@ -57,6 +57,11 @@ class KosuAcik(SecimHatasi):
     """O tarih için new-run ile koşu açılmış; otomatik seçim kaydedilmez (hata değil, bilgi)."""
 
 
+class AraGun(KosuAcik):
+    """Koşu aralığı (profil `[zamanlama].kosu_araligi_gun`) dolmadı: bu tarih ara gündür; otomatik seçim yapılmaz
+    (hata değil, bilgi). Kullanıcı kararı (`belirle`) ara günde de geçerlidir."""
+
+
 class KosuCakismasi(SecimHatasi):
     """Seçimden koşu açılamaz: aynı tarihte farklı konulu koşu, seçime bağlı olmayan klasör/konu vb. Hiçbir şey
     yazılmaz; hangisinin geçerli olduğuna kullanıcı karar verir (CLI çıkış 2)."""
@@ -166,15 +171,21 @@ class Baglam:
                 except json.JSONDecodeError:
                     self.erisilemedi(f"plan dönemi {f.stem}", f, "geçersiz JSON")
         if donemler:
-            f, cur = next(((f, x) for f, x in donemler if x.get("durum") != "tamamlandi"), (None, None))
-            if cur is None:
+            acik = [(f, x) for f, x in donemler if x.get("durum") != "tamamlandi"]
+            if not acik:
                 return
-            self.donem = cur.get("id")
-            self.dayanaklar.append({"tur": "plan_donemi", "yol": _goreli(f, self.kok),
-                                    "not": f"{cur.get('id')} · durum: {cur.get('durum')} · revizyon {cur.get('revizyon')}"})
-            for k in cur.get("konular", []):
-                if k.get("durum", "bekliyor") == "bekliyor":
-                    self.adaylar.append(dict(k, _kaynak=_goreli(f, self.kok)))
+            # Aday havuzu: tamamlanmamış ilk dönem + ardından KULLANICININ ONAYLADIĞI sonraki dönemler (plan sırasıyla).
+            # Taslak sonraki dönem havuza girmez. Böylece ilk dönemin kalan konuları tekrar sayılıp tükenince seçim
+            # onaylı sonraki döneme kendiliğinden geçer (dönem durumunu yalnız panel değiştirir; burada yazılmaz).
+            secili = [acik[0]] + [(f, x) for f, x in acik[1:] if x.get("durum") == "onaylandi"]
+            self.donem = acik[0][1].get("id")
+            for f, cur in secili:
+                self.dayanaklar.append({"tur": "plan_donemi", "yol": _goreli(f, self.kok),
+                                        "not": f"{cur.get('id')} · durum: {cur.get('durum')} · "
+                                               f"revizyon {cur.get('revizyon')}"})
+                for k in cur.get("konular", []):
+                    if k.get("durum", "bekliyor") == "bekliyor":
+                        self.adaylar.append(dict(k, _kaynak=_goreli(f, self.kok)))
             return
         toml_yol = self.kok / "plans" / "plan_15gun.toml"
         if not toml_yol.exists():
@@ -377,7 +388,9 @@ def degerlendir(b: Baglam) -> list[dict]:
 
 def gerekce_yaz(d: dict, b: Baglam) -> str:
     k = d["konu"]
-    parcalar = [f"{b.donem or 'plan'} dönemindeki bekleyen {len(b.adaylar)} konudan biri ({k.get('id')})."]
+    kaynak = str(k.get("_kaynak") or "")
+    donem = Path(kaynak).stem if kaynak.startswith("plans/donemler/") else (b.donem or "plan")
+    parcalar = [f"{donem} dönemindeki bekleyen {len(b.adaylar)} konudan biri ({k.get('id')})."]
     if d["bosluk"]:
         x = d["bosluk"][0]
         parcalar.append(f"Yayımlanmış raporda açık kalan boşlukla örtüşüyor ({x['rapor']}; anahtar ifade: "
@@ -393,6 +406,27 @@ def gerekce_yaz(d: dict, b: Baglam) -> str:
     if not d["bosluk"] and not d["not"]:
         parcalar.append("Ek öncelik işareti yok; plan sırasına göre seçildi.")
     return " ".join(parcalar)
+
+
+# ---------------------------------------------------------------- kuram
+KURAM_ALANLARI = ("ad", "temel_kaynaklar", "temel_onerme", "sentezde_kullanim")
+
+
+def kuram_temizle(v) -> dict | None:
+    """Plan konusunun `kuram` alanı (dönem planı verisi): yalnız bilinen alanlar, dizgi/dizgi listesi olarak alınır.
+    `ad` yoksa None (kuram belirtilmemiş; eski planlar aynen çalışır)."""
+    if not isinstance(v, dict):
+        return None
+    out: dict = {}
+    for a in KURAM_ALANLARI:
+        x = v.get(a)
+        if isinstance(x, str) and x.strip():
+            out[a] = x.strip()
+        elif isinstance(x, list):
+            liste = [str(i).strip() for i in x if isinstance(i, str) and i.strip()]
+            if liste:
+                out[a] = liste
+    return out if isinstance(out.get("ad"), str) else None
 
 
 # ---------------------------------------------------------------- kayıt
@@ -624,6 +658,10 @@ def md_gorunum(k: dict) -> str:
          f"- **Gerekçe:** {s['gerekce']}"]
     if s.get("konu_id"):
         L.append(f"- **Plan konusu:** `{s['konu_id']}`")
+    if isinstance(s.get("kuram"), dict) and s["kuram"].get("ad"):
+        L.append(f"- **Dayanak kuram:** {s['kuram']['ad']}")
+        for kay in s["kuram"].get("temel_kaynaklar") or []:
+            L.append(f"  - Temel kaynak: {kay}")
     if k.get("kosu"):
         x = k["kosu"]
         L += ["", "## Açılan koşu (kayıt kilitli)", "",
@@ -686,6 +724,30 @@ def kosu_acik_mi(s, tarih: str) -> list[str]:
     return [f"koşu #{k['id']}: {k['baslik']}" for k in acik_kosular(s, tarih)]
 
 
+def kosu_araligi(s) -> int:
+    """Profildeki `[zamanlama].kosu_araligi_gun` (1–7). Yoksa/geçersizse 1: her gün koşu (eski davranış)."""
+    v = (getattr(s, "profile", None) or {}).get("zamanlama", {}).get("kosu_araligi_gun", 1)
+    return v if isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= 7 else 1
+
+
+def ara_gun_nedeni(s, tarih: str) -> str | None:
+    """Önceki (aralık-1) günden birinde seçim kaydı veya koşu varsa bu tarih ara gündür; nedeni döner, yoksa None.
+    Çapa sabit bir başlangıç tarihi değil son koşudur: kaçırılan günler sonraki koşuyu kaydırır, iş birikmez.
+    Salt okunur; kayıt veya DB oluşturmaz."""
+    aralik = kosu_araligi(s)
+    gun = datetime.strptime(tarih, "%Y-%m-%d").date()
+    for i in range(1, aralik):
+        onceki = (gun - timedelta(days=i)).isoformat()
+        if kayit_yolu(s, onceki).exists():
+            return (f"{tarih} ara gün: koşu aralığı {aralik} gün ve {onceki} için seçim kaydı var. "
+                    f"Sonraki koşu en erken {(gun + timedelta(days=aralik - i)).isoformat()}.")
+        acik = kosu_acik_mi(s, onceki)
+        if acik:
+            return (f"{tarih} ara gün: koşu aralığı {aralik} gün ve {onceki} tarihinde koşu var "
+                    f"({'; '.join(acik)}). Sonraki koşu en erken {(gun + timedelta(days=aralik - i)).isoformat()}.")
+    return None
+
+
 def kosu_cakismalari(s, tarih: str, kayit: dict) -> tuple[list[dict], list[dict]]:
     """Döner: (açık koşular, seçim kaydıyla çakışanlar). Koşu konusu seçimle yalnız tam başlık büyük/küçük harf
     duyarsız (casefold, baş/son boşluk hariç) eşitse aynı sayılır. Slug kullanılmaz: slugify 60 karakterde keser
@@ -710,6 +772,9 @@ def _otomatik_sec(s, tarih: str) -> tuple[dict, bool]:
     if acik:
         raise KosuAcik(f"{tarih} için koşu zaten açılmış ({'; '.join(acik)}); otomatik seçim kaydedilmedi. "
                        "Araştırma bu koşunun konusuyla sürer.")
+    neden = ara_gun_nedeni(s, tarih)
+    if neden:
+        raise AraGun(neden + " Otomatik seçim kaydedilmedi.")
     b = baglam_kur(s, tarih)
     adaylar = [d for d in degerlendir(b) if not d["tekrar"]]
     if not adaylar:
@@ -723,6 +788,8 @@ def _otomatik_sec(s, tarih: str) -> tuple[dict, bool]:
                       "anahtar_tr": _liste(k.get("anahtar_tr")), "anahtar_en": _liste(k.get("anahtar_en")),
                       "dahil": _liste(k.get("dahil")), "haric": _liste(k.get("haric")),
                       "gerekce": gerekce_yaz(d, b), "plan_kaynagi": k.get("_kaynak"), "puan": d["puan"]}
+    if kuram_temizle(k.get("kuram")):
+        kayit["secim"]["kuram"] = kuram_temizle(k.get("kuram"))
     kayit["kullanici_kilidi"] = False
     kayit["tekrar_kontrolu"] = d["cakisma"]
     kayit["acik_sorular"] = d["bosluk"]
@@ -782,6 +849,8 @@ def _kullanici_belirle(s, tarih, baslik, soru, gerekce, konu_id, kw_tr, kw_en) -
                       "anahtar_en": _liste(konu.get("anahtar_en")), "dahil": _liste(konu.get("dahil")),
                       "haric": _liste(konu.get("haric")),
                       "gerekce": (gerekce or "").strip() or "Kullanıcı kararı (gerekçe belirtilmedi)."}
+    if kuram_temizle(konu.get("kuram")):
+        kayit["secim"]["kuram"] = kuram_temizle(konu.get("kuram"))
     kayit["kullanici_kilidi"] = True
     kayit["tekrar_kontrolu"] = c        # kullanıcı önceliklidir: örtüşme yalnız uyarıdır, seçimi engellemez
     kayit["acik_sorular"] = bosluk_eslesmesi(konu, b.acik_sorular)
@@ -854,6 +923,8 @@ def kosu_ac(s, tarih: str, ac, beklenen: tuple[int, str] | None = None,
                 "dahil": _liste(secim.get("dahil")), "haric": _liste(secim.get("haric")),
                 "secim_kaydi": _goreli(p, s.root), "secim_sha256": hashlib.sha256(ham).hexdigest(),
                 "secim_revizyon": revizyon}
+        if kuram_temizle(secim.get("kuram")):
+            plan["kuram"] = kuram_temizle(secim.get("kuram"))
         if onay:
             plan["acilis"] = "isci_onayi"
         run_id, work = ac(plan)

@@ -110,6 +110,17 @@ class FetchExtractTests(unittest.TestCase):
         self.assertIn("basılı sayfa numarası değildir", text.splitlines()[0])
         self.assertTrue(any("A10" in n and "[2]" in n for n in res.notes))
 
+    def test_kuram_kosu_tomldan_pakete_yazilir(self):
+        self.assertNotIn("kuram", json.loads((self.build("kuramsiz").out_dir / "kaynaklar.json")
+                                             .read_text(encoding="utf-8")))
+        (self.run / "kosu.toml").write_text('baslik = "x"\n\n[kuram]\nad = "Kurumsal Kuram"\n', encoding="utf-8")
+        res = self.build("kuramli")
+        self.assertEqual(json.loads((res.out_dir / "kaynaklar.json").read_text(encoding="utf-8"))["kuram"],
+                         "Kurumsal Kuram")
+        pk = build_synthesis_task(res.out_dir)
+        self.assertEqual(pk.kuram, "Kurumsal Kuram")
+        self.assertIn("## Kuramsal çerçeve", pk.task.user)
+
     def test_soru_written_and_validated(self):
         res = self.build(soru="  Sentetik soru nedir?  ")
         data = json.loads((res.out_dir / "kaynaklar.json").read_text(encoding="utf-8"))

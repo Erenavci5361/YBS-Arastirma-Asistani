@@ -1,0 +1,376 @@
+{
+ "id": "D02",
+ "ad": "Dönem 2 — kuram temelli YZ",
+ "durum": "onaylandi",
+ "revizyon": 10,
+ "olusturma": "2026-12-22T19:17:35+00:00",
+ "kaynak": "panel (elle oluşturuldu)",
+ "baslangic_tarihi": null,
+ "onay": {
+  "zaman": "2026-12-22T19:46:00+00:00",
+  "not": "Panelden kullanıcı onayı. Günlük motor ve zamanlama bağlı olmadığı için araştırma başlatılmadı."
+ },
+ "ortak_olcutler": {
+  "ana_kaynak_turu": "hakemli dergi makalesi",
+  "ek_kaynak_turu": "hakem süreci belgeli konferans bildirisi — ayrı listelenir, isteğe bağlıdır, ana kaynak sayısına katılmaz",
+  "dahil": [
+   "Ana kaynak: hakemli dergi makalesi",
+   "2015–2026 (temel kaynak ayrıca işaretlenir)",
+   "Türkçe veya İngilizce tam metin ya da özet"
+  ],
+  "haric": [
+   "Blog, basın bülteni, satıcı belgesi, ürün tanıtımı",
+   "Hakemsiz ön baskı (yalnız bağlam, sayıya katılmaz)",
+   "Örgütsel/kullanıcı bağlamı olmayan salt algoritma veya mühendislik çalışmaları"
+  ]
+ },
+ "konular": [
+  {
+   "id": "uretken-yz-destekli-self-servis-analitik-831552",
+   "baslik": "Üretken YZ destekli self-servis analitikte görev-teknoloji uyumu",
+   "arastirma_sorusu": "Görev-teknoloji uyumu ve bilişsel uyum kuramlarını kullanan ampirik çalışmalara göre doğal dil sorgulama veya üretken YZ asistanı içeren self-servis analitik araçlarında görev ile araç arasındaki uyum, kullanıcıların performansını ve kullanımını nasıl etkiler?",
+   "alan": "Power BI ve self-servis iş zekâsı",
+   "anahtar_tr": [
+    "üretken yapay zekâ",
+    "self-servis analitik",
+    "görev-teknoloji uyumu",
+    "bilişsel uyum",
+    "doğal dil sorgulama"
+   ],
+   "anahtar_en": [
+    "task-technology fit",
+    "cognitive fit",
+    "generative AI analytics",
+    "conversational analytics",
+    "natural language interface to data",
+    "self-service business intelligence"
+   ],
+   "dahil": [
+    "TTF veya bilişsel uyum kuramıyla YZ destekli analitik/BI araçlarında kullanım ya da performansı ölçen ampirik çalışmalar",
+    "Doğal dil/konuşma tabanlı veri sorgulama arayüzlerinin kullanıcı performansını ölçen deney veya kullanıcı çalışmaları"
+   ],
+   "haric": [
+    "Kullanıcı ölçümü olmayan salt NL2SQL/doğruluk karşılaştırmaları",
+    "Pano görsel tasarımı ve bilişsel yük çalışmaları (D01 K02)",
+    "Araç tanıtımı veya satıcı belgesi"
+   ],
+   "ybs_katkisi": "Power BI Copilot benzeri YZ asistanlarının self-servis BI'de ne zaman işe yaradığını YBS'nin temel uyum kuramlarıyla açıklar; İBE boyutunu (doğal dil arayüzü) da kapsar.",
+   "kuram": {
+    "ad": "Görev-Teknoloji Uyumu (TTF) ve Bilişsel Uyum Kuramı",
+    "temel_kaynaklar": [
+     "Goodhue, D. L., & Thompson, R. L. (1995). Task-technology fit and individual performance. MIS Quarterly, 19(2), 213–236. https://doi.org/10.2307/249689",
+     "Vessey, I. (1991). Cognitive fit: A theory-based analysis of the graphs versus tables literature. Decision Sciences, 22(2), 219–240. https://doi.org/10.1111/j.1540-5915.1991.tb00344.x"
+    ],
+    "temel_onerme": "Plan notu: teknoloji özellikleri görev gereksinimleriyle uyumlu olduğunda kullanım ve bireysel performans artar; problem temsili görevle uyumlu olduğunda karar daha doğru ve hızlıdır.",
+    "sentezde_kullanim": "Bulgular görev özellikleri, araç (YZ asistanı) özellikleri, uyum ve performans/kullanım yapılarına göre örgütlenir; YZ'nin uyumu artırdığı ve bozduğu koşullar ayrıştırılır. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+   },
+   "literatur_durumu": "ön tarama bekliyor",
+   "durum": "bekliyor",
+   "eklenme": "2026-12-22T19:17:35+00:00",
+   "kaynak": "panel",
+   "gecmis": []
+  },
+  {
+   "id": "yapay-zeka-yeteneginin-firma-performansi-50836a",
+   "baslik": "Yapay zekâ yeteneğinin firma performansına etkisi: kaynak temelli görüş",
+   "arastirma_sorusu": "Kaynak temelli görüş ve dinamik yetenekler çerçevesini kullanan ampirik çalışmalara göre örgütsel yapay zekâ yeteneği firma performansını hangi aracı ve düzenleyici değişkenler üzerinden etkiler?",
+   "alan": "İş zekâsı ve analitik",
+   "anahtar_tr": [
+    "yapay zekâ yeteneği",
+    "kaynak temelli görüş",
+    "dinamik yetenekler",
+    "firma performansı"
+   ],
+   "anahtar_en": [
+    "AI capability",
+    "resource-based view",
+    "dynamic capabilities",
+    "firm performance",
+    "artificial intelligence resources"
+   ],
+   "dahil": [
+    "Örgütsel YZ yeteneğini ölçen ve firma/örgüt performansıyla ilişkilendiren ampirik çalışmalar (anket, panel veri)",
+    "KTG veya dinamik yetenekler çerçevesini açıkça kullanan çalışmalar"
+   ],
+   "haric": [
+    "Analitik yeteneğinin örgütsel çevikliğe etkisini ana sonuç alan çalışmalar (D01 K01)",
+    "Yalnız teknik YZ başarımı",
+    "Kuramsal çerçevesi olmayan görüş yazıları"
+   ],
+   "ybs_katkisi": "YZ yatırımlarının hangi tamamlayıcı kaynaklarla (veri, beceri, kültür) değere dönüştüğünü YBS stratejisi açısından derler.",
+   "kuram": {
+    "ad": "Kaynak Temelli Görüş (KTG) ve Dinamik Yetenekler",
+    "temel_kaynaklar": [
+     "Barney, J. (1991). Firm resources and sustained competitive advantage. Journal of Management, 17(1), 99–120. https://doi.org/10.1177/014920639101700108",
+     "Teece, D. J., Pisano, G., & Shuen, A. (1997). Dynamic capabilities and strategic management. Strategic Management Journal, 18(7), 509–533. https://doi.org/10.1002/(SICI)1097-0266(199708)18:7<509::AID-SMJ882>3.0.CO;2-Z",
+     "Mikalef, P., & Gupta, M. (2021). Artificial intelligence capability: Conceptualization, measurement calibration, and empirical study on its impact on organizational creativity and firm performance. Information & Management, 58(3), 103434. https://doi.org/10.1016/j.im.2021.103434"
+    ],
+    "temel_onerme": "Plan notu: değerli, nadir, taklit edilmesi zor ve örgütlenmiş kaynaklar sürdürülebilir rekabet üstünlüğü sağlar; dinamik yetenekler bu kaynakları değişen çevreye göre yeniden yapılandırır.",
+    "sentezde_kullanim": "YZ yeteneği bileşenleri (somut, insan, maddi olmayan kaynaklar), aracı mekanizmalar ve düzenleyiciler ayrı başlıklarda; KTG ile dinamik yetenek açıklamaları karşılaştırılır. Mikalef ve Gupta (2021) kavramsallaştırma örneğidir. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+   },
+   "literatur_durumu": "ön tarama bekliyor",
+   "durum": "bekliyor",
+   "eklenme": "2026-12-22T19:17:35+00:00",
+   "kaynak": "panel",
+   "gecmis": []
+  },
+  {
+   "id": "makine-ogrenmesi-tabanli-sistemlerin-bas-6a33b4",
+   "baslik": "Makine öğrenmesi tabanlı sistemlerin başarısı: DeLone ve McLean modeli",
+   "arastirma_sorusu": "DeLone ve McLean bilgi sistemleri başarı modelini kullanan ampirik çalışmalara göre makine öğrenmesi veya yapay zekâ tabanlı örgütsel sistemlerde sistem, bilgi ve hizmet kalitesi kullanım, kullanıcı memnuniyeti ve net faydayla nasıl ilişkilenir?",
+   "alan": "Veri madenciliği",
+   "anahtar_tr": [
+    "bilgi sistemleri başarı modeli",
+    "makine öğrenmesi",
+    "yapay zekâ tabanlı sistem",
+    "bilgi kalitesi",
+    "net fayda"
+   ],
+   "anahtar_en": [
+    "IS success model",
+    "DeLone and McLean",
+    "AI-based system success",
+    "machine learning system",
+    "information quality",
+    "net benefits"
+   ],
+   "dahil": [
+    "D&M modelini veya uyarlamasını ML/YZ tabanlı örgütsel sistemlerde (tahmin, öneri, karar destek) sınayan ampirik çalışmalar"
+   ],
+   "haric": [
+    "Yalnız algoritma doğruluğu/AUC karşılaştırmaları",
+    "Müşteri kaybı tahmininde açıklanabilirlik (D01 K13)",
+    "Veri madenciliği süreç modelleri (D01 K03)"
+   ],
+   "ybs_katkisi": "Veri madenciliği çıktılarının başarısını teknik doğruluktan örgütsel değere taşıyan YBS'nin en yerleşik başarı modeliyle değerlendirir.",
+   "kuram": {
+    "ad": "DeLone ve McLean Bilgi Sistemleri Başarı Modeli",
+    "temel_kaynaklar": [
+     "DeLone, W. H., & McLean, E. R. (2003). The DeLone and McLean model of information systems success: A ten-year update. Journal of Management Information Systems, 19(4), 9–30. https://doi.org/10.1080/07421222.2003.11045748"
+    ],
+    "temel_onerme": "Plan notu: sistem, bilgi ve hizmet kalitesi kullanım/kullanım niyetini ve kullanıcı memnuniyetini, bunlar da net faydayı etkiler.",
+    "sentezde_kullanim": "Her başarı boyutu bir alt başlık; ML/YZ'ye özgü yeni kalite boyutları (açıklanabilirlik, güvenilirlik) modelin genişletmesi olarak tartışılır. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+   },
+   "literatur_durumu": "ön tarama bekliyor",
+   "durum": "bekliyor",
+   "eklenme": "2026-12-22T19:17:35+00:00",
+   "kaynak": "panel",
+   "gecmis": []
+  },
+  {
+   "id": "is-yerinde-yapay-zeka-kullanimi-ve-calis-1a4e02",
+   "baslik": "İş yerinde yapay zekâ kullanımı ve çalışanlarda teknostres",
+   "arastirma_sorusu": "Teknostres kuramını kullanan ampirik çalışmalara göre iş yerinde yapay zekâ kullanımı hangi teknostres yaratıcıları üzerinden çalışanların iyi oluşunu ve performansını etkiler ve hangi örgütsel engelleyiciler bu etkiyi azaltır?",
+   "alan": "Yapay zekâ uygulamaları (işletme ve YBS bağlamında)",
+   "anahtar_tr": [
+    "teknostres",
+    "yapay zekâ",
+    "iş yeri",
+    "çalışan iyi oluşu",
+    "iş performansı"
+   ],
+   "anahtar_en": [
+    "technostress",
+    "artificial intelligence",
+    "AI-induced stress",
+    "technostress creators",
+    "technostress inhibitors",
+    "employee well-being"
+   ],
+   "dahil": [
+    "YZ kullanımı bağlamında teknostres yaratıcılarını/engelleyicilerini ölçen anket veya karma yöntemli çalışmalar"
+   ],
+   "haric": [
+    "YZ boyutu olmayan genel BT teknostresi çalışmaları (bağlam için ayrı etiketlenir)",
+    "YZ kabul/kullanım niyeti (TKM) çalışmaları",
+    "Öğrenci örneklemli çalışmalar (ayrı belirtilmedikçe)"
+   ],
+   "ybs_katkisi": "YZ yaygınlaşmasının çalışan üzerindeki karanlık tarafını YBS'de geliştirilmiş teknostres kuramıyla ele alır; uygulama yönetimi için engelleyicileri derler.",
+   "kuram": {
+    "ad": "Teknostres Kuramı (yaratıcılar ve engelleyiciler)",
+    "temel_kaynaklar": [
+     "Tarafdar, M., Tu, Q., Ragu-Nathan, B. S., & Ragu-Nathan, T. S. (2007). The impact of technostress on role stress and productivity. Journal of Management Information Systems, 24(1), 301–328. https://doi.org/10.2753/MIS0742-1222240109"
+    ],
+    "temel_onerme": "Plan notu: tekno-aşırı yük, tekno-istila, tekno-karmaşıklık, tekno-güvensizlik ve tekno-belirsizlik rol stresini artırır ve verimliliği düşürür; örgütsel engelleyiciler bu etkiyi azaltır.",
+    "sentezde_kullanim": "Bulgular teknostres yaratıcıları, sonuçlar ve engelleyiciler olarak örgütlenir; YZ'ye özgü yeni yaratıcılar (ör. iş güvencesizliği) genişletme olarak tartışılır. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+   },
+   "literatur_durumu": "ön tarama bekliyor",
+   "durum": "bekliyor",
+   "eklenme": "2026-12-22T19:17:35+00:00",
+   "kaynak": "panel",
+   "gecmis": []
+  },
+  {
+   "id": "algoritmik-yonetim-ve-calisan-motivasyon-9c8718",
+   "baslik": "Algoritmik yönetim ve çalışan motivasyonu: öz-belirleme kuramı",
+   "arastirma_sorusu": "Öz-belirleme kuramını kullanan ampirik çalışmalara göre algoritmik yönetim uygulamaları çalışanların özerklik, yetkinlik ve ilişkisellik ihtiyaçlarını ve bunlar üzerinden motivasyonlarını nasıl etkiler?",
+   "alan": "Sosyal bilimlerde yapay zekâ",
+   "anahtar_tr": [
+    "algoritmik yönetim",
+    "öz-belirleme kuramı",
+    "çalışan özerkliği",
+    "iş motivasyonu",
+    "platform çalışması"
+   ],
+   "anahtar_en": [
+    "algorithmic management",
+    "self-determination theory",
+    "worker autonomy",
+    "work motivation",
+    "gig work",
+    "algorithmic control"
+   ],
+   "dahil": [
+    "Algoritmik yönetim/denetimin çalışan ihtiyaçları, motivasyon veya iyi oluş üzerindeki etkisini ölçen nicel ya da nitel ampirik çalışmalar"
+   ],
+   "haric": [
+    "İşe alımda YZ kararlarının algılanan adaleti (D01 K07)",
+    "Yalnız hukuki/politika analizleri",
+    "Algoritma tasarımına odaklı teknik çalışmalar"
+   ],
+   "ybs_katkisi": "Bilgi sistemlerinin yönetsel denetim aracına dönüşmesini sosyal bilim kuramıyla inceler; YBS ile örgütsel davranışı birleştirir.",
+   "kuram": {
+    "ad": "Öz-Belirleme Kuramı",
+    "temel_kaynaklar": [
+     "Deci, E. L., & Ryan, R. M. (2000). The \"what\" and \"why\" of goal pursuits: Human needs and the self-determination of behavior. Psychological Inquiry, 11(4), 227–268. https://doi.org/10.1207/S15327965PLI1104_01",
+     "Kellogg, K. C., Valentine, M. A., & Christin, A. (2020). Algorithms at work: The new contested terrain of control. Academy of Management Annals, 14(1), 366–410. https://doi.org/10.5465/annals.2018.0174"
+    ],
+    "temel_onerme": "Plan notu: özerklik, yetkinlik ve ilişkisellik ihtiyaçlarının karşılanması içsel motivasyonu ve iyi oluşu destekler; engellenmesi dışsal/kontrollü motivasyona kayışa yol açar.",
+    "sentezde_kullanim": "Her temel psikolojik ihtiyaç bir alt başlık; algoritmik denetim biçimleri (yönlendirme, değerlendirme, disiplin) bu ihtiyaçlarla eşleştirilir. Kellogg ve diğerleri (2020) bağlam derlemesidir. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+   },
+   "literatur_durumu": "ön tarama bekliyor",
+   "durum": "bekliyor",
+   "eklenme": "2026-12-22T19:17:35+00:00",
+   "kaynak": "panel",
+   "gecmis": []
+  },
+  {
+   "id": "kamu-kurumlarinda-yapay-zeka-benimsemesi-f6dabe",
+   "baslik": "Kamu kurumlarında yapay zekâ benimsemesi: kurumsal kuram",
+   "arastirma_sorusu": "Kurumsal kuramı kullanan ampirik çalışmalara göre kamu kurumlarında yapay zekâ benimsemesini zorlayıcı, taklitçi ve normatif baskılar nasıl açıklar ve bu baskılar benimsemenin biçimini nasıl etkiler?",
+   "alan": "Dijital dönüşüm",
+   "anahtar_tr": [
+    "kamu sektörü",
+    "yapay zekâ benimseme",
+    "kurumsal kuram",
+    "kurumsal eşbiçimlilik",
+    "dijital dönüşüm"
+   ],
+   "anahtar_en": [
+    "public sector AI adoption",
+    "institutional theory",
+    "institutional isomorphism",
+    "government artificial intelligence",
+    "digital transformation"
+   ],
+   "dahil": [
+    "Kamu kurumlarında YZ benimsemesini kurumsal baskılar veya kurumsal mantıklar üzerinden inceleyen ampirik çalışmalar"
+   ],
+   "haric": [
+    "KOBİ'lerde TOE çerçevesiyle YZ benimseme (D01 K05)",
+    "Vatandaşın algıladığı e-devlet hizmet kalitesi (D01 K08)",
+    "Yalnız politika belgesi analizleri"
+   ],
+   "ybs_katkisi": "Kamu bilgi sistemlerinde YZ'nin neden ve nasıl benimsendiğini teknik yarardan çok kurumsal meşruiyet üzerinden açıklar; Türkiye kamu dijital dönüşümüne uyarlanabilir.",
+   "kuram": {
+    "ad": "Kurumsal Kuram (kurumsal eşbiçimlilik)",
+    "temel_kaynaklar": [
+     "DiMaggio, P. J., & Powell, W. W. (1983). The iron cage revisited: Institutional isomorphism and collective rationality in organizational fields. American Sociological Review, 48(2), 147–160. https://doi.org/10.2307/2095101"
+    ],
+    "temel_onerme": "Plan notu: örgütler zorlayıcı, taklitçi ve normatif baskılar altında meşruiyet kazanmak için benzer yapı ve uygulamaları benimser.",
+    "sentezde_kullanim": "Üç baskı türü ayrı alt başlıklar; sembolik ve özsel benimseme ayrımı ayrışan bulgularda tartışılır. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+   },
+   "literatur_durumu": "ön tarama bekliyor",
+   "durum": "bekliyor",
+   "eklenme": "2026-12-22T19:17:35+00:00",
+   "kaynak": "panel",
+   "gecmis": []
+  },
+  {
+   "id": "yapay-zeka-ve-cevresel-surdurulebilirlik-07cf00",
+   "baslik": "Yapay zekâ ve çevresel sürdürülebilirlik: yeşil bilgi sistemleri",
+   "arastirma_sorusu": "Doğal kaynak temelli görüş ve inanç-eylem-sonuç çerçevesini kullanan ampirik çalışmalara göre örgütlerde yapay zekâ kullanımı çevresel sürdürülebilirlik performansına hangi mekanizmalarla katkı sağlar?",
+   "alan": "Sürdürülebilirlik ve bilgi sistemleri",
+   "anahtar_tr": [
+    "yapay zekâ",
+    "çevresel sürdürülebilirlik",
+    "yeşil bilgi sistemleri",
+    "doğal kaynak temelli görüş",
+    "çevresel performans"
+   ],
+   "anahtar_en": [
+    "artificial intelligence",
+    "environmental sustainability",
+    "green information systems",
+    "natural-resource-based view",
+    "environmental performance"
+   ],
+   "dahil": [
+    "Örgüt düzeyinde YZ kullanımı ile çevresel performans/uygulamalar arasındaki ilişkiyi inceleyen ampirik çalışmalar"
+   ],
+   "haric": [
+    "YZ modellerinin enerji tüketimini salt teknik ölçen çalışmalar",
+    "Makro düzey (ülke) politika ve ekonometri çalışmaları",
+    "ESG raporlamasının salt muhasebe boyutu"
+   ],
+   "ybs_katkisi": "Profilde bekleyen sürdürülebilirlik alanını YZ ile bağlar; yeşil BS kuramlarını YZ bağlamında sınar.",
+   "kuram": {
+    "ad": "Doğal Kaynak Temelli Görüş ve İnanç-Eylem-Sonuç (BAO) Çerçevesi",
+    "temel_kaynaklar": [
+     "Hart, S. L. (1995). A natural-resource-based view of the firm. Academy of Management Review, 20(4), 986–1014. https://doi.org/10.2307/258963",
+     "Melville, N. P. (2010). Information systems innovation for environmental sustainability. MIS Quarterly, 34(1), 1–22. https://doi.org/10.2307/20721412"
+    ],
+    "temel_onerme": "Plan notu: çevresel kirlilik önleme, ürün sorumluluğu ve sürdürülebilir kalkınma yetenekleri rekabet üstünlüğü kaynağıdır; BS, inançlardan eylemlere ve çevresel sonuçlara giden süreçte rol oynar.",
+    "sentezde_kullanim": "Bulgular inanç/motivasyon, YZ destekli eylemler ve çevresel/örgütsel sonuçlar düzeyinde örgütlenir. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+   },
+   "literatur_durumu": "ön tarama bekliyor",
+   "durum": "bekliyor",
+   "eklenme": "2026-12-22T19:17:35+00:00",
+   "kaynak": "panel",
+   "gecmis": []
+  },
+  {
+   "id": "endustri-5-0-da-insanyapay-zeka-is-birli-749d4b",
+   "baslik": "Endüstri 5.0'da insan–yapay zekâ iş birliği: sosyoteknik sistemler",
+   "arastirma_sorusu": "Sosyoteknik sistemler yaklaşımını kullanan çalışmalara göre Endüstri 5.0 bağlamında insan–yapay zekâ iş birliğinde sosyal ve teknik alt sistemlerin birlikte tasarımı hangi çalışan ve örgüt sonuçlarıyla ilişkilendirilmektedir?",
+   "alan": "Endüstri 5.0 — yapay zekâ ve YBS perspektifi",
+   "anahtar_tr": [
+    "Endüstri 5.0",
+    "insan merkezli üretim",
+    "insan-yapay zekâ iş birliği",
+    "sosyoteknik sistemler"
+   ],
+   "anahtar_en": [
+    "Industry 5.0",
+    "human-centric manufacturing",
+    "human-AI collaboration",
+    "sociotechnical systems",
+    "joint optimization"
+   ],
+   "dahil": [
+    "Endüstri 5.0/insan merkezli üretim bağlamında insan–YZ iş birliğini sosyoteknik bakışla inceleyen ampirik veya vaka çalışmaları",
+    "Sistematik derlemeler (ayrı etiketlenir)"
+   ],
+   "haric": [
+    "Robot kinematiği ve salt mühendislik çalışmaları",
+    "Üretken YZ'nin bilgi çalışanı verimliliği deneyleri (D01 K14)",
+    "Yalnız kavramsal manifesto/görüş yazıları"
+   ],
+   "ybs_katkisi": "Profilde bekleyen Endüstri 5.0 alanını YBS'nin kurucu sosyoteknik yaklaşımıyla ele alır; insan merkezli YZ tasarımı için ilke derler.",
+   "kuram": {
+    "ad": "Sosyoteknik Sistemler Yaklaşımı",
+    "temel_kaynaklar": [
+     "Bostrom, R. P., & Heinen, J. S. (1977). MIS problems and failures: A socio-technical perspective. MIS Quarterly, 1(4), 11–28. https://doi.org/10.2307/249019"
+    ],
+    "temel_onerme": "Plan notu: bilgi sistemi başarısı, sosyal (insan, yapı) ve teknik (teknoloji, görev) alt sistemlerin birlikte eniyilenmesine bağlıdır; yalnız teknik eniyileme başarısızlığa yol açar.",
+    "sentezde_kullanim": "Bulgular sosyal alt sistem, teknik alt sistem ve ortak eniyileme sonuçları olarak örgütlenir. Temel kaynak künyesi 2026-12-22'de Crossref'te doğrulandı; raporda kuram yalnız koşu paketindeki kaynaklarla anlatılır."
+   },
+   "literatur_durumu": "ön tarama bekliyor",
+   "durum": "bekliyor",
+   "eklenme": "2026-12-22T19:17:35+00:00",
+   "kaynak": "panel",
+   "gecmis": []
+  }
+ ],
+ "guncelleme": "2026-12-22T19:46:00+00:00"
+}

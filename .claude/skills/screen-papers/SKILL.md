@@ -23,6 +23,10 @@ Model içerik uygunluğunu yazar. Kaynak türü, hakem durumu ve erişim düzeyi
    kural önerisi K1–K6) ve `adaylar.json` hakem/erişim alanları.
 4. `eleme.json` yaz: öneriyi al, kural dışı kararı gerekçeyle yaz (`kural: "eleyici"`); Dahil'e `rol`, İnsana Sor'a
    `oncelik`; önceki karar farklıysa eski karar + eski gerekçe `gecmis`e.
+   `kosu.toml [kuram]` varsa her Dahil kaydına `kuram_iliskisi` ekle: `kurami_kullanir` / `kurami_sinar_veya_genisletir`
+   / `kuram_disi_dogrudan_kanit` / `kuram_temeli` (özete göre); kuram temeli kaynak birincil çalışma sayısına katılmaz.
+   Onay sonrası sentezden önce `work/<run>/kavram_matrisi.md` (kuram yapıları × kaynak) çıkarılır
+   (`docs/akademik-yazim-rehberi.md` §2).
 5. `work/<run>/eleme_ozet.md`: önerilen set, öncelik-1 İnsana Sor, **kanıt sınırları** (alt boyut kapsamı, SSBI'ye özgü
    olmayan kanıt, erişim, 0 sonuçlu sorgular = taramanın sınırı), maliyet.
 6. `python -m ybs_asistan render <id>` → `adaylar.md`, `eleme.md`, `kaynak_inceleme.md` (tek tablo).

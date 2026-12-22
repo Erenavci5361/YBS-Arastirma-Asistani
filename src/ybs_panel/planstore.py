@@ -114,6 +114,26 @@ def validate_topic(form: dict, areas: list[str], current_area: str | None = None
             errs[f] = f"{label} ölçütlerinin her biri en fazla 300 karakter olmalı."
     if len(t["ybs_katkisi"]) > 600:
         errs["ybs_katkisi"] = "YBS açısından katkı en fazla 600 karakter olmalı."
+    # İsteğe bağlı dayanak kuram (D02'den itibaren). Formda yoksa hiç eklenmez: düzenlemede mevcut kuram korunur.
+    if form.get("kuram") is not None:
+        k = form["kuram"]
+        if isinstance(k, str):
+            k = {"ad": k}
+        if not isinstance(k, dict):
+            errs["kuram"] = "Kuram alanı geçersiz."
+        else:
+            kuram = {"ad": _clean(k.get("ad", "")),
+                     "temel_kaynaklar": _items(k.get("temel_kaynaklar", ""), sep=r"\n"),
+                     "temel_onerme": _clean(k.get("temel_onerme", "")),
+                     "sentezde_kullanim": _clean(k.get("sentezde_kullanim", ""))}
+            if not 3 <= len(kuram["ad"]) <= 200:
+                errs["kuram"] = "Kuram adı 3–200 karakter olmalı."
+            elif len(kuram["temel_kaynaklar"]) > 6 or any(len(x) > 400 for x in kuram["temel_kaynaklar"]):
+                errs["kuram"] = "Temel kaynak: en çok 6 satır, her biri en fazla 400 karakter."
+            elif len(kuram["temel_onerme"]) > 600 or len(kuram["sentezde_kullanim"]) > 600:
+                errs["kuram"] = "Kuram açıklamaları en fazla 600 karakter olmalı."
+            else:
+                t["kuram"] = {a: v for a, v in kuram.items() if v}
     if errs:
         raise StoreError("Form kaydedilmedi; işaretli alanları düzeltin.", errs)
     return t
@@ -242,6 +262,8 @@ class PlanStore:
                 raise StoreError("Yalnız başlamamış konular düzenlenebilir.")
             data = validate_topic(form, areas, current_area=k.get("alan"))
             changed = {f: k.get(f) for f in TOPIC_FIELDS if k.get(f) != data[f]}
+            if "kuram" in data and k.get("kuram") != data["kuram"]:
+                changed["kuram"] = k.get("kuram")
             if not changed:
                 raise StoreError("Değişiklik yok; kayıt yapılmadı.")
             k.setdefault("gecmis", []).append({"zaman": now(), "onceki": changed})

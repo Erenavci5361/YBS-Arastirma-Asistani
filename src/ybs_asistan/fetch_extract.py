@@ -18,6 +18,7 @@ import io
 import json
 import os
 import shutil
+import tomllib
 import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -121,6 +122,16 @@ def _base_entry(sid: str, durum: str, c: dict) -> dict:
     return e
 
 
+def _kosu_kurami(run: Path) -> str | None:
+    """kosu.toml içindeki [kuram].ad (D02'den itibaren plan konusundan gelir). Yoksa/okunamazsa None."""
+    try:
+        with (run / "kosu.toml").open("rb") as fh:
+            ad = tomllib.load(fh).get("kuram", {}).get("ad")
+    except (OSError, tomllib.TOMLDecodeError, AttributeError):
+        return None
+    return ad.strip() if isinstance(ad, str) and ad.strip() else None
+
+
 def build_package(run_dir: Path, out_dir: Path, raw_root: Path, picks: dict[str, str] | None = None,
                   soru: str | None = None) -> Outcome:
     run, out, raw_root = Path(run_dir).resolve(), Path(out_dir).resolve(), Path(raw_root).resolve()
@@ -214,6 +225,9 @@ def build_package(run_dir: Path, out_dir: Path, raw_root: Path, picks: dict[str,
                "kosu_klasoru": str(run), "kaynaklar": res.entries}
         if soru is not None:                  # doğrulama sentez sözleşmesinde (_soru); geçmezse paket üretilmez
             doc["soru"] = soru
+        kuram = _kosu_kurami(run)
+        if kuram is not None:                 # dönem planındaki dayanak kuram (kosu.toml [kuram].ad); bkz. synthesis._kuram
+            doc["kuram"] = kuram
         with (tmp / "kaynaklar.json").open("x", encoding="utf-8") as fh:
             fh.write(json.dumps(doc, ensure_ascii=False, indent=1))
         report = ["# Çıkarım raporu", "", "| Kimlik | Durum | Erişim | Gerekçe |", "|---|---|---|---|"]
