@@ -40,6 +40,7 @@ class Ortam(unittest.TestCase):
         shutil.copytree(ROOT / "config", self.home / "config")
         prof = self.home / "config" / "research_profile.toml"
         metin = prof.read_text(encoding="utf-8").split("[konu_secimi]")[0]
+        metin = "\n".join(x for x in metin.splitlines() if not x.startswith("uretim_baslangic_gunu"))  # gerçek üretim başlangıç günü testlere girmez
         metin = "\n".join(x for x in metin.splitlines() if not x.startswith("kosu_araligi_gun"))
         metin = metin.replace("[zamanlama]", f"[zamanlama]\nkosu_araligi_gun = {self.aralik}", 1)
         prof.write_text(metin + "\n", encoding="utf-8")
@@ -95,6 +96,16 @@ class AralikTest(Ortam):
         self.ks_main(["sec", "--tarih", "2026-12-25"])
         # 26 ara gün; 27 kaçırıldı; 28'de seçim yapılabilir (önceki 1 günde kayıt yok).
         self.assertEqual(isci.planla(load_settings(), "2026-12-28")["karar"], "secim_gerekli")
+
+
+class BaslangicTest(Ortam):
+    def test_baslangic_gununden_once_uretim_yok(self):
+        s = load_settings()
+        s.profile["zamanlama"]["uretim_baslangic_gunu"] = "2026-12-24"
+        self.assertEqual(isci.planla(s, "2026-12-24")["karar"], "uretim_baslamadi")   # 23'ünde açılış
+        self.assertEqual(isci.planla(s, "2026-12-25")["karar"], "secim_gerekli")      # 24'ünde açılış
+        s.profile["zamanlama"]["uretim_baslangic_gunu"] = "gecersiz"
+        self.assertEqual(isci.planla(s, "2026-12-24")["karar"], "secim_gerekli")
 
 
 class HerGunTest(Ortam):

@@ -735,6 +735,21 @@ def kosu_araligi(s) -> int:
     return v if isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= 7 else 1
 
 
+def uretim_bekleme_nedeni(s, tarih: str) -> str | None:
+    """Profildeki `[zamanlama].uretim_baslangic_gunu` (YYYY-MM-DD): hedef tarihin bir önceki günü (başlatıcının
+    çalıştığı gün) bundan önceyse üretim başlamamıştır. Ayar yoksa/geçersizse None (kısıt yok)."""
+    v = (getattr(s, "profile", None) or {}).get("zamanlama", {}).get("uretim_baslangic_gunu")
+    try:
+        bas = datetime.strptime(v, "%Y-%m-%d").date()
+    except (TypeError, ValueError):
+        return None
+    calisma_gunu = datetime.strptime(tarih, "%Y-%m-%d").date() - timedelta(days=1)
+    if calisma_gunu < bas:
+        return (f"Üretim {bas.isoformat()} gününden önce başlamaz (kullanıcı kararı); {tarih} koşusu hazırlanmadı. "
+                f"İlk koşu {bas.isoformat()} günü PC açılınca {(bas + timedelta(days=1)).isoformat()} tarihli açılır.")
+    return None
+
+
 def ara_gun_nedeni(s, tarih: str) -> str | None:
     """Önceki (aralık-1) günden birinde seçim kaydı veya koşu varsa bu tarih ara gündür; nedeni döner, yoksa None.
     Çapa sabit bir başlangıç tarihi değil son koşudur: kaçırılan günler sonraki koşuyu kaydırır, iş birikmez.

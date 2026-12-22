@@ -26,6 +26,7 @@ Kararlar (`karar`):
   uygun_konu_yok        seçim yok, koşu yok, plan havuzunda uygun aday yok                 (iş yok)
   secim_iptal           seçim kaydı kullanıcı tarafından iptal edildi (konu_secimi iptal)       (iş yok)
   kosu_iptal            seçime bağlı koşu kullanıcı tarafından iptal edildi (cancel-run)       (iş yok)
+  uretim_baslamadi      seçim yok, koşu yok; profildeki uretim_baslangic_gunu henüz gelmedi     (iş yok)
   ara_gun               seçim yok, koşu yok; profildeki koşu aralığı (kosu_araligi_gun) dolmadı  (iş yok)
   secim_gerekli         seçim yok, koşu yok, en az bir uygun aday var                       (iş var)
   acilis_onayi_bekliyor seçim var, koşuya bağlı değil, aynı tarihte koşu yok                (iş var: onay iste)
@@ -204,6 +205,9 @@ def planla(s, tarih: str | None = None, simdi: datetime | None = None) -> dict:
             sonuc["diger_kosular"] = kosular
             return bitir("elle_acilmis_kosu", f"{tarih} için seçim kaydı yok, ancak koşu açılmış "
                          f"({', '.join('#%s' % k['run_id'] for k in kosular)}); işçi bu koşuyu devralmaz.")
+        bekle = ks.uretim_bekleme_nedeni(s, tarih)
+        if bekle:
+            return bitir("uretim_baslamadi", bekle)
         try:
             neden = ks.ara_gun_nedeni(s, tarih)
         except (ks.SecimHatasi, sqlite3.Error, OSError) as exc:

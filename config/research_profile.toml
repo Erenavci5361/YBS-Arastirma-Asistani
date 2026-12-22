@@ -54,6 +54,9 @@ plan_gun_sayisi = 15
 # Kullanıcı kararı (2026-12-22): her gün değil, iki günde bir sentez. Son seçim/koşudan sonraki (aralık-1) gün
 # "ara gün"dür; otomatik seçim ve işçi koşu açmaz (kullanıcı `belirle` ile yine konu verebilir). 1 = her gün.
 kosu_araligi_gun = 2
+# Kullanıcı kararı (2026-12-22): üretim bu günden ÖNCE başlamaz. Başlatıcı PC açılınca ertesi günün koşusunu
+# hazırlar; bu gün açılınca hedef (ertesi gün) koşusu başlar. Daha önceki günlerde işçi "uretim_baslamadi" der.
+uretim_baslangic_gunu = "2026-12-24"
 kacirilan_is_politikasi = "acilista_en_fazla_1_kosu"   # biriken günler sırayla, onaylı ilerler
 
 [konu_secimi]

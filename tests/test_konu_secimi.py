@@ -53,6 +53,7 @@ class KonuSecimiTest(unittest.TestCase):
         shutil.copytree(ROOT / "config", self.home / "config")
         prof = self.home / "config" / "research_profile.toml"
         metin = prof.read_text(encoding="utf-8").split("[konu_secimi]")[0]   # gerçek kasa yolu testlere girmez
+        metin = "\n".join(x for x in metin.splitlines() if not x.startswith("uretim_baslangic_gunu"))  # gerçek üretim başlangıç günü testlere girmez
         # Bu takım ardışık günlerin seçim kurallarını sınar; koşu aralığı (ara gün) test_kuram_aralik.py'de.
         metin = metin.replace("kosu_araligi_gun = 2", "kosu_araligi_gun = 1")
         prof.write_text(metin, encoding="utf-8")

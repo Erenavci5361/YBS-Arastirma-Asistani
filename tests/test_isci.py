@@ -2,6 +2,7 @@
 import hashlib
 import io
 import json
+import re
 import os
 import shutil
 import sqlite3
@@ -32,7 +33,8 @@ class IsciPlanTest(unittest.TestCase):
         self.home = Path(self.tmp.name)
         shutil.copytree(ROOT / "config", self.home / "config")
         prof = self.home / "config" / "research_profile.toml"
-        prof.write_text(prof.read_text(encoding="utf-8").split("[konu_secimi]")[0], encoding="utf-8")
+        prof.write_text(re.sub(r"(?m)^uretim_baslangic_gunu.*$", "", prof.read_text(encoding="utf-8")
+                              .split("[konu_secimi]")[0]), encoding="utf-8")  # gerçek üretim başlangıç günü testlere girmez
         self._old = os.environ.get("YBS_HOME")
         os.environ["YBS_HOME"] = str(self.home)
 
