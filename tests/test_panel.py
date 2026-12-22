@@ -232,6 +232,143 @@ class PanelTest(unittest.TestCase):
         self.assertIn("Kaynaklar", call(empty, "/kaynaklar")[2])
         self.assertIn("Henüz rapor yok", call(empty, "/arsiv")[2])
 
+    def test_cancelled_run_neutral_not_promoted_and_real_failure_preserved(self):
+        today = S.today_ist().isoformat()
+        reason = "Dönem 1 konusu iptal, 24 Aralık'tan itibaren Dönem 2'ye geçildi"
+        # Gün 1: yayımlanmış rapor; Gün 2 (bugün): kullanıcı iptali
+        report = self.root / "reports/2026-01-01/x/rapor.md"
+        report.parent.mkdir(parents=True)
+        report.write_text("# Hazır rapor\n\n## 1. Giriş\nİçerik.\n", encoding="utf-8")
+        with closing(sqlite3.connect(self.root / "state/ybs.sqlite3")) as con, con:
+            con.execute("UPDATE runs SET status='done', stage='wiki_ingested' WHERE id=1")
+            con.execute("INSERT INTO topics VALUES(2, 'İptal edilen konu', 'iptal-konu')")
+            con.execute(
+                "INSERT INTO runs VALUES(2, 2, ?, 'failed', 'searched', 'w2', 't', '2026-12-22T19:54:20+00:00', ?)",
+                (today, S.IPTAL_ONEKI + reason),
+            )
+            con.execute(
+                "INSERT INTO stage_log VALUES(2, 2, 'searched', 'failed', ?, '2026-12-22T19:54:20+00:00')",
+                (S.IPTAL_ONEKI + reason,),
+            )
+        body = call(self.root, "/")[2]
+        self.assertIn("<span class='badge '>İptal edildi</span>", body)
+        self.assertIn(S.esc(reason), body)
+        self.assertNotIn("hatayı inceley", body)
+        self.assertNotIn("badge err", body)
+        self.assertNotIn("Başarısız", body)
+        # İptal edilen koşu güncel iş olarak büyük kart açmaz; hazır rapor birincil görünür
+        self.assertIn("Hazır rapor", body)
+        self.assertNotIn("<h2 id='h-konu' class='topic'>İptal edilen konu</h2>", body)
+        # İptal edilen koşu ?gun=2 ile açılınca nötr rozet + gerekçe görünür, hata uyarısı yok
+        detail = call(self.root, "/?gun=2")[2]
+        self.assertIn("<span class='badge '>İptal edildi</span>", detail)
+        self.assertIn(S.esc(reason), detail)
+        self.assertNotIn("hatayı inceley", detail)
+        self.assertNotIn("note warn", detail)
+        self.assertIn("İptal gerekçesi", detail)
+        # Gerçek hata (IPTAL_ONEKI olmayan) hâlâ Başarısız + uyarı gösterir
+        with closing(sqlite3.connect(self.root / "state/ybs.sqlite3")) as con, con:
+            con.execute("UPDATE runs SET error='Bağlantı zaman aşımı' WHERE id=2")
+        failed_body = call(self.root, "/")[2]
+        self.assertIn("hatayı inceley", failed_body)
+        self.assertIn("Başarısız", failed_body)
+
+    def test_cancelled_selection_shows_secim_iptal_edildi(self):
+        today = S.today_ist().isoformat()
+        sel_dir = self.root / "plans/konu_secimleri"
+        sel_dir.mkdir(parents=True, exist_ok=True)
+        reason = "Dönem 1 kapatıldı, yeni döneme geçildi"
+        (sel_dir / f"{today}.json").write_text(json.dumps({
+            "tarih": today,
+            "secim": {"baslik": "Eski dönem konusu", "arastirma_sorusu": "Eski soru?"},
+            "iptal": {"zaman": "2026-12-22T19:54:20+00:00", "gerekce": reason},
+        }, ensure_ascii=False), encoding="utf-8")
+        # Yayımlanmış rapor yokken
+        body = call(self.root, "/")[2]
+        self.assertIn("Seçim iptal edildi", body)
+        self.assertIn(reason, body)
+        self.assertNotIn("Koşu henüz açılmadı", body)
+        # Yayımlanmış rapor varken de mini bantta gösterilir
+        report = self.root / "reports/2026-01-01/x/rapor.md"
+        report.parent.mkdir(parents=True)
+        report.write_text("# Hazır rapor\n", encoding="utf-8")
+        with closing(sqlite3.connect(self.root / "state/ybs.sqlite3")) as con, con:
+            con.execute("UPDATE runs SET status='done', stage='wiki_ingested' WHERE id=1")
+        body_with_pub = call(self.root, "/")[2]
+        self.assertIn("Seçim iptal edildi", body_with_pub)
+        self.assertIn(reason, body_with_pub)
+
+    def test_plan_iptal_state_kapanis_note_and_schedule_text(self):
+        (self.root / "config/research_profile.toml").write_text(
+            '[ilgi_alanlari]\nalanlar = ["İş zekâsı ve analitik", "Endüstri 5.0 — yapay zekâ ve YBS perspektifi"]\n'
+            '[zamanlama]\nkosu_araligi_gun = 2\nuretim_baslangic_gunu = "2026-12-24"\n',
+            encoding="utf-8",
+        )
+        self.assertEqual(S.TOPIC_STATE_TR.get("iptal"), "İptal edildi")
+        call(self.root, "/plan")
+        ps = S.PlanStore(self.root / "plans")
+        d1 = ps.get("D01")
+        tid = d1["konular"][0]["id"]
+        ps.close_period("D01", d1["revizyon"], {tid: "iptal"}, "Dönem 1 kapatıldı ve D02'ye geçildi.")
+        body = call(self.root, "/plan?donem=D01")[2]
+        self.assertIn("İptal edildi", body)
+        self.assertIn("Kapanış notu", body)
+        self.assertIn("Dönem 1 kapatıldı ve D02&#x27;ye geçildi.", body)
+        # Güncel zamanlama metni (eski metin kalmadı)
+        self.assertNotIn("Günlük motor ve zamanlama henüz bağlı değil", body)
+        self.assertNotIn("Günlük motor ve zamanlama bağlı olmadığı", body)
+        self.assertIn("2 günde bir", body)
+        self.assertIn("2026-12-24", body)
+        self.assertIn("ertesi günün koşusunu hazırlar", body)
+
+    def test_plan_kuram_display_badge_and_form_add_edit_validation(self):
+        call(self.root, "/plan")
+        # Kuram ile konu ekleme
+        code, hdr, _ = call(self.root, "/donem/D01/konu/ekle", "POST", self._form(
+            kuram_ad="Görev-Teknoloji Uyumu (TTF)",
+            kuram_temel_kaynaklar="Goodhue & Thompson (1995)\nVessey (1991)",
+            kuram_temel_onerme="Teknoloji görevle uyumluysa performans artar.",
+            kuram_sentezde_kullanim="Bulgular uyum boyutlarına göre örgütlenir.",
+        ))
+        self.assertEqual(code, 303)
+        d = S.PlanStore(self.root / "plans").get("D01")
+        added = d["konular"][-1]
+        self.assertEqual(added["kuram"]["ad"], "Görev-Teknoloji Uyumu (TTF)")
+        self.assertEqual(len(added["kuram"]["temel_kaynaklar"]), 2)
+        # Plan görünümünde kuram rozeti ve ayrıntıları
+        plan_body = call(self.root, "/plan?donem=D01")[2]
+        self.assertIn("<span class='badge '>Görev-Teknoloji Uyumu (TTF)</span>", plan_body)
+        self.assertIn("Dayanak kuram", plan_body)
+        self.assertIn("Goodhue &amp; Thompson (1995)", plan_body)
+        self.assertIn("Teknoloji görevle uyumluysa performans artar.", plan_body)
+        self.assertIn("Bulgular uyum boyutlarına göre örgütlenir.", plan_body)
+        # Düzenleme formu mevcut kuram değerlerini doldurur ve güncelleyebilir
+        edit_page = call(self.root, f"/donem/D01/konu/{added['id']}/duzenle")[2]
+        self.assertIn("Görev-Teknoloji Uyumu (TTF)", edit_page)
+        self.assertIn("Goodhue &amp; Thompson (1995)", edit_page)
+        code, _, _ = call(self.root, f"/donem/D01/konu/{added['id']}/duzenle", "POST", self._form(
+            kuram_ad="Bilişsel Uyum Kuramı",
+            kuram_temel_kaynaklar="Vessey (1991)",
+            kuram_temel_onerme="Problem temsili görevle uyumluysa karar hızlanır.",
+            kuram_sentezde_kullanim="Tablo ve grafik bulguları karşılaştırılır.",
+        ))
+        self.assertEqual(code, 303)
+        updated = next(k for k in S.PlanStore(self.root / "plans").get("D01")["konular"] if k["id"] == added["id"])
+        self.assertEqual(updated["kuram"]["ad"], "Bilişsel Uyum Kuramı")
+        # Geçersiz kuram (çok kısa ad) -> 400 ve planstore.validate_topic hatası
+        code, _, err_body = call(self.root, "/donem/D01/konu/ekle", "POST", self._form(kuram_ad="AB"))
+        self.assertEqual(code, 400)
+        self.assertIn("Kuram adı 3–200 karakter olmalı.", err_body)
+        self.assertIn("aria-invalid='true'", err_body)
+        self.assertIn("href='#kuram'", err_body)
+        # Boş kuram alanları -> isteğe bağlı, kuram eklenmeden kaydolur
+        code, _, _ = call(self.root, "/donem/D01/konu/ekle", "POST", self._form(
+            kuram_ad="", kuram_temel_kaynaklar="", kuram_temel_onerme="", kuram_sentezde_kullanim="",
+        ))
+        self.assertEqual(code, 303)
+        no_kuram = S.PlanStore(self.root / "plans").get("D01")["konular"][-1]
+        self.assertNotIn("kuram", no_kuram)
+
 
 class ExclusiveBindTest(unittest.TestCase):
     def test_second_panel_cannot_share_port(self):

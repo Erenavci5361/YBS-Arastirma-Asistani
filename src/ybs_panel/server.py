@@ -74,14 +74,15 @@ EVENT_TR = {"completed": "tamamlandı", "reopened": "geri açıldı", "failed": 
             "revision_requested": "düzeltme istendi", "waiting_human": "onay bekliyor", "started": "başladı"}
 STATUS_TR = {"waiting_human": "İnsan onayı bekliyor", "done": "Tamamlandı", "failed": "Başarısız",
              "pending": "Beklemede", "running": "Tamamlanmadı (kayıtlı durum: running)"}
-TOPIC_STATE_TR = {"bekliyor": "Başlamadı", "basladi": "Başladı", "tamamlandi": "Tamamlandı"}
+IPTAL_ONEKI = "Kullanıcı iptali: "
+TOPIC_STATE_TR = {"bekliyor": "Başlamadı", "basladi": "Başladı", "tamamlandi": "Tamamlandı", "iptal": "İptal edildi"}
 PERIOD_STATE_TR = {"taslak": "Taslak", "onaylandi": "Onaylandı", "tamamlandi": "Tamamlandı"}
 TEXT_SUFFIXES = {".md", ".json", ".txt", ".toml"}
 FLASH = {"eklendi": "Konu eklendi. Kaydetme araştırma başlatmaz.",
          "guncellendi": "Konu güncellendi; eski değerler konu geçmişine yazıldı.",
          "tasindi": "Sıra güncellendi; konu kimlikleri değişmedi.",
          "donem": "Taslak dönem oluşturuldu. Konuları elle ekleyin.",
-         "onay": "Dönem onaylandı. Günlük motor ve zamanlama bağlı olmadığı için araştırma başlamadı."}
+         "onay": "Dönem onaylandı. Panel doğrudan araştırma başlatmaz; başlatıcı PC açılınca zamanlamaya göre ertesi günün koşusunu hazırlar."}
 
 from .styles import CSS
 
@@ -128,7 +129,8 @@ class Store:
     def __init__(self, reports: Path, work: Path, plans: Path, db: Path, raw: Path | None = None,
                  notes: Path | None = None, palette: str = "odak", req_path: str = "/",
                  text_size: str = "normal", last_read: tuple[int, str] | None = None,
-                 comfort: dict | None = None, theme_mode: str = "sistem"):
+                 comfort: dict | None = None, theme_mode: str = "sistem",
+                 last_section: tuple[int, str] | None = None, banner_closed: bool = False):
         self.reports, self.work, self.plans, self.db = reports, work, plans, db
         self.raw = raw or work.parent / "raw"
         self.notes = NoteStore(notes or work.parent / "panel_notlari")
@@ -137,6 +139,8 @@ class Store:
         self.text_size = text_size if text_size in TEXT_SIZES else "normal"
         self.theme_mode = theme_mode if theme_mode in THEME_MODE_IDS else "sistem"
         self.last_read = last_read
+        self.last_section = last_section
+        self.banner_closed = bool(banner_closed)
         self.comfort = comfort or {"font": "sans", "measure": "standart", "lh": "rahat"}
         self.req_path = req_path if (req_path or "").startswith("/") and not (req_path or "").startswith("//") else "/"
 
@@ -186,12 +190,30 @@ class Store:
     def events(self, n: int = 5):
         return self.query("SELECT s.run_id, s.stage, s.event, s.note, s.at FROM stage_log s ORDER BY s.id DESC LIMIT ?", (n,))
 
-    def profile_areas(self) -> list[str]:
+    def _profile(self) -> dict:
         f = self.plans.parent / "config" / "research_profile.toml"
         try:
-            return tomllib.loads(f.read_text(encoding="utf-8")).get("ilgi_alanlari", {}).get("alanlar", []) if f.exists() else []
-        except tomllib.TOMLDecodeError:
-            return []
+            return tomllib.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+        except (OSError, tomllib.TOMLDecodeError):
+            return {}
+
+    def profile_areas(self) -> list[str]:
+        return self._profile().get("ilgi_alanlari", {}).get("alanlar", [])
+
+    def schedule_config(self) -> dict:
+        z = self._profile().get("zamanlama")
+        if not isinstance(z, dict):
+            z = {}
+        raw_interval = z.get("kosu_araligi_gun")
+        interval = raw_interval if isinstance(raw_interval, int) and not isinstance(raw_interval, bool) and 1 <= raw_interval <= 7 else 1
+        raw_start = z.get("uretim_baslangic_gunu")
+        start = None
+        if isinstance(raw_start, str) and raw_start.strip():
+            try:
+                start = date.fromisoformat(raw_start.strip()).isoformat()
+            except ValueError:
+                start = None
+        return {"kosu_araligi_gun": interval, "uretim_baslangic_gunu": start}
 
     def archive(self) -> list[dict]:
         return archive.entries(self.work, self.reports)
@@ -223,7 +245,7 @@ TEXT_SIZES = ("kucuk", "normal", "buyuk")
 FONT_MODES = ("sans", "serif")
 MEASURE_MODES = ("dar", "standart", "genis")
 LH_MODES = ("siki", "rahat", "ferah")
-VIEW_LABELS = {"": "Tümü", "ozet": "Özet", "rapor": "Tam rapor", "alistirma": "Alıştırma"}
+VIEW_LABELS = {"": "Oku", "ozet": "Hızlı bakış", "rapor": "Oku", "alistirma": "Çalış", "tumu": "Tümü"}
 
 
 def badge(text: str, kind: str = "") -> str:
@@ -259,10 +281,13 @@ def layout(title: str, body: str, active: str = "", desc: str = "", status: list
                 + f"><span class='nav-ico' aria-hidden='true'>{ico}</span><span>{esc(t)}</span>{cnt}</a>"
             )
     nav = "".join(nav_parts)
-    side_search = ("<form class='side-find' method='get' action='/arsiv' role='search' aria-label='Tüm raporlarda ara'>"
-                   "<label class='sr-only' for='side-q'>Raporlarda ara</label>"
-                   "<input type='search' id='side-q' name='q' maxlength='100' placeholder='Raporlarda ara…'>"
-                   "<button type='submit'>Ara</button></form>")
+    def _search_form(inp_id: str) -> str:
+        return ("<form class='side-find' method='get' action='/arsiv' role='search' aria-label='Tüm raporlarda ara'>"
+                f"<label class='sr-only' for='{inp_id}'>Raporlarda ara</label>"
+                f"<input type='search' id='{inp_id}' name='q' maxlength='100' placeholder='Raporlarda ara…'>"
+                "<button type='submit'>Ara</button></form>")
+    top_search = _search_form("top-q")
+    side_search = _search_form("side-q")
     areas = st.profile_areas() if st else []
     prof = ("<details class='profile'><summary><strong>Araştırma profili</strong></summary><ul>"
             + "".join(f"<li>{esc(a)}</li>" for a in areas) + "</ul></details>") if areas else ""
@@ -285,7 +310,7 @@ def layout(title: str, body: str, active: str = "", desc: str = "", status: list
             f"<title>{esc(title)} | YBS Araştırma Paneli</title><style>{CSS}</style></head><body{body_cls}>"
             "<a class='skip' href='#icerik'>İçeriğe geç</a><div class='shell'>"
             f"<div class='topbar'>{brand}<details class='menu'><summary>Menü</summary><div class='panel'>"
-            f"{side_search}<nav class='nav' aria-label='Ana gezinme (mobil)'>{nav}</nav>{prof}{pal}</div></details></div>"
+            f"{top_search}<nav class='nav' aria-label='Ana gezinme (mobil)'>{nav}</nav>{prof}{pal}</div></details></div>"
             f"<aside class='side'>{brand}{side_search}<nav class='nav' aria-label='Ana gezinme'>{nav}</nav>{prof}{pal}</aside>"
             f"<main id='icerik' tabindex='-1'>{head}{fl}{body}"
             f"<footer><span>Yerel panel. Yalnız konu planını ve kişisel makale notlarını kaydeder; araştırma başlatmaz, veri silmez. Panel sürümü {PANEL_VERSION}, "
@@ -299,17 +324,59 @@ def _next_stage(stage: str | None) -> str | None:
     return STAGE_ORDER[i + 1] if 0 <= i < len(STAGE_ORDER) - 1 else None
 
 
+def _run_error(run) -> str:
+    if not run:
+        return ""
+    try:
+        err = run["error"]
+    except (KeyError, IndexError, TypeError):
+        return ""
+    return err if isinstance(err, str) else ""
+
+
+def _is_cancelled_run(run) -> bool:
+    return bool(run and run["status"] == "failed" and _run_error(run).startswith(IPTAL_ONEKI))
+
+
+def _cancel_reason(run) -> str:
+    return _run_error(run)[len(IPTAL_ONEKI):].strip() if _is_cancelled_run(run) else ""
+
+
+def _selection_cancel(sel_ok: dict | None) -> dict | None:
+    if not isinstance(sel_ok, dict):
+        return None
+    ipt = sel_ok.get("iptal")
+    if not ipt:
+        return None
+    return ipt if isinstance(ipt, dict) else {"gerekce": str(ipt)}
+
+
+def _schedule_summary(st: Store) -> str:
+    sc = st.schedule_config()
+    aralik = sc["kosu_araligi_gun"]
+    aralik_txt = "her gün (1 gün)" if aralik == 1 else f"{aralik} günde bir ({aralik} gün)"
+    bas = sc["uretim_baslangic_gunu"]
+    bas_txt = f"; üretim başlangıcı {tr_date(bas)} ({bas})" if bas else ""
+    return (f"Zamanlama: koşu aralığı {aralik_txt}{bas_txt}. "
+            "Başlatıcı PC açılınca ertesi günün koşusunu hazırlar.")
+
+
 def run_facts(r, audit: dict | None = None) -> str:
     """Kayıtlı durum ile aktiflik ayrı: motor süreç veya yaşam sinyali kaydı tutmaz."""
     nxt = _next_stage(r["stage"])
+    cancelled = _is_cancelled_run(r)
     act = ("Doğrulanamıyor. Motor aktif işlem kaydı tutmaz; aşamalar komutla ilerler. <code>running</code> yalnız "
            "'tamamlanmadı' demektir.") if r["status"] == "running" else "—"
     rev_html = (f"<dt>Düzeltme turu</dt><dd>{audit['revisions']}/{audit['max_rounds']} (en fazla {audit['max_rounds']})</dd>"
                 if audit and audit.get("revisions", 0) > 0 else "")
+    st_lbl = "İptal edildi" if cancelled else STATUS_TR.get(r["status"], r["status"])
+    reason = _cancel_reason(r)
+    reason_html = f"<dt>İptal gerekçesi</dt><dd>{esc(reason)}</dd>" if cancelled and reason else ""
+    nxt_lbl = "yok" if (cancelled or r["status"] == "done" or not nxt) else STAGE_TR.get(nxt, "—")
     return (f"<dl class='facts'><dt>Son kayıtlı aşama</dt><dd>{esc(STAGE_TR.get(r['stage'], r['stage'] or '—'))}</dd>"
-            f"<dt>Kayıtlı durum</dt><dd>{esc(STATUS_TR.get(r['status'], r['status']))}</dd><dt>Aktif işlem</dt><dd>{act}</dd>"
+            f"<dt>Kayıtlı durum</dt><dd>{esc(st_lbl)}</dd>{reason_html}<dt>Aktif işlem</dt><dd>{act}</dd>"
             f"{rev_html}"
-            f"<dt>Sıradaki aşama</dt><dd>{esc(STAGE_TR.get(nxt, '—') if nxt else 'yok')}</dd>"
+            f"<dt>Sıradaki aşama</dt><dd>{esc(nxt_lbl)}</dd>"
             f"<dt>Son güncelleme</dt><dd>{local_time(r['updated_at'])}</dd></dl>")
 
 
@@ -328,17 +395,18 @@ def _day_index(period: dict) -> int | None:
 
 def next_period_html(st: Store, compact: bool = False) -> str:
     ns = st.planstore.next_period_status()
+    rules = ("<ul class='small'><li>Otomatik konu üretimi bağlı değil; konular elle eklenir.</li>"
+             "<li>Yeni dönem önce taslak olarak oluşturulur; onaylanmadan araştırma kuyruğuna alınmaz.</li>"
+             f"<li>Onaylı sonraki dönem yoksa mevcut dönem bitince akış durur. {esc(_schedule_summary(st))}</li></ul>")
     if ns["durum"] == "donem_yok":
-        return "<div class='note warn'><p><strong>Etkin dönem yok.</strong> Onaylı yeni dönem olmadan günlük akış durur.</p></div>"
+        return ("<div class='note warn'><p><strong>Etkin dönem yok.</strong> Onaylı yeni dönem olmadan akış durur.</p></div>"
+                + ("" if compact else rules))
     nxt = ns["sonraki"]
     state = (f"{esc(nxt['ad'])}: {PERIOD_STATE_TR[nxt['durum']].lower()}, {len(nxt['konular'])} konu." if nxt
              else "Sonraki dönem henüz yok.")
     need = (f"<div class='note warn'><p><strong>Yeni dönem gerekiyor.</strong> Mevcut dönemde {ns['kalan']} konu kaldı ve "
             "onaylı bir sonraki dönem yok.</p></div>") if ns["gerekli"] else \
         (f"<p class='small muted'>Mevcut dönemde {ns['kalan']} konu kaldı. Yeni dönem gereksinimi 3 konu kalınca gösterilir.</p>")
-    rules = ("<ul class='small'><li>Otomatik konu üretimi bağlı değil; konular elle eklenir.</li>"
-             "<li>Yeni dönem önce taslak olarak oluşturulur; onaylanmadan araştırma kuyruğuna alınmaz.</li>"
-             "<li>Onaylı sonraki dönem yoksa mevcut dönem bitince günlük akış durur. Günlük motor ve zamanlama henüz bağlı değil.</li></ul>")
     return f"<p>{state}</p>{need}" + ("" if compact else rules)
 
 
@@ -371,6 +439,8 @@ def operator_decision(run) -> str | None:
         if nxt == "approved":
             return "Kaynak listesini inceleyip onaylamanız bekleniyor."
         return f"Kayıtlı insan onayı bekleniyor: {STAGE_ACTION.get(nxt, 'sıradaki aşama')}."
+    if _is_cancelled_run(run):
+        return None
     if run["status"] == "failed":
         return "Koşu başarısız kaydedildi; hatayı inceleyip nasıl sürdürüleceğine karar vermeniz gerekiyor."
     return None
@@ -378,7 +448,8 @@ def operator_decision(run) -> str | None:
 
 def _today_run(runs, sel: dict | None, today: date):
     rid = ((sel or {}).get("kosu") or {}).get("run_id")
-    return next((r for r in runs or () if (rid and r["id"] == rid) or r["run_date"] == today.isoformat()), None)
+    matches = [r for r in runs or () if (rid and r["id"] == rid) or r["run_date"] == today.isoformat()]
+    return next((r for r in matches if not _is_cancelled_run(r)), matches[0] if matches else None)
 
 
 def _run_question(st: Store, run) -> str | None:
@@ -440,7 +511,10 @@ def stage_track(run, audit: dict | None = None) -> str:
         tags += badge("Denetim bekliyor")
         if revs > 0:
             tags += badge(f"Düzeltme turu {revs}/{mx} (en fazla {mx})", "warn" if revs >= mx else "")
-    if run["status"] == "done" or nxt is None:
+    if _is_cancelled_run(run):
+        tags += badge("İptal edildi")
+        nxt_txt = "Kullanıcı kararıyla iptal edildi."
+    elif run["status"] == "done" or nxt is None:
         nxt_txt = "Koşu tamamlandı."
     elif waiting_audit and revs > 0:
         nxt_txt = f"Denetim/düzeltme aşamasında ({revs}/{mx} düzeltme turu kaydedildi; en fazla {mx}). Sıradaki: {STAGE_ACTION.get(nxt, STAGE_TR.get(nxt, nxt))}."
@@ -464,6 +538,8 @@ def _actions_html(acts: list[tuple[str, str]], primary: bool = True) -> str:
 def _run_state_short(run) -> tuple[str, str]:
     if run["status"] == "waiting_human" and _next_stage(run["stage"]) == "approved":
         return "Kaynak onayı bekliyor", "warn"
+    if _is_cancelled_run(run):
+        return "İptal edildi", ""
     if run["status"] == "failed":
         return "Başarısız", "err"
     if run["status"] == "done":
@@ -522,7 +598,7 @@ def _day_strip_html(st: Store, runs, arch: list[dict], active_run_id: int | None
             cls = "day-pill"
             ready_list.append((idx, r, href))
         else:
-            href = "/" if link_mode == "home" else f"/kaynaklar/{r['id']}"
+            href = f"/?gun={r['id']}"
             lbl, _ = _run_state_short(r)
             audit = st.audit_status(r)
             if audit["waiting"] and audit["revisions"] > 0:
@@ -576,18 +652,25 @@ def _studio_html(st: Store, run, g: dict, v: dict, day_num: int | None = None,
                  ozet_rev: int | None = None, return_to: str = "/",
                  view_mode: str = "", card_filter: str = "",
                  primary_read: bool = False, focus_mode: bool = False,
-                 card_mode: str = "", card_idx: int = 1, drill_done: bool = False) -> str:
+                 card_mode: str = "", card_idx: int = 1, drill_done: bool = False,
+                 active_section: str = "") -> str:
     f = archive.resolve(st.work, st.reports, v)
     md_text = f.read_text(encoding="utf-8", errors="replace")
     d = st.run_dir(run) if run else None
     recs = srcmod.load(d, st.raw)["kayitlar"] if d else []
     run_id = run["id"] if run else g.get("kosu_id")
     meta_parts = []
+    eyebrow_parts = []
     if day_num is not None:
         meta_parts.append(f"<strong>{day_num}. Gün</strong>")
-    meta_parts.append(esc(tr_date(g["tarih"])))
+        eyebrow_parts.append(f"{day_num}. GÜN")
+    tr_d = tr_date(g["tarih"])
+    meta_parts.append(esc(tr_d))
+    eyebrow_parts.append(tr_d.upper())
     meta_parts.append(f"Sürüm {esc(v['surum'])}")
+    eyebrow_parts.append(str(v["surum"]).upper())
     meta_html = " · ".join(meta_parts)
+    eyebrow_text = " · ".join(eyebrow_parts)
     others = [x for x in g["surumler"] if x.get("surum") != v.get("surum") and x.get("var")]
     other_html = "".join(f"<a class='link-more' href='/rapor/{quote(g['anahtar'])}?surum={quote(x['surum'])}'>"
                          f"{esc(x['surum'])} sürümünü aç</a>" for x in others)
@@ -625,6 +708,9 @@ def _studio_html(st: Store, run, g: dict, v: dict, day_num: int | None = None,
             "return_to": return_to,
         }
     card_ratings = st.notes.card_ratings(run_id)[0] if run_id else {}
+    last_sec = ""
+    if st.last_section and run_id and st.last_section[0] == run_id:
+        last_sec = st.last_section[1]
     return study.render_study_studio(
         md_text, recs, run_id, meta_html, acts_html, feynman=feynman, progress=progress,
         view_mode=view_mode, card_filter=card_filter, base_url=return_to,
@@ -632,23 +718,128 @@ def _studio_html(st: Store, run, g: dict, v: dict, day_num: int | None = None,
         card_mode=card_mode, card_idx=card_idx, text_size=st.text_size,
         comfort=st.comfort, card_ratings=card_ratings,
         card_csrf=csrf_field() if run_id else "", today_iso=today_ist().isoformat(),
-        drill_done=drill_done,
+        drill_done=drill_done, eyebrow_text=eyebrow_text,
+        last_section=last_sec, active_section=active_section,
     )
+
+
+def _screening_counts(st: Store, run) -> dict[str, int] | None:
+    d = st.run_dir(run) if run else None
+    if not d:
+        return None
+    f = d / "eleme.json"
+    if not f.is_file():
+        return None
+    try:
+        data = json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, list):
+        return None
+    counts = {"dahil": 0, "insana_sor": 0, "haric": 0}
+    for item in data:
+        if isinstance(item, dict):
+            k = item.get("karar")
+            if k in counts:
+                counts[k] += 1
+    return counts if any(counts.values()) else None
+
+
+def _screening_counts_html(st: Store, run) -> str:
+    counts = _screening_counts(st, run)
+    if not counts:
+        return ""
+    base = f"/kaynaklar/{run['id']}?g=tumu&amp;karar="
+    return (
+        "<p class='screen-counts' aria-label='Eleme dağılımı'>"
+        f"<a class='badge ok' href='{base}dahil'>Dahil: {counts['dahil']}</a>"
+        f"<a class='badge warn' href='{base}insana_sor'>İnsana sor: {counts['insana_sor']}</a>"
+        f"<a class='badge ' href='{base}haric'>Hariç: {counts['haric']}</a>"
+        "</p>"
+    )
+
+
+def _run_card_html(st: Store, run, arch: list[dict], title: str, question: str | None = None,
+                   sel_ok: dict | None = None, sel_date: date | None = None,
+                   day_num: int | None = None, compact: bool = False) -> str:
+    audit = st.audit_status(run) if run else None
+    decision = operator_decision(run) if run else None
+    acts = run_actions(st, run, arch) if run else []
+    s = (sel_ok or {}).get("secim") or {}
+    details = []
+    if sel_ok and sel_date:
+        src = {"otomatik": "Otomatik seçim", "kullanici": "Kullanıcı seçimi"}.get(s.get("kaynak"), s.get("kaynak") or "—")
+        details.append(f"<dt>Konu seçimi</dt><dd>{esc(src)}{', kullanıcı kararı kilitli' if sel_ok.get('kullanici_kilidi') else ''}"
+                       f" (<a href='/p/konu_secimleri/{sel_date.isoformat()}.json'>kayıt</a>)</dd>")
+        sel_cancel = _selection_cancel(sel_ok)
+        if sel_cancel:
+            c_reason = (sel_cancel.get("gerekce") or "").strip()
+            details.append(f"<dt>Seçim durumu</dt><dd>Seçim iptal edildi{f' — {esc(c_reason)}' if c_reason else ''}</dd>")
+        if s.get("alan"):
+            details.append(f"<dt>Alan</dt><dd>{esc(s['alan'])}</dd>")
+    if compact and question:
+        details.append(f"<dt>Araştırma sorusu</dt><dd>{esc(question)}</dd>")
+    tech = ""
+    if run or details:
+        events = [e for e in (st.events(40) or []) if run and e["run_id"] == run["id"]][:6]
+        ev_rows = []
+        for e in events:
+            ev_is_cancel = e["event"] == "failed" and isinstance(e["note"], str) and e["note"].startswith(IPTAL_ONEKI)
+            ev_lbl = "iptal edildi" if ev_is_cancel else EVENT_TR.get(e["event"], e["event"])
+            ev_note = e["note"][len(IPTAL_ONEKI):].strip() if ev_is_cancel else (e["note"] or "")
+            ev_rows.append(
+                f"<li><time datetime='{esc(e['at'])}'>{local_time(e['at'])}</time><div>"
+                f"{esc(STAGE_TR.get(e['stage'], e['stage']))} {esc(ev_lbl)}"
+                + (f"<span class='n'>{esc(ev_note[:140])}</span>" if ev_note else "") + "</div></li>"
+            )
+        ev = ("<h3>Son kayıtlı aşamalar</h3><ol class='timeline'>" + "".join(ev_rows) + "</ol>") if ev_rows else ""
+        tech = ("<details class='tech'><summary>Kayıt ayrıntıları</summary>"
+                + (f"<dl class='facts'>{''.join(details)}</dl>" if details else "")
+                + (f"<p class='small'>Koşu #{run['id']}</p>" + run_facts(run, audit) if run else "") + ev + "</details>")
+    if compact:
+        hero = ("<div class='compact-row'><div class='compact-info'>"
+                f"<h2 id='h-konu' class='topic'>{esc(title)}</h2>"
+                f"{stage_track(run, audit)}</div>"
+                + (_actions_html(acts) or _actions_html([("Konu planını aç", "/plan")])) + "</div>")
+        return f"<section class='today raised compact-strip' aria-labelledby='h-konu'>{hero}{tech}</section>"
+    eyebrow = (f"<p class='today-meta'><strong>{day_num}. Gün</strong> · {esc(tr_date(run['run_date']))}</p>"
+               if (day_num is not None and run) else "")
+    show_counts = bool(run and not _is_cancelled_run(run) and (run["stage"] == "screened" or (run["status"] == "waiting_human" and _next_stage(run["stage"]) == "approved")))
+    counts_html = _screening_counts_html(st, run) if show_counts else ""
+    cancel_note = ""
+    if _is_cancelled_run(run):
+        c_reason = _cancel_reason(run) or "Kullanıcı kararıyla iptal edildi."
+        cancel_note = f"<div class='note' role='status'><p><strong>İptal edildi.</strong> {esc(c_reason)}</p></div>"
+    hero = (eyebrow
+            + f"<h2 id='h-konu' class='topic'>{esc(title)}</h2>"
+            + (f"<p class='topic-q'>{esc(question)}</p>" if question else "")
+            + (stage_track(run, audit) if run else "<p class='stage'><strong>Koşu henüz açılmadı.</strong> "
+               "<span class='muted'>Koşu motor komutuyla açılır; panel koşu açmaz.</span></p>")
+            + counts_html
+            + cancel_note
+            + (f"<div class='note warn' role='status'><p><strong>Karar bekleniyor.</strong> {esc(decision)}</p></div>" if decision else "")
+            + (_actions_html(acts) or _actions_html([("Konu planını aç", "/plan")])))
+    return f"<section class='today raised' aria-labelledby='h-konu'>{hero}{tech}</section>"
 
 
 def view_today(st: Store, today: date | None = None, flash: str | None = None,
                gun: int | None = None, ozet_saved: bool = False,
                gorunum: str = "", kart: str = "", odak: bool = False,
-               kart_gorunum: str = "", kart_no: int = 1, tur_bitti: bool = False) -> bytes:
+               kart_gorunum: str = "", kart_no: int = 1, tur_bitti: bool = False,
+               bolum: str = "") -> bytes:
     today = today or today_ist()
     sel = st.selection(today)
     sel_ok = sel if sel and "hata" not in sel else None
     runs = st.runs()
     arch = st.archive()
     run = _today_run(runs, sel_ok, today)
+    today_cancelled_run = bool(run and _is_cancelled_run(run))
+    active_run = None if today_cancelled_run else run
+    sel_cancel = _selection_cancel(sel_ok)
     s = (sel_ok or {}).get("secim") or {}
     title = s.get("baslik") or (run["title"] if run else None)
-    question = s.get("arastirma_sorusu") or (_run_question(st, run) if run else None)
+    active_title = None if (sel_cancel or today_cancelled_run) else title
+    question = s.get("arastirma_sorusu") or (_run_question(st, active_run) if active_run else None)
     alerts = ""
     if sel and "hata" in sel:
         alerts += f"<div class='note err' role='alert'><p><strong>Konu seçim kaydı okunamadı.</strong> {esc(sel['hata'])}</p></div>"
@@ -663,6 +854,7 @@ def view_today(st: Store, today: date | None = None, flash: str | None = None,
     ordered_runs = sorted(runs or (), key=lambda r: (r["run_date"], r["id"]))
     day_index_map = {r["id"]: i for i, r in enumerate(ordered_runs, 1)}
     study_target = None
+    pending_target = None
     explicit_past = False
     if gun is not None:
         target_run = next((r for r in ordered_runs if r["id"] == gun), None)
@@ -670,67 +862,95 @@ def view_today(st: Store, today: date | None = None, flash: str | None = None,
         if target_run and pub:
             study_target = (target_run, pub[0], pub[1])
             explicit_past = bool(not run or target_run["id"] != run["id"])
-    if study_target is None:
+        elif target_run:
+            pending_target = target_run
+    if study_target is None and pending_target is None:
         for r in reversed(ordered_runs):
             pub = _published_for_run(r, arch)
             if pub:
                 study_target = (r, pub[0], pub[1])
                 break
 
-    active_strip_id = study_target[0]["id"] if study_target else (run["id"] if run else None)
-    strip_html = _day_strip_html(st, runs, arch, active_strip_id, "home") if (runs and len(runs) >= 1 and study_target) else ""
+    active_strip_id = (pending_target["id"] if pending_target
+                       else study_target[0]["id"] if study_target
+                       else (active_run["id"] if active_run else None))
+    strip_html = (_day_strip_html(st, runs, arch, active_strip_id, "home")
+                  if (runs and len(runs) >= 1 and (study_target or pending_target)) else "")
 
     # Geçmiş gün seçildiyse veya bugün koşu yokken hazır bir rapor varsa:
     # üstteki büyük kart yerine ince tek satır bilgi bandı; birincil eylem "Okumaya başla" olur!
     primary_on_studio = False
-    if study_target and (explicit_past or not title):
+    if pending_target:
+        try:
+            t_date = date.fromisoformat(str(pending_target["run_date"])[:10])
+        except ValueError:
+            t_date = None
+        t_sel = st.selection(t_date) if t_date else None
+        t_sel_ok = t_sel if t_sel and "hata" not in t_sel else None
+        t_s = (t_sel_ok or {}).get("secim") or {}
+        t_title = pending_target["title"] or t_s.get("baslik") or f"Koşu #{pending_target['id']}"
+        t_question = _run_question(st, pending_target) or t_s.get("arastirma_sorusu")
+        hero_sec = _run_card_html(
+            st, pending_target, arch, t_title, t_question,
+            sel_ok=t_sel_ok, sel_date=t_date, day_num=day_index_map.get(pending_target["id"]), compact=False,
+        )
+    elif study_target and (explicit_past or not active_title):
         primary_on_studio = True
-        if explicit_past and title:
-            mini_txt = f"Bugünkü çalışma: <strong>{esc(title)}</strong>"
-            mini_link = "<a href='/'>Bugüne dön</a>"
+        if st.banner_closed:
+            hero_sec = ""
         else:
-            mini_txt = f"{esc(tr_date(today))} için yeni koşu henüz açılmadı; en son hazır rapor açık."
-            mini_link = "<a href='/plan'>Konu planı</a>"
-        hero_sec = f"<div class='today-mini'><span>{mini_txt}</span>{mini_link}</div>"
-    elif title:
-        audit = st.audit_status(run) if run else None
-        decision = operator_decision(run) if run else None
-        acts = run_actions(st, run, arch) if run else []
-        compact_hero = bool(study_target and run and not decision and not _published_for_run(run, arch))
-        details = []
-        if sel_ok:
-            src = {"otomatik": "Otomatik seçim", "kullanici": "Kullanıcı seçimi"}.get(s.get("kaynak"), s.get("kaynak") or "—")
-            details.append(f"<dt>Konu seçimi</dt><dd>{esc(src)}{', kullanıcı kararı kilitli' if sel_ok.get('kullanici_kilidi') else ''}"
-                           f" (<a href='/p/konu_secimleri/{today.isoformat()}.json'>kayıt</a>)</dd>")
-            if s.get("alan"):
-                details.append(f"<dt>Alan</dt><dd>{esc(s['alan'])}</dd>")
-        if compact_hero and question:
-            details.append(f"<dt>Araştırma sorusu</dt><dd>{esc(question)}</dd>")
-        tech = ""
-        if run or details:
-            events = [e for e in (st.events(40) or []) if run and e["run_id"] == run["id"]][:6]
-            ev = ("<h3>Son kayıtlı aşamalar</h3><ol class='timeline'>" + "".join(
-                f"<li><time datetime='{esc(e['at'])}'>{local_time(e['at'])}</time><div>"
-                f"{esc(STAGE_TR.get(e['stage'], e['stage']))} {esc(EVENT_TR.get(e['event'], e['event']))}"
-                + (f"<span class='n'>{esc((e['note'] or '')[:140])}</span>" if e["note"] else "") + "</div></li>" for e in events)
-                + "</ol>") if events else ""
-            tech = ("<details class='tech'><summary>Kayıt ayrıntıları</summary>"
-                    + (f"<dl class='facts'>{''.join(details)}</dl>" if details else "")
-                    + (f"<p class='small'>Koşu #{run['id']}</p>" + run_facts(run, audit) if run else "") + ev + "</details>")
-        if compact_hero:
-            hero = ("<div class='compact-row'><div class='compact-info'>"
-                    f"<h2 id='h-konu' class='topic'>{esc(title)}</h2>"
-                    f"{stage_track(run, audit)}</div>"
-                    + (_actions_html(acts) or _actions_html([("Konu planını aç", "/plan")])) + "</div>")
-            hero_sec = f"<section class='today raised compact-strip' aria-labelledby='h-konu'>{hero}{tech}</section>"
-        else:
-            hero = (f"<h2 id='h-konu' class='topic'>{esc(title)}</h2>"
-                    + (f"<p class='topic-q'>{esc(question)}</p>" if question else "")
-                    + (stage_track(run, audit) if run else "<p class='stage'><strong>Koşu henüz açılmadı.</strong> "
-                       "<span class='muted'>Koşu motor komutuyla açılır; panel koşu açmaz.</span></p>")
-                    + (f"<div class='note warn' role='status'><p><strong>Karar bekleniyor.</strong> {esc(decision)}</p></div>" if decision else "")
-                    + (_actions_html(acts) or _actions_html([("Konu planını aç", "/plan")])))
-            hero_sec = f"<section class='today raised' aria-labelledby='h-konu'>{hero}{tech}</section>"
+            cur_day_num = day_index_map.get(study_target[0]["id"])
+            dismiss_href = f"/band-kapat?geri={quote(st.req_path, safe='/')}"
+            dismiss_btn = f"<a class='today-mini-close' href='{dismiss_href}' title='Bu bilgi bandını gizle' aria-label='Bilgi bandını kapat'>×</a>"
+            if explicit_past and active_title:
+                day_lbl = f"{cur_day_num}. Günü" if cur_day_num else "geçmiş bir günü"
+                mini_txt = f"Şu an <strong>{day_lbl}</strong> okuyorsun · Bugünün konusu: <strong>{esc(active_title)}</strong>"
+                mini_link = "<a class='today-mini-link' href='/'>Bugüne dön →</a>"
+            elif sel_cancel:
+                c_reason = (sel_cancel.get("gerekce") or "").strip()
+                mini_txt = (f"{esc(tr_date(today))}: {badge('Seçim iptal edildi')} "
+                            + (f"{esc(c_reason)} · " if c_reason else "")
+                            + "En son hazır rapor açık.")
+                mini_link = f"<a class='today-mini-link' href='/p/konu_secimleri/{today.isoformat()}.json'>Seçim kaydı</a>"
+            elif today_cancelled_run:
+                c_reason = _cancel_reason(run)
+                mini_txt = (f"{esc(tr_date(today))}: {badge('İptal edildi')} "
+                            + (f"{esc(c_reason)} · " if c_reason else "")
+                            + "En son hazır rapor açık.")
+                mini_link = "<a class='today-mini-link' href='/plan'>Konu planı</a>"
+            else:
+                mini_txt = f"{esc(tr_date(today))} için yeni koşu henüz açılmadı; en son hazır rapor açık."
+                mini_link = "<a class='today-mini-link' href='/plan'>Konu planı</a>"
+            hero_sec = (f"<div class='today-mini' role='status'><span>{mini_txt}</span>"
+                        f"<span class='today-mini-acts'>{mini_link}{dismiss_btn}</span></div>")
+    elif active_title:
+        decision = operator_decision(active_run) if active_run else None
+        compact_hero = bool(study_target and active_run and not decision and not _published_for_run(active_run, arch))
+        hero_sec = _run_card_html(
+            st, active_run, arch, active_title, question,
+            sel_ok=sel_ok, sel_date=today, day_num=None, compact=compact_hero,
+        )
+    elif sel_cancel:
+        c_reason = (sel_cancel.get("gerekce") or "").strip()
+        c_time = local_time(sel_cancel.get("zaman")) if sel_cancel.get("zaman") else ""
+        c_topic = f"<p class='small muted'>İptal edilen konu: {esc(s['baslik'])}</p>" if s.get("baslik") else ""
+        c_note = (f"<div class='note' role='status'><p><strong>İptal gerekçesi:</strong> {esc(c_reason)}"
+                  + (f" <span class='small muted'>({c_time})</span>" if c_time else "") + "</p></div>") if c_reason else ""
+        hero_sec = ("<section class='today raised' aria-labelledby='h-konu'>"
+                    f"<p class='today-meta'>{badge('Seçim iptal edildi')} {esc(tr_date(today))}</p>"
+                    "<h2 id='h-konu' class='topic'>Seçim iptal edildi</h2>"
+                    f"<p class='topic-q'>{esc(tr_date(today))} tarihli konu seçimi kullanıcı kararıyla iptal edildi.</p>"
+                    f"{c_topic}{c_note}"
+                    + _actions_html([("Konu planını aç", "/plan"), ("Seçim kaydı", f"/p/konu_secimleri/{today.isoformat()}.json")])
+                    + "</section>")
+    elif today_cancelled_run:
+        c_reason = _cancel_reason(run)
+        c_note = f"<div class='note' role='status'><p><strong>İptal gerekçesi:</strong> {esc(c_reason)}</p></div>" if c_reason else ""
+        hero_sec = ("<section class='today raised' aria-labelledby='h-konu'>"
+                    f"<p class='today-meta'>{badge('İptal edildi')} {esc(tr_date(today))}</p>"
+                    "<h2 id='h-konu' class='topic'>Bugün için etkin koşu yok</h2>"
+                    f"<p class='topic-q'>{esc(tr_date(today))} tarihli koşu kullanıcı kararıyla iptal edildi.</p>"
+                    f"{c_note}" + _actions_html([("Konu planını aç", "/plan")]) + "</section>")
     else:
         cur = st.planstore.current()
         i = _day_index(cur) if cur else None
@@ -787,23 +1007,26 @@ def view_today(st: Store, today: date | None = None, flash: str | None = None,
         sr, sg, sv = study_target
         ret = f"/?gun={sr['id']}" if gun is not None else "/"
         studio_sec = (f"<section class='studio-sec' aria-label='Günlük okuma ve öğrenme stüdyosu'>"
-                      f"{_studio_html(st, sr, sg, sv, day_index_map.get(sr['id']), primary_download=False, ozet_saved=ozet_saved, return_to=ret, view_mode=gorunum, card_filter=kart, primary_read=primary_on_studio, focus_mode=odak, card_mode=kart_gorunum, card_idx=kart_no, drill_done=tur_bitti)}</section>")
+                      f"{_studio_html(st, sr, sg, sv, day_index_map.get(sr['id']), primary_download=False, ozet_saved=ozet_saved, return_to=ret, view_mode=gorunum, card_filter=kart, primary_read=primary_on_studio, focus_mode=odak, card_mode=kart_gorunum, card_idx=kart_no, drill_done=tur_bitti, active_section=bolum)}</section>")
 
     # Önceki koşular (odak modunda gizlenir)
     prev_sec = ""
     if not odak:
-        prev = [r for r in runs or () if not run or r["id"] != run["id"]][:6]
+        cur_card_run = pending_target or active_run
+        prev = [r for r in runs or () if not cur_card_run or r["id"] != cur_card_run["id"]][:6]
         if prev:
             rows = []
             for r in prev:
                 label, kind = _run_state_short(r)
                 acts = run_actions(st, r, arch)
                 link = (f"<a class='link-more' href='{esc(acts[0][1])}'>{esc(acts[0][0])}</a>" if acts else "")
+                reason = _cancel_reason(r)
+                reason_span = f"<span class='small muted' style='display:block'>{esc(reason)}</span>" if reason else ""
                 rows.append(f"<li><time datetime='{esc(r['run_date'])}'>{esc(tr_date(r['run_date']))}</time>"
-                            f"<span class='t'>{esc(r['title'])}</span>{badge(label, kind)}{link}</li>")
+                            f"<span class='t'>{esc(r['title'])}{reason_span}</span>{badge(label, kind)}{link}</li>")
             prev_sec = (f"<section class='section' aria-labelledby='h-onceki'><h2 id='h-onceki'>Önceki koşular</h2>"
                         f"<ul class='runs'>{''.join(rows)}</ul><p class='small'><a href='/arsiv'>Tüm raporlar</a></p></section>")
-        elif runs == [] and not run:
+        elif runs == [] and not active_run:
             prev_sec = "<section class='section'><h2>Önceki koşular</h2><p class='empty'>Henüz kayıtlı koşu yok.</p></section>"
     return layout("Bugün", alerts + strip_html + due_html + resume_html + hero_sec + studio_sec + prev_sec, "home",
                   esc(tr_date(today, True)), None, st, flash, focus=odak)
@@ -1039,7 +1262,7 @@ def view_sources(st: Store, run_id: int, state: dict | None = None) -> tuple[int
     if not run or not d:
         return 404, layout("Kaynaklar", "<p class='empty'>Bu koşu veya koşu klasörü bulunamadı.</p>"
                                         "<p><a href='/kaynaklar'>Güncel koşunun kaynaklarına git</a></p>", "kaynaklar", st=st)
-    data = srcmod.load(d, st.raw)
+    data = srcmod.load(d, st.raw, stage=run["stage"])
     recs = data["kayitlar"]
     noted = st.notes.has(run_id)
     g, shown = apply_list(recs, state, noted)
@@ -1102,6 +1325,8 @@ def view_sources(st: Store, run_id: int, state: dict | None = None) -> tuple[int
     if data["eksik"]:
         warn = ("<div class='note warn'><p><strong>Kaynak listesi eksik olabilir.</strong> Okunamayan dosyalar: "
                 + esc(", ".join(data["eksik"])) + ".</p></div>")
+    elif data.get("kaynaklar_bekleniyor"):
+        warn = "<div class='note'><p>Onaylı kaynak listesi onaydan sonra oluşacak.</p></div>"
     result = (f"<p class='result' role='status'><strong>{esc(label)}</strong>: {len(shown)} kaynak"
               + (f", “{esc(state['q'])}” araması" if state["q"] else "") + (", ayrıntılı filtre açık" if state["karar"] or state["erisim"] else "")
               + (f" <a href='{base}{esc(list_qs({'g': g}))}'>Temizle</a>" if narrowed else "") + "</p>")
@@ -1202,9 +1427,15 @@ def view_source(st: Store, run_id: int, aday: str, text: str | None = None, erro
     abstract = (f"<h2>Özet</h2><p class='abstract'>{esc(r['ozet'])}</p>" if r.get("ozet")
                 else "<h2>Özet</h2><p class='empty'>Özet kayıtlı değil.</p>")
     extract = ""
-    tp = srcmod.text_path(d, r) if pdf.get("uygun") else None
+    tp = srcmod.text_path(d, r)
     if tp:
-        extract = ("<details class='tech'><summary>PDF'den çıkarılmış metin</summary>"
+        if r["erisim"] == "yalnizca_ozet":
+            ex_lbl, ex_open = "Çıkarılmış metin (yalnız özet)", ""
+        elif pdf.get("uygun"):
+            ex_lbl, ex_open = "PDF'den çıkarılmış metin", ""
+        else:
+            ex_lbl, ex_open = "PDF'den çıkarılmış metin", " open"
+        extract = (f"<details class='tech'{ex_open}><summary>{ex_lbl}</summary>"
                    f"<pre class='extract' tabindex='0'>{esc(tp.read_text(encoding='utf-8', errors='replace'))}</pre></details>")
     cite = ", ".join(x for x in (f"{r['dergi']}" if r["dergi"] else "", f"cilt {r['cilt']}" if r.get("cilt") else "",
                                   f"sayı {r['sayi']}" if r.get("sayi") else "", f"s. {r['sayfa']}" if r.get("sayfa") else "") if x)
@@ -1252,6 +1483,48 @@ def new_period_form(value: str = "", error: str = "") -> str:
             f"value='{esc(value)}'{inv}>{err}</div><div><button class='btn' type='submit'>Taslak dönemi oluştur</button></div></form></details>")
 
 
+def _kuram_html(kuram) -> str:
+    if not isinstance(kuram, dict):
+        return ""
+    ad = (kuram.get("ad") or "").strip()
+    kaynaklar = kuram.get("temel_kaynaklar") if isinstance(kuram.get("temel_kaynaklar"), list) else []
+    onerme = (kuram.get("temel_onerme") or "").strip()
+    kullanim = (kuram.get("sentezde_kullanim") or "").strip()
+    if not (ad or kaynaklar or onerme or kullanim):
+        return ""
+    parts = []
+    if ad:
+        parts.append(f"<dt>Kuram</dt><dd><strong>{esc(ad)}</strong></dd>")
+    if onerme:
+        parts.append(f"<dt>Temel önerme</dt><dd>{esc(onerme)}</dd>")
+    if kullanim:
+        parts.append(f"<dt>Sentezde kullanım</dt><dd>{esc(kullanim)}</dd>")
+    if kaynaklar:
+        parts.append(f"<dt>Temel kaynaklar</dt><dd>{_lst(kaynaklar)}</dd>")
+    return f"<h3>Dayanak kuram</h3><dl class='facts'>{''.join(parts)}</dl>"
+
+
+def _topic_form_payload(form: dict) -> dict:
+    """Konu formundan planstore.validate_topic'in beklediği sözlüğü hazırlar (isteğe bağlı kuram dahil)."""
+    payload = dict(form)
+    k_raw = {
+        "ad": form.get("kuram_ad", ""),
+        "temel_kaynaklar": form.get("kuram_temel_kaynaklar", ""),
+        "temel_onerme": form.get("kuram_temel_onerme", ""),
+        "sentezde_kullanim": form.get("kuram_sentezde_kullanim", ""),
+    }
+    if any(str(v).strip() for v in k_raw.values()):
+        payload["kuram"] = k_raw
+    elif isinstance(form.get("kuram"), str):
+        if form["kuram"].strip():
+            payload["kuram"] = {"ad": form["kuram"]}
+        else:
+            payload.pop("kuram", None)
+    elif "kuram" in payload and not isinstance(payload["kuram"], dict):
+        payload.pop("kuram", None)
+    return payload
+
+
 def view_plan(st: Store, pid: str | None, flash: str | None = None) -> bytes:
     ps = st.planstore
     periods = ps.periods()
@@ -1276,6 +1549,10 @@ def view_plan(st: Store, pid: str | None, flash: str | None = None) -> bytes:
         flags = []
         if k.get("durum") != "bekliyor":
             flags.append(badge(TOPIC_STATE_TR.get(k.get("durum"), k.get("durum")), "ok" if k.get("durum") == "tamamlandi" else ""))
+        kuram = k.get("kuram") if isinstance(k.get("kuram"), dict) else None
+        kuram_ad = (kuram.get("ad") or "").strip() if kuram else ""
+        if kuram_ad:
+            flags.append(badge(kuram_ad))
         if not common and k.get("literatur_durumu"):
             flags.append(badge(k["literatur_durumu"]))
         if k.get("gecmis"):
@@ -1303,6 +1580,7 @@ def view_plan(st: Store, pid: str | None, flash: str | None = None) -> bytes:
             f"<div class='body'><h3>Araştırma sorusu</h3><p class='q'>{esc(k.get('arastirma_sorusu'))}</p>"
             f"<div class='scope'><div><h3>Dahil etme</h3>{_lst(k.get('dahil'))}</div><div><h3>Dışlama</h3>{_lst(k.get('haric'))}</div></div>"
             + (f"<h3>YBS açısından katkı</h3><p class='small'>{esc(k['ybs_katkisi'])}</p>" if k.get("ybs_katkisi") else "")
+            + _kuram_html(kuram)
             + f"{actions}<details class='tech'><summary>Anahtar kelimeler ve kimlik</summary><dl class='facts'>"
             f"<dt>Türkçe</dt><dd>{esc(', '.join(k.get('anahtar_tr') or []))}</dd><dt>İngilizce</dt><dd>{esc(', '.join(k.get('anahtar_en') or []))}</dd>"
             f"<dt>Konu kimliği</dt><dd><code>{esc(k['id'])}</code></dd>{prev}<dt>Durum</dt><dd>{esc(TOPIC_STATE_TR.get(k.get('durum'), '—'))}</dd></dl>"
@@ -1314,13 +1592,22 @@ def view_plan(st: Store, pid: str | None, flash: str | None = None) -> bytes:
     if period["durum"] == "taslak" and ks:
         approve = (f"<details class='tech'><summary>Dönem onayı</summary><form class='stack' method='post' action='/donem/{period['id']}/onayla'>"
                    f"{csrf_field()}<input type='hidden' name='rev' value='{period['revizyon']}'>"
-                   "<p class='small'>Onay, dönemi araştırma kuyruğuna alınabilir olarak işaretler. Günlük motor ve zamanlama bağlı "
-                   "olmadığı için bu sürümde araştırma başlamaz. Başlamamış konular onaydan sonra da düzenlenebilir ve sıralanabilir.</p>"
+                   f"<p class='small'>Onay, dönemi araştırma kuyruğuna alınabilir olarak işaretler; panel doğrudan araştırma başlatmaz. "
+                   f"{esc(_schedule_summary(st))} Başlamamış konular onaydan sonra da düzenlenebilir ve sıralanabilir.</p>"
                    "<label class='check'><input type='checkbox' name='onay' value='evet' required> Konuları inceledim; dönemi onaylıyorum.</label>"
                    "<div><button class='btn' type='submit'>Dönemi onayla</button></div></form></details>")
+    kapanis = period.get("kapanis")
+    kapanis_html = ""
+    if isinstance(kapanis, dict) and (kapanis.get("not") or kapanis.get("zaman")):
+        k_bits = [esc(kapanis["not"])] if kapanis.get("not") else []
+        if kapanis.get("zaman"):
+            k_bits.append(f"<span class='small muted'>({local_time(kapanis['zaman'])})</span>")
+        kapanis_html = f"<dt>Kapanış notu</dt><dd>{' '.join(k_bits)}</dd>"
+    elif isinstance(kapanis, str) and kapanis.strip():
+        kapanis_html = f"<dt>Kapanış notu</dt><dd>{esc(kapanis.strip())}</dd>"
     tech = (f"<details class='tech'><summary>Dönem ayrıntıları</summary><dl class='facts'><dt>Kimlik</dt><dd><code>{period['id']}</code></dd>"
             f"<dt>Kaynak</dt><dd>{esc(period.get('kaynak'))}</dd><dt>Revizyon</dt><dd>{period.get('revizyon')}</dd>"
-            f"<dt>Son güncelleme</dt><dd>{local_time(period.get('guncelleme'))}</dd>"
+            f"<dt>Son güncelleme</dt><dd>{local_time(period.get('guncelleme'))}</dd>{kapanis_html}"
             f"<dt>Ana kaynak türü</dt><dd>{esc((period.get('ortak_olcutler') or {}).get('ana_kaynak_turu', '—'))}</dd>"
             f"<dt>Dosya</dt><dd><a href='/p/donemler/{period['id']}.json'>plans/donemler/{period['id']}.json</a></dd>"
             "<dt>İlk plan</dt><dd><a href='/p/plan_15gun.toml'>plan_15gun.toml (değiştirilmez)</a>, <a href='/p/surumler/'>önceki sürümler</a></dd></dl></details>")
@@ -1340,7 +1627,25 @@ def view_topic_form(st: Store, pid: str, tid: str | None, values: dict | None = 
         return layout("Konu düzenlenemez", "<p>Yalnız başlamamış konular düzenlenebilir.</p><p><a href='/plan'>Konu planına dön</a></p>",
                       "plan", st=st)
     fields = ("baslik", "arastirma_sorusu", "alan", "anahtar_tr", "anahtar_en", "dahil", "haric", "ybs_katkisi")
-    v = values if values is not None else ({f: k.get(f) for f in fields} if k else {})
+    if values is not None:
+        v = dict(values)
+        kv = v.get("kuram")
+        if isinstance(kv, dict):
+            v.setdefault("kuram_ad", kv.get("ad", ""))
+            v.setdefault("kuram_temel_kaynaklar", kv.get("temel_kaynaklar", ""))
+            v.setdefault("kuram_temel_onerme", kv.get("temel_onerme", ""))
+            v.setdefault("kuram_sentezde_kullanim", kv.get("sentezde_kullanim", ""))
+        elif isinstance(kv, str):
+            v.setdefault("kuram_ad", kv)
+    elif k:
+        v = {f: k.get(f) for f in fields}
+        kv = k.get("kuram") if isinstance(k.get("kuram"), dict) else {}
+        v["kuram_ad"] = kv.get("ad", "")
+        v["kuram_temel_kaynaklar"] = kv.get("temel_kaynaklar", [])
+        v["kuram_temel_onerme"] = kv.get("temel_onerme", "")
+        v["kuram_sentezde_kullanim"] = kv.get("sentezde_kullanim", "")
+    else:
+        v = {}
     errors = errors or {}
     areas = st.profile_areas()
     if k and k.get("alan") and k["alan"] not in areas:
@@ -1358,8 +1663,9 @@ def view_topic_form(st: Store, pid: str, tid: str | None, values: dict | None = 
         return (f"<div class='field'><label for='{name}'>{label}</label>" + (f"<span class='hint' id='{name}-hint'>{hint}</span>" if hint else "")
                 + ctrl(name, e, bool(hint)) + (f"<span class='error' id='{name}-err'>{esc(e)}</span>" if e else "") + "</div>")
 
-    def text(name, e, h):
-        return f"<input type='text' id='{name}' name='{name}' maxlength='200' required value='{esc(v.get(name, ''))}'{aria(name, e, h)}>"
+    def text(name, e, h, required=True):
+        req = " required" if required else ""
+        return f"<input type='text' id='{name}' name='{name}' maxlength='200'{req} value='{esc(v.get(name, ''))}'{aria(name, e, h)}>"
 
     def area(sep="\n", rows=3):
         return lambda name, e, h: f"<textarea id='{name}' name='{name}' rows='{rows}'{aria(name, e, h)}>{esc(joined(v.get(name), sep))}</textarea>"
@@ -1367,6 +1673,22 @@ def view_topic_form(st: Store, pid: str, tid: str | None, values: dict | None = 
     def select(name, e, h):
         opts = "".join(f"<option value='{esc(a)}'" + (" selected" if a == v.get("alan") else "") + f">{esc(a)}</option>" for a in areas)
         return f"<select id='{name}' name='{name}' required{aria(name, e, h)}><option value=''>Alan seçin</option>{opts}</select>"
+
+    kuram_err = errors.get("kuram")
+    kuram_err_html = f"<span class='error' id='kuram-err'>{esc(kuram_err)}</span>" if kuram_err else ""
+    kuram_ad_aria = (" aria-invalid='true' aria-describedby='kuram_ad-hint kuram-err'"
+                     if kuram_err else " aria-describedby='kuram_ad-hint'")
+    kuram_fieldset = (
+        "<fieldset class='group' id='kuram'><legend>Dayanak kuram (isteğe bağlı)</legend>"
+        + (f"<div class='field'>{kuram_err_html}</div>" if kuram_err_html else "")
+        + "<div class='field'><label for='kuram_ad'>Kuram adı</label>"
+          "<span class='hint' id='kuram_ad-hint'>Kuram alanı doldurulursa 3–200 karakter olmalı; tümü boş bırakılırsa kuram eklenmez.</span>"
+          f"<input type='text' id='kuram_ad' name='kuram_ad' maxlength='200' value='{esc(v.get('kuram_ad', ''))}'{kuram_ad_aria}></div>"
+        + field("kuram_temel_kaynaklar", "Temel kaynaklar", "Her kaynak ayrı satıra; en çok 6 satır, her biri en fazla 400 karakter.", area("\n", 3))
+        + field("kuram_temel_onerme", "Temel önerme", "En fazla 600 karakter.", area(rows=2))
+        + field("kuram_sentezde_kullanim", "Sentezde kullanım", "En fazla 600 karakter.", area(rows=2))
+        + "</fieldset>"
+    )
 
     summary = ""
     if errors:
@@ -1386,6 +1708,7 @@ def view_topic_form(st: Store, pid: str, tid: str | None, values: dict | None = 
             + field("dahil", "Dahil etme ölçütleri", "Her ölçüt ayrı satıra; 1–10 satır.", area("\n", 4))
             + field("haric", "Dışlama ölçütleri", "Her ölçüt ayrı satıra; 1–10 satır.", area("\n", 4))
             + field("ybs_katkisi", "YBS açısından katkı (isteğe bağlı)", "En fazla 600 karakter.", area(rows=3))
+            + kuram_fieldset
             + "<p class='small muted'>Kaydetme araştırma başlatmaz. Konu kimliği kayıtta bir kez verilir ve değişmez.</p>"
             f"<div class='actions'><button class='btn primary' type='submit'>{'Değişiklikleri kaydet' if tid else 'Konuyu kaydet'}</button>"
             f"<a class='link-more' href='/plan?donem={pid}'>Vazgeç</a></div></form>")
@@ -1480,7 +1803,8 @@ def view_archive(st: Store, q: str = "", tur: str = "") -> bytes:
 
 def view_reader(st: Store, key: str | None, surum: str | None, ozet_saved: bool = False,
                 gorunum: str = "", kart: str = "", odak: bool = False,
-                kart_gorunum: str = "", kart_no: int = 1, tur_bitti: bool = False) -> bytes:
+                kart_gorunum: str = "", kart_no: int = 1, tur_bitti: bool = False,
+                bolum: str = "") -> bytes:
     groups = st.archive()
     if not key:
         g0 = next((g for g in groups if g.get("guncel")), None)
@@ -1516,7 +1840,8 @@ def view_reader(st: Store, key: str | None, surum: str | None, ozet_saved: bool 
     ret_url = f"/rapor/{quote(key)}" + (f"?surum={quote(surum)}" if surum else "")
     studio_body = _studio_html(st, run, g, v, day_num, primary_download=False, primary_read=True, ozet_saved=ozet_saved,
                                return_to=ret_url, view_mode=gorunum, card_filter=kart, focus_mode=odak,
-                               card_mode=kart_gorunum, card_idx=kart_no, drill_done=tur_bitti)
+                               card_mode=kart_gorunum, card_idx=kart_no, drill_done=tur_bitti,
+                               active_section=bolum)
     body = (strip_html + doc_status + studio_body
             + "<p class='small' style='margin-top:var(--s4)'><a class='link-more' href='/arsiv'>Arşive dön</a></p>"
             "<details class='tech'><summary>Dosya ayrıntıları</summary><dl class='facts'>"
@@ -1578,12 +1903,26 @@ class Handler(BaseHTTPRequestHandler):
         v = self._cookie_value("ybs_mod")
         return v if v in THEME_MODE_IDS else "sistem"
 
+    def _cookie_last_section(self) -> tuple[int, str] | None:
+        v = self._cookie_value("ybs_son_bolum")
+        if not v:
+            return None
+        rid_s, _, sec = v.partition(":")
+        if rid_s.isdigit() and re.fullmatch(r"[a-z0-9-]{1,80}", sec):
+            return int(rid_s), sec
+        return None
+
+    def _cookie_banner_closed(self) -> bool:
+        return self._cookie_value("ybs_band_kapali") == "1"
+
     @property
     def store(self) -> Store:
         return Store(self.reports, self.work, self.plans, self.db_path, self.raw, self.notes,
                      palette=self._cookie_palette(), req_path=self.path,
                      text_size=self._cookie_text_size(), last_read=self._cookie_last_read(),
-                     comfort=self._cookie_comfort(), theme_mode=self._cookie_theme_mode())
+                     comfort=self._cookie_comfort(), theme_mode=self._cookie_theme_mode(),
+                     last_section=self._cookie_last_section(),
+                     banner_closed=self._cookie_banner_closed())
 
     def _send(self, code: int, content: bytes, ctype: str = "text/html; charset=utf-8", extra: dict | None = None,
               csp: str | None = None) -> None:
@@ -1688,9 +2027,15 @@ class Handler(BaseHTTPRequestHandler):
                 gun_id = int(graw) if graw.isdigit() else None
                 gor = one("gorunum") if one("gorunum") in VIEW_LABELS else ""
                 kno = one("kart_no")
-                extra = None
-                cookie_rid = gun_id
-                if cookie_rid is None and gor:
+                bolum_raw = one("bolum")
+                bolum = bolum_raw if re.fullmatch(r"[a-z0-9-]{1,80}", bolum_raw) else ""
+                cookies: list[str] = []
+                cookie_rid = None
+                if gun_id is not None:
+                    tr = st.run(gun_id)
+                    if tr and _published_for_run(tr, st.archive()):
+                        cookie_rid = gun_id
+                elif gor or bolum:
                     runs_all = sorted(st.runs() or (), key=lambda r: (r["run_date"], r["id"]))
                     arch_all = st.archive()
                     for r in reversed(runs_all):
@@ -1698,12 +2043,22 @@ class Handler(BaseHTTPRequestHandler):
                             cookie_rid = r["id"]
                             break
                 if cookie_rid is not None:
-                    extra = {"Set-Cookie": f"ybs_son_okuma={cookie_rid}:{gor}; Path=/; SameSite=Lax; HttpOnly; Max-Age=2592000"}
+                    cookies.append(f"ybs_son_okuma={cookie_rid}:{gor}; Path=/; SameSite=Lax; HttpOnly; Max-Age=2592000")
+                    if bolum:
+                        cookies.append(f"ybs_son_bolum={cookie_rid}:{bolum}; Path=/; SameSite=Lax; HttpOnly; Max-Age=2592000")
+                extra = {"Set-Cookie": cookies if len(cookies) > 1 else cookies[0]} if cookies else None
                 return self._send(200, view_today(st, flash=flash, gun=gun_id, ozet_saved=one("ozet") == "kaydedildi",
                                                   gorunum=gor, kart=one("kart"), odak=one("odak") == "1",
                                                   kart_gorunum=one("kart_gorunum"),
                                                   kart_no=int(kno) if kno.isdigit() else 1,
-                                                  tur_bitti=one("tur_bitti") == "1"), extra=extra)
+                                                  tur_bitti=one("tur_bitti") == "1",
+                                                  bolum=bolum), extra=extra)
+            if path == "/band-kapat":
+                loc = self._safe_loc(one("geri"))
+                return self._send(303, b"", extra={
+                    "Location": loc,
+                    "Set-Cookie": "ybs_band_kapali=1; Path=/; SameSite=Lax; HttpOnly; Max-Age=86400",
+                })
             if path == "/tema":
                 pal = one("palet") if one("palet") in PALETTE_IDS else "odak"
                 loc = self._safe_loc(one("geri"))
@@ -1789,19 +2144,25 @@ class Handler(BaseHTTPRequestHandler):
                 key = path[len("/rapor/"):].strip("/") if path.startswith("/rapor/") else ""
                 kno = one("kart_no")
                 gor = one("gorunum") if one("gorunum") in VIEW_LABELS else ""
-                extra = None
+                bolum_raw = one("bolum")
+                bolum = bolum_raw if re.fullmatch(r"[a-z0-9-]{1,80}", bolum_raw) else ""
+                cookies_r: list[str] = []
                 code = 200
                 if key:
                     if not archive.find(st.work, st.reports, key, one("surum") or None):
                         code = 404
                     rr = _run_for_key(st.runs(), key) if code == 200 else None
                     if rr:
-                        extra = {"Set-Cookie": f"ybs_son_okuma={rr['id']}:{gor}; Path=/; SameSite=Lax; HttpOnly; Max-Age=2592000"}
+                        cookies_r.append(f"ybs_son_okuma={rr['id']}:{gor}; Path=/; SameSite=Lax; HttpOnly; Max-Age=2592000")
+                        if bolum:
+                            cookies_r.append(f"ybs_son_bolum={rr['id']}:{bolum}; Path=/; SameSite=Lax; HttpOnly; Max-Age=2592000")
+                extra = {"Set-Cookie": cookies_r if len(cookies_r) > 1 else cookies_r[0]} if cookies_r else None
                 return self._send(code, view_reader(st, key or None, one("surum") or None, ozet_saved=one("ozet") == "kaydedildi",
                                                    gorunum=gor, kart=one("kart"), odak=one("odak") == "1",
                                                    kart_gorunum=one("kart_gorunum"),
                                                    kart_no=int(kno) if kno.isdigit() else 1,
-                                                   tur_bitti=one("tur_bitti") == "1"), extra=extra)
+                                                   tur_bitti=one("tur_bitti") == "1",
+                                                   bolum=bolum), extra=extra)
             m = re.fullmatch(r"/donem/(D\d{2,3})/konu/yeni", path)
             if m:
                 return self._send(200, view_topic_form(st, m.group(1), None))
@@ -1849,7 +2210,9 @@ class Handler(BaseHTTPRequestHandler):
         runs = st.runs()
         if runs:
             sel = st.selection(today_ist())
-            run = _today_run(runs, sel if sel and "hata" not in sel else None, today_ist()) or runs[0]
+            today_r = _today_run(runs, sel if sel and "hata" not in sel else None, today_ist())
+            run = (today_r if today_r and not _is_cancelled_run(today_r)
+                   else next((r for r in runs if not _is_cancelled_run(r)), runs[0]))
             return self._redirect(f"/kaynaklar/{run['id']}")
         msg = ("Koşu kayıtları okunamadı, veritabanı yok veya açılamadı." if runs is None
                else "Henüz kayıtlı koşu yok. Kaynak listesi bir koşu tarandıktan sonra burada görünür.")
@@ -2026,19 +2389,21 @@ class Handler(BaseHTTPRequestHandler):
                 return self._redirect(f"/plan?donem={d['id']}&mesaj=donem")
             m = re.fullmatch(r"/donem/(D\d{2,3})/konu/ekle", path)
             if m:
+                payload = _topic_form_payload(form)
                 try:
-                    k = ps.add_topic(m.group(1), form, areas, rev)
+                    k = ps.add_topic(m.group(1), payload, areas, rev)
                 except StoreError as exc:
                     if not exc.fields:
                         raise
-                    return self._send(400, view_topic_form(st, m.group(1), None, form, exc.fields, str(exc)))
+                    return self._send(400, view_topic_form(st, m.group(1), None, payload, exc.fields, str(exc)))
                 return self._redirect(f"/plan?donem={m.group(1)}&mesaj=eklendi#{quote(k['id'])}")
             m = re.fullmatch(r"/donem/(D\d{2,3})/konu/([A-Za-z0-9-]{1,90})/duzenle", path)
             if m:
+                payload = _topic_form_payload(form)
                 try:
-                    ps.update_topic(m.group(1), m.group(2), form, areas, rev)
+                    ps.update_topic(m.group(1), m.group(2), payload, areas, rev)
                 except StoreError as exc:
-                    return self._send(400, view_topic_form(st, m.group(1), m.group(2), form, exc.fields, str(exc)))
+                    return self._send(400, view_topic_form(st, m.group(1), m.group(2), payload, exc.fields, str(exc)))
                 return self._redirect(f"/plan?donem={m.group(1)}&mesaj=guncellendi#{quote(m.group(2))}")
             m = re.fullmatch(r"/donem/(D\d{2,3})/konu/([A-Za-z0-9-]{1,90})/tasi", path)
             if m:

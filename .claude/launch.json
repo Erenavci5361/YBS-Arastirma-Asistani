@@ -12,6 +12,13 @@
       "runtimeArgs": ["-m", "ybs_panel"],
       "port": 8765,
       "url": "http://127.0.0.1:8765"
+    },
+    {
+      "name": "ybs-panel-dogrulama",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "ybs_panel", "--port", "8766"],
+      "port": 8766,
+      "url": "http://127.0.0.1:8766"
     }
   ]
 }

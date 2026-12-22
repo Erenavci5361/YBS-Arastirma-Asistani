@@ -82,48 +82,136 @@ def parse_report_sections(md: str) -> dict:
     }
 
 
-def linkify_citations(rendered_html: str, valid_ids: set[str],
-                      bib_map: dict[str, dict] | None = None) -> tuple[str, dict[str, str]]:
-    """Metin içi [A01, s. 6–7] atıflarını sağdaki kaynakça paneline (#ref-A01) bağlar,
-    her kaynak için metindeki ilk geçtiği yerin çapa kimliğini (cite-A01) döndürür
-    ve bib_map verilirse salt-CSS atıf önizleme kartı ekler."""
-    first_anchors: dict[str, str] = {}
-    if not valid_ids:
-        return rendered_html, first_anchors
+_SUP_TRANS = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
+_MULTI_CITE_RE = re.compile(
+    r"\(([^()\n]{4,420})\)\s*((?:\[A\d{1,4}[^\]]*\]\s*){2,8})"
+)
+_SINGLE_PAREN_CITE_RE = re.compile(
+    r"\(([^()\n]{4,180}?\b\d{4}[a-z]?[^()\n]{0,50})\)\s*\[(A\d{1,4})([^\]]*)\](?!\s*\[A\d{1,4})"
+)
 
-    def repl(m: re.Match) -> str:
+
+def _sup_num(n: int) -> str:
+    return str(n).translate(_SUP_TRANS)
+
+
+def _short_author_year(apa: str, fallback: str) -> str:
+    """APA 7 künyesinden kısa yazar (yıl) biçimi üretir: Soyad vd. (2025)."""
+    text = (apa or "").strip()
+    ym = re.search(r"\((\d{4}[a-z]?)\)", text)
+    if not ym:
+        return fallback
+    year = ym.group(1)
+    head = text[:ym.start()].strip().rstrip(",. ")
+    if not head:
+        return fallback
+    # Yazar listesini ayır: "Balt, E., Salmi, S., & van der Mei, R."
+    # Önce "&" / "ve" ayırıcılarını normalize et
+    norm = re.sub(r",?\s*(?:&amp;|&|\bve\b)\s+", " | ", head)
+    # Kısaltma noktası + virgül ("E., ") ile yazar sınırlarını ayır
+    norm = re.sub(r"\.,\s+", ". | ", norm)
+    parts = [p.strip(" ,.") for p in norm.split("|") if p.strip(" ,.")]
+    if not parts:
+        return f"{head} ({year})"
+    surnames = [p.split(",")[0].strip() for p in parts if p.split(",")[0].strip()]
+    if not surnames:
+        return f"{head} ({year})"
+    if len(surnames) == 1:
+        return f"{surnames[0]} ({year})"
+    if len(surnames) == 2:
+        return f"{surnames[0]} & {surnames[1]} ({year})"
+    return f"{surnames[0]} vd. ({year})"
+
+
+def _build_cite_link(code: str, rest: str, visible_text: str,
+                     bib_map: dict[str, dict] | None,
+                     cite_counts: dict[str, int],
+                     cite_anchors: dict[str, list[str]]) -> str:
+    """Tek bir atıf bağlantısı + salt-CSS önizleme kartı üretir (tekil kimlikli)."""
+    n = cite_counts.get(code, 0) + 1
+    cite_counts[code] = n
+    aid = f"cite-{code}-{n}"
+    cite_anchors.setdefault(code, []).append(aid)
+
+    info = bib_map.get(code) if bib_map else None
+    is_full = bool(info and (info.get("pdf_ok") or info.get("erisim") == "tam_metin"))
+    is_abs = bool(info and info.get("erisim") == "yalnizca_ozet" and not is_full)
+    acc_cls = "cite-full" if is_full else ("cite-abs" if is_abs else "cite-unk")
+    acc_lbl = ("Tam metin PDF" if (info and info.get("pdf_ok"))
+               else "Tam metin" if is_full
+               else "Yalnız özet" if is_abs
+               else "Kaynak")
+    sr_acc = "tam metin" if is_full else ("yalnız özet" if is_abs else "kaynak")
+    loc = rest.lstrip(",; ").strip()
+    title_bits = [code, acc_lbl] + ([loc] if loc else [])
+    title_attr = html.escape(" · ".join(title_bits), quote=True)
+
+    link = (
+        f"<a class='cite-link {acc_cls}' id='{aid}' href='#ref-{code}' title='{title_attr}'>"
+        f"{visible_text}<sup class='cite-sup' aria-hidden='true'>↗</sup>"
+        f"<span class='sr-only'> ({sr_acc})</span></a>"
+    )
+    if not info:
+        return link
+    head = _short_author_year(info.get("apa") or code, code)
+    hakem = ("Hakemli" if info.get("hakem") == "dogrulandi"
+             else "Dolaylı hakemli" if info.get("hakem") == "dolayli"
+             else "Hakem belirsiz" if info.get("hakem") == "belirsiz" else "")
+    meta_bits = [x for x in (acc_lbl, hakem, loc) if x]
+    meta = f"<span class='cp-meta'>{html.escape(' · '.join(meta_bits))}</span>" if meta_bits else ""
+    return (
+        f"<span class='cite-wrap'>{link}<span class='cite-pop' role='tooltip'>"
+        f"<strong class='cp-head'>{html.escape(code)} · {html.escape(head)}</strong>"
+        f"{meta}<span class='cp-hint'>Kaynakçada görmek için tıklayın</span></span></span>"
+    )
+
+
+def linkify_citations(rendered_html: str, valid_ids: set[str],
+                      bib_map: dict[str, dict] | None = None,
+                      cite_counts: dict[str, int] | None = None) -> tuple[str, dict[str, list[str]]]:
+    """Metin içi APA atıflarını ve [A01, ...] etiketlerini sağdaki kaynakça paneline (#ref-A01) bağlar.
+
+    - Her atfa sayfa genelinde tekil kimlik verir (cite-A01-1, cite-A01-2, ...).
+    - (Yazar, 2022, s. 2) [A01, s. 2] kalıbında APA atfının kendisini bağlantıya çevirir,
+      tekrarlayan [A01, ...] çipini kaldırıp yalnız küçük üst simge (↗) ekler.
+    - Dönüş: (html, {code: ['cite-A01-1', 'cite-A01-2', ...]}).
+    """
+    cite_anchors: dict[str, list[str]] = {}
+    if not valid_ids:
+        return rendered_html, cite_anchors
+    counts = cite_counts if cite_counts is not None else {}
+
+    def repl_multi(m: re.Match) -> str:
+        inner, brackets = m.group(1), m.group(2)
+        parts = [p.strip() for p in inner.split(";")]
+        codes = _ADAY_RE.findall(brackets)
+        if len(parts) != len(codes) or not all(c in valid_ids for c, _ in codes):
+            return m.group(0)
+        linked = [
+            _build_cite_link(code, rest, part, bib_map, counts, cite_anchors)
+            for part, (code, rest) in zip(parts, codes)
+        ]
+        return "(" + "; ".join(linked) + ")"
+
+    def repl_single_paren(m: re.Match) -> str:
+        inner, code, rest = m.group(1), m.group(2), m.group(3)
+        if code not in valid_ids:
+            return m.group(0)
+        return _build_cite_link(code, rest, f"({inner})", bib_map, counts, cite_anchors)
+
+    def repl_standalone(m: re.Match) -> str:
         code, rest = m.group(1), m.group(2)
         if code not in valid_ids:
             return m.group(0)
-        label = f"[{code}{rest}]"
-        id_attr = ""
-        if code not in first_anchors:
-            aid = f"cite-{code}"
-            first_anchors[code] = aid
-            id_attr = f" id='{aid}'"
-        chip = (f"<a class='cite-chip'{id_attr} href='#ref-{code}' "
-                f"title='{code} kaynağını kaynakçada gör'>{label}</a>")
-        info = bib_map.get(code) if bib_map else None
-        if not info:
-            return chip
-        head = _short_bib_head(info.get("apa") or code)
-        acc = ("Tam metin PDF" if info.get("pdf_ok")
-               else "Yalnız özet" if info.get("erisim") == "yalnizca_ozet"
-               else "Tam metin" if info.get("erisim") == "tam_metin" else "")
-        hakem = ("Hakemli" if info.get("hakem") == "dogrulandi"
-                 else "Dolaylı hakemli" if info.get("hakem") == "dolayli"
-                 else "Hakem belirsiz" if info.get("hakem") == "belirsiz" else "")
-        loc = rest.lstrip(",; ").strip()
-        meta_bits = [x for x in (acc, hakem, loc) if x]
-        meta = f"<span class='cp-meta'>{html.escape(' · '.join(meta_bits))}</span>" if meta_bits else ""
-        return (f"<span class='cite-wrap'>{chip}<span class='cite-pop' role='tooltip'>"
-                f"<strong class='cp-head'>{html.escape(code)} · {html.escape(head)}</strong>"
-                f"{meta}<span class='cp-hint'>Kaynağı açmak için tıklayın</span></span></span>")
+        return _build_cite_link(code, rest, f"[{code}{rest}]", bib_map, counts, cite_anchors)
 
     chunks = re.split(r"(<[^>]+>)", rendered_html)
     for i in range(0, len(chunks), 2):
-        chunks[i] = _ADAY_RE.sub(repl, chunks[i])
-    return "".join(chunks), first_anchors
+        txt = _MULTI_CITE_RE.sub(repl_multi, chunks[i])
+        txt = _SINGLE_PAREN_CITE_RE.sub(repl_single_paren, txt)
+        txt = _ADAY_RE.sub(repl_standalone, txt)
+        chunks[i] = txt
+    return "".join(chunks), cite_anchors
 
 
 def _split_paragraphs(md: str) -> list[str]:
@@ -329,14 +417,13 @@ def build_study_cards(parsed: dict, bib: list[dict], run_id: int | None,
         src_added += 1
         erisim_lbl = {"tam_metin": "Tam metin", "yalnizca_ozet": "Yalnız özet",
                       "yalnizca_kunye": "Yalnız künye"}.get(item.get("erisim") or "", "Kaynak")
-        first_author = item["apa"].split("(")[0].strip().rstrip(",.")
-        ym = re.search(r"\((\d{4}[a-z]?)\)", item["apa"])
-        short_lbl = f"{first_author} ({ym.group(1)})" if ym else item["aday_no"]
+        short_lbl = _short_author_year(item["apa"], item["aday_no"])
         cards.append({
             "kind": f"{item['aday_no']} · {erisim_lbl}",
             "tone": "kaynak",
             "question": f"{short_lbl} bu konuya ne katkı sunuyor?",
             "answer": (f"{item['baslik']} — {item['gerekce']}" if item.get("baslik") and item.get("gerekce") else why),
+            "full_cite": _strip_trailing_doi(item["apa"]),
             "anchor_href": item.get("source_url") or f"#ref-{item['aday_no']}",
             "anchor_label": "Kaynağı ve notu aç" if item.get("source_url") else "Kaynakçada gör",
             "doi_url": item.get("doi_url"),
@@ -524,6 +611,67 @@ def _size_picker_html(text_size: str, current_url: str) -> str:
     return f"<span class='size-pick' role='group' aria-label='Yazı boyutu'>{links}</span>"
 
 
+def _enhance_apa_headings(apa_html: str, start_num: int = 1, back_href: str = "#bolum-gezinti") -> str:
+    """APA 7 H2 başlıklarına bölüm numarası (01 · ...), '↑ Bölümler' bağlantısı ve
+    'Kanıt sınırları' / 'Ayrışan bulgular' bölümlerine kehribar ayrıştırma ekler."""
+    parts = re.split(r"(<h2\s+id='[^']+'>.*?</h2>)", apa_html, flags=re.S)
+    out: list[str] = []
+    sec_num = start_num - 1
+    in_callout = False
+
+    for chunk in parts:
+        m = re.fullmatch(r"<h2\s+id='([^']+)'>(.*?)</h2>", chunk, flags=re.S)
+        if not m:
+            out.append(chunk)
+            continue
+        if in_callout:
+            out.append("</div>")
+            in_callout = False
+        sec_num += 1
+        sid, inner = m.group(1), m.group(2)
+        plain_t = re.sub(r"<[^>]+>", "", inner).casefold()
+        is_sinir = "kanıt sınır" in plain_t or "kanit sinir" in plain_t
+        is_ayris = "ayrışan bulgu" in plain_t or "ayrisan bulgu" in plain_t
+        ico = ""
+        cls = "sec-h"
+        if is_sinir:
+            ico = "<span class='sec-ico' aria-hidden='true'>⚠</span>"
+            cls = "sec-h sec-callout-h"
+            out.append("<div class='sec-callout'>")
+            in_callout = True
+        elif is_ayris:
+            ico = "<span class='sec-ico' aria-hidden='true'>⚖</span>"
+            cls = "sec-h sec-callout-h"
+            out.append("<div class='sec-callout'>")
+            in_callout = True
+        num_str = f"{sec_num:02d}"
+        out.append(
+            f"<h2 id='{sid}' class='{cls}'>"
+            f"<span class='sec-h-main'><span class='sec-num' aria-hidden='true'>{num_str}</span>"
+            f"{ico}<span class='sec-h-txt'>{inner}</span></span>"
+            f"<a class='sec-top' href='{back_href}' title='Bölümler listesine dön'>↑ Bölümler</a></h2>"
+        )
+    if in_callout:
+        out.append("</div>")
+    return "".join(out)
+
+
+def _card_status_badge(rating: dict | None, today_iso: str) -> tuple[str, str]:
+    """Kartın kapalı yüzünde gösterilecek tekrar durumu rozeti (etiket, css sınıfı)."""
+    if not rating or not rating.get("durum"):
+        return "Yeni", "fc-st-new"
+    if is_due(rating, today_iso or ""):
+        return "Bugün tekrar", "fc-st-warn"
+    aralik = int(rating.get("aralik") or 1)
+    lbl = "✓ Yarın" if aralik <= 1 else f"✓ {aralik} gün sonra"
+    return lbl, "fc-st-ok"
+
+
+def _est_minutes(text: str) -> int:
+    words = len(re.findall(r"\S+", text or ""))
+    return max(1, round(words / 210))
+
+
 def _comfort_rows_html(comfort: dict, text_size: str, current_url: str) -> str:
     """Okuma konforu denetimleri (Yazı tipi, satır genişliği, satır aralığı + sıfırla)."""
     back = quote(current_url, safe="/")
@@ -563,18 +711,22 @@ def render_study_studio(md_text: str, recs: list[dict], run_id: int | None,
                         text_size: str = "normal", comfort: dict | None = None,
                         card_ratings: dict[str, dict] | None = None,
                         card_csrf: str = "", today_iso: str = "",
-                        drill_done: bool = False) -> str:
+                        drill_done: bool = False, eyebrow_text: str = "",
+                        last_section: str = "", active_section: str = "") -> str:
     """İki sütunlu Okuma & Öğrenme Stüdyosu HTML'i üretir.
-    view_mode: '' (Tümü), 'ozet' (Özet & Yalın), 'rapor' (Tam rapor), 'alistirma' (Alıştırma).
+    view_mode: 'ozet' (Hızlı bakış), 'rapor' (Oku — varsayılan), 'alistirma' (Çalış), 'tumu' (Hepsi tek sayfada).
     card_filter: '' (Tümü), 'yalin', 'bulgu', 'sinir', 'kaynak', 'tekrar'.
     card_mode: '' (Tüm kartlar) veya 'tek' (Tek kartlık alıştırma görünümü).
     """
-    if view_mode not in ("", "ozet", "rapor", "alistirma"):
+    if view_mode not in ("", "ozet", "rapor", "alistirma", "tumu"):
         view_mode = ""
     if card_filter not in ("", "yalin", "bulgu", "sinir", "kaynak", "tekrar"):
         card_filter = ""
     if card_mode not in ("", "tek"):
         card_mode = ""
+    if not view_mode:
+        # Kart filtresi veya tek kart istendiyse doğrudan Çalış görünümüne geç; aksi hâlde varsayılan Oku (rapor)
+        view_mode = "alistirma" if (card_filter or card_mode == "tek") else "rapor"
     if text_size not in ("kucuk", "normal", "buyuk"):
         text_size = "normal"
     comfort = comfort or {}
@@ -585,38 +737,53 @@ def render_study_studio(md_text: str, recs: list[dict], run_id: int | None,
     bib_map = {b["aday_no"]: b for b in bib if b.get("aday_no")}
     valid_ids = set(bib_map)
 
-    apa_html, toc = render_markdown(parsed["apa_md"])
-    apa_html, cite_anchors = linkify_citations(apa_html, valid_ids, bib_map)
+    cite_counts: dict[str, int] = {}
+    cite_anchors: dict[str, list[str]] = {}
 
-    # Özet görünümü için yalnız Kısa özet bölümü (yoksa ilk APA bölümü)
+    def _merge_anchors(new_a: dict[str, list[str]]) -> None:
+        for k, vals in new_a.items():
+            cite_anchors.setdefault(k, []).extend(vals)
+
+    apa_raw_html, toc = render_markdown(parsed["apa_md"])
+    apa_html = ""
+    if view_mode in ("rapor", "tumu"):
+        apa_linked, a_anchors = linkify_citations(apa_raw_html, valid_ids, bib_map, cite_counts)
+        _merge_anchors(a_anchors)
+        apa_html = _enhance_apa_headings(apa_linked)
+
+    # Hızlı bakış (ozet) görünümü için yalnız Kısa özet bölümü (yoksa ilk APA bölümü)
     ozet_only_html = ""
     ozet_toc: list[tuple[int, str, str]] = []
-    if view_mode == "ozet":
-        kisa_sec = next(((h, sid, body) for h, sid, body in parsed.get("apa_sections", [])
-                         if h.casefold() in ("kısa özet", "kisa ozet")), None)
-        if kisa_sec is None and parsed.get("apa_sections"):
-            kisa_sec = parsed["apa_sections"][0]
-        if kisa_sec:
-            o_html, ozet_toc = render_markdown(f"## {kisa_sec[0]}\n\n" + kisa_sec[2])
-            ozet_only_html, o_anchors = linkify_citations(o_html, valid_ids, bib_map)
-            for k, v in o_anchors.items():
-                cite_anchors.setdefault(k, v)
+    kisa_sec = next(((h, sid, body) for h, sid, body in parsed.get("apa_sections", [])
+                     if h.casefold() in ("kısa özet", "kisa ozet")), None)
+    if kisa_sec is None and parsed.get("apa_sections"):
+        kisa_sec = parsed["apa_sections"][0]
+    if view_mode == "ozet" and kisa_sec:
+        o_html, ozet_toc = render_markdown(f"## {kisa_sec[0]}\n\n" + kisa_sec[2])
+        o_linked, o_anchors = linkify_citations(o_html, valid_ids, bib_map, cite_counts)
+        _merge_anchors(o_anchors)
+        ozet_only_html = _enhance_apa_headings(o_linked)
 
     plain_html = ""
     if parsed["plain_md"]:
-        p_body, _ = render_markdown(parsed["plain_md"])
-        p_body, p_anchors = linkify_citations(p_body, valid_ids, bib_map)
-        for k, v in p_anchors.items():
-            cite_anchors.setdefault(k, v)
-        plain_html = (
-            f"<section class='plain-box' id='{html.escape(parsed['plain_id'])}' aria-labelledby='h-yalin'>"
-            "<div class='plain-head'><h2 id='h-yalin'>Yalın anlatım</h2>"
-            "<span class='badge ok'>Sadeleştirilmiş özet</span></div>"
-            f"<div class='doc'>{p_body}</div></section>"
-        )
+        if view_mode in ("ozet", "rapor", "tumu"):
+            p_body, _ = render_markdown(parsed["plain_md"])
+            p_body, p_anchors = linkify_citations(p_body, valid_ids, bib_map, cite_counts)
+            _merge_anchors(p_anchors)
+            plain_num = (len([x for x in ozet_toc if x[0] == 2]) if view_mode == "ozet"
+                         else len([x for x in toc if x[0] == 2])) + 1
+            plain_html = (
+                f"<section class='plain-box' id='{html.escape(parsed['plain_id'])}' aria-labelledby='h-yalin'>"
+                f"<div class='plain-head'><h2 id='h-yalin' class='sec-h'>"
+                f"<span class='sec-h-main'><span class='sec-num' aria-hidden='true'>{plain_num:02d}</span>"
+                "<span class='sec-h-txt'>Yalın anlatım</span></span>"
+                "<a class='sec-top' href='#bolum-gezinti' title='Bölümler listesine dön'>↑ Bölümler</a></h2>"
+                "<span class='badge ok'>Sadeleştirilmiş özet</span></div>"
+                f"<div class='doc'>{p_body}</div></section>"
+            )
     else:
         plain_html = ("<p class='small muted plain-missing'>Bu raporda ayrı bir Yalın anlatım bölümü bulunmuyor; "
-                      "aşağıdaki bilgi kartları doğrudan bulgular ve kanıt sınırlarından oluşturuldu.</p>")
+                      "bilgi kartları doğrudan bulgular ve kanıt sınırlarından oluşturuldu.</p>")
 
     terms = extract_key_terms(parsed)
     terms_html = ""
@@ -641,8 +808,8 @@ def render_study_studio(md_text: str, recs: list[dict], run_id: int | None,
     )
 
     def _mode_href(href: str) -> str:
-        """Alıştırma modunda metin bölümlerine (#bulgular, #yalin-anlatim vb.) giden bağları
-        Tam rapor görünümüne yönlendirir; böylece ölü çapa kalmaz."""
+        """Çalış modunda metin bölümlerine (#bulgular, #yalin-anlatim vb.) giden bağları
+        Oku görünümüne yönlendirir; böylece ölü çapa kalmaz."""
         if (view_mode == "alistirma" and href.startswith("#")
                 and not href.startswith(("#kaynakca", "#ref-", "#bilgi-kartlari", "#kavram-haritasi", "#kendini-sina", "#feynman-ozet"))):
             return _with_qs(base_url, gorunum="rapor", odak="1" if focus_mode else "") + href
@@ -713,18 +880,16 @@ def render_study_studio(md_text: str, recs: list[dict], run_id: int | None,
             extra_doi = (f"<a class='link-more' href='{html.escape(c['doi_url'])}' target='_blank' "
                          "rel='noopener noreferrer'>DOI doğrula (yeni sekme)</a>") if c.get("doi_url") else ""
             prev_link = (
-                f"<a class='btn btn-sm' href='{html.escape(_with_qs(base_url, gorunum=view_mode, kart=card_filter, kart_gorunum='tek', kart_no=str(cur_i - 1), odak='1' if focus_mode else ''))}#bilgi-kartlari'>← Önceki kart</a>"
+                f"<a class='btn btn-sm' accesskey='p' href='{html.escape(_with_qs(base_url, gorunum=view_mode, kart=card_filter, kart_gorunum='tek', kart_no=str(cur_i - 1), odak='1' if focus_mode else ''))}#bilgi-kartlari'>← Önceki kart <kbd>P</kbd></a>"
                 if cur_i > 1 else "<span class='btn btn-sm' aria-disabled='true' disabled>← Önceki kart</span>"
             )
             next_link = (
-                f"<a class='btn btn-sm' href='{html.escape(_with_qs(base_url, gorunum=view_mode, kart=card_filter, kart_gorunum='tek', kart_no=str(cur_i + 1), odak='1' if focus_mode else ''))}#bilgi-kartlari'>Sonraki kart →</a>"
+                f"<a class='btn btn-sm' accesskey='n' href='{html.escape(_with_qs(base_url, gorunum=view_mode, kart=card_filter, kart_gorunum='tek', kart_no=str(cur_i + 1), odak='1' if focus_mode else ''))}#bilgi-kartlari'>Sonraki kart → <kbd>N</kbd></a>"
                 if cur_i < total_c else "<span class='btn btn-sm' aria-disabled='true' disabled>Sonraki kart →</span>"
             )
             cur_rate = card_ratings.get(c["key"]) or {}
-            rate_badge = ""
-            if cur_rate.get("durum") in grade_labels:
-                rlbl, rcls = grade_labels[cur_rate["durum"]]
-                rate_badge = f"<span class='badge {rcls}'>{rlbl}</span>"
+            st_lbl, st_cls = _card_status_badge(cur_rate, today_iso)
+            rate_badge = f"<span class='fc-status {st_cls}'>{html.escape(st_lbl)}</span>"
             if cur_i < total_c:
                 next_after_rate = _with_qs(
                     base_url, gorunum=view_mode, kart=card_filter, kart_gorunum="tek",
@@ -755,27 +920,29 @@ def render_study_studio(md_text: str, recs: list[dict], run_id: int | None,
             if run_id and card_csrf:
                 def _gap(grade: str) -> str:
                     same_today = (cur_rate.get("durum") == grade and cur_rate.get("tarih") == today_iso
-                                  and grade != "tekrar")   # yinelenen puan vadeyi ilerletmez (notestore.rate_card)
+                                  and grade != "tekrar")
                     n = int(cur_rate.get("aralik", 0) or 0) if same_today else schedule(cur_rate, grade)["aralik"]
                     return "bugün" if n == 0 else f"+{n}g"
                 rate_opts = (
-                    ("tekrar", f"Tekrar et ({_gap('tekrar')})", "grade-warn"),
-                    ("zor", f"Zorlandım ({_gap('zor')})", "grade-mid"),
-                    ("bildim", f"Biliyorum ({_gap('bildim')})", "grade-ok"),
+                    ("tekrar", f"Tekrar et ({_gap('tekrar')})", "grade-warn", "1"),
+                    ("zor", f"Zorlandım ({_gap('zor')})", "grade-mid", "2"),
+                    ("bildim", f"Biliyorum ({_gap('bildim')})", "grade-ok", "3"),
                 )
                 r_forms = "".join(
                     f"<form method='post' action='/kart-puan/{run_id}' class='inline-form'>{card_csrf}"
                     f"<input type='hidden' name='kart_key' value='{html.escape(c['key'])}'>"
                     f"<input type='hidden' name='puan' value='{g}'>"
                     f"<input type='hidden' name='geri' value='{html.escape(next_after_rate)}'>"
-                    f"<button class='btn btn-sm {cls}' type='submit'>{lbl}</button></form>"
-                    for g, lbl, cls in rate_opts
+                    f"<button class='btn btn-sm {cls}' type='submit' accesskey='{ak}'>{lbl} <kbd>{ak}</kbd></button></form>"
+                    for g, lbl, cls, ak in rate_opts
                 )
                 rate_bar = (
                     "<div class='grade-bar' role='group' aria-label='Kendini değerlendir'>"
                     "<span class='small muted'>Bu kartı ne kadar rahat hatırladın?</span>"
                     f"<div class='grade-btns'>{r_forms}</div></div>"
                 )
+            full_cite_html = (f"<p class='fc-full-cite'>{html.escape(c['full_cite'])}</p>"
+                              if c.get("full_cite") else "")
             cards_body = (
                 f"{done_banner}<div class='drill-stage fc-{tone}'>"
                 "<div class='drill-top'>"
@@ -784,9 +951,9 @@ def render_study_studio(md_text: str, recs: list[dict], run_id: int | None,
                 f"<div class='drill-meter' aria-hidden='true'><span style='width:{pct}%'></span></div>"
                 f"<h3 class='drill-q'>{html.escape(c['question'])}</h3>"
                 "<details class='drill-reveal'>"
-                "<summary class='btn drill-btn'><span class='dr-show'>Yanıtı göster</span><span class='dr-hide'>Yanıtı gizle</span></summary>"
+                "<summary class='btn drill-btn' accesskey='y'><span class='dr-show'>Yanıtı göster <kbd>Y</kbd></span><span class='dr-hide'>Yanıtı gizle <kbd>Y</kbd></span></summary>"
                 f"<div class='drill-ans'><p>{html.escape(c['answer'])}</p>"
-                f"{rate_bar}"
+                f"{full_cite_html}{rate_bar}"
                 f"<div class='fc-foot'><a class='link-more' href='{html.escape(_mode_href(c['anchor_href']))}'>"
                 f"{html.escape(c['anchor_label'])}</a>{extra_doi}</div></div></details>"
                 f"<div class='drill-nav'>{prev_link}{next_link}</div></div>"
@@ -798,16 +965,17 @@ def render_study_studio(md_text: str, recs: list[dict], run_id: int | None,
                              "rel='noopener noreferrer'>DOI doğrula (yeni sekme)</a>") if c.get("doi_url") else ""
                 tone = html.escape(c.get("tone") or "bulgu")
                 r_info = card_ratings.get(c["key"]) or {}
-                r_tag = ""
-                if r_info.get("durum") in grade_labels:
-                    rlbl, rcls = grade_labels[r_info["durum"]]
-                    r_tag = f" · <span class='fc-state fc-st-{rcls or 'mid'}'>{rlbl}</span>"
+                st_lbl, st_cls = _card_status_badge(r_info, today_iso)
+                status_pill = f"<span class='fc-status {st_cls}'>{html.escape(st_lbl)}</span>"
+                full_cite_html = (f"<p class='fc-full-cite'>{html.escape(c['full_cite'])}</p>"
+                                  if c.get("full_cite") else "")
                 card_items.append(
                     f"<details class='flashcard fc-{tone}'>"
-                    f"<summary><span class='fc-kind'>{html.escape(c['kind'])}{r_tag}</span>"
+                    f"<summary><span class='fc-top-row'><span class='fc-kind'>{html.escape(c['kind'])}</span>{status_pill}</span>"
                     f"<span class='fc-q'>{html.escape(c['question'])}</span>"
                     "<span class='fc-cue'>Cevabı gör</span></summary>"
                     f"<div class='fc-body'><p>{html.escape(c['answer'])}</p>"
+                    f"{full_cite_html}"
                     f"<div class='fc-foot'><a class='link-more' href='{html.escape(_mode_href(c['anchor_href']))}'>"
                     f"{html.escape(c['anchor_label'])}</a>{extra_doi}</div></div></details>"
                 )
@@ -931,11 +1099,12 @@ def render_study_studio(md_text: str, recs: list[dict], run_id: int | None,
             "</form></section>"
         )
 
-    # Tek satır kompakt metrik/bilgi şeridi (Hakemli: doğrulandı / dolaylı net ayrımı!)
-    words = len(re.findall(r"\S+", md_text))
-    read_min = max(1, round(words / 210))
+    # B1: Tarama dostu meta çipleri + başlık üstü üst satır (eyebrow) + Hakemli <details> açıklaması
+    read_min = _est_minutes(parsed["apa_md"] + "\n" + (parsed["plain_md"] or ""))
+    ozet_text_for_min = (kisa_sec[2] if kisa_sec else "") + "\n" + (parsed["plain_md"] or "")
+    ozet_min = _est_minutes(ozet_text_for_min)
     if cmap["peer"] and cmap["peer_indirect"]:
-        peer_str = f"{cmap['peer']} doğrulandı · {cmap['peer_indirect']} dolaylı"
+        peer_str = f"{cmap['peer']} doğrulandı / {cmap['peer_indirect']} dolaylı"
     elif cmap["peer"]:
         peer_str = f"{cmap['peer']}/{cmap['total']} doğrulandı"
     elif cmap["peer_indirect"]:
@@ -943,84 +1112,177 @@ def render_study_studio(md_text: str, recs: list[dict], run_id: int | None,
     else:
         peer_str = "Belirsiz"
 
-    meta_line = (
-        "<p class='studio-meta-line'>"
-        + (f"{report_meta_html} · " if report_meta_html else "")
-        + f"<strong>~{read_min} dk</strong> okuma · "
-        f"<strong>{cmap['total']}</strong> kaynak ({cmap['full']} tam metin) · "
-        f"Hakemli: <strong>{html.escape(peer_str)}</strong> · "
-        f"<strong>{len(all_cards)}</strong> bilgi kartı</p>"
+    eyebrow_html = ""
+    if eyebrow_text:
+        eyebrow_html = f"<p class='studio-eyebrow'>{html.escape(eyebrow_text)}</p>"
+    elif report_meta_html:
+        eyebrow_html = f"<p class='studio-eyebrow'>{report_meta_html}</p>"
+
+    peer_chip = (
+        "<details class='meta-explain'>"
+        f"<summary class='meta-chip'><span class='mc-ico' aria-hidden='true'>✓</span>"
+        f"<span>Hakemli: <strong>{html.escape(peer_str)}</strong></span></summary>"
+        "<div class='meta-explain-body'>"
+        "<p><strong>Doğrulandı:</strong> Derginin hakemli olduğu birincil kaynaktan teyit edildi.</p>"
+        "<p><strong>Dolaylı:</strong> Dergi veya yayıncı indeksi üzerinden hakemli olarak sınıflandırıldı; "
+        "doğrudan hakem beyanı ayrıca doğrulanmadı.</p>"
+        "</div></details>"
+    )
+    meta_chips = (
+        "<div class='meta-chips' aria-label='Rapor özeti'>"
+        f"<span class='meta-chip'><span class='mc-ico' aria-hidden='true'>⏱</span><span><strong>~{read_min} dk</strong> okuma</span></span>"
+        f"<span class='meta-chip'><span class='mc-ico' aria-hidden='true'>📄</span><span><strong>{cmap['total']}</strong> kaynak · <strong>{cmap['full']}</strong> tam metin</span></span>"
+        f"{peer_chip}"
+        f"<span class='meta-chip'><span class='mc-ico' aria-hidden='true'>🃏</span><span><strong>{len(all_cards)}</strong> kart</span></span>"
+        "</div>"
     )
 
-    # Üst görünüm sekmeleri (Tümü / Özet / Tam rapor / Alıştırma) + Odak modu
-    mode_tabs = (("", "Tümü"), ("ozet", "Özet"), ("rapor", "Tam rapor"), ("alistirma", "Alıştırma"))
+    # B2: 3 amaç odaklı görünüm sekmesi (Hızlı bakış / Oku / Çalış) + alt ipucu
+    mode_tabs = (
+        ("ozet", "Hızlı bakış", f"~{ozet_min} dk · özet ve sade anlatım"),
+        ("rapor", "Oku", f"~{read_min} dk · tam rapor"),
+        ("alistirma", "Çalış", f"{len(all_cards)} kart · kendini sına ve özet"),
+    )
     mode_bar = ("<nav class='mode-tabs' aria-label='Çalışma görünümü'>" + "".join(
         f"<a href='{html.escape(_with_qs(base_url, gorunum=k, odak='1' if focus_mode else ''))}'"
-        + (" aria-current='page'" if k == view_mode else "") + f">{lbl}</a>"
-        for k, lbl in mode_tabs
+        + (" aria-current='page'" if k == view_mode else "")
+        + f"><span class='mt-lbl'>{lbl}</span><span class='mt-hint'>{hint}</span></a>"
+        for k, lbl, hint in mode_tabs
     ) + "</nav>")
 
-    # Bölüm atlama bağlantıları — yalnız aktif görünümde gerçekten bulunan bölümler (ölü bağlantı yok)
-    jump_links: list[str] = []
+    # B4: Aktif görünümdeki bölümler + sunucu tarafı okuma süreleri + ilerleme şeridi + sağ sütun İçindekiler
+    sec_body_map = {sid: body for _, sid, body in parsed.get("apa_sections", [])}
+    sec_items: list[tuple[str, str, int | None]] = []  # (sid, label, mins)
     if view_mode == "ozet":
-        jump_links.extend(f"<a href='#{sid}'>{html.escape(t)}</a>" for lvl, sid, t in ozet_toc if lvl == 2)
+        for lvl, sid, t in ozet_toc:
+            if lvl == 2:
+                sec_items.append((sid, t, _est_minutes(sec_body_map.get(sid, ""))))
         if parsed["plain_md"]:
-            jump_links.append(f"<a href='#{html.escape(parsed['plain_id'])}'>Yalın anlatım</a>")
-    elif view_mode in ("", "rapor"):
-        jump_links.extend(f"<a href='#{sid}'>{html.escape(t)}</a>" for lvl, sid, t in toc if lvl == 2)
+            sec_items.append((parsed["plain_id"], "Yalın anlatım", _est_minutes(parsed["plain_md"])))
+    elif view_mode in ("rapor", "tumu"):
+        for lvl, sid, t in toc:
+            if lvl == 2:
+                sec_items.append((sid, t, _est_minutes(sec_body_map.get(sid, ""))))
         if parsed["plain_md"]:
-            jump_links.append(f"<a href='#{html.escape(parsed['plain_id'])}'>Yalın anlatım</a>")
-    if all_cards and view_mode in ("", "alistirma"):
-        jump_links.append("<a href='#bilgi-kartlari'>Bilgi kartları</a>")
-    if concept_html and view_mode in ("", "alistirma"):
-        jump_links.append("<a href='#kavram-haritasi'>Kavram haritası</a>")
-    if quiz_html and view_mode in ("", "alistirma"):
-        jump_links.append("<a href='#kendini-sina'>Kendini sına</a>")
-    if feynman_html and view_mode in ("", "alistirma"):
-        jump_links.append("<a href='#feynman-ozet'>Kendi özetim</a>")
+            sec_items.append((parsed["plain_id"], "Yalın anlatım", _est_minutes(parsed["plain_md"])))
+    if all_cards and view_mode in ("tumu", "alistirma"):
+        sec_items.append(("bilgi-kartlari", "Bilgi kartları", None))
+    if concept_html and view_mode in ("tumu", "alistirma"):
+        sec_items.append(("kavram-haritasi", "Kavram haritası", None))
+    if quiz_html and view_mode in ("tumu", "alistirma"):
+        sec_items.append(("kendini-sina", "Kendini sına", None))
+    if feynman_html and view_mode in ("tumu", "alistirma"):
+        sec_items.append(("feynman-ozet", "Kendi özetim", None))
+
+    # Kaldığın yerden devam et (bölüm çerezi)
+    resume_sec_html = ""
+    if last_section and last_section != active_section:
+        match_sec = next((s for s in sec_items if s[0] == last_section), None)
+        if match_sec:
+            resume_sec_html = (
+                "<div class='sec-resume'>"
+                f"<a class='resume-cta' href='#{html.escape(match_sec[0])}'>"
+                f"{html.escape(match_sec[1])} bölümünden devam et →</a></div>"
+            )
+
+    # Bölüm çipleri (dar ekran & tablet için; 1150px+ masaüstünde sağ sütun İçindekiler görünür)
+    jump_links = [
+        f"<a href='#{html.escape(sid)}'" + (" aria-current='location'" if sid == active_section else "")
+        + f">{html.escape(lbl)}" + (f" <span class='jb-min'>{m} dk</span>" if m else "") + "</a>"
+        for sid, lbl, m in sec_items
+    ]
     if not focus_mode:
         jump_links.append("<a class='only-narrow' href='#kaynakca'>Kaynakça ve DOI</a>")
+
+    # Başlık bloğu altında "Bu raporda N bölüm" + ince numaralı ilerleme şeridi
+    sec_progress_html = ""
+    if sec_items:
+        strip_items = []
+        for idx, (sid, lbl, m) in enumerate(sec_items, 1):
+            bolum_href = _with_qs(base_url, gorunum=view_mode, odak="1" if focus_mode else "", bolum=sid) + f"#{sid}"
+            is_act = (sid == active_section) or (not active_section and sid == last_section)
+            min_txt = f" · {m} dk" if m else ""
+            strip_items.append(
+                f"<li class='{'is-active' if is_act else ''}'>"
+                f"<a href='{html.escape(bolum_href)}'>"
+                f"<span class='sp-num'>{idx:02d}</span>"
+                f"<span class='sp-lbl'>{html.escape(lbl)}</span>"
+                f"<span class='sp-min'>{html.escape(min_txt)}</span></a></li>"
+            )
+        sec_progress_html = (
+            "<div class='sec-overview' id='bolum-gezinti'>"
+            f"<div class='sec-ov-head'><span class='small muted'>Bu raporda <strong>{len(sec_items)}</strong> bölüm</span>{resume_sec_html}</div>"
+            f"<ol class='sec-strip' aria-label='Bölüm ilerleme şeridi'>{''.join(strip_items)}</ol>"
+            "</div>"
+        )
+
     jump_bar = (
         "<details class='in-report'><summary>Bu raporda</summary>"
         f"<nav class='jumpbar' aria-label='Bölümler'>{''.join(jump_links)}</nav></details>"
         f"<nav class='jumpbar jumpbar-wide' aria-label='Bölümler'>{''.join(jump_links)}</nav>"
     ) if jump_links else ""
 
-    # Kişisel öğrenme durumu düğmeleri (Okudum / Tekrar et)
+    # Masaüstü (>=1150px) sağ sütun yapışkan numaralı İçindekiler
+    toc_panel_html = ""
+    if sec_items and not focus_mode:
+        toc_lis = []
+        for idx, (sid, lbl, m) in enumerate(sec_items, 1):
+            min_tag = f"<span class='toc-min'>{m} dk</span>" if m else ""
+            toc_lis.append(
+                f"<li><a href='#{html.escape(sid)}'"
+                + (" aria-current='location'" if sid == active_section else "")
+                + f"><span class='toc-num'>{idx:02d}</span><span class='toc-txt'>{html.escape(lbl)}</span>{min_tag}</a></li>"
+            )
+        toc_panel_html = (
+            "<nav class='studio-toc' aria-label='İçindekiler'>"
+            "<h2>İçindekiler</h2>"
+            f"<ol>{''.join(toc_lis)}</ol></nav>"
+        )
+
+    # B3: Okuma durumu 3'lü segment seçici (Okunmadı / Okudum / Tekrar okuyacağım)
+    cur_d = (progress.get("durum") or "") if progress else ""
     prog_html = ""
     if progress and run_id:
-        cur_d = progress.get("durum") or ""
         p_csrf = progress.get("csrf") or ""
         p_ret = progress.get("return_to") or "/"
         p_rev = int(progress.get("rev") or 0)
-        ok_next = "" if cur_d == "okudum" else "okudum"
-        tk_next = "" if cur_d == "tekrar" else "tekrar"
-        ok_lbl = "✓ Okundu" if cur_d == "okudum" else "Okudum"
-        tk_lbl = "↻ Tekrar listesinde" if cur_d == "tekrar" else "Tekrar et"
-        prog_html = (
-            f"<form method='post' action='/durum/{run_id}' class='inline-form'>{p_csrf}"
-            f"<input type='hidden' name='rev' value='{p_rev}'>"
-            f"<input type='hidden' name='geri' value='{html.escape(p_ret)}'>"
-            f"<input type='hidden' name='durum' value='{ok_next}'>"
-            f"<button class='btn btn-sm{' active-ok' if cur_d == 'okudum' else ''}' type='submit'>{ok_lbl}</button></form>"
-            f"<form method='post' action='/durum/{run_id}' class='inline-form'>{p_csrf}"
-            f"<input type='hidden' name='rev' value='{p_rev}'>"
-            f"<input type='hidden' name='geri' value='{html.escape(p_ret)}'>"
-            f"<input type='hidden' name='durum' value='{tk_next}'>"
-            f"<button class='btn btn-sm{' active-warn' if cur_d == 'tekrar' else ''}' type='submit'>{tk_lbl}</button></form>"
+        seg_opts = (
+            ("", "○ Okunmadı", "seg-none"),
+            ("okudum", "✓ Okudum", "seg-ok"),
+            ("tekrar", "↻ Tekrar okuyacağım", "seg-warn"),
         )
+        seg_forms = "".join(
+            f"<form method='post' action='/durum/{run_id}' class='inline-form'>{p_csrf}"
+            f"<input type='hidden' name='rev' value='{p_rev}'>"
+            f"<input type='hidden' name='geri' value='{html.escape(p_ret)}'>"
+            f"<input type='hidden' name='durum' value='{val}'>"
+            f"<button class='seg-btn {cls}{' is-active' if cur_d == val else ''}' type='submit' "
+            f"aria-pressed='{'true' if cur_d == val else 'false'}'>{lbl}</button></form>"
+            for val, lbl, cls in seg_opts
+        )
+        prog_html = f"<div class='status-seg' role='group' aria-label='Okuma durumu'>{seg_forms}</div>"
 
     focus_href = _with_qs(base_url, gorunum=view_mode, odak="" if focus_mode else "1")
     focus_lbl = "Odak modundan çık" if focus_mode else "Odak modu"
+    all_one_page_href = _with_qs(base_url, gorunum="tumu", odak="1" if focus_mode else "")
     size_picker = _size_picker_html(text_size, cur_url)
     comfort_rows = _comfort_rows_html(comfort, text_size, cur_url)
-    start_btn = (f"<a class='btn{' primary' if primary_read else ''}' href='#okuma-alani'>Okumaya başla</a>"
-                 if primary_read else "")
+
+    # B3: Tek birincil eylem (okunmamışsa Okumaya başla, okunduysa Kartlarla çalış)
+    start_btn = ""
+    if primary_read:
+        if cur_d == "okudum" and all_cards:
+            study_cta_href = _with_qs(base_url, gorunum="alistirma", odak="1" if focus_mode else "") + "#bilgi-kartlari"
+            start_btn = f"<a class='btn primary' href='{html.escape(study_cta_href)}'>Kartlarla çalış</a>"
+        else:
+            start_btn = "<a class='btn primary' href='#okuma-alani'>Okumaya başla</a>"
+
     opts_menu = (
-        "<details class='opt-menu'><summary>Rapor seçenekleri</summary><div class='opt-panel'>"
+        "<details class='opt-menu'><summary aria-label='Rapor seçenekleri'>⋯ Seçenekler</summary><div class='opt-panel'>"
         f"<div class='opt-row'><span class='small muted'>Yazı boyutu</span>{size_picker}</div>"
         f"{comfort_rows}"
         f"{actions_html}"
+        f"<a class='link-more' href='{html.escape(all_one_page_href)}'>Hepsini tek sayfada göster</a>"
         f"<a class='link-more' href='{html.escape(focus_href)}'>{focus_lbl}</a>"
         f"{extra_options_html}</div></details>"
     )
@@ -1034,9 +1296,9 @@ def render_study_studio(md_text: str, recs: list[dict], run_id: int | None,
         f"<a class='btn btn-sm{' active-ok' if font_cur == 'serif' else ''}' href='{font_toggle_href}' title='Akademik Serif yazı tipi'>{font_toggle_lbl}</a>"
         "</div></div>"
     ) if focus_mode else ""
-    studio_toolbar = f"<div class='studio-bar'>{start_btn}{mode_bar}{prog_html}{opts_menu}</div>"
+    studio_toolbar = f"<div class='studio-bar'>{start_btn}{prog_html}{opts_menu}</div>"
 
-    # 3-Adımlı Öğrenme Yolu (Alıştırma modunda üstte net motivasyon çubuğu)
+    # 3-Adımlı Öğrenme Yolu (Çalış modunda üstte net motivasyon çubuğu)
     step_read = bool(progress and progress.get("durum") == "okudum")
     step_cards = bool(all_cards and mastered_n >= min(3, len(all_cards)))
     step_feyn = bool(feynman and len(re.findall(r"\S+", feynman.get("text") or "")) >= 10)
@@ -1048,7 +1310,7 @@ def render_study_studio(md_text: str, recs: list[dict], run_id: int | None,
         "</ol>"
     ) if (view_mode == "alistirma" and run_id) else ""
 
-    # Sağ Kaynakça & DOI Doğrulama paneli (kısa künye görünür, tıklayınca tam APA 7, tek DOI bağlantısı + Okuduğum yere dön)
+    # Sağ Kaynakça & DOI Doğrulama paneli (A3: tekil atıf dönüşleri + kaç kez geçtiği, C2: :target ile otomatik görünür önizleme)
     bib_rows = []
     doi_count = sum(1 for b in bib if b.get("doi_url"))
     for b in bib:
@@ -1064,7 +1326,6 @@ def render_study_studio(md_text: str, recs: list[dict], run_id: int | None,
                      else "Dolaylı hakemli" if b.get("hakem") == "dolayli"
                      else "Hakem belirsiz" if b.get("hakem") == "belirsiz" else "")
 
-        # Tek DOI bağlantısı: APA metninden sondaki çıplak DOI URL'sini temizle (DOI doğrula düğmesi zaten var)
         apa_clean = _strip_trailing_doi(b["apa"]) if b.get("doi_url") else b["apa"]
         apa_rendered, _ = render_markdown(apa_clean)
         apa_inner = re.sub(r"^<p[^>]*>|</p>$", "", apa_rendered.strip())
@@ -1077,15 +1338,29 @@ def render_study_studio(md_text: str, recs: list[dict], run_id: int | None,
             links.append(f"<a class='link-more' href='{html.escape(b['source_url'])}'>Kaynak ve not</a>")
         if b.get("pdf_url"):
             links.append(f"<a class='link-more' href='{html.escape(b['pdf_url'])}' target='_blank' rel='noopener'>PDF</a>")
-        back_cite = cite_anchors.get(aday) if aday else None
-        if back_cite:
-            links.append(f"<a class='link-more back-cite' href='#{back_cite}'>↑ Okuduğum yere dön</a>")
 
-        short_head = _short_bib_head(apa_clean)
+        occ_ids = cite_anchors.get(aday) or [] if aday else []
+        first_cite = occ_ids[0] if occ_ids else None
+        occ_html = ""
+        if occ_ids:
+            occ_links = " ".join(
+                f"<a class='cite-occ' href='#{aid}' title='Metindeki {i}. atfa dön'>{_sup_num(i)}</a>"
+                for i, aid in enumerate(occ_ids, 1)
+            )
+            occ_html = f"<span class='bib-occ'>Metinde {len(occ_ids)} kez: {occ_links}</span>"
+            links.append(f"<a class='link-more back-cite' href='#{first_cite}'>← Okuduğum yere dön</a>")
+
+        short_head = _short_author_year(apa_clean, aday or _short_bib_head(apa_clean))
         target_bar = (
-            f"<div class='bib-target-bar'><span>Seçilen atıf</span>"
-            f"<a class='back-cite-pill' href='#{back_cite}'>↑ Okuduğum yere dön</a></div>"
-        ) if back_cite else ""
+            f"<div class='bib-target-bar'>"
+            f"<div class='btb-top'><span>Seçilen atıf</span>"
+            + (f"<a class='back-cite-pill' href='#{first_cite}'>← Okuduğum yere dön</a>" if first_cite else "")
+            + "</div>"
+            f"<p class='bib-apa'>{apa_inner}</p>"
+            + (f"<div class='bib-target-occ'>{occ_html}</div>" if occ_html else "")
+            + (f"<div class='bib-links'>{''.join(links[:3])}</div>" if links[:3] else "")
+            + "</div>"
+        )
         bib_rows.append(
             f"<li class='bib-item'{ref_id}>{target_bar}"
             "<details class='bib-det'>"
@@ -1094,11 +1369,14 @@ def render_study_studio(md_text: str, recs: list[dict], run_id: int | None,
             + (f"<span class='small muted'>{hakem_lbl}</span>" if hakem_lbl else "")
             + "</span></summary>"
             f"<div class='bib-body'><p class='bib-apa'>{apa_inner}</p>"
+            + (f"<div class='bib-occ-row'>{occ_html}</div>" if occ_html else "")
             + (f"<div class='bib-links'>{''.join(links)}</div>" if links else "")
             + "</div></details></li>"
         )
 
     bib_panel = "" if focus_mode else (
+        "<div class='studio-aside'>"
+        f"{toc_panel_html}"
         "<aside class='bib-panel' id='kaynakca' aria-labelledby='h-kaynakca'>"
         "<div class='bib-head'><h2 id='h-kaynakca'>Kaynakça ve DOI doğrulama</h2>"
         f"<p class='small muted'>{len(bib)} kaynak · {doi_count} DOI · ayrıntı için kaynağa dokunun</p></div>"
@@ -1106,7 +1384,7 @@ def render_study_studio(md_text: str, recs: list[dict], run_id: int | None,
            else "<p class='empty'>Bu raporda kayıtlı kaynakça bulunamadı.</p>")
         + (f"<div class='bib-foot'><a class='btn' href='/kaynaklar/{run_id}'>Tüm kaynaklar ve notlarım</a></div>"
            if run_id else "")
-        + "</aside>"
+        + "</aside></div>"
     )
 
     # Seçili görünüme göre içerik akışı
@@ -1123,5 +1401,6 @@ def render_study_studio(md_text: str, recs: list[dict], run_id: int | None,
     title_html = f"<h2 class='studio-title'>{html.escape(parsed['title'])}</h2>" if parsed["title"] else ""
     prog_bar = "<div class='read-progress' aria-hidden='true'></div>" if view_mode != "alistirma" else ""
     grid_cls = "studio-grid focus-grid" if focus_mode else "studio-grid"
-    left_col = f"<div class='studio-main'>{focus_bar}{title_html}{meta_line}{studio_toolbar}{jump_bar}{main_flow}</div>"
+    header_block = f"<div class='studio-head'>{eyebrow_html}{title_html}{meta_chips}{mode_bar}{studio_toolbar}{sec_progress_html}</div>"
+    left_col = f"<div class='studio-main'>{focus_bar}{header_block}{jump_bar}{main_flow}</div>"
     return f"{prog_bar}<div class='{grid_cls}'>{left_col}{bib_panel}</div>"

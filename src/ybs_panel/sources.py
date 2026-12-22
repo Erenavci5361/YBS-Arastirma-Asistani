@@ -25,6 +25,7 @@ ERISIM_TR = {"tam_metin": "Tam metin", "yalnizca_ozet": "Yalnız özet", "yalniz
 HAKEM_TR = {"dogrulandi": "Hakemlik doğrulandı", "dolayli": "Hakemlik dolaylı", "belirsiz": "Hakemlik belirsiz",
             "hayir": "Hakemsiz"}
 ONAY_TR = {"kullanildi": "Onaylandı", "cikarildi": "Onaydan çıkarıldı"}
+PRE_APPROVAL_STAGES = frozenset({"planned", "searched", "screened"})
 ADAY_RX = re.compile(r"^A\d{1,4}$")
 _TAG = re.compile(r"<[^>]{0,200}>")
 _HASH_CACHE: dict[tuple, str] = {}
@@ -64,12 +65,24 @@ def _identity(page_check: dict | None, digest: str) -> tuple[bool, str | None, s
     """sayfa_kontrol.json kaydında bu SHA-256 için kimlik kararı ve lisans."""
     if not isinstance(page_check, dict):
         return False, None, "sayfa_kontrol.json'da bu aday için kayıt yok"
-    places = [page_check.get("makale_sayfasi") or {}] + list(page_check.get("alternatif_konumlar") or [])
-    for place in places:
-        if not isinstance(place, dict):
-            continue
+    ms = page_check.get("makale_sayfasi") if isinstance(page_check.get("makale_sayfasi"), dict) else {}
+    alts = [a for a in (page_check.get("alternatif_konumlar") or []) if isinstance(a, dict)]
+    top_pk = page_check.get("pdf_kimlik")
+    if isinstance(top_pk, dict) and (top_pk.get("raw_sha256") or "").lower() == digest:
+        lic = ms.get("lisans") or page_check.get("lisans")
+        if not lic:
+            for alt in alts:
+                apk = alt.get("pdf_kimlik") if isinstance(alt.get("pdf_kimlik"), dict) else (alt if "raw_sha256" in alt else None)
+                if apk and (apk.get("raw_sha256") or "").lower() == digest and alt.get("lisans"):
+                    lic = alt.get("lisans")
+                    break
+        verdict = (top_pk.get("metin_kimlik") or {}).get("karar")
+        if verdict != "dogrulandi":
+            return False, lic, f"PDF kimliği doğrulanmamış (karar: {verdict or 'yok'})"
+        return True, lic, ""
+    for place in [ms] + alts:
         pk = place.get("pdf_kimlik") if isinstance(place.get("pdf_kimlik"), dict) else (place if "raw_sha256" in place else None)
-        if not pk or pk.get("raw_sha256") != digest:
+        if not pk or (pk.get("raw_sha256") or "").lower() != digest:
             continue
         verdict = (pk.get("metin_kimlik") or {}).get("karar")
         if verdict != "dogrulandi":
@@ -132,11 +145,14 @@ def _abstract_from_text(path: Path) -> str:
     return m.group(1).strip() if m else ""
 
 
-def load(run_dir: Path, raw_root: Path, check_pdf: bool = True) -> dict:
-    """Koşunun tüm adaylarını birleştirir. {'kayitlar': [...], 'eksik': [...], 'soru': str|None}"""
-    files = {n: _load(run_dir / n) for n in ("adaylar.json", "eleme.json", "degerlendirme.json", "kaynaklar.json",
-                                            "onay.json", "sayfa_kontrol.json")}
-    missing = [n for n, v in files.items() if v is None and n in ("adaylar.json", "eleme.json", "kaynaklar.json")]
+def load(run_dir: Path, raw_root: Path, check_pdf: bool = True, stage: str | None = None) -> dict:
+    """Koşunun tüm adaylarını birleştirir. {'kayitlar': [...], 'eksik': [...], 'soru': str|None, 'kaynaklar_bekleniyor': bool}"""
+    names = ("adaylar.json", "eleme.json", "degerlendirme.json", "kaynaklar.json", "onay.json", "sayfa_kontrol.json")
+    files = {n: _load(run_dir / n) for n in names}
+    pre_approval = (stage in PRE_APPROVAL_STAGES) if stage else not (run_dir / "onay.json").exists()
+    kaynaklar_pending = pre_approval and not (run_dir / "kaynaklar.json").exists()
+    missing = [n for n in ("adaylar.json", "eleme.json", "kaynaklar.json")
+               if files[n] is None and not (n == "kaynaklar.json" and kaynaklar_pending)]
     cands = files["adaylar.json"] if isinstance(files["adaylar.json"], list) else []
     screening = {x.get("aday_no"): x for x in files["eleme.json"] or [] if isinstance(x, dict)}
     evals = (files["degerlendirme.json"] or {}).get("kayitlar") or {}
@@ -197,7 +213,7 @@ def load(run_dir: Path, raw_root: Path, check_pdf: bool = True) -> dict:
     rank = {"kullanildi": 0}
     order = {"dahil": 1, "insana_sor": 2, "haric": 3}
     out.sort(key=lambda r: (rank.get(r["onay"], 9 if r["onay"] else 5), order.get(r["karar"], 4), int(r["aday_no"][1:])))
-    return {"kayitlar": out, "eksik": missing, "soru": srcfile.get("soru")}
+    return {"kayitlar": out, "eksik": missing, "soru": srcfile.get("soru"), "kaynaklar_bekleniyor": kaynaklar_pending}
 
 
 def text_path(run_dir: Path, rec: dict) -> Path | None:

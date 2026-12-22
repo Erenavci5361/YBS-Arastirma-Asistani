@@ -221,8 +221,6 @@ class SourcesPanelTest(unittest.TestCase):
         self.assertIn("2. Gün", body)
         self.assertIn("Dünkü sentez başlığı", body)                        # en son hazır gün doğrudan açılır
         self.assertIn("id='yalin-anlatim'", body)                          # yalın anlatım bloğu
-        self.assertIn("Kısa bilgi kartları", body)                         # eğitici bilgi kartları
-        self.assertIn("Araştırma neyi soruyor?", body)
         self.assertIn("id='kaynakca'", body)                               # sağ kaynakça & DOI paneli
         self.assertIn("DOI doğrula (yeni sekme)", body)
         self.assertIn("https://doi.org/10.1000/test-1", body)
@@ -230,10 +228,13 @@ class SourcesPanelTest(unittest.TestCase):
         body_g1 = text(call(self.root, "/?gun=1"))
         self.assertIn("Dünkü sentez başlığı", body_g1)
         self.assertIn("aria-current='page'", body_g1)
-        # Derin özümseme blokları: kavram/kanıt haritası, kendini sına ve Feynman özeti
-        self.assertIn("id='kavram-haritasi'", body)
-        self.assertIn("id='kendini-sina'", body)
-        self.assertIn("id='feynman-ozet'", body)
+        # Derin özümseme blokları Çalış (alistirma) görünümünde: kartlar, kavram haritası, kendini sına, Feynman
+        body_al = text(call(self.root, "/?gorunum=alistirma"))
+        self.assertIn("Kısa bilgi kartları", body_al)                      # eğitici bilgi kartları
+        self.assertIn("Araştırma neyi soruyor?", body_al)
+        self.assertIn("id='kavram-haritasi'", body_al)
+        self.assertIn("id='kendini-sina'", body_al)
+        self.assertIn("id='feynman-ozet'", body_al)
 
     def test_palette_switch_cookie_and_feynman_summary_save(self):
         # Renk paleti seçimi: yalnız bilinen palet ve yerel geri dönüş yolu kabul edilir
@@ -271,9 +272,10 @@ class SourcesPanelTest(unittest.TestCase):
         )
         body = text(call(self.root, "/"))
         self.assertIn("compact-strip", body)                               # kompakt süren koşu şeridi
-        self.assertIn("Pano tasarımı ve karar kalitesi: literatür bu başlıkta ne gösteriyor?", body)
         self.assertIn("Veri okuryazarlığı", body)                          # temel kavramlar çubuğu
         self.assertEqual(body.count("class='btn primary'"), 1)
+        body_al = text(call(self.root, "/?gorunum=alistirma"))
+        self.assertIn("Pano tasarımı ve karar kalitesi: literatür bu başlıkta ne gösteriyor?", body_al)
         # Boş Çalışma Defterim
         nb_empty = text(call(self.root, "/defter"))
         self.assertIn("Henüz kişisel Feynman özeti", nb_empty)
@@ -361,7 +363,7 @@ class SourcesPanelTest(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertIn("class='cite-pop'", body)
         self.assertIn("class='bib-target-bar'", body)
-        self.assertIn("href='#cite-A01'>↑ Okuduğum yere dön</a>", body)
+        self.assertIn("href='#cite-A01-1'>← Okuduğum yere dön</a>", body)
         self.assertIn("ybs_son_okuma=1:rapor", hdr.get("Set-Cookie", ""))
         self.assertIn("class='read-progress'", body)
         self.assertNotIn("<script", body.lower())
@@ -774,6 +776,267 @@ class SourcesPanelTest(unittest.TestCase):
         code, hdr, _ = call(self.root, "/rapor/2026-03-10_bugun?gorunum=rapor")
         self.assertEqual(code, 200)
         self.assertIn("ybs_son_okuma=2:rapor", hdr.get("Set-Cookie", ""))
+
+    def test_reading_studio_ui_ux_fixes_a_to_e(self):
+        import re as _re
+        from collections import Counter
+        from ybs_panel.styles import CSS
+        self._select()
+        self._db("UPDATE runs SET status='done', stage='wiki_ingested', work_dir='2026-03-10_bugun' WHERE id=1")
+        self._db("UPDATE runs SET status='running', stage='synthesized' WHERE id=2")
+        rep = self.root / "reports/2026-03-09/dun/rapor.md"
+        rep.parent.mkdir(parents=True, exist_ok=True)
+        rep.write_text(
+            "# Süreç modelleri sentezi\n\n"
+            "## Kısa özet\n\nİlk bulgu burada (Kaya & Can, 2022, PDF s. 2) [A01, s. 2].\n\n"
+            "## Bulgular\n\n### Ana temalar\n\nİkinci atıf (Kaya & Can, 2022, PDF s. 5) [A01, s. 5].\n\n"
+            "## Ayrışan bulgular ve boşluklar\n\nFarklı görüşler mevcuttur.\n\n"
+            "## Kanıt sınırları\n\n- Kesitsel tasarım kullanıldı.\n\n"
+            "## Yalın anlatım\n\n**Temel soru?** Kısa cevap (Kaya & Can, 2022) [A01, s. 2].\n\n"
+            "## Kaynakça\n\nBalt, E., Salmi, S., Bhulai, S., & van der Mei, R. (2025). Multi-author paper. https://doi.org/10.1000/a01\n",
+            encoding="utf-8",
+        )
+        # A1: Açılır kart ızgaraları ortak align-items:start kuralında
+        self.assertIn(".cards-grid,.quiz-list,ol.concept-flow{align-items:start}", CSS)
+
+        # A2, A3, B1-B5, C1-C3, E: Rapor sayfası HTML denetimi
+        code, hdr, raw = call(self.root, "/?gun=1&gorunum=tumu")
+        self.assertEqual(code, 200)
+        page = raw.decode("utf-8")
+        # Betik yok (CSP uyumu)
+        self.assertNotIn("<script", page.lower())
+        self.assertNotIn("onclick=", page.lower())
+        # A3: Sayfada yinelenen id olmamalı
+        ids = _re.findall(r"\bid=['\"]([^'\"]+)['\"]", page)
+        dups = {k: v for k, v in Counter(ids).items() if v > 1}
+        self.assertEqual(dups, {}, f"Yinelenen HTML kimlikleri: {dups}")
+        self.assertIn("id='top-q'", page)
+        self.assertIn("id='side-q'", page)
+        # A3: Tekil sıralı atıf kimlikleri + kaynakçada kaç kez geçtiği
+        self.assertIn("id='cite-A01-1'", page)
+        self.assertIn("id='cite-A01-2'", page)
+        self.assertIn("id='cite-A01-3'", page)
+        self.assertIn("Metinde 3 kez:", page)
+        # A2: Tüm .jumpbar a[href^="#"] hedefleri sayfada var ve tekil
+        jb_match = _re.search(r"<nav class='jumpbar jumpbar-wide'[^>]*>(.*?)</nav>", page, _re.S)
+        self.assertIsNotNone(jb_match)
+        jb_targets = _re.findall(r"href='#([^']+)'", jb_match.group(1))
+        self.assertTrue(len(jb_targets) >= 4)
+        id_counts = Counter(ids)
+        for tgt in jb_targets:
+            self.assertEqual(id_counts.get(tgt, 0), 1, f"Jumpbar hedefi #{tgt} sayfada tekil değil")
+        self.assertIn("↑ Bölümler", page)
+        self.assertIn("--jump-h:", CSS)
+        self.assertIn("scroll-padding-top:", CSS)
+        self.assertIn("prefers-reduced-motion", CSS)
+        # B1: Eyebrow + bilgi çipleri + Hakemli <details> açıklaması
+        self.assertIn("class='studio-eyebrow'", page)
+        self.assertIn("class='meta-chips'", page)
+        self.assertIn("class='meta-explain'", page)
+        # B2: 3 görünüm sekmesi + Hepsini tek sayfada göster
+        self.assertIn("Hızlı bakış", page)
+        self.assertIn(">Oku<", page)
+        self.assertIn(">Çalış<", page)
+        self.assertIn("Hepsini tek sayfada göster", page)
+        # B3: 3'lü okuma durumu seçicisi + Tekrar okuyacağım + ⋯ Seçenekler
+        self.assertIn("○ Okunmadı", page)
+        self.assertIn("✓ Okudum", page)
+        self.assertIn("↻ Tekrar okuyacağım", page)
+        self.assertIn("⋯ Seçenekler", page)
+        # B3: Okudum işaretlenince birincil eylem "Kartlarla çalış" olur
+        call(self.root, "/durum/1", "POST",
+             {"csrf": S.csrf_token(), "rev": "0", "geri": "/?gun=1", "durum": "okudum"})
+        read_page = text(call(self.root, "/?gun=1"))
+        self.assertIn("Kartlarla çalış", read_page)
+        self.assertEqual(read_page.count("class='btn primary'"), 1)
+        # B4: Bölüm sayısı + ilerleme şeridi + sağ sütun İçindekiler + ?bolum çerezi
+        self.assertIn("Bu raporda <strong>", page)
+        self.assertIn("class='studio-toc'", page)
+        c_b, h_b, _ = call(self.root, "/?gun=1&bolum=bulgular")
+        self.assertEqual(c_b, 200)
+        self.assertIn("ybs_son_bolum=1:bulgular", h_b.get("Set-Cookie", ""))
+        resumed = text(call(self.root, "/?gun=1", headers={"Cookie": "ybs_son_bolum=1:bulgular"}))
+        self.assertIn("Bulgular bölümünden devam et →", resumed)
+        # B5: Geçmiş gün bandı net metin + kapatma çerezi
+        self.assertIn("Şu an <strong>1. Günü</strong> okuyorsun", page)
+        c_k, h_k, _ = call(self.root, "/band-kapat?geri=/?gun=1")
+        self.assertEqual((c_k, h_k["Location"]), (303, "/?gun=1"))
+        self.assertIn("ybs_band_kapali=1", h_k.get("Set-Cookie", ""))
+        no_band = text(call(self.root, "/?gun=1", headers={"Cookie": "ybs_band_kapali=1"}))
+        self.assertNotIn("class='today-mini'", no_band)
+        # C1 & C3: APA atfı doğrudan bağlantılı, gereksiz [A01, s. 2] çipi yok, kehribar callout var
+        self.assertIn("class='cite-link", page)
+        self.assertIn("class='cite-sup'", page)
+        self.assertNotIn(">[A01, s. 2]<", page)
+        self.assertIn("class='sec-callout'", page)
+        # D1, D2, D3: Kısa yazar atfı + kapalı kart durum rozeti + tek kart accesskey/kbd
+        self.assertIn("Balt vd. (2025) bu konuya ne katkı sunuyor?", page)
+        self.assertIn("class='fc-status fc-st-new'>Yeni</span>", page)
+        tk = text(call(self.root, "/?gun=1&gorunum=alistirma&kart_gorunum=tek&kart_no=1"))
+        self.assertIn("accesskey='y'", tk)
+        self.assertIn("<kbd>Y</kbd>", tk)
+        self.assertIn("accesskey='1'", tk)
+        self.assertIn("<kbd>1</kbd>", tk)
+        # E: Sayfada tek H1 olmalı
+        self.assertEqual(len(_re.findall(r"<h1\b", page)), 1)
+
+    def test_pending_days_link_to_own_page_and_render_approval_view(self):
+        self._select()
+        # Koşu 1 yayımlanmış, Koşu 2 (bugün) ve Koşu 3 (diğer gün) onay bekliyor
+        self._db("UPDATE runs SET status='done', stage='wiki_ingested' WHERE id=1")
+        rep = self.root / "reports/2026-03-09/dun/rapor.md"
+        rep.parent.mkdir(parents=True)
+        rep.write_text("# Dünkü yayımlanmış rapor\n\n## Kısa özet\n\nÖzet metni.\n", encoding="utf-8")
+
+        (self.run / "eleme_ozet.md").write_text("# Bugün eleme özeti", encoding="utf-8")
+        (self.run / "kaynaklar.json").unlink()
+        (self.run / "onay.json").unlink()
+        self._db("UPDATE runs SET status='waiting_human', stage='screened' WHERE id=2")
+
+        run3 = self.root / "work/2026-03-11_bekleyen"
+        run3.mkdir(parents=True)
+        (run3 / "kosu.toml").write_text(
+            'baslik = "Bekleyen üçüncü konu"\narastirma_sorusu = "Bekleyen günün araştırma sorusu nedir?"\n',
+            encoding="utf-8",
+        )
+        (run3 / "eleme_ozet.md").write_text("# Koşu 3 eleme özeti", encoding="utf-8")
+        (run3 / "adaylar.json").write_text(json.dumps([
+            {"aday_no": f"A0{i}", "title": f"Makale {i}", "authors": ["Y. Yazar"], "year": 2024}
+            for i in range(1, 7)
+        ], ensure_ascii=False), encoding="utf-8")
+        (run3 / "eleme.json").write_text(json.dumps([
+            {"aday_no": "A01", "karar": "dahil"},
+            {"aday_no": "A02", "karar": "dahil"},
+            {"aday_no": "A03", "karar": "insana_sor"},
+            {"aday_no": "A04", "karar": "haric"},
+            {"aday_no": "A05", "karar": "haric"},
+            {"aday_no": "A06", "karar": "haric"},
+        ], ensure_ascii=False), encoding="utf-8")
+        self._db("INSERT INTO topics VALUES(3,'Bekleyen üçüncü konu','bekleyen')")
+        self._db(
+            "INSERT INTO runs VALUES(3,3,'2026-03-11','waiting_human','screened',?,'t','2026-03-11T09:00:00+00:00',NULL)",
+            (str(run3),),
+        )
+
+        before = snapshot(self.root / "raw", self.root / "work", self.root / "reports", self.root / "wiki", self.root / "state")
+
+        home = text(call(self.root, "/"))
+        # Gün şeridinde ve mobil menüde bekleyen günler "/" yerine "/?gun=N" adresine gider
+        self.assertIn("<a class='day-pill pending' href='/?gun=2'", home)
+        self.assertIn("<a class='day-pill pending' href='/?gun=3'", home)
+        self.assertNotIn("<a class='day-pill pending' href='/'", home)
+
+        # /rapor/ sayfasındaki gün şeridinde de bekleyen gün kendi sayfasına gider
+        rdr = text(call(self.root, "/rapor/2026-03-09_dun"))
+        self.assertIn("<a class='day-pill pending' href='/?gun=3'", rdr)
+
+        # /?gun=3 sayfası Koşu 3'ün onay bekleyen görünümünü açar
+        code, hdr, raw = call(self.root, "/?gun=3")
+        self.assertEqual(code, 200)
+        page = raw.decode("utf-8")
+        self.assertIn("Bekleyen üçüncü konu", page)
+        self.assertIn("Bekleyen günün araştırma sorusu nedir?", page)
+        self.assertIn("Elendi: tamamlandı", page)
+        self.assertIn("Onaylandı: sıradaki", page)
+        self.assertIn("Karar bekleniyor", page)
+        self.assertIn("<a class='btn primary' href='/w/2026-03-11_bekleyen/eleme_ozet.md'>Eleme özetini incele</a>", page)
+        self.assertIn("<a class='link-more' href='/kaynaklar/3'>Kaynakları aç</a>", page)
+        self.assertIn("Dahil: 2", page)
+        self.assertIn("İnsana sor: 1", page)
+        self.assertIn("Hariç: 3", page)
+        self.assertIn("href='/?gun=3' aria-current='page'", page)
+        self.assertEqual(page.count("class='btn primary'"), 1)
+        self.assertNotIn("Dünkü yayımlanmış rapor", page)
+        self.assertNotIn("ybs_son_okuma=3:", hdr.get("Set-Cookie", ""))
+
+        after = snapshot(self.root / "raw", self.root / "work", self.root / "reports", self.root / "wiki", self.root / "state")
+        self.assertEqual(before, after)
+
+    def test_sources_pre_approval_missing_kaynaklar_has_no_warning_but_corrupt_warns(self):
+        self._db("UPDATE runs SET status='waiting_human', stage='screened' WHERE id=2")
+        (self.run / "kaynaklar.json").unlink()
+        (self.run / "onay.json").unlink()
+
+        code, _, raw = call(self.root, "/kaynaklar/2")
+        self.assertEqual(code, 200)
+        body = raw.decode("utf-8")
+        self.assertNotIn("Kaynak listesi eksik olabilir", body)
+        self.assertNotIn("Okunamayan dosyalar", body)
+        self.assertNotIn("class='note warn'", body)
+        self.assertIn("onaydan sonra", body)
+        self.assertIn("<strong>Tümü</strong>: 3 kaynak", body)
+
+        # Dosya var ama bozuksa uyarı aynen gösterilir
+        (self.run / "kaynaklar.json").write_text("{bozuk json", encoding="utf-8")
+        corrupt = text(call(self.root, "/kaynaklar/2"))
+        self.assertIn("class='note warn'", corrupt)
+        self.assertIn("Kaynak listesi eksik olabilir", corrupt)
+        self.assertIn("kaynaklar.json", corrupt)
+
+        # Onay sonrası aşamada kaynaklar.json yoksa yine uyarı gösterilir
+        (self.run / "kaynaklar.json").unlink()
+        self._db("UPDATE runs SET status='running', stage='fetched' WHERE id=2")
+        post = text(call(self.root, "/kaynaklar/2"))
+        self.assertIn("class='note warn'", post)
+        self.assertIn("kaynaklar.json", post)
+
+    def test_top_level_pdf_kimlik_verifies_pdf_with_is_oa_and_license(self):
+        # Gerçek motor çıktısı biçimi: pdf_kimlik doğrudan sayfalar.<aday>.pdf_kimlik altında
+        engine_pages = {"sayfalar": {"A01": {
+            "kontrol_tarihi": "2026-03-10T10:00:00+03:00",
+            "makale_sayfasi": {"url": "https://doi.org/10.1000/a01", "http": 200},
+            "pdf": {"url": "https://example.org/a01.pdf", "http": 200, "pdf": True},
+            "pdf_kimlik": {
+                "durum": "indirildi",
+                "raw_path": str(self.pdf),
+                "raw_sha256": self.digest,
+                "metin_kimlik": {"surum": 1, "karar": "dogrulandi", "dayanak": ["başlık ilk sayfada"]},
+            },
+        }}}
+        # 1) makale_sayfasi.lisans yok, is_oa=True -> PDF açılır
+        self._write_run(**{"sayfa_kontrol.json": engine_pages})
+        page = text(call(self.root, "/kaynaklar/2/A01"))
+        self.assertIn("<iframe class='pdf-frame' src='/kaynaklar/2/A01/pdf'", page)
+        self.assertNotIn("kimlik kaydı yok", page)
+        code, hdr, data = call(self.root, "/kaynaklar/2/A01/pdf")
+        self.assertEqual((code, hdr["Content-Type"], data), (200, "application/pdf", PDF))
+        self.assertIn(">Yerel PDF<span>1</span>", text(call(self.root, "/kaynaklar/2")))
+
+        # 2) makale_sayfasi.lisans varsa is_oa=False olsa da PDF açılır ve lisans gösterilir
+        cands_no_oa = json.loads((self.run / "adaylar.json").read_text(encoding="utf-8"))
+        cands_no_oa[0]["is_oa"] = False
+        pages_with_lic = json.loads(json.dumps(engine_pages))
+        pages_with_lic["sayfalar"]["A01"]["makale_sayfasi"]["lisans"] = "cc-by"
+        self._write_run(**{"adaylar.json": cands_no_oa, "sayfa_kontrol.json": pages_with_lic})
+        page_lic = text(call(self.root, "/kaynaklar/2/A01"))
+        self.assertIn("<iframe class='pdf-frame' src='/kaynaklar/2/A01/pdf'", page_lic)
+        self.assertIn("Lisans: <code>cc-by</code>", page_lic)
+        self.assertEqual(call(self.root, "/kaynaklar/2/A01/pdf")[0], 200)
+
+        # 3) lisans yok ve is_oa=None -> PDF paylaşılmaz ama kimlik kaydı yok denmez; çıkarılmış metin görünür
+        cands_none_oa = json.loads(json.dumps(cands_no_oa))
+        cands_none_oa[0]["is_oa"] = None
+        self._write_run(**{"adaylar.json": cands_none_oa, "sayfa_kontrol.json": engine_pages})
+        self.assertEqual(call(self.root, "/kaynaklar/2/A01/pdf")[0], 404)
+        page_no_oa = text(call(self.root, "/kaynaklar/2/A01"))
+        self.assertIn("Açık erişim lisansı veya OA işareti kayıtlı değil", page_no_oa)
+        self.assertNotIn("kimlik kaydı yok", page_no_oa)
+        self.assertIn("Tam metin gövdesi.", page_no_oa)
+
+        # 4) Üst düzey pdf_kimlik belirsizse PDF reddedilir
+        pages_uncertain = json.loads(json.dumps(engine_pages))
+        pages_uncertain["sayfalar"]["A01"]["pdf_kimlik"]["metin_kimlik"]["karar"] = "belirsiz"
+        self._write_run(**{"sayfa_kontrol.json": pages_uncertain})
+        self.assertEqual(call(self.root, "/kaynaklar/2/A01/pdf")[0], 404)
+        self.assertIn("PDF kimliği doğrulanmamış", text(call(self.root, "/kaynaklar/2/A01")))
+
+    def test_extracted_text_shown_without_pdf_and_abstract_only_keeps_label(self):
+        # Yalnız özet kaynakta PDF yok ama metin/A02.txt okunabilir; "yalnız özet" etiketi korunur
+        page_a02 = text(call(self.root, "/kaynaklar/2/A02"))
+        self.assertIn("<strong>Yalnız özet.</strong>", page_a02)
+        self.assertIn("Çıkarılmış metin (yalnız özet)", page_a02)
+        self.assertIn("Özet dosyası.", page_a02)
+        self.assertNotIn("<iframe", page_a02)
 
 
 if __name__ == "__main__":
